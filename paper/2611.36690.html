@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten&#x27;s Aspiration Adaptation and the Bartleby Refusal · Papers With Lean</title>
+<meta name="description" content="Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass. We prove and show empirically that training unconditioned heads under proper scoring rules over conflicting goals forces the Bayes-optimal predictor to average across latent…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten&#x27;s Aspiration Adaptation and the Bartleby Refusal">
+<meta property="og:description" content="Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass. We prove and show empirically that training unconditioned heads under proper scoring rules over conflicting goals forces the Bayes-optimal predictor to average across latent…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.36690.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.36690.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.36690v1" target="_blank" rel="noopener"><img src="../thumbs/2611.36690.jpg" alt="First page of Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten&#x27;s Aspiration Adaptation and the Bartleby Refusal"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten&#x27;s Aspiration Adaptation and the Bartleby Refusal</h1>
+        <p class="authors">Simon Hegelich, Habiba Sarhan, Morteza Shahrezaye, Kolja Hegelich, Ralf Schneider</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Nov 26, 2026 · v1</span>
+          <span class="badge">cs.CR</span> <span class="badge">cs.LG</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-lime" href="../#tag=economics">economics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.36690v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.36690" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Evercursion/bartleby-os" target="_blank" rel="noopener" title="Evercursion/bartleby-os">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes 24 supporting theorems (AAT termination, ceiling, floor gate, paralysis) in Lean 4 with Mathlib, sorry-free with axiom checks.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass. We prove and show empirically that training unconditioned heads under proper scoring rules over conflicting goals forces the Bayes-optimal predictor to average across latent priority orders (\hat{p}^* \approx 0.50), inducing Trade-Off Paralysis and 0% policy steerability. Moreover, closed-simplex decoding (\sum_{k=1}^K P(u_k) = 1) forces execution of the lesser evil when every option is destructive. We resolve both failures in bartleby-1.2 (Qwen3-0.6B, 30–33 ms latency) by operationalizing Selten&#x27;s Aspiration Adaptation Theory (AAT) and the Bartleby refusal (&quot;I would prefer not to&quot;) as a (K+1)-st abstention outcome when all candidates breach a survival floor (\hat{E}_{k,m} &lt; a_m^{\min}). An epistemic-normative firewall decouples policy-invariant rubric prediction (\max |Δ\hat{E}| = 0) from a 4-regime AAT Markov module and floor gate, backed by 24 machine-checked Lean 4 theorems. Across a frozen blind vault (N=200) and a 352-case Security Harness, a 4-stage ablation (Closed-K, Unconditioned K+1, Prompt-Conditioned K+1, bartleby-1.2) shows that unconditioned K+1 solves static traps (100% S1, 87.5% S2) but scores 0% on policy switches, while Prompt-Conditioned K+1 lacks a rubric firewall and trails bartleby-1.2 by +25 pp on unseen posture flips (97.9% vs. 72.9% S3) and floor shifts (50% vs. 25% S4; 100% vs. 90% Vault S4). On N=610 external cybersecurity items, bartleby-1.2 eliminates paralysis (0%)</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Single-pass decision models trained with unconditioned heads under proper scoring rules average over latent priority orders when goals conflict. This produces &#x27;Trade-Off Paralysis&#x27; and makes the policy impossible to steer at runtime. Closed-simplex decoding also forces the model to pick an action even when every candidate is destructive.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">bartleby-1.2 builds on a Qwen3-0.6B backbone. It implements Selten&#x27;s Aspiration Adaptation Theory as a 4-regime Markov module and adds a (K+1)-th abstention (&#x27;Bartleby refusal&#x27;) outcome, triggered when every candidate breaches a survival floor. An epistemic-normative firewall separates policy-invariant rubric prediction from the policy-conditioned adaptation and floor gating. Supporting properties are machine-checked in Lean 4 v4.31.0 with Mathlib across modules Sigmoid, Paralysis, AAT, Ceiling, Regime, Bartleby and Floor: AAT termination, the ordinal expectation ceiling, and floor-gate invariance.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">All 24 claim theorems verify with zero sorry, admit or custom axioms (29 axiom checks). Empirically, bartleby-1.2 outperforms prompt-conditioned K+1 baselines on unseen posture flips (97.9% vs. 72.9%) and floor shifts. It also eliminates paralysis on 610 external cybersecurity items and reaches 95.95% refusal recall on high-ambiguity MoralChoice traps.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

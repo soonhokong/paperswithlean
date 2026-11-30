@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEAP: Lean as Policy for Verifiable Robot Control · Papers With Lean</title>
+<meta name="description" content="A manipulation task such as picking up a mug admits many valid actions: the mug can be grasped by its handle or its rim and lifted along countless paths. Yet vision-language-action models, Code-as-Policies and human teleoperation each generate a single action whose validity is…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LEAP: Lean as Policy for Verifiable Robot Control">
+<meta property="og:description" content="A manipulation task such as picking up a mug admits many valid actions: the mug can be grasped by its handle or its rim and lifted along countless paths. Yet vision-language-action models, Code-as-Policies and human teleoperation each generate a single action whose validity is…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.36564.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.36564.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.36564v1" target="_blank" rel="noopener"><img src="../thumbs/2611.36564.jpg" alt="First page of LEAP: Lean as Policy for Verifiable Robot Control"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">LEAP: Lean as Policy for Verifiable Robot Control</h1>
+        <p class="authors">Weichen Fan, Kairui Hu, Haiwen Diao, Siyuan Hu, Ziyi Wang, Ziqi Huang, Ziwei Liu</p>
+        <div class="row">
+          <span class="badge">cs.RO</span>
+          <span class="date">Nov 26, 2026 · v1</span>
+          <span class="badge">cs.CV</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-blue" href="../#tag=physics">physics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.36564v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.36564" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/WeichenFan/LEAP" target="_blank" rel="noopener" title="WeichenFan/LEAP">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">An LLM agent writes robot manipulation feasible action sets as Lean 4 families over a physics-law library. Candidate actions are checked by interval arithmetic and, optionally, the Lean kernel.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A manipulation task such as picking up a mug admits many valid actions: the mug can be grasped by its handle or its rim and lifted along countless paths. Yet vision-language-action models, Code-as-Policies and human teleoperation each generate a single action whose validity is found only by running it on the robot. We argue for the opposite order: first define all valid actions, then choose one. We introduce LEAP (Lean-as-Policy), in which a language-model agent writes the feasible set of a task as a Lean 4 action family over a shared library of physical laws, separating goal, physics and embodiment constraints from user preferences. An objective selects one member of the set, which is checked against the same specification before the robot moves, using exact interval arithmetic and, optionally, the Lean kernel; the check covers only what the family states. Lean thus serves as a unified representation of actions. We instantiate it in LEAP-Harness, which writes feasible actions in Lean from observations and an instruction, then samples verified joint commands. We validate its effectiveness on RoboDojo, RoboCasa365, and LIBERO-Pro.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Vision-language-action models, code-as-policies and teleoperation each produce a single robot action whose validity is discovered only by executing it. None of them states the set of valid actions or checks a candidate against it before the robot moves.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">LEAP has a language-model agent write the feasible set of a manipulation task as a Lean 4 action family over a shared library of physical laws. The family separates goal, physics and embodiment constraints from user preferences, and perception supplies interval-valued beliefs. A solver picks a candidate via an objective, and the candidate is verified against the same specification before execution, using exact interval arithmetic and optionally the Lean kernel. LEAP-Harness implements this with tools for observe, compose, solve and execute, and recorded robot episodes are also converted into Lean targets.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.36564/harness.png" alt=""><figcaption>Figure 2: LEAP-Harness. Five modules carry out the steps of Sec. 3 ; tabs name the agent tools that invoke them. The solver, verifier, and executor run offline on the same compiled constraints; without an admitted plan, the agent observes more or revises (dashed). Shown on a LIBERO-PRO episode, with Depth Anything 3 (Small) depth. The Lean excerpt is abridged; \mathcal{E} , \mathcal{P} , \mathcal{</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2611.36564/cup.png" alt=""><figcaption>Figure 4: Picking up a glass cup, empty and with water. (a) On the robot: three operator-set grasps of the empty cup in \mathcal{F} , LEAP’s side grasp of the full cup, and the model acting directly. (b) The family, abridged, over one Feasible.ActionRegion; the two scenes differ only in the mass belief. (c) Under the empty-cup beliefs, \mathcal{F} holds rim, handle, and side grasps. (d) Water doub</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">LEAP raises the same model from 48.0% to 95.0% on LIBERO-PRO and reaches 73.8% success on RoboDojo and 90.1% on RoboCasa365. On three real-robot tasks it completes 13 of 15 rollouts and judges all 30 recorded trajectories correctly before execution.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.36564/real_rollout.png" alt=""><figcaption>Figure 5: Trajectories to judge before execution. Columns show the end of each step. Before a recorded trajectory runs, LEAP and GPT-6 Astra predict whether it succeeds ( Fig. 6 ). Tennis ball: success; baseball: bowl not lifted; golf ball: grasp missed.</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Method</th><th>Object</th><th>Spatial</th><th>Goal</th><th>LIBERO-10</th><th>All</th></tr></thead><tbody><tr><td>Opus 5.5 (EEF)</td><td>56.5</td><td>90.0</td><td>45.5</td><td>0.0</td><td>48.0</td></tr><tr><td>PyRUA-Lean</td><td>100.0</td><td>80.0</td><td>100.0</td><td>68.0</td><td>87.0</td></tr><tr><td>LEAP, open loop</td><td>60.0</td><td>82.0</td><td>70.0</td><td>34.0</td><td>61.5</td></tr><tr><td>LEAP, one replan</td><td>100.0</td><td>96.0</td><td>100.0</td><td>84.0</td><td>95.0</td></tr></tbody></table><div class="tbl-cap">LIBERO-PRO success rates (%)</div></div><div class="sum-table"><table><thead><tr><th>Task</th><th>Success Astra</th><th>Success LEAP</th><th>Judge Astra</th><th>Judge LEAP</th></tr></thead><tbody><tr><td>Tennis ball</td><td>3/5</td><td>5/5</td><td>1/10</td><td>10/10</td></tr><tr><td>Baseball</td><td>0/5</td><td>4/5</td><td>0/10</td><td>10/10</td></tr><tr><td>Golf ball</td><td>2/5</td><td>4/5</td><td>1/10</td><td>10/10</td></tr></tbody></table><div class="tbl-cap">Real-robot results: success out of 5 rollouts, judge accuracy out of 10 trajectories</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

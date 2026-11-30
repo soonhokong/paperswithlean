@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Verified Implementation of the L*-Algorithm in Lean · Papers With Lean</title>
+<meta name="description" content="Angluin&#x27;s L*-algorithm learns the minimal deterministic finite automaton (DFA) of an unknown regular language from membership and equivalence queries to a teacher. It underpins active automata learning, yet its correctness guarantees have so far rested on pen-and-paper proofs,…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Verified Implementation of the L*-Algorithm in Lean">
+<meta property="og:description" content="Angluin&#x27;s L*-algorithm learns the minimal deterministic finite automaton (DFA) of an unknown regular language from membership and equivalence queries to a teacher. It underpins active automata learning, yet its correctness guarantees have so far rested on pen-and-paper proofs,…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.36474.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.36474.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.36474v1" target="_blank" rel="noopener"><img src="../thumbs/2611.36474.jpg" alt="First page of A Verified Implementation of the L*-Algorithm in Lean"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">A Verified Implementation of the L*-Algorithm in Lean</h1>
+        <p class="authors">Dominik Mascherbauer, Bernhard K. Aichernig</p>
+        <div class="row">
+          <span class="badge">cs.FL</span>
+          <span class="date">Nov 26, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.36474v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.36474" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.24305626" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Implements Angluin&#x27;s L* automata-learning algorithm in Lean 4, building on Mathlib DFAs, and proves termination, minimality, and correctness directly about the executable code.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Angluin&#x27;s L*-algorithm learns the minimal deterministic finite automaton (DFA) of an unknown regular language from membership and equivalence queries to a teacher. It underpins active automata learning, yet its correctness guarantees have so far rested on pen-and-paper proofs, separate from the implementations in use. We close this gap for L* using Lean 4, which is both a functional programming language and an interactive theorem prover: we implement L* in the Minimally Adequate Teacher framework and prove its properties directly about the executable code. We establish two results: (1) Termination: for every teacher that answers consistently with a regular language and returns only genuine counterexamples, learning terminates. (2) Minimality and correctness: the learned DFA is never larger than the minimal DFA of that language, and if the teacher answers equivalence queries truthfully, it is isomorphic to that minimal DFA. The result is a single artifact that is both a mechanically checked proof and an executable learner. To the best of our knowledge, this is the first mechanized correctness proof of the classical L*-algorithm.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Angluin&#x27;s L* algorithm for learning minimal DFAs from membership and equivalence queries underpins active automata learning. Its correctness has rested on pen-and-paper proofs that are separate from the implementations in use.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">L* is implemented in Lean 4 within the Minimally Adequate Teacher framework. Computable data structures (lists, AList) are used and connected to Mathlib&#x27;s DFA and regular-language definitions. A Teacher structure bundles the membership and equivalence queries with proof obligations: the target language is regular and every counterexample is genuine. The learning loop is reordered so that each recursive call starts from a closed and consistent observation table, which simplifies the termination proof.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Termination is proved for every teacher that is consistent with a regular language and returns genuine counterexamples. The learned DFA is proved never larger than the minimal DFA, and for a complete teacher it is isomorphic to the minimal DFA. The roughly 2,400-line artifact uses only Lean&#x27;s standard axioms, is executable (shown with a random-word teacher), and is claimed as the first mechanized correctness proof of classical L*.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
