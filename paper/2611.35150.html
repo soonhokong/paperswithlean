@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems · Papers With Lean</title>
+<meta name="description" content="AI agents are ubiquitous and form a central part of many systems, from software development to autonomous vehicles. They are most useful for data-dependent tasks, where external untrusted data can legitimately determine their next action. However, indirect prompt injection…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems">
+<meta property="og:description" content="AI agents are ubiquitous and form a central part of many systems, from software development to autonomous vehicles. They are most useful for data-dependent tasks, where external untrusted data can legitimately determine their next action. However, indirect prompt injection…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.35150.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.35150.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.35150v1" target="_blank" rel="noopener"><img src="../thumbs/2611.35150.jpg" alt="First page of Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems</h1>
+        <p class="authors">Vishnu Asutosh Dasu, Lilit Avetisyan, Jorge Guajardo, Gang Tan</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Nov 25, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.35150v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.35150" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/vdasu/trident" target="_blank" rel="noopener" title="vdasu/trident">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes the Trident reference monitor&#x27;s security model in Lean and machine-checks the influence-bound and policy-compliance guarantees.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">AI agents are ubiquitous and form a central part of many systems, from software development to autonomous vehicles. They are most useful for data-dependent tasks, where external untrusted data can legitimately determine their next action. However, indirect prompt injection attacks exploit this dependency. Existing system-level defenses limit these attacks with planning restrictions, information-flow control, tool policies, and human approval. In this paper, we present TRIDENT, a secure agentic AI framework that supports data-dependent replanning, while provably bounding how much untrusted data can influence planning and ensuring that its security policies come only from trusted inputs. TRIDENT splits the agent across three LLMs: a Planner-LLM that never reads raw untrusted text, a Data-LLM that reads it but holds no permissions, and a Policy-LLM that writes the policies. A reference monitor checks every LLM output deterministically. The monitor lets the planner learn from untrusted data only through finite-range answers and feedback, and meters them against an influence budget $β$ and a feedback budget $σ$. For fixed trusted inputs and randomness, the attacker can select among at most $2^{β+σ}$ observable traces, and every executed call passes the root policy. We prove both guarantees and machine-check the proofs in a Lean formalization of the security model. We also evaluate TRIDENT with four models on AgentDojo and on ReplanInject, a new benchmark of tasks whose plans depend on the injected content, and we test it against adaptive attacks. On ReplanInject, TRIDENT completes 54% to 74% of tasks under attack, more on average than any other defense we evaluate, and with a human in the loop, no tested attack succeeds.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">AI agents on data-dependent tasks must let untrusted content shape their plans, which exposes them to indirect prompt injection. Existing system-level defenses either fix the plan before the agent reads any data, so they cannot finish such tasks, or offer no bound on how much the attacker can steer the plan.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">TRIDENT splits the agent across three LLMs: a Planner-LLM that never reads raw untrusted text, a Data-LLM that reads it but holds no permissions, and a Policy-LLM that writes policies from trusted inputs only. A deterministic reference monitor checks every LLM output. The planner learns from untrusted data only through finite-range answers and feedback, metered against an influence budget β and a feedback budget σ. Two guarantees, a bound of at most 2^(β+σ) observable traces and root-policy compliance of every executed call, are proved and machine-checked in Lean; selected Python monitor routines are also verified with Nagini.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On ReplanInject, a new benchmark of tasks whose plans depend on the injected content, TRIDENT completes 54% to 74% of tasks under attack across four models. This is more on average than the other defenses evaluated, and with a human in the loop no tested attack succeeds.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
