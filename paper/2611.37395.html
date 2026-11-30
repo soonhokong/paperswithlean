@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSpec: Towards Verifiable Software Development via Automated Theorem Proving · Papers With Lean</title>
+<meta name="description" content="Formal verification offers guarantees beyond software testing, but brings significant technical challenges as trade off. We present AutoSpec, a Rust-to-Lean toolchain and benchmark that enables coding agents to prove mathematical specifications of existing program…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AutoSpec: Towards Verifiable Software Development via Automated Theorem Proving">
+<meta property="og:description" content="Formal verification offers guarantees beyond software testing, but brings significant technical challenges as trade off. We present AutoSpec, a Rust-to-Lean toolchain and benchmark that enables coding agents to prove mathematical specifications of existing program…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.37395.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.37395.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.37395v1" target="_blank" rel="noopener"><img src="../thumbs/2611.37395.jpg" alt="First page of AutoSpec: Towards Verifiable Software Development via Automated Theorem Proving"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">AutoSpec: Towards Verifiable Software Development via Automated Theorem Proving</h1>
+        <p class="authors">Guchan Li, Hongning Wang</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Nov 27, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.CL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-orange" href="../#tag=benchmark">benchmark</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.37395v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.37395" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/TitiSkywalker/autospec" target="_blank" rel="noopener" title="TitiSkywalker/autospec">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Extends the Aeneas Rust-to-Lean translation with numeric retargeting to Mathlib types, and benchmarks coding agents proving specifications in Lean 4.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Formal verification offers guarantees beyond software testing, but brings significant technical challenges as trade off. We present AutoSpec, a Rust-to-Lean toolchain and benchmark that enables coding agents to prove mathematical specifications of existing program implementations. Our toolchain extends translation-based verification to numerical algorithms, by connecting program computation with Lean&#x27;s mathematical abstraction. Our benchmark comprises 159 testcases across nine algorithmic domains and, to our knowledge, is the first to decouple implementation from specification proving and evaluate strong interactive coding agents. We further provide the first systematic analysis of proof structure and agent behaviour in this setting, identifying structural reasoning and verification-specific knowledge acquisition as key challenges. Based on these findings, we provide valuable insights suggesting concrete directions for future vericoding systems.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Coding agents increasingly write software, but testing cannot rule out bugs. Interactive provers like Lean support rich specifications but normally require programs to be written in the prover&#x27;s language. Existing vericoding benchmarks also do not separate implementation from specification proving.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">AutoSpec extends the Aeneas Rust-to-Lean pipeline in two ways. Numeric retargeting at the LLBC level maps f64 and fixed-width integers to mathematical types (Rat, Real, Int, Nat). Term simplification makes the generated definitions easier to reason about with Mathlib. On this toolchain, a two-tier benchmark of 159 Rust programs across nine algorithmic domains was built, each with a manually written Lean specification. Eight coding agents were evaluated in isolated Lean workspaces with an LSP MCP server, with proofs checked by Lean Comparator; the study also analyzes proof-tree structure, tactic usage, and agent behaviour.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.37395/proof_tree_example.png" alt=""><figcaption>Figure 2: Proof tree of a Lean proof of 12\mid 4^{n+1}+20 .</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Claude Opus 5.5 solves 73.0% of testcases overall but only 50.0% of Tier 2; the other agents score between 2.5% and 18.9%. Graph, matrix, and DP tasks are hardest. The analysis identifies two bottlenecks: reasoning about loops and recursion, and acquiring Aeneas- and library-specific knowledge. A guidance ablation helps with the latter.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.37395/proof_size.png" alt=""><figcaption>Figure 1: Proof-tree size by benchmark category.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2611.37395/hmm_transitions.png" alt=""><figcaption>Figure 3: Agent-specific transition matrices (%).</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Agent</th><th>Total</th><th>Tier 1</th><th>Tier 2</th></tr></thead><tbody><tr><td>Claude Opus 5.5</td><td>73.0</td><td>89.2</td><td>50.0</td></tr><tr><td>GPT 6 Sol</td><td>18.9</td><td>25.8</td><td>9.1</td></tr><tr><td>GPT 5.6 Sol</td><td>12.6</td><td>17.2</td><td>6.1</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>10.7</td><td>16.1</td><td>3.0</td></tr><tr><td>Leanstral 1.5</td><td>2.5</td><td>4.3</td><td>0.0</td></tr></tbody></table><div class="tbl-cap">Overall accuracy (%) of selected agents on AutoSpec</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

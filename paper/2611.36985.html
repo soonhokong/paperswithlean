@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Par for the Proof: Agentic Compression of Lean 4 Proofs under Exact Compiler Feedback · Papers With Lean</title>
+<meta name="description" content="We describe our closed-track entry to the Lean Refactor Arena, where Lean 4 proofs must be rewritten to be shorter (fewer tokens) and cheaper to check (fewer heartbeats) while still compiling on every listed toolchain, for at most \$3 of API spend per problem. We treat the task…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Par for the Proof: Agentic Compression of Lean 4 Proofs under Exact Compiler Feedback">
+<meta property="og:description" content="We describe our closed-track entry to the Lean Refactor Arena, where Lean 4 proofs must be rewritten to be shorter (fewer tokens) and cheaper to check (fewer heartbeats) while still compiling on every listed toolchain, for at most \$3 of API spend per problem. We treat the task…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.36985.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.36985.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.36985v1" target="_blank" rel="noopener"><img src="../thumbs/2611.36985.jpg" alt="First page of Par for the Proof: Agentic Compression of Lean 4 Proofs under Exact Compiler Feedback"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Par for the Proof: Agentic Compression of Lean 4 Proofs under Exact Compiler Feedback</h1>
+        <p class="authors">Supreeth Rao, Anirudh Gupta, Ajay Kumar Nair, Manan Tayal</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Nov 27, 2026 · v1</span>
+          <span class="badge">cs.CL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-orange" href="../#tag=benchmark">benchmark</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.36985v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.36985" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">An LLM agent shortens existing Lean 4 proofs, using Lean metaprograms to measure token length and heartbeats and a deterministic Lean optimizer for local rewrites.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We describe our closed-track entry to the Lean Refactor Arena, where Lean 4 proofs must be rewritten to be shorter (fewer tokens) and cheaper to check (fewer heartbeats) while still compiling on every listed toolchain, for at most \$3 of API spend per problem. We treat the task as a search against an exact, compiler-defined cost. A frontier model (gpt-6.1-sol) proposes proofs. A Lean metaprogram inserted into the target file measures each candidate as the competition does, at the cost of elaborating one declaration, and the best candidate so far is replaced only by one with a strictly higher three-axis score. A deterministic Lean optimizer then polishes the winner with verified local rewrites, and a reproduction of the competition scorer judges it. On the 60-problem final benchmark, our submission scores a combined 87.88 on the arena (length -80.2%, heartbeats -83.4%, all 67 cross-toolchain checks passed), at \$2.83 per problem on average and \$2.97 at most. The score tracked the number of verified evaluations the budget bought: a cheaper model per turn, a session policy that spends the whole allowance, and half-price Flex tokens each raised it, while more information, more structure, or forced diversity did not.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Lean Refactor Arena asks entrants to rewrite Lean 4 proofs so they use fewer tokens and fewer heartbeats while still compiling on every listed toolchain. The closed track caps API spend at $3 per problem. Because heartbeat cost is unbounded and token length depends on Lean&#x27;s own lexer, every candidate must be measured exactly rather than estimated.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Compression is treated as a search against an exact, compiler-defined three-axis score. A frontier model (gpt-6.1-sol) proposes proof bodies, assisted by a librarian model and by Lean-metaprogram tools for name search, goal states and profiling. A Lean metaprogram inserted into the target file measures each candidate on a farm of warm per-toolchain Lean processes, and a strict keep-best incumbent is replaced only by a candidate with a higher score. A deterministic Lean optimizer then polishes the winner with verified local rewrites, and an independent reproduction of the competition scorer judges the result.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On the 60-problem final benchmark the entry scored 87.88 combined on the arena: length fell 80.2%, heartbeats fell 83.4%, and all 67 cross-toolchain checks passed. Spend averaged $2.83 per problem and never exceeded $2.97. Ablations showed the score tracked the number of verified evaluations the budget bought, while extra information, added structure or forced diversity did not help.</p><div class="sum-table"><table><thead><tr><th>Corpus</th><th>Len.%</th><th>HB%</th><th>Score</th></tr></thead><tbody><tr><td>Strata</td><td>80.00</td><td>84.71</td><td>88.24</td></tr><tr><td>PhysLib</td><td>68.77</td><td>53.66</td><td>74.14</td></tr><tr><td>ArkLib</td><td>87.80</td><td>93.41</td><td>93.74</td></tr><tr><td>PutnamBench</td><td>96.38</td><td>97.21</td><td>97.86</td></tr><tr><td>All 60 (arena, official)</td><td>80.24</td><td>83.39</td><td>87.88</td></tr></tbody></table><div class="tbl-cap">Submitted run by corpus</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification · Papers With Lean</title>
+<meta name="description" content="As LLMs speed up automated Register-Transfer Level (RTL) code generation, verifying that generated designs meet their specs has become a key bottleneck. We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification">
+<meta property="og:description" content="As LLMs speed up automated Register-Transfer Level (RTL) code generation, verifying that generated designs meet their specs has become a key bottleneck. We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.36857.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.36857.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.36857v1" target="_blank" rel="noopener"><img src="../thumbs/2611.36857.jpg" alt="First page of QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification</h1>
+        <p class="authors">Chenrui Cao, Chongxiao Li, Yutong Wu, Hongqin Lyu, Di Huang, Chuanhao Wang, Lei Zhang, Chao Wang, Tian Zhi, Rui Zhang, Zidong Du, Qi Guo, Xing Hu, Yunji Chen</p>
+        <div class="row">
+          <span class="badge">cs.AR</span>
+          <span class="date">Nov 27, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.36857v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.36857" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Compiles RTL designs and reference models into executable Lean 4 models, then uses LLM agents to generate machine-checked Lean equivalence proofs.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">As LLMs speed up automated Register-Transfer Level (RTL) code generation, verifying that generated designs meet their specs has become a key bottleneck. We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of end-to-end functional equivalence between large-scale RTL designs and high-level reference models. TheoremV bridges two gaps: the abstraction gap between cycle-accurate RTL and high-level reference models, and the representation gap between RTL and proof languages. For the abstraction gap, TheoremV introduces Speculated IRs: an LLM agent proposes candidate intermediate models, quickly filters out bad ones via differential simulation, and revises them using proof feedback, breaking an end-to-end proof across abstraction levels into a chain of equivalence lemmas. For the representation gap, a Yosys-based RTL-to-Lean compiler keeps industrial frontend coverage while preserving word-level signals and module hierarchy, and port-level dependency analysis removes false combinational loops at module interfaces. On tasks where commercial high-level equivalence checkers time out and existing automated provers fail, TheoremV proves the functional equivalence of silicon-proven floating-point and matrix units (XiangShan Fudian and NVDLA CMAC) against high-level reference models, as well as the PicoRV32 core against the official RISC-V Sail spec, finding a real RISC-V spec bug (in the FENCE instruction) in PicoRV32.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Checking that LLM-generated or industrial RTL designs are functionally equivalent to high-level reference models is hard. Model checkers and equivalence checkers hit state-space explosion, and existing automated provers handle only local properties or small blocks.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">TheoremV is an agentic framework that compiles RTL (via a Yosys/RTLIL-based RTL-to-Lean compiler preserving word-level signals and module hierarchy) and reference models (via C-to-Lean and Sail-to-Lean translators) into executable Lean 4 models. An LLM agent proposes Speculated IRs, intermediate executable models that are filtered by differential simulation and revised using proof feedback. These IRs split the end-to-end proof into a chain of equivalence lemmas, which are dispatched to subagents in parallel. Port-level dependency analysis removes false combinational loops so the generated Lean state machines are purely functional.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">TheoremV proved end-to-end equivalence for the XiangShan Fudian FPU units (fadd, fmul, fdiv, fma), the NVDLA CMAC unit, and the PicoRV32 core against the RISC-V Sail spec. Commercial checkers timed out on most of these and Rtl2lean failed on all of them. The largest proof reached 170,923 lines of Lean, and the work uncovered a real FENCE spec bug in PicoRV32.</p><div class="sum-table"><table><thead><tr><th>Benchmark</th><th>HEC</th><th>TheoremV Time</th><th>Proof LoC</th><th>Theorems</th></tr></thead><tbody><tr><td>fadd</td><td>25s</td><td>8h 03m</td><td>1,826</td><td>74</td></tr><tr><td>fdiv</td><td>TO (&gt;24h)</td><td>10h 46m</td><td>35,026</td><td>1,631</td></tr><tr><td>fma</td><td>TO (&gt;24h)</td><td>29h 39m</td><td>170,923</td><td>5,605</td></tr><tr><td>CMAC</td><td>TO (&gt;24h)</td><td>6h 48m</td><td>121,175</td><td>15,521</td></tr><tr><td>PicoRV32</td><td>Unsup.</td><td>12h 59m</td><td>77,580</td><td>2,609</td></tr></tbody></table><div class="tbl-cap">Verification time and Lean proof size per benchmark (TO = timeout; HEC = commercial high-level equivalence checker)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

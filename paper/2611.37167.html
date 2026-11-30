@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;Not Used Elsewhere&quot; Is Not &quot;Unused&quot; in a Lean Formalization of the Riemann Hypothesis: Reverse Lookup Against the Compiled Index, Based on Eduinformatics · Papers With Lean</title>
+<meta name="description" content="On 20 November 2026 a Lean 4 proof of the Riemann Hypothesis of about 175,000 files was released, and some 200 volunteers began to consolidate and prune it. Deciding that a declaration is unused, and can be deleted, is a reverse lookup: it is only as reliable as the forward…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="&quot;Not Used Elsewhere&quot; Is Not &quot;Unused&quot; in a Lean Formalization of the Riemann Hypothesis: Reverse Lookup Against the Compiled Index, Based on Eduinformatics">
+<meta property="og:description" content="On 20 November 2026 a Lean 4 proof of the Riemann Hypothesis of about 175,000 files was released, and some 200 volunteers began to consolidate and prune it. Deciding that a declaration is unused, and can be deleted, is a reverse lookup: it is only as reliable as the forward…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.37167.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.37167.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.37167v1" target="_blank" rel="noopener"><img src="../thumbs/2611.37167.jpg" alt="First page of &quot;Not Used Elsewhere&quot; Is Not &quot;Unused&quot; in a Lean Formalization of the Riemann Hypothesis: Reverse Lookup Against the Compiled Index, Based on Eduinformatics"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">&quot;Not Used Elsewhere&quot; Is Not &quot;Unused&quot; in a Lean Formalization of the Riemann Hypothesis: Reverse Lookup Against the Compiled Index, Based on Eduinformatics</h1>
+        <p class="authors">Kunihiko Takamatsu, Katsuhiko Murakami, Sayaka Matsumoto, Tomohiro Akiyama, Shimpei Matsumoto, Katsuyuki Kunida, Satoshi Takahashi, Tokuro Matsuo, Sachio Hirokawa, Kazuya Tsuruta, Ryosuke Kozaki, Shuto Nishida, Koma Takamatsu, Ford Lumban Gaol, Masao Mori</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Nov 27, 2026 · v1</span>
+          <span class="badge">cs.LO</span> <span class="badge">cs.SE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-slate" href="../#tag=meta-study">meta-study</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.37167v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.37167" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds a forward/reverse declaration-use index from compiled .olean files of a large Lean 4 Riemann Hypothesis development, using a Lean program.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">On 20 November 2026 a Lean 4 proof of the Riemann Hypothesis of about 175,000 files was released, and some 200 volunteers began to consolidate and prune it. Deciding that a declaration is unused, and can be deleted, is a reverse lookup: it is only as reliable as the forward links it is built from. From the compiled files of the consolidated branch (commit e497a66) we built a forward and reverse index of all declarations, covering 47,780 of 47,885 modules. Of the 454,574 declarations that no other file uses, 96.5% are used inside their own file, so &quot;not used elsewhere&quot; badly overstates &quot;unused&quot;; a deletion based on it broke the build and had to be partly reverted. Restoring the pre-consolidation partition of 174,793 files while holding the use relation fixed leaves this share unchanged (96.7% on the mapped declarations), so the false zeros are not an artifact of the consolidation: helper declarations already sat in the files of their users. We then asked how much a capture-recapture estimate built from source text alone can say about use. When the compiled index serves both as one capture and as the ground truth, the ratio of the Lincoln-Petersen estimate to the truth equals the reciprocal of the text matcher&#x27;s precision by construction; we make this identity explicit, and report what the comparison still shows: how low the precision of plausible text matchers is, how recall differs between same-file and cross-file uses, and which uses text cannot see at all. We give a procedure for safe deletion based on the compiled index.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Volunteers pruning a roughly 175,000-file Lean 4 proof of the Riemann Hypothesis treated declarations with no uses from other files as unused and deleted them. A deletion made on this basis broke the build. The question is how reliable such &#x27;unused&#x27; judgements are, and whether text-based estimates of use can be trusted.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A short Lean program walks the kernel terms stored in compiled .olean files and records declarations, cross-file uses and same-file uses, giving a forward and reverse index over 47,780 of 47,885 modules. The authors compare the &#x27;not used elsewhere&#x27; rule with this index, and repeat the comparison under the pre-consolidation file partition with the use relation held fixed. They then evaluate text matchers on the source as the second capture in a Lincoln-Petersen capture-recapture estimate, using the compiled index as both first capture and ground truth.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Of 454,574 declarations with no cross-file use, 96.5% are used within their own file; the share is unchanged (96.7%) under the pre-consolidation partition. The ratio of the capture-recapture estimate to the truth equals the reciprocal of the matcher&#x27;s precision by construction. Cross-file matchers reach only 16-45% recall at 82-87% precision. The authors give a deletion procedure based on the compiled index.</p><div class="sum-table"><table><thead><tr><th>Pairs</th><th>Matcher</th><th>Recall</th><th>Precision</th><th>Ratio</th></tr></thead><tbody><tr><td>Cross-file</td><td>A</td><td>0.161</td><td>0.818</td><td>1.22</td></tr><tr><td>Cross-file</td><td>B</td><td>0.452</td><td>0.874</td><td>1.14</td></tr><tr><td>Same-file</td><td>A</td><td>0.973</td><td>0.969</td><td>1.03</td></tr><tr><td>Same-file</td><td>B</td><td>0.696</td><td>0.974</td><td>1.03</td></tr></tbody></table><div class="tbl-cap">Text matchers vs. compiled index (selected rows)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

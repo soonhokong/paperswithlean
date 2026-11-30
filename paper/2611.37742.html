@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProofVMM: A Maturity Model for Auditing Lean Proofs · Papers With Lean</title>
+<meta name="description" content="Interactive theorem provers such as Lean 4 verify whether a proof term inhabits its formal type, yet they do not check whether that type matches the intended source claim or whether auxiliary proofs advance a target theorem. We introduce ProofVMM (the Proof Verification Maturity…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ProofVMM: A Maturity Model for Auditing Lean Proofs">
+<meta property="og:description" content="Interactive theorem provers such as Lean 4 verify whether a proof term inhabits its formal type, yet they do not check whether that type matches the intended source claim or whether auxiliary proofs advance a target theorem. We introduce ProofVMM (the Proof Verification Maturity…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.37742.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.37742.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.37742v1" target="_blank" rel="noopener"><img src="../thumbs/2611.37742.jpg" alt="First page of ProofVMM: A Maturity Model for Auditing Lean Proofs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">ProofVMM: A Maturity Model for Auditing Lean Proofs</h1>
+        <p class="authors">Gustas Mickus, Linas Petkevicius</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Nov 27, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-slate" href="../#tag=meta-study">meta-study</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.37742v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.37742" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Defines a maturity model for auditing Lean 4 proofs and applies it to Prove2Me Lean missions and 21 kernel-checked auxiliary theorems built against Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Interactive theorem provers such as Lean 4 verify whether a proof term inhabits its formal type, yet they do not check whether that type matches the intended source claim or whether auxiliary proofs advance a target theorem. We introduce ProofVMM (the Proof Verification Maturity Model), a five-tier framework ($L_0$–$L_4$) with four transition gates that separates automated verification status ($L_{\mathrm{tech}}$) from audited semantic faithfulness ($L_{\mathrm{cred}}$), defining the Compile–Faithfulness Gap as $Δ= L_{\mathrm{tech}} - L_{\mathrm{cred}}$, and that propagates maturity across a dependency graph. Applying ProofVMM to the 10-mission Prove2Me campaign (aiming to multiply integers faster than $O(n \log n)$ time) reveals that whilst 5 missions display a Proved status with zero open leaves, only 3 establish full-scope claims while the other 2 verify fixed-constant special cases. An interactive session with DeepSeek V4.1 Flash on an open frontier target further produces 21 kernel-checked auxiliary theorems that leave the target leaf untouched, exposing totalisation traps, mis-indexed specifications, and scope mismatches. ProofVMM turns binary Proved labels into an auditable breakdown of what has actually been established.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Lean&#x27;s kernel confirms that a proof term inhabits its formal type. It does not confirm that the type matches the intended source claim or that auxiliary lemmas advance the target theorem, so binary &#x27;Proved&#x27; labels can mislead.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ProofVMM is a five-tier framework (L0 to L4) with four transition gates. Each claim gets two scores: a technical proof-closure level (L_tech) and an audited statement-faithfulness level (L_cred). Their difference defines the Compile–Faithfulness Gap. Maturity propagates through the dependency graph via a weakest-link rule, and the gates combine automated checks (lake build, #print axioms, no native_decide, #lint) with manual audits.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Across the 10-mission Prove2Me campaign on integer multiplication faster than O(n log n), 5 missions show Proved with zero open leaves, but only 3 establish full-scope claims. The other 2 verify fixed-constant special cases. A DeepSeek session produced 21 kernel-checked auxiliary theorems that left the target leaf untouched, exposing totalisation traps, mis-indexed specifications and scope mismatches.</p><div class="sum-table"><table><thead><tr><th>Target κ</th><th>Source</th><th>Status</th><th>L_tech</th><th>L_cred</th><th>Δ</th></tr></thead><tbody><tr><td>2^-182</td><td>OpenAI R182</td><td>Proved</td><td>3</td><td>3</td><td>0</td></tr><tr><td>2^-154</td><td>OpenAI R154</td><td>Proved</td><td>3</td><td>3</td><td>0</td></tr><tr><td>3.67e-5</td><td>Round 6</td><td>Proved</td><td>3</td><td>2</td><td>+1</td></tr><tr><td>5.10e-5</td><td>PR #62</td><td>Proved</td><td>3</td><td>2</td><td>+1</td></tr><tr><td>6.40e-5</td><td>Round 7</td><td>Open</td><td>2</td><td>2</td><td>0</td></tr></tbody></table><div class="tbl-cap">Selected Prove2Me mission audit results</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
