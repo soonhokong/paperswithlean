@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climbing the SkyLadder: A Certified Lower Bound of 25 for Kochen-Specker Sets in $\mathbb{R}^3$ · Papers With Lean</title>
+<meta name="description" content="Can an AI agent find new techniques for a search problem that experts already optimised? Can we trust a &quot;no&quot; answer that the agent&#x27;s own code produced? We introduce SkyLadder, a protocol for agent-driven research on exact search problems. The agent climbs the problem one size at…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Climbing the SkyLadder: A Certified Lower Bound of 25 for Kochen-Specker Sets in $\mathbb{R}^3$">
+<meta property="og:description" content="Can an AI agent find new techniques for a search problem that experts already optimised? Can we trust a &quot;no&quot; answer that the agent&#x27;s own code produced? We introduce SkyLadder, a protocol for agent-driven research on exact search problems. The agent climbs the problem one size at…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.35799.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.35799.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.35799v1" target="_blank" rel="noopener"><img src="../thumbs/2611.35799.jpg" alt="First page of Climbing the SkyLadder: A Certified Lower Bound of 25 for Kochen-Specker Sets in $\mathbb{R}^3$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Climbing the SkyLadder: A Certified Lower Bound of 25 for Kochen-Specker Sets in $\mathbb{R}^3$</h1>
+        <p class="authors">Zhengyu Li, Vijay Ganesh</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Nov 26, 2026 · v1</span>
+          <span class="badge">cs.LO</span> <span class="badge">quant-ph</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.35799v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.35799" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/BrianLi009/KS24" target="_blank" rel="noopener" title="BrianLi009/KS24">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 with Mathlib proves the soundness of enumeration, LRAT, symmetry and obstruction certificate checkers, which are then executed to certify the Kochen–Specker lower bound.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Can an AI agent find new techniques for a search problem that experts already optimised? Can we trust a &quot;no&quot; answer that the agent&#x27;s own code produced? We introduce SkyLadder, a protocol for agent-driven research on exact search problems. The agent climbs the problem one size at a time. It develops techniques motivated by measured bottlenecks and records both improvements and dead ends. Certification requires complete coverage by certificate checkers that Lean 4 proves sound. We apply SkyLadder to the minimum Kochen-Specker (KS) problem in $\mathbb{R}^3$, a question from the foundations of quantum mechanics. The best lower bound was 24 vectors. It came from two independent SAT-based searches of about 12,000 CPU-hours each. On one 8-core laptop, the agent&#x27;s pipeline reproduces every published order from 17 to 23 and matches the published candidate counts exactly. At order 23 it is $2.5\times10^{4}$ times faster than the state of the art. Most of the gain comes from one reformulation: the search runs over basis structures instead of vector graphs. The pipeline resolves the next open case: every KS set in $\mathbb{R}^3$ has at least 25 vectors. The certificate checks establish that the enumeration is complete. They cover 2.2 million final basis structures across orders 1-24 and validate 1,027 real-algebraic non-embeddability certificates. The retained verification records account for all 1,748,733 required order-24 structures, including supplementary and cube-split checks. Lean proves that the checkers are sound. The trusted base also includes the mathematical specification, Lean and Mathlib, compiled checker execution, certificate-file handling, and assembly of per-process logs. Under this explicit trusted base, the result does not depend on the correctness of the search tools. An ablation and a prior-art audit separate the new techniques from those that the agent rediscovered.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The minimum size of a Kochen–Specker set in R^3 was known to lie in [24,31]. The lower bound of 24 came from SAT-based searches costing about 12,000 CPU-hours each. The paper asks whether an AI agent can advance such an expert-optimised exhaustive search, and how its non-existence result can be trusted without trusting the agent&#x27;s code.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">SkyLadder is a protocol in which an AI coding agent climbs the problem one order at a time. At each rung it adds techniques motivated by measured bottlenecks and logs dead ends. The key reformulation is a structure-first search over basis structures, enumerated with nauty&#x27;s genbg and solved with one small SAT problem per structure, plus learned obstruction clauses. Certification uses compiled checkers whose soundness is proved in Lean 4 on top of a 35-line Mathlib specification; the checkers accept enumeration witnesses, CaDiCaL LRAT proofs and real-algebraic non-embeddability certificates.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The pipeline reproduces the published candidate counts for orders 17–23 and is 2.5×10^4 times faster than SAT+CAS at order 23 on an 8-core laptop. It establishes that every KS set in R^3 has at least 25 vectors. The Lean-verified checks cover 2.2 million final basis structures and 1,027 non-embeddability certificates, under an explicit trusted base.</p><div class="sum-table"><table><thead><tr><th>order</th><th>SAT+CAS cpu s</th><th>SkyLadder cpu s</th><th>gain</th><th>Lean checks cpu s</th></tr></thead><tbody><tr><td>20</td><td>8,430</td><td>138.5</td><td>61×</td><td>369</td></tr><tr><td>21</td><td>116,700</td><td>65.0</td><td>1.8×10^3</td><td>784</td></tr><tr><td>22</td><td>3.36×10^6</td><td>179.7</td><td>1.9×10^4</td><td>3,242</td></tr><tr><td>23</td><td>4.36×10^7</td><td>1,767</td><td>2.5×10^4</td><td>33,478</td></tr></tbody></table><div class="tbl-cap">CPU seconds by order, SAT+CAS vs SkyLadder search (selected orders)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
