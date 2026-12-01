@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OEIS-Equiv: Evaluating Code Reasoning in Large Language Models via Equivalence Proofs · Papers With Lean</title>
+<meta name="description" content="Large language models (LLMs) are increasingly used to turn natural language into code. But does this mean LLMs can reason about code? Existing evaluations can hardly tell, because most use familiar code and check only answers. We therefore turn to code that is valid but…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OEIS-Equiv: Evaluating Code Reasoning in Large Language Models via Equivalence Proofs">
+<meta property="og:description" content="Large language models (LLMs) are increasingly used to turn natural language into code. But does this mean LLMs can reason about code? Existing evaluations can hardly tell, because most use familiar code and check only answers. We therefore turn to code that is valid but…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.39250.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.39250.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.39250v1" target="_blank" rel="noopener"><img src="../thumbs/2611.39250.jpg" alt="First page of OEIS-Equiv: Evaluating Code Reasoning in Large Language Models via Equivalence Proofs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">OEIS-Equiv: Evaluating Code Reasoning in Large Language Models via Equivalence Proofs</h1>
+        <p class="authors">Yehua Lin, Yin Chen</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Nov 29, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-orange" href="../#tag=benchmark">benchmark</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.39250v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.39250" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds a benchmark of 200 Lean 4 program-equivalence tasks with Lean-verified reference proofs and evaluates LLMs and Lean provers on them.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Large language models (LLMs) are increasingly used to turn natural language into code. But does this mean LLMs can reason about code? Existing evaluations can hardly tell, because most use familiar code and check only answers. We therefore turn to code that is valid but unfamiliar. We pair a program found by automated search, written in a Lean 4 domain-specific language, with one that an LLM generated for the same integer sequence. We then ask models to prove the two equivalent. Accordingly, we introduce OEIS-Equiv: 200 such tasks, each with a Lean-verified reference proof. DeepSeek-V4-Pro, which wrote all the LLM-generated programs, proves no pair equivalent, even after reasoning for tens of thousands of tokens per task. No other model proves more than a few. Even on tasks that a single line of automated tactics can prove, most are proved by no model. Thus, for LLMs, writing correct code and reasoning about code are not the same thing.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Existing code-reasoning evaluations for LLMs mostly use familiar code and check only final answers, so they cannot tell genuine reasoning apart from pattern recognition or lucky guesses.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">OEIS-Equiv pairs search-found DSL programs for OEIS integer sequences, represented in Lean 4 via Sequencelib, with programs written by DeepSeek-V4-Pro for the same sequences. Models must prove the two programs extensionally equivalent in Lean. All 200 tasks are checked numerically and come with a Lean-verified reference proof. Three general-purpose reasoning models and three formal provers are evaluated without tool feedback, and one-line automated tactic scripts are studied as a baseline.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.39250/oeisEquiv.png" alt=""><figcaption>Figure 1: Overview of OEIS-Equiv.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">No model proves more than 3 of the 200 tasks, and DeepSeek-V4-Pro proves none. One-line tactic scripts using grind, omega, nlinarith and aesop prove 21 tasks. Of the 15 tasks provable with pre-2025 tactics, 7 are proved by no model.</p><div class="sum-table"><table><thead><tr><th>Method</th><th>Tasks solved</th></tr></thead><tbody><tr><td>DeepSeek-V4-Pro</td><td>0/200 (0.0%)</td></tr><tr><td>GLM-5.2</td><td>2/200 (1.0%)</td></tr><tr><td>MiniMax-M3</td><td>3/200 (1.5%)</td></tr><tr><td>DeepSeek-Prover-V2-7B</td><td>2/200 (1.0%)</td></tr><tr><td>Goedel-Prover-V2-32B</td><td>1/200 (0.5%)</td></tr><tr><td>Automated proof tactics</td><td>21/200 (10.5%)</td></tr></tbody></table><div class="tbl-cap">Tasks solved on OEIS-Equiv</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
