@@ -8,6 +8,72 @@
     <language>en</language>
     <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>A Machine-Checked Theory of Dynamic Time Warping in Lean 4</title>
+      <link>https://paperswithlean.com/paper/2611.41065.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.41065.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Srihari Maruthachalam</dc:creator>
+      <category>formalization</category><category>verification</category><category>mathlib</category>
+      <description>Formalizes dynamic time warping in Lean 4 with Mathlib: DP recurrence optimality, banded constraints, lower bounds (LB_Kim, LB_Keogh), and a verified executable implementation.
+
+Dynamic time warping (DTW) is a standard dissimilarity measure for time series. In practice, large-scale DTW search depends on two ingredients whose correctness is usually argued on paper: global path constraints such as the Sakoe-Chiba band, and cheap lower bounds such as LB_Kim and LB_Keogh that prune candidates without false dismissals. We present a formalization of DTW in Lean 4 with mathlib, covering: warping paths and DTW as a minimum over them; correctness of the dynamic-programming recurrence; nonnegativity, symmetry and DTW(x,x)=0, with a machine-checked witness of the known failure of the triangle inequality; constrained and Sakoe-Chiba banded DTW; the LB_Kim, LB_KimFL, LB_Yi and LB_Keogh lower bounds, the last restated for an arbitrary global constraint; and an executable row-by-row implementation proved equal to the specification. The recurrence is proved once, for cell costs in an arbitrary linearly ordered additive commutative monoid. Instantiating it at the reals extended with a top element yields constrained DTW with no separate optimality proof. The development has no sorry, and every main theorem uses only Lean&#x27;s standard axioms. To our knowledge it is the first formalization of DTW itself in a proof assistant. The mathematics is classical; the contribution is a checked, reusable development and the precision it forces.</description>
+    </item>
+    <item>
+      <title>Achieving $1-1/e$ in Online Matching with Unit-Capacity Reusable Resources</title>
+      <link>https://paperswithlean.com/paper/2611.40846.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.40846.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yilin Cheng</dc:creator>
+      <category>formalization</category><category>combinatorics</category>
+      <description>Lean theorems for the integer scheduling problem and window LP accompany the paper, with results kernel-checked in Lean (AI-assisted), plus supplied sources.
+
+We study online bipartite matching with one unit of each resource. Assigning a resource earns its known weight and makes it unavailable for a common deterministic duration. Delong et al. achieved a competitive ratio of $58.9\%$ and asked whether $1-1/e$ is attainable. We give a randomized policy whose expected reward on every fixed input is at least $1-1/e$ (approximately $63.21\%$) times the optimum of the fractional window relaxation. When a resource loses a bid, the policy suspends the ranks that would have won and restores them one service duration later. This timing lets the analysis charge a request to an earlier match of a resource that is now busy. The ratio is optimal uniformly over durations. With at most one request per integer slot and duration $d$, the same policy guarantees $1-1/e+2^{-21}/d^2$. At $d=2$, a separate policy attains the optimal worst-case ratio of $3/4$.</description>
+    </item>
+    <item>
+      <title>Prescribed holes in the time frequency plane and ptychographic phase retrieval</title>
+      <link>https://paperswithlean.com/paper/2611.40713.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.40713.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jaume de Dios Pont, Philippe Jaming, Lukas Liehr, Mitchell A Taylor</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>analysis</category>
+      <description>The three main theorems on ambiguity-function zero sets and STFT phase retrieval are formally verified in Lean 4 with Mathlib, with proofs generated using LLM assistance.
+
+We investigate the geometry of zero sets of ambiguity functions and its implications for short-time Fourier transform phase retrieval. We prove that every nonzero window with a bounded open zero set does phase retrieval. Moreover, we show that any bounded regular open set, after a sufficiently small rescaling and translation away from the origin, can be realized together with its reflection as the exact open zero set of an ambiguity function. This shows that phase retrieval is possible even when the ambiguity function vanishes on prescribed open sets. We also establish global geometric obstructions. For example, certain annuli around the origin cannot occur even as subsets of zero sets of Ambiguity functions. These obstructions rely on symplectic Fourier invariance and explicit Laguerre-Gaussian sign certificates. Our three main results are also formally verified in Lean 4.</description>
+    </item>
+    <item>
+      <title>OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents</title>
+      <link>https://paperswithlean.com/paper/2611.40707.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.40707.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Chengwu Liu, Zijin Feng, Ye Yuan, Yifang Qin, Botao Li, Jiaxuan Xie, Siqi Li, Pu Suo, Haoli Bai, Yichun Yin, Lifeng Shang, Ming Zhang</dc:creator>
+      <category>benchmark</category><category>ai-agents</category><category>mathlib</category><category>tooling</category>
+      <description>Introduces a benchmark and contract checker for repository-level optimization of Lean blueprint projects by coding agents, verified with lake build and leanchecker.
+
+Driven by rapid progress in autoformalization and automated theorem proving, formal mathematics is scaling up: mathematicians, often with AI assistance, advance large formalization projects around Lean blueprints, which tightly link a LaTeX proof plan to the Lean codebase. As mathlib and proof automation evolve, finished proofs accumulate optimization opportunities. Yet even in the mature mathlib library, 41% of commits add no new mathematics but improve existing proofs (shortening, deduplication, faster compilation), and 62% of these span multiple files, beyond the reach of theorem-level methods. We introduce OPAL, the first repository-level, metric-driven proof-optimization task, where an agent freely refactors a blueprint repository toward repository-level objectives. We instantiate OPAL with six metrics grounded in empirically mined human maintenance tendencies, including proof length, import closure, mathlib duplication, and elaboration cost. Optimizing these metrics freely, however, invites reward hacking, such as deleting a theorem to shorten the code, so evaluation needs a contract on what must stay intact. Our key observation is that blueprint structure itself supplies this contract: \lean{} links pin down which theorems constitute a project&#x27;s final targets (5-19% of all declarations), whose statements must be preserved, while the remaining 81-95% of auxiliary code may be freely refactored. We implement this contract as an executable semantic-preservation checker. Building on it, we release OPAL-Bench, comprising 162 task instances from 18 real-world Lean blueprint projects, together with a sandboxed agent harness. Experiments show that coding agents can deliver genuine optimization gains beyond the level of single human commits, while ablations show that with the contract absent from the agent&#x27;s world nearly half of accepted improvements do not survive semantic verification.</description>
+    </item>
+    <item>
+      <title>CoreFi: A Core Calculus for Embedded Systems with Bounded Shared-Memory Channels</title>
+      <link>https://paperswithlean.com/paper/2611.40661.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.40661.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yan Liu, Alex Potanin</dc:creator>
+      <category>verification</category><category>formalization</category><category>logic</category><category>ai-agents</category>
+      <description>Semantics, deadlock-freedom, determinism, and refinement theorems of the CoreFi calculus are mechanised in Lean 4 using CSLib, developed with a coding agent.
+
+Embedded systems are built from components that compute on private state and communicate over bounded buffers in shared memory; since a component must keep running rather than wait on a slower one, a sender drops a message when the buffer is full, and a receiver blocks when it is empty. Process calculi, the established basis for reasoning about communicating systems, model these channels as bounded queues that block a sender when full. The code itself, written in a low-level language such as C, intertwines computation and communication so tightly that the protocol is hard to recover for verification. We present CoreFi, a core calculus for embedded systems with bounded shared-memory channels, derived from Communicating Sequential Processes (CSP), that addresses both. Our channel semantics is faithful to embedded practice, and we extend CSP&#x27;s abstract events to concrete computation events, calls to foreign functions, so that a component&#x27;s program in CoreFi becomes an orchestration of its communication and computation events. Components are composed by the scheduling logic of the underlying kernel rather than by a parallel operator; we instantiate it on the verified microkernel seL4 and its MicroKit framework. Deadlock freedom and determinism are two fundamental properties of embedded systems, and we prove both for every well-formed system, that is, one whose communication dependencies are acyclic and whose guarded choices partition the state space. Separating computation from communication also separates local from global state change: computation events can be absorbed into big steps, and a refinement relation guarantees that trace properties proved on the smaller abstracted model hold of the complete one. We provide the formalisation and the proofs in Lean 4, assisted by a coding agent.</description>
+    </item>
+    <item>
+      <title>Optimal Matrix Completion</title>
+      <link>https://paperswithlean.com/paper/2611.40571.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.40571.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Emaan Hariri</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>probability</category><category>ml-theory</category>
+      <description>Both the upper and lower bounds for nuclear-norm matrix completion are formalized and kernel-checked in Lean 4 with Mathlib, with a public repository.
+
+Convex relaxation achieves the information-theoretic sampling rate for exact matrix completion. Under standard incoherence and independent Bernoulli sampling, we prove that nuclear-norm minimization attains the minimax rate of $Θ(μr n\log n)$ expected observations for $n\times n$ matrices of rank $r$ and incoherence at most $μ$ when $μr\log n=o(n)$. Our upper bound also applies to rectangular matrices. Nuclear-norm minimization exactly recovers any fixed real $n_1\times n_2$ matrix of rank $r$ and incoherence at most $μ$ with high probability from $O(μr\max\{n_1,n_2\}\log(n_1+n_2))$ expected observations. In the square case, this removes the extra $\log(μr)$ factor in Ding and Chen&#x27;s guarantee. The proof uses trace moments on a single observation mask to control both the tangent-space sampling error and a finite polynomial certificate. For the lower bound, we adapt Candès and Tao&#x27;s missed-row argument to give a matching bound for every randomized estimator. Both bounds are verified in Lean, with the proofs and audit scripts available on GitHub (https://github.com/ehariri/optimal-matrix-completion/tree/v1.0.0). The formalization and this paper were developed with assistance from GPT 6.2 Astra, Claude Fable 5.2, and Gemini 4 (Carbon and Neon).</description>
+    </item>
+    <item>
       <title>Large-prime residue bounds for reciprocal fractional-part sums</title>
       <link>https://paperswithlean.com/paper/2611.40438.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2611.40438.html</guid>
@@ -600,72 +666,6 @@ Single-pass decision models evaluate typed readout heads (choice, noul, score) i
       <description>An LLM agent writes robot manipulation feasible action sets as Lean 4 families over a physics-law library. Candidate actions are checked by interval arithmetic and, optionally, the Lean kernel.
 
 A manipulation task such as picking up a mug admits many valid actions: the mug can be grasped by its handle or its rim and lifted along countless paths. Yet vision-language-action models, Code-as-Policies and human teleoperation each generate a single action whose validity is found only by running it on the robot. We argue for the opposite order: first define all valid actions, then choose one. We introduce LEAP (Lean-as-Policy), in which a language-model agent writes the feasible set of a task as a Lean 4 action family over a shared library of physical laws, separating goal, physics and embodiment constraints from user preferences. An objective selects one member of the set, which is checked against the same specification before the robot moves, using exact interval arithmetic and, optionally, the Lean kernel; the check covers only what the family states. Lean thus serves as a unified representation of actions. We instantiate it in LEAP-Harness, which writes feasible actions in Lean from observations and an instruction, then samples verified joint commands. We validate its effectiveness on RoboDojo, RoboCasa365, and LIBERO-Pro.</description>
-    </item>
-    <item>
-      <title>A truncated-moment Berry-Esseen bound for dependency graphs</title>
-      <link>https://paperswithlean.com/paper/2611.36519.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36519.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Maximilian Janisch</dc:creator>
-      <category>formalization</category><category>probability</category><category>ai-agents</category>
-      <description>Complete Lean 4 formalization of the Berry–Esseen bound for dependency graphs, AI-generated, provided in arXiv ancillary files.
-
-Let $X_1,\ldots,X_n$ be centered, square-integrable random variables with a dependency graph of maximum degree $D$. Put $S=\sum_i X_i$ and suppose that $σ^2=\operatorname{Var}(S)&gt;0$. We prove that the Kolmogorov distance between $S/σ$ and the standard normal distribution is at most $C(D+1)σ^{-2}\sum_{i=1}^n \mathbb{E}[X_i^2\min\{1,(D+1)|X_i|/σ\}]$. For $2&lt;δ\leq 3$, this gives the bound $C(D+1)^{δ-1}σ^{-δ}\sum_i\mathbb{E}|X_i|^δ$ with one absolute constant $C$ for the entire range. This proves the conjecture of Janisch and Lehéricy (2024), including the third-moment case conjectured by Raič in 2003. The proof combines Stein&#x27;s method, a deterministic inequality for adjacent pairs, and induction on the number of summands. A formalization in Lean 4 accompanies the paper.</description>
-    </item>
-    <item>
-      <title>A Verified Implementation of the L*-Algorithm in Lean</title>
-      <link>https://paperswithlean.com/paper/2611.36474.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36474.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Dominik Mascherbauer, Bernhard K. Aichernig</dc:creator>
-      <category>verification</category><category>formalization</category><category>mathlib</category><category>logic</category>
-      <description>Implements Angluin&#x27;s L* automata-learning algorithm in Lean 4, building on Mathlib DFAs, and proves termination, minimality, and correctness directly about the executable code.
-
-Angluin&#x27;s L*-algorithm learns the minimal deterministic finite automaton (DFA) of an unknown regular language from membership and equivalence queries to a teacher. It underpins active automata learning, yet its correctness guarantees have so far rested on pen-and-paper proofs, separate from the implementations in use. We close this gap for L* using Lean 4, which is both a functional programming language and an interactive theorem prover: we implement L* in the Minimally Adequate Teacher framework and prove its properties directly about the executable code. We establish two results: (1) Termination: for every teacher that answers consistently with a regular language and returns only genuine counterexamples, learning terminates. (2) Minimality and correctness: the learned DFA is never larger than the minimal DFA of that language, and if the teacher answers equivalence queries truthfully, it is isomorphic to that minimal DFA. The result is a single artifact that is both a mechanically checked proof and an executable learner. To the best of our knowledge, this is the first mechanized correctness proof of the classical L*-algorithm.</description>
-    </item>
-    <item>
-      <title>On periodicity of the $\sin^2$-algorithm for non-totally-real cubic vectors</title>
-      <link>https://paperswithlean.com/paper/2611.36470.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36470.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Oleg Karpenkov</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>number-theory</category><category>geometry</category>
-      <description>Theorems 1.17 and 1.18 are formalised in Lean 4 with Mathlib, including a box-list checker proved sound in Lean and run via native_decide; files are ancillary.
-
-The $\sin^2$-algorithm is a modification of the Jacobi-Perron algorithm in the three dimensional case; its periodicity is known for totally-real conjugate cubic vectors. In this paper we extend the $\sin^2$-algorithm to the case of cubic vectors with complex conjugate vectors: the angle between two real planes is replaced by the Hermitian angle between two complex planes. We prove that the extended algorithm is eventually periodic for all non-totally-real cubic vectors. This provides an answer in the non-totally-real case to the question of algebraic periodicity for cubic irrationalities posed in 1848 by Ch. Hermite. One of the statements used in the proof is a geometric inequality whose proof is computer-assisted: it is verified on 16507 boxes in exact rational arithmetic. This inequality is also formalised in the proof assistant Lean. We show that it implies the similar inequality in the totally-real case, which gives another proof of the periodicity of the original $\sin^2$-algorithm.</description>
-    </item>
-    <item>
-      <title>Verifying Quantum Programs Before Oracle Binding</title>
-      <link>https://paperswithlean.com/paper/2611.36277.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36277.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Zhao-Yun Chen, Ming-Yang Tan, Hao Pan, Yu Zhang, Guo-Ping Guo</dc:creator>
-      <category>verification</category><category>quantum</category>
-      <description>Lean proves a linking theorem for late-bound quantum oracle programs and hosts executable certified generators and checkers for serialized Oracq programs.
-
-Oracle-based quantum algorithms specify how the circuit can access its input through coherent operations. The correctness of the algorithm can be established in terms of these operations before their implementations are chosen. This paper presents a register-level format for such open quantum programs and a method for verifying their late bindings. The format represents unresolved oracle calls, ordered register views, read-only quantum random-access memory (QRAM), and private workspace. Our validator compares independently supplied open and bound programs. We prove in Lean that an accepted binding transfers the caller&#x27;s proof when the chosen implementations meet their public matrix contracts and restore private workspace to zero. The theorem accounts for coherent control and adjoints. Quantitative variants bound error for approximate oracle implementations and for callers with a certified projected denotation. OracqVerify implements the checker for serialized Oracq programs. We demonstrate verification on gate and QRAM bindings for Grover search, Boolean oracles for Deutsch-Jozsa, and alternative Hamiltonian simulation components for a fixed evolution caller.</description>
-    </item>
-    <item>
-      <title>Group algebras that are domains but embed in no division ring</title>
-      <link>https://paperswithlean.com/paper/2611.36189.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36189.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Nidhal Mghirbi, Seth Douglas</dc:creator>
-      <category>formalization</category><category>algebra</category><category>mathlib</category>
-      <description>A Lean 4 development pinned to a Mathlib commit and archived with the paper formally verifies the nonembedding clauses of Theorems A(ii) and B.
-
-We answer Problem 1.5 of the Kourovka Notebook for group algebras over fields of every positive characteristic. For each prime $p$ we construct a finitely presented, torsion-free, word-hyperbolic group $Γ_p$ whose group algebra is a domain over every field but embeds in no division ring when the field has characteristic $p$. The group is diffuse, which is what makes its group algebras domains, and it contains an element $w_p\ne 1$ that every homomorphism from $Γ_p$ to the units of a division ring of characteristic $p$ sends to $1$. The obstruction is a conflict between two estimates for the ranks of certain matrices over the group algebra: finite-field interpolation bounds their total rank from above, while averaging over permutations of free generators bounds it from below unless certain group elements are identified. A second, retractive construction allows us to combine the obstructions for different primes. In one three-generated diffuse group, a single central element of infinite order dies in every division ring of positive characteristic and in every finite-dimensional linear representation over a field. Lean 4 verifies the nonembedding conclusions for the two prime-specific group algebras.</description>
-    </item>
-    <item>
-      <title>Universal rotational invariance of two-point functions in cubic lattice models: Ising, Potts and $O(N)$</title>
-      <link>https://paperswithlean.com/paper/2611.35889.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.35889.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Zhongpu Qiu</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>physics</category><category>probability</category>
-      <description>The main results, rotational invariance of scaling limits of two-point functions, are formally verified in Lean 4 with Mathlib in a 188-module development.
-
-We prove that the two-point functions of several classical three-dimensional lattice models become rotationally invariant on large scales, at every temperature and in particular at the critical point. The models include the nearest-neighbour Ising model, the $q$-state Potts and random-cluster models with integer $q\ge 2$, the XY model, and the Heisenberg model in the state obtained by removing a uniform magnetic field. More precisely, every subsequential scaling limit of the two-point function, normalized by the susceptibility of a box, is invariant under all rotations of $\mathbb{R}^3$. The proof rests on reflection positivity in the coordinate and diagonal lattice planes and uses no information about critical exponents. By the renormalization group and an argument of Polyakov, rotational invariance is one of the symmetries that combine into the conformal invariance expected at critical points. Below the upper critical dimension, rigorous results on these emergent symmetries had been confined to two dimensions; here they are obtained in three dimensions, for a whole class of models at once.</description>
     </item>
   </channel>
 </rss>

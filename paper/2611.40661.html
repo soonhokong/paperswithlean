@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoreFi: A Core Calculus for Embedded Systems with Bounded Shared-Memory Channels · Papers With Lean</title>
+<meta name="description" content="Embedded systems are built from components that compute on private state and communicate over bounded buffers in shared memory; since a component must keep running rather than wait on a slower one, a sender drops a message when the buffer is full, and a receiver blocks when it…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CoreFi: A Core Calculus for Embedded Systems with Bounded Shared-Memory Channels">
+<meta property="og:description" content="Embedded systems are built from components that compute on private state and communicate over bounded buffers in shared memory; since a component must keep running rather than wait on a slower one, a sender drops a message when the buffer is full, and a receiver blocks when it…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.40661.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.40661.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.40661v1" target="_blank" rel="noopener"><img src="../thumbs/2611.40661.jpg" alt="First page of CoreFi: A Core Calculus for Embedded Systems with Bounded Shared-Memory Channels"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">CoreFi: A Core Calculus for Embedded Systems with Bounded Shared-Memory Channels</h1>
+        <p class="authors">Yan Liu, Alex Potanin</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Nov 30, 2026 · v1</span>
+          <span class="badge">cs.LO</span> <span class="badge">cs.OS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-slate" href="../#tag=logic">logic</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.40661v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.40661" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/fiducia-lang/fidus" target="_blank" rel="noopener" title="fiducia-lang/fidus">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Semantics, deadlock-freedom, determinism, and refinement theorems of the CoreFi calculus are mechanised in Lean 4 using CSLib, developed with a coding agent.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Embedded systems are built from components that compute on private state and communicate over bounded buffers in shared memory; since a component must keep running rather than wait on a slower one, a sender drops a message when the buffer is full, and a receiver blocks when it is empty. Process calculi, the established basis for reasoning about communicating systems, model these channels as bounded queues that block a sender when full. The code itself, written in a low-level language such as C, intertwines computation and communication so tightly that the protocol is hard to recover for verification. We present CoreFi, a core calculus for embedded systems with bounded shared-memory channels, derived from Communicating Sequential Processes (CSP), that addresses both. Our channel semantics is faithful to embedded practice, and we extend CSP&#x27;s abstract events to concrete computation events, calls to foreign functions, so that a component&#x27;s program in CoreFi becomes an orchestration of its communication and computation events. Components are composed by the scheduling logic of the underlying kernel rather than by a parallel operator; we instantiate it on the verified microkernel seL4 and its MicroKit framework. Deadlock freedom and determinism are two fundamental properties of embedded systems, and we prove both for every well-formed system, that is, one whose communication dependencies are acyclic and whose guarded choices partition the state space. Separating computation from communication also separates local from global state change: computation events can be absorbed into big steps, and a refinement relation guarantees that trace properties proved on the smaller abstracted model hold of the complete one. We provide the formalisation and the proofs in Lean 4, assisted by a coding agent.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Embedded systems communicate over bounded shared-memory buffers that drop messages when full. Process calculi model channels as queues that block senders instead. C code also interleaves computation and communication so tightly that the protocol is hard to recover for verification.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">CoreFi is a CSP-derived core calculus with bounded drop-on-full asynchronous channels, synchronous rendezvous channels, and computation events that call foreign functions. Components are composed by the kernel&#x27;s scheduling logic, instantiated for seL4 MicroKit. An abstraction hides computation events and collapses them into big steps, with a refinement relation preserving channel traces. Everything is mechanised in Lean 4 with CSLib, assisted by a coding agent.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Proved that every system keeps its buffers within capacity. Every well-formed system (acyclic dependencies, partitioned guarded choices) is deadlock-free and deterministic. The abstracted model has exactly the channel traces of the full model. The Lean mechanisation exposed a deadlock and a non-determinism hole in earlier rule versions; the development is released as open source.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
