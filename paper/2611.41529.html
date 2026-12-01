@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-Checked Depth-Constrained Costs for Grover Attacks on AES and SHA-2 · Papers With Lean</title>
+<meta name="description" content="Grover search against symmetric primitives is costed under a depth cap: NIST&#x27;s MAXDEPTH forces an attacker to parallelise, and parallel Grover pays for depth in work. We give a machine-checked account of that accounting, built on DeepMind&#x27;s Lean 4 formal-quantum-computation…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Checked Depth-Constrained Costs for Grover Attacks on AES and SHA-2">
+<meta property="og:description" content="Grover search against symmetric primitives is costed under a depth cap: NIST&#x27;s MAXDEPTH forces an attacker to parallelise, and parallel Grover pays for depth in work. We give a machine-checked account of that accounting, built on DeepMind&#x27;s Lean 4 formal-quantum-computation…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.41529.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.41529.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.41529v1" target="_blank" rel="noopener"><img src="../thumbs/2611.41529.jpg" alt="First page of Machine-Checked Depth-Constrained Costs for Grover Attacks on AES and SHA-2"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Machine-Checked Depth-Constrained Costs for Grover Attacks on AES and SHA-2</h1>
+        <p class="authors">Konstantinos Karagiannis</p>
+        <div class="row">
+          <span class="badge">quant-ph</span>
+          <span class="date">Nov 30, 2026 · v1</span>
+          <span class="badge">cs.CR</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a> <a class="tag c-amber" href="../#tag=cryptography">cryptography</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.41529v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.41529" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2611.41529v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Extends DeepMind&#x27;s Lean 4 formal-quantum-computation library with circuit depth and T-depth semantics. Proves depth-capped Grover cost bounds and verifies the Boyar–Peralta AES S-box by kernel decide.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Grover search against symmetric primitives is costed under a depth cap: NIST&#x27;s MAXDEPTH forces an attacker to parallelise, and parallel Grover pays for depth in work. We give a machine-checked account of that accounting, built on DeepMind&#x27;s Lean 4 formal-quantum-computation library. We add an ASAP circuit-depth and T-depth semantics, which the library lacks, and prove that disjoint parallel composition preserves both. Taking Zalka&#x27;s parallel lower bound as the single cited hypothesis, we prove that parallelism never reduces total work, that a depth cap $D$ forces $m \geq \lceil (Sτ/D)^2 \rceil$ parallel instances for a search of $S$ iterations of depth $τ$, and that gate cost and depth-times-width cost are at least their unconstrained values times $Sτ/D$. It follows that any constant-factor reduction in the iteration count is worth up to its square under a depth cap. Applied to recent AI-discovered parallel-search protocols, this accounting shows no gain for single-target key search, where they match the prior baseline, and at most 0.57 bits under a depth cap for their best multi-target find-any constant, 1.22x. We instantiate these bounds for AES-128 and SHA-256 with literature parameters. On the gate side we verify the Boyar-Peralta AES S-box, parsed mechanically from the published listing, against the FIPS-197 table on all 256 inputs, embed it reversibly into the library&#x27;s circuit type, and derive the S-box T-count of AES-128, -192 and -256 from the FIPS-197 key schedule; this is the forward S-box layer only, not a full Grover oracle. All proofs are in Lean 4 with no sorry and are checked to depend only on standard axioms.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Grover attack cost estimates for AES and SHA-2 under NIST&#x27;s MAXDEPTH cap rest on chains of hand calculations: circuits, gate and depth counts, parallelisation rules, and arithmetic. None of these chains has been machine-checked, and the Lean quantum library used for recent AI-discovered parallel Grover protocols has no depth metric.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Adds ASAP circuit-depth and T-depth semantics to DeepMind&#x27;s Lean 4 formal-quantum-computation library and proves that disjoint parallel composition preserves both. Takes Zalka&#x27;s parallel lower bound as a single cited hypothesis and proves work, parallelism, gate-cost and depth×width bounds under a depth cap. A generator mechanically parses the published Boyar–Peralta S-box listing into Lean terms. These are checked against the FIPS-197 table on all 256 inputs and embedded reversibly into the library&#x27;s circuit type.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Parallelism never reduces total work, and a depth cap D forces m ≥ ⌈(Sτ/D)²⌉ instances. Constant-factor gains in the iteration count are therefore worth up to their square under a cap, so AI-discovered protocols give no single-target gain and at most 0.57 bits for find-any search. S-box T-counts for AES-128/192/256 are derived, and all proofs are sorry-free and depend only on standard axioms.</p><div class="sum-table"><table><thead><tr><th>Quantity</th><th>No depth cap</th><th>Under a cap (Sτ&gt;D)</th></tr></thead><tbody><tr><td>Single target (k=1)</td><td>1× (0 bits)</td><td>1× (0 bits)</td></tr><tr><td>Find-any constant (m,k≥2)</td><td>1.22× (0.29 bits)</td><td>1.49× (0.57 bits)</td></tr><tr><td>Find-all constant (k≥2)</td><td>2.55× (1.35 bits)</td><td>not key search</td></tr><tr><td>k=2^32 targets, query-model ceiling</td><td>2^16 (16 bits)</td><td>2^32 (32 bits)</td></tr></tbody></table><div class="tbl-cap">Reported constants and multi-target erosion, without and with a depth cap</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

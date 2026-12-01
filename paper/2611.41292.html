@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eureka: Lean Proofs as a Public Research Service · Papers With Lean</title>
+<meta name="description" content="Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Advanced Computing Center (TACC). A proof is returned after an independent checker confirms that the…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Eureka: Lean Proofs as a Public Research Service">
+<meta property="og:description" content="Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Advanced Computing Center (TACC). A proof is returned after an independent checker confirms that the…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.41292.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.41292.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.41292v1" target="_blank" rel="noopener"><img src="../thumbs/2611.41292.jpg" alt="First page of Eureka: Lean Proofs as a Public Research Service"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Eureka: Lean Proofs as a Public Research Service</h1>
+        <p class="authors">Debargha Ganguly, Vikash Singh, Wei Zhang, Joe Stubbs, Sreehari Sankar, Mohsen Hariri, Weicong Chen, Yanyan Zhang, Shouren Wang, Wang Yang, Chaoda Song, Alexander Nemecek, Osama Zafar, Idan Davidovich, Yuting Shao, Kai Ye, Biyao Zhang, Xinpeng Li, Vipin Chaudhary</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Nov 30, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.LG</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.41292v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.41292" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/by-eureka/eureka" target="_blank" rel="noopener" title="by-eureka/eureka">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Public agentic service where an open-weight LLM completes Lean proofs and programs, verified by Comparator and Lean&#x27;s kernel across eight Lean benchmarks.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Advanced Computing Center (TACC). A proof is returned after an independent checker confirms that the user&#x27;s statements are unchanged and replays the proof in Lean&#x27;s kernel. Across eight benchmarks in competition mathematics, graduate stochastic processes and program verification, Eureka proves 1,896 of 2,012 entries (94.2%; the 12 Putnam 2025 problems also appear in PutnamBench). On PutnamBench it proves 670 of 672 problems for $0.17 per problem, counting failed attempts and pricing tokens at DeepSeek&#x27;s off-peak list rates. This ties the lowest cost reported at this level of coverage; the other systems that reach it report $3.52 to $74 per problem. Eureka also proves all 12 Putnam 2025 problems, all 77 AlgoVeri tasks (writing each program as well as its proof), 188 of 189 VERINA tasks and 585 of 600 NTP4VC verification conditions, and refutes the remaining VERINA task and nine of the NTP4VC conditions. In the recorded runs, the model does most of its reasoning in the first third of a search and then tests candidate steps in Lean; model generation takes 86% of single-agent run time, and cached context accounts for 97% of tokens and 20% of cost. The harness and Lean tooling are open source, and all recorded runs are released.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Many of the strongest Lean provers rely on closed models and are not offered as services. Their costs and reasoning traces are also rarely reported.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Eureka is a public proving service that runs the open-weight DeepSeek-V4.1-Flash, with no task-specific training, in an agent harness on TACC&#x27;s Vista supercomputer. A shared pool of Lean workers that keeps Mathlib loaded checks the model&#x27;s candidate steps. Before a proof is returned, Comparator rebuilds the original statements, confirms they are unchanged, rejects sorry and non-standard axioms, and replays the proof in the kernel. The system is evaluated on eight Lean benchmarks covering competition math, graduate stochastic processes and program verification.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.41292/F6_tools.png" alt=""><figcaption>Figure 8: Tool use on solved entries. (a) Calls per solved entry against mean latency; bubble area is the share of tool time, and shell calls are split by command. (b) Probability of the lead’s next tool given the current one ( 96{,}327 transitions); cells of 15\% or more are labelled.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Eureka proves 1,896 of 2,012 entries (94.2%), including 670/672 PutnamBench problems at $0.17 per problem, all 12 Putnam 2025 problems, all 77 AlgoVeri tasks, 188/189 VERINA tasks and 585/600 NTP4VC conditions. In the recorded runs, reasoning is concentrated early in a search, and model generation takes 86% of run time. The harness, Lean tooling and all recorded runs are released.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.41292/F5_thinking.png" alt=""><figcaption>Figure 5: Reasoning is concentrated early in a run. Lead conversations with at least ten turns ( 86{,}229 turns in 2{,}083 runs), position scaled to [0,1] . (a) Density of reasoning tokens per turn, with median and 90th percentile; the bottom row holds the 25\% of turns with no reasoning. (b) Median reasoning per tenth of a run (bootstrap 95\% intervals). (c) Share of turns above 4{,}000 reasoning</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2611.41292/F8_effort.png" alt=""><figcaption>Figure 10: Cost, time and helper use. (a) All-in cost against proving time for every solved entry, with marginal densities; hollow markers are solves that used helpers ( n=149 ). (b) Median cost per benchmark with and without helpers (bootstrap 95\% intervals; counts shown). AlgoVeri searches never used helpers.</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Benchmark</th><th>n</th><th>Proved</th><th>All-in cost/entry (USD)</th></tr></thead><tbody><tr><td>PutnamBench</td><td>672</td><td>670 (99.7%)</td><td>0.168</td></tr><tr><td>StochBench</td><td>450</td><td>354 (78.7%)</td><td>0.205</td></tr><tr><td>VERINA</td><td>189</td><td>188 (99.5%)</td><td>0.056</td></tr><tr><td>NTP4VC</td><td>600</td><td>585 (97.5%)</td><td>0.098</td></tr><tr><td>All</td><td>2,012</td><td>1,896 (94.2%)</td><td>0.153</td></tr></tbody></table><div class="tbl-cap">Eureka coverage and all-in cost per entry on selected benchmarks</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

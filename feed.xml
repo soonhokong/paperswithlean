@@ -6,7 +6,62 @@
     <atom:link href="https://paperswithlean.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>arXiv papers that use Lean, the interactive theorem prover. Updated daily.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Machine-Checked Depth-Constrained Costs for Grover Attacks on AES and SHA-2</title>
+      <link>https://paperswithlean.com/paper/2611.41529.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.41529.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Konstantinos Karagiannis</dc:creator>
+      <category>verification</category><category>formalization</category><category>quantum</category><category>cryptography</category>
+      <description>Extends DeepMind&#x27;s Lean 4 formal-quantum-computation library with circuit depth and T-depth semantics. Proves depth-capped Grover cost bounds and verifies the Boyar–Peralta AES S-box by kernel decide.
+
+Grover search against symmetric primitives is costed under a depth cap: NIST&#x27;s MAXDEPTH forces an attacker to parallelise, and parallel Grover pays for depth in work. We give a machine-checked account of that accounting, built on DeepMind&#x27;s Lean 4 formal-quantum-computation library. We add an ASAP circuit-depth and T-depth semantics, which the library lacks, and prove that disjoint parallel composition preserves both. Taking Zalka&#x27;s parallel lower bound as the single cited hypothesis, we prove that parallelism never reduces total work, that a depth cap $D$ forces $m \geq \lceil (Sτ/D)^2 \rceil$ parallel instances for a search of $S$ iterations of depth $τ$, and that gate cost and depth-times-width cost are at least their unconstrained values times $Sτ/D$. It follows that any constant-factor reduction in the iteration count is worth up to its square under a depth cap. Applied to recent AI-discovered parallel-search protocols, this accounting shows no gain for single-target key search, where they match the prior baseline, and at most 0.57 bits under a depth cap for their best multi-target find-any constant, 1.22x. We instantiate these bounds for AES-128 and SHA-256 with literature parameters. On the gate side we verify the Boyar-Peralta AES S-box, parsed mechanically from the published listing, against the FIPS-197 table on all 256 inputs, embed it reversibly into the library&#x27;s circuit type, and derive the S-box T-count of AES-128, -192 and -256 from the FIPS-197 key schedule; this is the forward S-box layer only, not a full Grover oracle. All proofs are in Lean 4 with no sorry and are checked to depend only on standard axioms.</description>
+    </item>
+    <item>
+      <title>Eureka: Lean Proofs as a Public Research Service</title>
+      <link>https://paperswithlean.com/paper/2611.41292.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.41292.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Debargha Ganguly, Vikash Singh, Wei Zhang, Joe Stubbs, Sreehari Sankar, Mohsen Hariri, Weicong Chen, Yanyan Zhang, Shouren Wang, Wang Yang, Chaoda Song, Alexander Nemecek, Osama Zafar, Idan Davidovich, Yuting Shao, Kai Ye, Biyao Zhang, Xinpeng Li, Vipin Chaudhary</dc:creator>
+      <category>theorem-proving-ml</category><category>ai-agents</category><category>tooling</category><category>verification</category>
+      <description>Public agentic service where an open-weight LLM completes Lean proofs and programs, verified by Comparator and Lean&#x27;s kernel across eight Lean benchmarks.
+
+Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Advanced Computing Center (TACC). A proof is returned after an independent checker confirms that the user&#x27;s statements are unchanged and replays the proof in Lean&#x27;s kernel. Across eight benchmarks in competition mathematics, graduate stochastic processes and program verification, Eureka proves 1,896 of 2,012 entries (94.2%; the 12 Putnam 2025 problems also appear in PutnamBench). On PutnamBench it proves 670 of 672 problems for $0.17 per problem, counting failed attempts and pricing tokens at DeepSeek&#x27;s off-peak list rates. This ties the lowest cost reported at this level of coverage; the other systems that reach it report $3.52 to $74 per problem. Eureka also proves all 12 Putnam 2025 problems, all 77 AlgoVeri tasks (writing each program as well as its proof), 188 of 189 VERINA tasks and 585 of 600 NTP4VC verification conditions, and refutes the remaining VERINA task and nine of the NTP4VC conditions. In the recorded runs, the model does most of its reasoning in the first third of a search and then tests candidate steps in Lean; model generation takes 86% of single-agent run time, and cached context accounts for 97% of tokens and 20% of cost. The harness and Lean tooling are open source, and all recorded runs are released.</description>
+    </item>
+    <item>
+      <title>Every Cubic Graph Admits a 2-Quasi-Bisection</title>
+      <link>https://paperswithlean.com/paper/2611.41176.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.41176.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Aleksandr Mamleev, Daniil Shapko</dc:creator>
+      <category>formalization</category><category>combinatorics</category><category>mathlib</category>
+      <description>The main theorem (even-order subcubic 2-quasi-bisection, with the cubic case as a corollary) is formalized in Lean 4 with Mathlib, and the sources are provided as ancillary files.
+
+We prove the 2-quasi-bisection conjecture of Esperet, Mazzuoccolo and Tarsi for finite simple cubic graphs. More generally, every finite simple subcubic graph of even order has a two-colouring whose colour classes differ in size by at most two and whose monochromatic components have at most two vertices. The principal ingredient is a sharp bound on the gaps between attainable colour imbalances of a subcubic cactus with prescribed boundary colours. We establish a weighted version of this bound, in which the weights are coupled to the boundary conditions. This coupling permits contraction across bridges without increasing the gap bound. A maximal packing of vertex-disjoint even cycles reduces the general problem to the cactus case. By inverting these cycles one vertex at a time and tracking the imbalance on the uncovered vertices, we either obtain a suitable colouring directly or complete it by repair chains starting at the endpoints of at most two marked edges. The proof is independent of finite computational searches. The accompanying Lean formalization proves the even-order subcubic theorem and derives the cubic case as a corollary.</description>
+    </item>
+    <item>
+      <title>On a unit ball placement problem: covering the most points in fixed dimension</title>
+      <link>https://paperswithlean.com/paper/2611.41110.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.41110.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Krišjānis Petručeņa</dc:creator>
+      <category>formalization</category><category>verification</category><category>geometry</category>
+      <description>Companion software includes Lean proofs of correctness for the finite-candidate search and its use in unweighted 3D unit-ball placement.
+
+For $N$ distinct sites in fixed dimension $D\ge 2$, we give a deterministic algorithm that places a closed unit ball covering the most sites. It returns the centre, count and all covered indices in $O_D(N^D)$ time and $O_D(N)$ extra words on an exact real random-access machine. The same bounds hold for maximizing the sum of nonnegative weights of covered sites. For $D\ge 3$, we search two-spheres of possible centres determined by $D-2$ sites on the ball boundary. Each site gives a cap of centres whose ball covers it. To find a point where the covering caps have maximum total weight, we use stereographic projection and at most two planar searches over weighted closed disks and their closed exteriors. For $m$ circles of arbitrary positive radii, each planar search takes $O(m^2)$ time and $O(m)$ extra words. A linear-time reduction shows that any fixed saving in the exponent $D$ for deterministic placement would carry over to deciding whether $D+1$ of $N$ distinct integer points lie on a common hyperplane.</description>
+    </item>
+    <item>
+      <title>Reducing Asymmetric Path TSP to Asymmetric TSP</title>
+      <link>https://paperswithlean.com/paper/2611.21453.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.21453.html</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Hong Li</dc:creator>
+      <category>formalization</category><category>combinatorics</category>
+      <description>Main theorems (1.1–1.3) on reducing Asymmetric Path TSP to Asymmetric TSP are formally verified in Lean 4, with AI-assisted formalization; repository provided.
+
+In the Asymmetric Traveling Salesman Problem (Asymmetric TSP), we are given distances between $n$ vertices that satisfy the triangle inequality but need not be symmetric, and we seek a shortest tour through all vertices. In its path version, Asymmetric Path TSP, two vertices $s$ and $t$ are prescribed, and we seek a shortest path from $s$ to $t$ through all vertices. Both problems are equivalent to their versions with arbitrary nonnegative edge costs on a directed graph, in which vertices may be visited more than once. We show that for all constants $α&gt;1$ and $\varepsilon&gt;0$, any $α$-approximation algorithm for Asymmetric TSP yields an $(α+\varepsilon)$-approximation algorithm for Asymmetric Path TSP. Consequently, every constant-factor approximation guarantee for Asymmetric TSP carries over to Asymmetric Path TSP up to an arbitrarily small additive error. The best previous reduction of this kind, due to Feige and Singh, yields an $α(2+\varepsilon)$-approximation algorithm. Our result answers an open question of Traub, Vygen and Zenklusen. The same framework also gives such reductions for Asymmetric Multi-Path TSP with a fixed number of paths, and for unweighted digraphs. Like earlier dynamic programs for Path TSP, ours uses guessed edges of an optimum solution to improve the cost bound; unlike them, it also uses their cost to bound how many edges it has to guess.</description>
+    </item>
     <item>
       <title>A Machine-Checked Theory of Dynamic Time Warping in Lean 4</title>
       <link>https://paperswithlean.com/paper/2611.41065.html</link>
@@ -611,61 +666,6 @@ We describe our closed-track entry to the Lean Refactor Arena, where Lean 4 proo
       <description>The three main theorems on resolving rate heterogeneity from finite kinetic data are formally verified end to end in Lean 4, with accompanying Lean files.
 
 Finite kinetic measurements can locate a substantial fraction of a decay signal while leaving its individual rates unresolved. The question is how much signal any positive mixture of first-order decays can place at a specified rate or in a lifetime window while matching all measured error bands. For physically feasible data, a bounding combination of observations certifies the maximum and explicit distributions attain it or approach it on the physical rate axis. For a cluster of approaching rates, two scales describe the transition: the participating fraction of the total signal and the error at which half that fraction can hide in the cluster limit. Once expressed on these scales, experiments with different sampling times, component weights and spacings follow the same limiting curve. On consecutive grids a signed correction predicts the finite-separation effect and an exact matrix formula identifies the extremizer under the stated conditions. Controlled comparisons quantify the accuracy of these predictions. In a measured two-dye solution, the designated higher-count histogram requires at least 54.49% of the first retained gate&#x27;s signal between 1 and 8 ns, yet admits zero between 2 and 6 ns. Across two designated subsamples of one acquisition, the half-width needed to guarantee half the signal in a window centered at 4.03 ns falls from about 6.91 to 3.23 ns as the photon budget increases from 12,800 to 100,000.</description>
-    </item>
-    <item>
-      <title>QiMeng-TheoremV: Agentic Theorem Proving with Speculated IRs for Large-Scale RTL Formal Verification</title>
-      <link>https://paperswithlean.com/paper/2611.36857.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36857.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Chenrui Cao, Chongxiao Li, Yutong Wu, Hongqin Lyu, Di Huang, Chuanhao Wang, Lei Zhang, Chao Wang, Tian Zhi, Rui Zhang, Zidong Du, Qi Guo, Xing Hu, Yunji Chen</dc:creator>
-      <category>verification</category><category>ai-agents</category><category>tooling</category><category>theorem-proving-ml</category>
-      <description>Compiles RTL designs and reference models into executable Lean 4 models, then uses LLM agents to generate machine-checked Lean equivalence proofs.
-
-As LLMs speed up automated Register-Transfer Level (RTL) code generation, verifying that generated designs meet their specs has become a key bottleneck. We present TheoremV, an agentic framework that uses Lean 4 theorem proving to automatically build complete proofs of end-to-end functional equivalence between large-scale RTL designs and high-level reference models. TheoremV bridges two gaps: the abstraction gap between cycle-accurate RTL and high-level reference models, and the representation gap between RTL and proof languages. For the abstraction gap, TheoremV introduces Speculated IRs: an LLM agent proposes candidate intermediate models, quickly filters out bad ones via differential simulation, and revises them using proof feedback, breaking an end-to-end proof across abstraction levels into a chain of equivalence lemmas. For the representation gap, a Yosys-based RTL-to-Lean compiler keeps industrial frontend coverage while preserving word-level signals and module hierarchy, and port-level dependency analysis removes false combinational loops at module interfaces. On tasks where commercial high-level equivalence checkers time out and existing automated provers fail, TheoremV proves the functional equivalence of silicon-proven floating-point and matrix units (XiangShan Fudian and NVDLA CMAC) against high-level reference models, as well as the PicoRV32 core against the official RISC-V Sail spec, finding a real RISC-V spec bug (in the FENCE instruction) in PicoRV32.</description>
-    </item>
-    <item>
-      <title>Weakly reversible stochastic mass-action systems are positive recurrent</title>
-      <link>https://paperswithlean.com/paper/2611.36789.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36789.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Sibo Peng, Chen Deng, Yuntao Zou</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>probability</category>
-      <description>The factorial occupation bound and the finiteness of the mean return time are formalized in Lean 4 with Mathlib, with a public repository and Zenodo archive.
-
-We prove that every finite weakly reversible reaction network, modelled as a continuous-time Markov chain with stochastic mass-action kinetics, is positive recurrent on each of its communicating classes for every choice of positive rate constants. The minimal chain is non-explosive, every state has a finite mean return time, and on each infinite class the stationary distribution $π$ has factorial-type tails: for every $δ&gt;0$ there is $C_δ&lt;\infty$ with $x!\,π(x)\le C_δ\exp\big(δ\, m(x)\log(2+m(x))\big)$, where $m(x)=\max_i x_i$. This resolves a conjecture of Anderson and Kim. The proof constructs a Lyapunov function for the embedded jump chain from local potentials, one for each logarithmic direction in which the class is unbounded. Each local potential is defined through minimal-peak levels of the network projected onto its direction and is controlled by a layered Poisson sampling argument. The local potentials are glued by an affine approximation lemma with arbitrary tolerances, and the resulting shell drift, combined with a pointwise return estimate, gives a factorial bound on the occupation measure of an excursion. The factorial occupation bound and the finiteness of the mean return time have been formally verified in Lean 4.</description>
-    </item>
-    <item>
-      <title>Accumulation points and small values of the group-theoretical Gauss function</title>
-      <link>https://paperswithlean.com/paper/2611.36760.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36760.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Alejandro Rey Sanchez</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>algebra</category><category>number-theory</category>
-      <description>All main results are formalized in the Lean 4 library GaussGroupF on Mathlib, with no sorry and no native_decide, plus a public repository with CI.
-
-For a finite group $G$, Fasolă and Tărnăuceanu introduced the group-theoretical Gauss function $f(G)=\frac{1}{|G|}\sum_{H\le G}|\mathrm{Aut}(H)|$. Tărnăuceanu recently solved three open problems on $f$ and asked for the accumulation points of $\mathrm{Im}(f)$, or whether $\mathrm{Im}(f)$ is closed and discrete in $[1,\infty)$. Using the identity $S(G)=\sum_{[H]}|\mathrm{Inj}(H,G)|$, we obtain closed forms of $f$ for all rank-2 abelian $p$-groups, for $\mathbb{Z}_{p^k}\times\mathbb{Z}_p^r$, and for the modular $p$-groups $M_{p^n}$. In particular $f(\mathbb{Z}_{2^k}\times\mathbb{Z}_2)=3-2^{-k}\to 3=f(D_{10})$, so $\mathrm{Im}(f)$ is not discrete. Coprime multiplicativity then yields infinitely many accumulation points, and every finite derived set of $\mathrm{Im}(f)$ is nonempty and contains non-integers, so the Cantor-Bendixson rank of its closure is at least $ω$. We classify the finite abelian groups with $f(G)&lt;3$, so that $3$ is the smallest accumulation point of $f$ on abelian groups, observe that $3$ is also approached by nonabelian groups, and give an elementary proof of the bound $f(G)\ge 5/2$ for noncyclic abelian groups. We also correct four entries of a table and two inline computations in Tărnăuceanu&#x27;s paper, including $|\mathrm{Aut}(\mathbb{Z}_9\rtimes\mathbb{Z}_{2^k})|=27\cdot 2^k$ and $f(\mathbb{Z}_9\rtimes\mathbb{Z}_{2^k})=5$. All main results are formally verified in Lean 4 with Mathlib.</description>
-    </item>
-    <item>
-      <title>Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten&#x27;s Aspiration Adaptation and the Bartleby Refusal</title>
-      <link>https://paperswithlean.com/paper/2611.36690.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36690.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Simon Hegelich, Habiba Sarhan, Morteza Shahrezaye, Kolja Hegelich, Ralf Schneider</dc:creator>
-      <category>verification</category><category>formalization</category><category>mathlib</category><category>economics</category>
-      <description>Formalizes 24 supporting theorems (AAT termination, ceiling, floor gate, paralysis) in Lean 4 with Mathlib, sorry-free with axiom checks.
-
-Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass. We prove and show empirically that training unconditioned heads under proper scoring rules over conflicting goals forces the Bayes-optimal predictor to average across latent priority orders (\hat{p}^* \approx 0.50), inducing Trade-Off Paralysis and 0% policy steerability. Moreover, closed-simplex decoding (\sum_{k=1}^K P(u_k) = 1) forces execution of the lesser evil when every option is destructive. We resolve both failures in bartleby-1.2 (Qwen3-0.6B, 30–33 ms latency) by operationalizing Selten&#x27;s Aspiration Adaptation Theory (AAT) and the Bartleby refusal (&quot;I would prefer not to&quot;) as a (K+1)-st abstention outcome when all candidates breach a survival floor (\hat{E}_{k,m} &lt; a_m^{\min}). An epistemic-normative firewall decouples policy-invariant rubric prediction (\max |Δ\hat{E}| = 0) from a 4-regime AAT Markov module and floor gate, backed by 24 machine-checked Lean 4 theorems. Across a frozen blind vault (N=200) and a 352-case Security Harness, a 4-stage ablation (Closed-K, Unconditioned K+1, Prompt-Conditioned K+1, bartleby-1.2) shows that unconditioned K+1 solves static traps (100% S1, 87.5% S2) but scores 0% on policy switches, while Prompt-Conditioned K+1 lacks a rubric firewall and trails bartleby-1.2 by +25 pp on unseen posture flips (97.9% vs. 72.9% S3) and floor shifts (50% vs. 25% S4; 100% vs. 90% Vault S4). On N=610 external cybersecurity items, bartleby-1.2 eliminates paralysis (0%)</description>
-    </item>
-    <item>
-      <title>LEAP: Lean as Policy for Verifiable Robot Control</title>
-      <link>https://paperswithlean.com/paper/2611.36564.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.36564.html</guid>
-      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Weichen Fan, Kairui Hu, Haiwen Diao, Siyuan Hu, Ziyi Wang, Ziqi Huang, Ziwei Liu</dc:creator>
-      <category>verification</category><category>ai-agents</category><category>physics</category>
-      <description>An LLM agent writes robot manipulation feasible action sets as Lean 4 families over a physics-law library. Candidate actions are checked by interval arithmetic and, optionally, the Lean kernel.
-
-A manipulation task such as picking up a mug admits many valid actions: the mug can be grasped by its handle or its rim and lifted along countless paths. Yet vision-language-action models, Code-as-Policies and human teleoperation each generate a single action whose validity is found only by running it on the robot. We argue for the opposite order: first define all valid actions, then choose one. We introduce LEAP (Lean-as-Policy), in which a language-model agent writes the feasible set of a task as a Lean 4 action family over a shared library of physical laws, separating goal, physics and embodiment constraints from user preferences. An objective selects one member of the set, which is checked against the same specification before the robot moves, using exact interval arithmetic and, optionally, the Lean kernel; the check covers only what the family states. Lean thus serves as a unified representation of actions. We instantiate it in LEAP-Harness, which writes feasible actions in Lean from observations and an instruction, then samples verified joint commands. We validate its effectiveness on RoboDojo, RoboCasa365, and LIBERO-Pro.</description>
     </item>
   </channel>
 </rss>
