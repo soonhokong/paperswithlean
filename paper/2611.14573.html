@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exact Approximation Ratio of $k$-means++ · Papers With Lean</title>
+<meta name="description" content="The $k$-means++ algorithm is the standard initialization for $k$-means clustering, one of the most widely used methods in machine learning and data analysis, adopted both for its empirical performance and its worst-case approximation guarantee. Given a finite Euclidean point…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Exact Approximation Ratio of $k$-means++">
+<meta property="og:description" content="The $k$-means++ algorithm is the standard initialization for $k$-means clustering, one of the most widely used methods in machine learning and data analysis, adopted both for its empirical performance and its worst-case approximation guarantee. Given a finite Euclidean point…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.14573.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.14573.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.14573v3" target="_blank" rel="noopener"><img src="../thumbs/2611.14573.jpg" alt="First page of The Exact Approximation Ratio of $k$-means++"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Exact Approximation Ratio of $k$-means++</h1>
+        <p class="authors">Aravind Reddy</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Nov 9, 2026 · v3</span>
+          <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.14573v3" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.14573" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2611.14573v3/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The exact approximation ratio of k-means++, including exact-rational certificates and an independent specification of the seeding process, is formally verified in Lean 4; the formalization ships as ancillary files.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">The $k$-means++ algorithm is the standard initialization for $k$-means clustering, one of the most widely used methods in machine learning and data analysis, adopted both for its empirical performance and its worst-case approximation guarantee. Given a finite Euclidean point set, $k$-means seeks $k$ centers minimizing the sum of squared distances from each point to its nearest center. $k$-means++ picks the first center uniformly at random from the points and each subsequent center with probability proportional to its squared distance to the nearest chosen center. Let $R_k$ be the smallest factor such that, on every input, the expected cost of these $k$ centers is at most $R_k$ times the optimal cost. In their seminal paper introducing $k$-means++, Arthur and Vassilvitskii (SODA 2007) showed that $2\ln k \le R_k \le 8(\ln k + 2)$, and Makarychev, Reddy and Shan (NeurIPS 2020) lowered the upper bound to $5(\ln k + 2)$. We determine $R_k$ exactly for all $k$ and discover a striking phase transition. For $k \ge 19$, $R_k = 2H_{k-1} + 2,$ where $H_j = 1 + \frac12 + \frac13 + \dots + \frac1j$ is the $j$th harmonic number. For $2 \le k \le 18$, $R_k$ is the maximum of an explicit rational function of one variable and strictly exceeds $2H_{k-1} + 2$, with $R_2 = 5$ and $R_3 = 185/32$. In particular, $2\ln k + 2 \le R_k \le 2\ln k + 4$ for every $k \ge 1$. When a cluster is first sampled, previous analyses bound its expected cost by a constant times its optimal cost and charge that cost for the rest of the run. We instead track what happens to a cluster after its first hit. At each later draw, the probability of sampling that cluster equals its share of the total cost. A poor first choice can therefore make a second hit more likely, and that second hit can bring the cluster&#x27;s cost back down. The full result is formally verified in Lean 4, and the formalization is included as ancillary files.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The worst-case approximation ratio R_k of k-means++ seeding was previously known only within constant factors: 2 ln k ≤ R_k ≤ 5(ln k + 2). The goal is to determine R_k exactly for every k.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Instead of charging a cluster&#x27;s cost from its first hit onward, the analysis tracks each cluster after that hit. A later second hit, which a poor first choice makes more likely, can bring the cluster&#x27;s cost back down. Matching lower bounds come from two extremal inputs, a hub with a rare outlier and a reservoir, analysed via exact finite recurrences. The upper bound combines a potential-function (restoration) argument, harmonic-clock charges, a race analysis and a Euclidean reset bound, and the whole result is verified in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">R_k = 2H_{k-1}+2 for k ≥ 19. For 2 ≤ k ≤ 18, R_k equals the maximum J_k of an explicit one-variable rational function, with R_2 = 5 and R_3 = 185/32. As a consequence, 2 ln k + 2 ≤ R_k ≤ 2 ln k + 4 for all k.</p><div class="sum-table"><table><thead><tr><th>k</th><th>J_k</th><th>2H_{k-1}+2</th><th>R_k</th></tr></thead><tbody><tr><td>2</td><td>5</td><td>4</td><td>5</td></tr><tr><td>3</td><td>5.78125</td><td>5</td><td>5.78125</td></tr><tr><td>18</td><td>8.8912</td><td>8.8791</td><td>8.8912</td></tr><tr><td>19</td><td>8.9823</td><td>8.9902</td><td>8.9902</td></tr><tr><td>20</td><td>9.0688</td><td>9.0955</td><td>9.0955</td></tr></tbody></table><div class="tbl-cap">Exact approximation ratio R_k for selected k (excerpt)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

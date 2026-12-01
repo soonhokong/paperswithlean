@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormalWeaver: Dependency-Aware Translation of Formal Repositories at Scale · Papers With Lean</title>
+<meta name="description" content="AI agents are increasingly capable of generating formal code and proofs under given specifications, but repository construction requires coherence of specifications and proofs across dependencies, beyond isolated theorem completion. Existing evaluations largely focus on…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FormalWeaver: Dependency-Aware Translation of Formal Repositories at Scale">
+<meta property="og:description" content="AI agents are increasingly capable of generating formal code and proofs under given specifications, but repository construction requires coherence of specifications and proofs across dependencies, beyond isolated theorem completion. Existing evaluations largely focus on…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.40218.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.40218.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.40218v1" target="_blank" rel="noopener"><img src="../thumbs/2611.40218.jpg" alt="First page of FormalWeaver: Dependency-Aware Translation of Formal Repositories at Scale"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">FormalWeaver: Dependency-Aware Translation of Formal Repositories at Scale</h1>
+        <p class="authors">Hantao Lou, Alok Singh</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Nov 30, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.PL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.40218v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.40218" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Beneficial-AI-Foundation/FloatSpec" target="_blank" rel="noopener" title="Beneficial-AI-Foundation/FloatSpec">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Uses LLM agents to translate the Coq library Flocq into Lean 4 and Mathlib, producing the sorry-free FloatSpec repository with compiler-guided repair.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">AI agents are increasingly capable of generating formal code and proofs under given specifications, but repository construction requires coherence of specifications and proofs across dependencies, beyond isolated theorem completion. Existing evaluations largely focus on declaration-level success and therefore do not directly measure whether an agent can preserve source coverage, specification semantics, and proof correctness together while growing an integrated repository. We study this gap through formal repository translation, where the task is to translate formal source repositories into another formal language. We introduce FormalWeaver, a source-grounded pipeline that translates dependency-ready items against frozen upstream representations and interfaces, with compiler-guided repair scoped to the current item. Applied to Flocq, a Coq library for floating-point reasoning, the pipeline produces FloatSpec, a Lean port with 58 core files, 5,075 indexed items, and 194,704 lines of Lean code. We further conduct controlled experiments comparing FormalWeaver with different translation strategies on submodules of the Flocq translation task. We evaluate two aspects in sequence: whether a translation compiles and, for those that compile, whether it is semantically aligned with the source. Their conjunction defines translation accuracy. The results show that FormalWeaver substantially improves translation accuracy over simpler translation strategies.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLM-based formal generation is usually evaluated one declaration at a time. Translating a whole formal repository between proof assistants instead requires specifications, interfaces and proofs to stay coherent across dependencies. Existing evaluations do not measure source coverage, semantic faithfulness and proof correctness together at repository scale.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">FormalWeaver represents the source repository as a dependency graph and schedules dependency-ready items for translation. Each item is translated against frozen upstream representations and interfaces, with compiler-guided repair scoped to the current item. Downstream items are unlocked only after acceptance. Translation accuracy requires both that the Lean target compiles and that it is semantically aligned with its source.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Applied to Flocq (40 files, 2,164 items, 24,786 lines of Coq), the pipeline produced FloatSpec: 58 core files, 5,075 items and 194,704 lines of Lean 4/Mathlib, building without sorries. On 22 Flocq submodules, ablations show that dependency scheduling, interface stabilization and scoped repair each improve compile success and semantic faithfulness.</p><div class="sum-table"><table><thead><tr><th>Variant</th><th>Compile success</th><th>Semantic faithfulness</th><th>Task completion</th><th>Calls/item</th></tr></thead><tbody><tr><td>Full FormalWeaver</td><td>30.9%</td><td>96.6%</td><td>20.0%</td><td>2.084</td></tr><tr><td>w/o scheduling</td><td>22.6%</td><td>87.7%</td><td>0.0%</td><td>3.287</td></tr><tr><td>w/o stabilization</td><td>23.7%</td><td>92.2%</td><td>0.0%</td><td>2.032</td></tr><tr><td>w/o scoped repair</td><td>17.6%</td><td>73.9%</td><td>0.0%</td><td>1.000</td></tr></tbody></table><div class="tbl-cap">Ablation of FormalWeaver components on Flocq submodules</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
