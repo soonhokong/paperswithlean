@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residual Expertise Is Not Decision Value · Papers With Lean</title>
+<meta name="description" content="Audits of human-AI complementarity target the wrong estimand. They ask whether the human knows more than the model; deployment asks whether that knowledge would change the action. Residual predictive expertise is not residual decision value. Deployment rewards actions, and a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Residual Expertise Is Not Decision Value">
+<meta property="og:description" content="Audits of human-AI complementarity target the wrong estimand. They ask whether the human knows more than the model; deployment asks whether that knowledge would change the action. Residual predictive expertise is not residual decision value. Deployment rewards actions, and a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.39625.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.39625.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.39625v1" target="_blank" rel="noopener"><img src="../thumbs/2611.39625.jpg" alt="First page of Residual Expertise Is Not Decision Value"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Residual Expertise Is Not Decision Value</h1>
+        <p class="authors">Nidhish Shah, Shaurjya Mandal, Asfandyar Azhar</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Nov 29, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-lime" href="../#tag=economics">economics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.39625v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.39625" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/nidhishs/residual-expertise-is-not-decision-value" target="_blank" rel="noopener" title="nidhishs/residual-expertise-is-not-decision-value">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The value-of-information/boundary-regret identity and the zero-regret facet condition are formalized in Lean 4 with Mathlib, with a public proof repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Audits of human-AI complementarity target the wrong estimand. They ask whether the human knows more than the model; deployment asks whether that knowledge would change the action. Residual predictive expertise is not residual decision value. Deployment rewards actions, and a posterior movement that does not cross a reward-induced action boundary changes nothing; a signal can be informative under log-loss while leaving the model-only action optimal. We formalize the missing quantity as boundary regret: the regret of retaining the model-only action after observing the human signal. In any finite-action Bayesian decision problem, the value of consulting the human equals expected boundary regret, formally verified in Lean 4. The identity turns when humans help into a geometric question: which decision facets does the human signal move belief across? Complementarity is therefore reward-relative. A given human signal can be valuable under one reward matrix and worthless under another, the human&#x27;s knowledge unchanged; the boundary moved, not the expertise. The gap is widest precisely where asymmetric costs dominate: high-stakes clinical and operational decisions. Audits built on residual predictive expertise overstate the value of human review and route scarce review toward cases where the human is informative but the action will not move. Boundary regret is the quantity to measure.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Audits of human-AI complementarity measure whether a human&#x27;s signal adds predictive information beyond the model. Deployment instead rewards actions, and predictive gain that does not change the optimal action has no decision value.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors define boundary regret: the regret of keeping the model-only action after observing the human signal. They prove that, in any finite-action Bayesian decision problem, the value of consulting the human equals expected boundary regret, and that this value is positive exactly when some reachable posterior crosses a decision facet. Both results are verified in Lean 4 with Mathlib. A plug-in estimator is tested on synthetic data, on a real human-AI dataset under several reward matrices, and for allocating scarce review.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The estimator recovers ground-truth boundary regret (correlation 0.901) and has zero false-positive rate in null conditions. Residual predictive expertise and decision value diverge depending on the reward threshold. Under a high-threshold reward, 97.4% of top-decile log-loss cases have zero boundary regret.</p><div class="sum-table"><table><thead><tr><th>Condition</th><th>Role</th><th>ρ(BR, BR*)</th><th>FPR</th><th>%BR*&gt;0</th><th>%BR&gt;0</th><th>ΔLL</th></tr></thead><tbody><tr><td>C1</td><td>Positive control</td><td>0.901</td><td>0.000</td><td>37.9</td><td>37.9</td><td>0.408</td></tr><tr><td>C2</td><td>Weak null</td><td>n/a</td><td>0.000</td><td>0.0</td><td>0.0</td><td>0.019</td></tr><tr><td>C3</td><td>Strong null</td><td>n/a</td><td>0.000</td><td>0.0</td><td>0.0</td><td>0.595</td></tr></tbody></table><div class="tbl-cap">Synthetic estimator validation</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
