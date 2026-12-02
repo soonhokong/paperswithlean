@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecBridge: Learning Natural-Language Formalization Plans for the Formal Specification Synthesis Task · Papers With Lean</title>
+<meta name="description" content="LLMs now generate large amounts of usable code, but formal verification can certify it only against a specification, and in practice the intended specification usually exists only as an informal natural-language comment. We study Formal Specification Synthesis: given a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SpecBridge: Learning Natural-Language Formalization Plans for the Formal Specification Synthesis Task">
+<meta property="og:description" content="LLMs now generate large amounts of usable code, but formal verification can certify it only against a specification, and in practice the intended specification usually exists only as an informal natural-language comment. We study Formal Specification Synthesis: given a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.01482.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.01482.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.01482v1" target="_blank" rel="noopener"><img src="../thumbs/2612.01482.jpg" alt="First page of SpecBridge: Learning Natural-Language Formalization Plans for the Formal Specification Synthesis Task"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">SpecBridge: Learning Natural-Language Formalization Plans for the Formal Specification Synthesis Task</h1>
+        <p class="authors">Wenjie Zhang, Yun Lin, Zining He, Meiqi Wu, Jin Song Dong</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 1, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-indigo" href="../#tag=autoformalization">autoformalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.01482v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.01482" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">LLM pipeline synthesizes Lean specifications from natural-language requirements, using Lean compilation and Lean proof obligations as feedback; evaluated on CLEVER and VERINA.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">LLMs now generate large amounts of usable code, but formal verification can certify it only against a specification, and in practice the intended specification usually exists only as an informal natural-language comment. We study Formal Specification Synthesis: given a natural-language requirement and a fixed formal signature, synthesize a Lean specification of the intended input-output relation. Direct LLM translation makes formalization choices, such as relation shape, guard scope, and collection semantics, implicitly in one step, and often yields plausible but under-constrained specifications. We present SpecBridge, which introduces a learned intermediate representation, the Natural-Language Formalization Plan (NLFP), before Lean generation. A fixed NLFP grammar gives each formalization choice an explicit slot (e.g., soundness, coverage, and multiplicity obligations); what is learned are reusable formalization instructions in the prompts that write and read NLFPs. Learning these instructions lacks supervision in two ways. No plan annotations exist, so plans are supervised by reconstruction: reference specifications are encoded into NLFPs and decoded back by a shared decoder, so a plan is adequate only if the reference can be rebuilt from it. Equivalence between specifications is rarely provable, so SpecBridge approximates semantic similarity to the reference on testcases derived from a canonical program: validation feedback runs the specification as executable pre/post-condition checks, and verification feedback uses Lean proofs to check that it accepts correct outputs and rejects corrupted ones. On CLEVER, SpecBridge improves over few-shot + CoT by 6.1, 15.2, and 28.4 percentage points in LLM-judged specification alignment and in validation and verification pass rates, and its learned prompts transfer across LLM backends and to VERINA.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Formal verification certifies code only against a specification, but intended specifications usually exist only as informal natural-language comments. Direct LLM translation into Lean makes formalization choices implicitly and often yields plausible but under-constrained specifications.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">SpecBridge inserts a learned intermediate representation, the Natural-Language Formalization Plan (NLFP), with explicit grammar slots for choices such as soundness, coverage, and multiplicity obligations. Prompts that write and read NLFPs are learned without plan annotations, using reconstruction: reference Lean specs are encoded into NLFPs and decoded back by a shared decoder. Refinement feedback comes from running specs as executable pre/post-condition checks and from Lean proofs that the spec accepts correct outputs and rejects corrupted ones. At deployment, Lean compilation errors are returned to the decoder for repair.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On CLEVER, SpecBridge improves over few-shot + CoT by 6.1, 15.2, and 28.4 percentage points in LLM-judged alignment, validation pass rate, and verification pass rate. Verification pass rate rises from 58.2% to 86.6%. Learned prompts transfer across LLM backends and to VERINA.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

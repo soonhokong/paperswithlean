@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeanExplore Bench: A Benchmark for Lean 4 Declaration Search · Papers With Lean</title>
+<meta name="description" content="We present LeanExplore Bench, a benchmark for search engines that index Lean 4 declarations. It consists of 3,200 queries about Mathlib, split evenly across four types of query: names and keywords; natural language; formal statements and proof states; and questions derived from…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LeanExplore Bench: A Benchmark for Lean 4 Declaration Search">
+<meta property="og:description" content="We present LeanExplore Bench, a benchmark for search engines that index Lean 4 declarations. It consists of 3,200 queries about Mathlib, split evenly across four types of query: names and keywords; natural language; formal statements and proof states; and questions derived from…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.00494.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.00494.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.00494v1" target="_blank" rel="noopener"><img src="../thumbs/2612.00494.jpg" alt="First page of LeanExplore Bench: A Benchmark for Lean 4 Declaration Search"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">LeanExplore Bench: A Benchmark for Lean 4 Declaration Search</h1>
+        <p class="authors">Justin Asher, Pietro Pellegrino</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Nov 30, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.IR</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-orange" href="../#tag=benchmark">benchmark</a> <a class="tag c-lime" href="../#tag=dataset">dataset</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.00494v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.00494" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/lean-explore/lean-explore-bench" target="_blank" rel="noopener" title="lean-explore/lean-explore-bench">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds a 3,200-query benchmark for search engines over Lean 4 Mathlib declarations and evaluates hosted Lean search engines on it.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We present LeanExplore Bench, a benchmark for search engines that index Lean 4 declarations. It consists of 3,200 queries about Mathlib, split evenly across four types of query: names and keywords; natural language; formal statements and proof states; and questions derived from Lean Zulip threads. Every query is paired with one or more Mathlib declarations that answer it. We report scores for four hosted engines, a BM25 baseline, and Lumen, the development version of LeanExplore. Among the hosted engines, Lean Finder leads with an MRR@10 of 83.4, ahead of LeanSearch at 73.6, Octo Search at 67.0, and LeanExplore at 48.4. Lumen, which we designed on the benchmark&#x27;s development split and which searches the descriptions that the query writer saw, scores 92.5. A query often has correct answers beyond the declaration it was written for, and counting them raises the scores of the hosted engines by 8 to 12 points. The dataset and the code are public.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Lean search engines are usually evaluated on benchmarks their own authors designed, so reported numbers are hard to compare. Those benchmarks also label a single correct answer per query, even though several Mathlib declarations often serve equally well.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">LeanExplore Bench has 3,200 queries about Mathlib, split evenly across four buckets: names and keywords, natural language, formal statements and proof states, and questions derived from Lean Zulip threads. Language models wrote the queries from Mathlib declarations and Zulip threads, except the 160 name queries, which a program generated. Engines&#x27; returned results were graded so that a query can have several correct answers. Four hosted engines, a BM25 baseline, and Lumen (LeanExplore&#x27;s development version) were scored by MRR@10.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On the test split, Lean Finder scores 83.4, LeanSearch 73.6, Octo Search 67.0, LeanExplore 48.4, and BM25 31.4. Lumen scores 92.5, but it was designed on the benchmark&#x27;s development split and searches the descriptions the query writer saw. Counting additional correct answers raises the hosted engines&#x27; scores by 8 to 12 points.</p><div class="sum-table"><table><thead><tr><th>Engine</th><th>Benchmark score</th></tr></thead><tbody><tr><td>Lean Finder</td><td>83.4</td></tr><tr><td>LeanSearch</td><td>73.6</td></tr><tr><td>Octo Search</td><td>67.0</td></tr><tr><td>LeanExplore</td><td>48.4</td></tr><tr><td>Lumen (dev)</td><td>92.5</td></tr></tbody></table><div class="tbl-cap">Benchmark score (MRR@10, test split)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

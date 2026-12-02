@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conway&#x27;s thrackle conjecture: an upper bound of $5n/4$ · Papers With Lean</title>
+<meta name="description" content="A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable graph has at most as many edges as vertices. We prove, with computer assistance, that this…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conway&#x27;s thrackle conjecture: an upper bound of $5n/4$">
+<meta property="og:description" content="A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable graph has at most as many edges as vertices. We prove, with computer assistance, that this…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.01414.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.01414.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.01414v1" target="_blank" rel="noopener"><img src="../thumbs/2612.01414.jpg" alt="First page of Conway&#x27;s thrackle conjecture: an upper bound of $5n/4$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Conway&#x27;s thrackle conjecture: an upper bound of $5n/4$</h1>
+        <p class="authors">Ivan Filkovic</p>
+        <div class="row">
+          <span class="badge">math.CO</span>
+          <span class="date">Dec 1, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.01414v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.01414" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/trivial-si/ctc" target="_blank" rel="noopener" title="trivial-si/ctc">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Lean 4 SAT encoder and LRAT checkers, with kernel-proved soundness, certify UNSAT of thrackle crossing-pattern formulas for all cases up to 16 vertices.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable graph has at most as many edges as vertices. We prove, with computer assistance, that this holds for all graphs with at most $16$ vertices, extending the previous threshold of $12$. From the Jordan curve theorem we derive two purely local necessary conditions on the crossing pattern of a thrackle and encode them as Boolean formulas; for $244$ minimal graphs ($488$ rotation-system cases), a satisfiability solver refutes every formula. For all $384$ cases up to $15$ vertices, archived DRAT (.drup) certificates are rewritten to LRAT by drat-trim and checked by Lean&#x27;s standard-library checker against formulas generated directly by a Lean encoder; for the $104$ cases at $16$ vertices, where proofs reach $18.4$ GiB, the solver streams LRAT proofs directly into a streaming Lean checker built on the same verified primitives. Soundness of the encoder and of both checkers is proved in Lean&#x27;s kernel, with checking executed as compiled code; the classical mod-$2$ parity lemmas of Lovász, Pach and Szegedy independently exclude $250$ of the $488$ cases ($50$ of the $104$ at $16$ vertices) without computation. A face-only discharging argument then yields $m \le \lfloor \frac{5}{4}(n-1) \rfloor$ for every thrackleable graph with $n \ge 5$ vertices and $m$ edges (and $m \le \lfloor \frac{5}{4}(n-2) \rfloor$ if bipartite with $n \ge 10$), improving the previous best constant $4/3$ from $2026$. Finally, we prove analytically that the constant $5/4$ is best possible from the $16$-vertex threshold and surface-embedding properties alone, via a stretched all-decagon hexagonal lattice.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Conway&#x27;s thrackle conjecture states that a thrackleable graph has at most as many edges as vertices. It had been verified only for graphs with at most 12 vertices, and the best general bound was m ≤ ⌊4/3(n−1)⌋.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Two local necessary conditions on a thrackle&#x27;s crossing pattern, (T) and (K), are derived from the Jordan curve theorem and encoded as SAT formulas for 244 minimal graphs (488 rotation-system cases). A Lean 4 encoder generates the formulas, and a Lean theorem (formula_sat) proves the encoding sound. Unsatisfiability is certified by Lean&#x27;s standard-library LRAT checker for up to 15 vertices and by a streaming Lean checker at 16 vertices. A face-only discharging argument then converts the 16-vertex result into a general edge bound.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Conway&#x27;s conjecture holds for all graphs with at most 16 vertices. Every thrackleable graph with n ≥ 5 satisfies m ≤ ⌊5(n−1)/4⌋, and the constant 5/4 is shown to be best possible from the 16-vertex threshold together with surface-embedding properties alone.</p><div class="sum-table"><table><thead><tr><th>threshold k</th><th>lower bound</th><th>upper bound</th><th>status</th></tr></thead><tbody><tr><td>12</td><td>4/3</td><td>4/3</td><td>proved, sharp</td></tr><tr><td>15</td><td>43/34</td><td>19/15</td><td>recorded</td></tr><tr><td>16</td><td>5/4</td><td>5/4</td><td>proved, sharp</td></tr></tbody></table><div class="tbl-cap">Best asymptotic constant c obtainable from threshold (H_k)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
