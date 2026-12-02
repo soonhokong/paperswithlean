@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact conditional calibration of residual processes in linear mixed models · Papers With Lean</title>
+<meta name="description" content="A cumulative residual test checks a fitted linear mixed model by summing residuals in the order of a fitted prediction and comparing their path with simulated paths. Large-sample calibrations can fail when small samples, short series or many fixed effects leave few residual…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exact conditional calibration of residual processes in linear mixed models">
+<meta property="og:description" content="A cumulative residual test checks a fitted linear mixed model by summing residuals in the order of a fitted prediction and comparing their path with simulated paths. Large-sample calibrations can fail when small samples, short series or many fixed effects leave few residual…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.40832.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.40832.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.40832v1" target="_blank" rel="noopener"><img src="../thumbs/2611.40832.jpg" alt="First page of Exact conditional calibration of residual processes in linear mixed models"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Exact conditional calibration of residual processes in linear mixed models</h1>
+        <p class="authors">Jakob Peterlin</p>
+        <div class="row">
+          <span class="badge">stat.ME</span>
+          <span class="date">Nov 30, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.40832v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.40832" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/JakobPeterlin/exact_LMM_GOF" target="_blank" rel="noopener" title="JakobPeterlin/exact_LMM_GOF">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Every numbered statement of the paper and its supplement is stated and proved as a Lean 4 theorem using Mathlib, with the project included in the supplement.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A cumulative residual test checks a fitted linear mixed model by summing residuals in the order of a fitted prediction and comparing their path with simulated paths. Large-sample calibrations can fail when small samples, short series or many fixed effects leave few residual degrees of freedom. We give a calibration that is exact at every sample size. Under independent homoscedastic Gaussian errors, the residual projected off all fixed and random design columns has a uniform direction, given its length and the response component inside the design span, and (restricted) maximum likelihood fits depend on the response only through these two summaries. Rotating the projected residual reproduces the conditional law of the observed path. The test is exact for nested or crossed factors, few groups, singular covariance estimates and any random-effect distribution, and one set of rotations calibrates a joint test over orderings and smoothing scales. The whitened process is covered once every rotation retains its fitted offset. Departures inside that span are invisible; outside it, a finite-sample bound gives power. In simulations with 6 to 1261 residual degrees of freedom the exact test held its 5% level. Gaussian draws rejected 0.5% of null samples with 6 and 4% with 25, and up to 36% when many fixed effects biased a maximum likelihood variance estimate; below 50 they lost 1 to 6 percentage points of power. In two small classical studies, of gasoline yield and rat growth, exact $p$-values were two to eight times smaller than with Gaussian draws.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Cumulative residual tests for linear mixed models are usually calibrated by large-sample Gaussian draws. These can fail when few residual degrees of freedom remain, for example with small samples, short series or many fixed effects.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Under Gaussian errors, the residual projected off all fixed and random design columns has a uniform direction given its length and the in-span response component. ML and REML fits depend on the data only through these two summaries. Rotating the projected residual therefore reproduces the conditional law of the observed path and gives exact tests, including a joint test over orderings and scales. All numbered results are formalised in Lean 4 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">In simulations with 6 to 1261 residual degrees of freedom, the exact test held its 5% level. Gaussian draws were conservative at small residual dimension, and with many fixed effects and an ML variance estimate they rejected up to 36% of null samples. In two classical studies, exact p-values were two to eight times smaller than those from Gaussian draws.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>n</th><th>r</th><th>Rotations O</th><th>Gaussian draws O (residual scale)</th></tr></thead><tbody><tr><td>Gasoline yield</td><td>32</td><td>21</td><td>0.006</td><td>0.013</td></tr><tr><td>Rat linear, thiouracil</td><td>50</td><td>30</td><td>0.002</td><td>0.005</td></tr><tr><td>Rat linear, thyroxin</td><td>35</td><td>21</td><td>0.0004</td><td>0.003</td></tr></tbody></table><div class="tbl-cap">Selected CvM p-values (ML fits): exact rotations vs Gaussian draws for O</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

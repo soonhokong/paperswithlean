@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Offset, Many Models: A Weight-Space Audit of Decision Models · Papers With Lean</title>
+<meta name="description" content="Dozens of groups release small &quot;decision models&quot;: open language models fine-tuned to answer a question about a record with one of a few labels. We ask what these separately trained releases have in common. Our Offset Split replaces a release&#x27;s weight update at every changed…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Offset, Many Models: A Weight-Space Audit of Decision Models">
+<meta property="og:description" content="Dozens of groups release small &quot;decision models&quot;: open language models fine-tuned to answer a question about a record with one of a few labels. We ask what these separately trained releases have in common. Our Offset Split replaces a release&#x27;s weight update at every changed…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.39674.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.39674.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.39674v1" target="_blank" rel="noopener"><img src="../thumbs/2611.39674.jpg" alt="First page of One Offset, Many Models: A Weight-Space Audit of Decision Models"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">One Offset, Many Models: A Weight-Space Audit of Decision Models</h1>
+        <p class="authors">Quy-Anh Dang, Chris Ngo</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Nov 29, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.39674v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.39674" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/knoveleng/one-offset" target="_blank" rel="noopener" title="knoveleng/one-offset">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The paper&#x27;s propositions on the offset decomposition (exactness, optimality, low-rank and averaging properties) are machine-checked in Lean 4 with Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Dozens of groups release small &quot;decision models&quot;: open language models fine-tuned to answer a question about a record with one of a few labels. We ask what these separately trained releases have in common. Our Offset Split replaces a release&#x27;s weight update at every changed matrix by its mean effect, a constant offset that cannot depend on the prompt, and keeps the input-dependent remainder apart. We audit 31 releases from 26 groups on three bases (Qwen3.5-4B, Qwen3.5-2B, Gemma-4-E4B). The offset alone reaches a plateau: +4.5 to +10.7 points on the Decision Index in 20 of the 22 releases that gain 8 to 25 points. It is sufficient, not necessary: without its offset, a release keeps a median 94% of its gain. Offsets of different groups point the same way, help the same benchmarks and can be exchanged. Their average, a Shared Offset added to an untouched base, gains +8.8 to +10.5 points with no training, where a fitted bias on the label logits gains at most +1.2. Fine-tunes for other purposes lack it, and our label-only adapters reach it and little more. What the strongest releases add is input-dependent and specific to each model.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Many groups release small open &#x27;decision models&#x27; fine-tuned to answer labeled questions about records, but it is unclear what these separately trained releases have in common. Benchmarks and existing weight-space tools do not separate the prompt-independent part of an update from the input-dependent part.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The Offset Split replaces each changed matrix&#x27;s update ΔW_k x by its mean effect over calibration prompts. This gives a constant offset per matrix, and the input-dependent remainder is kept separate. The authors audit 31 releases from 26 groups on Qwen3.5-4B, Qwen3.5-2B and Gemma-4-E4B, with non-decision fine-tunes and their own label-only LoRA adapters as controls. They also average offsets across groups into a Shared Offset added to an untouched base. Supporting propositions are proved and formalized in Lean 4 with Mathlib (Appendix K).</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The offset alone gains +4.5 to +10.7 points on the Decision Index in 20 of the 22 releases that gain 8 to 25 points. Releases without their offset keep a median 94% of their gain. The Shared Offset adds +8.8 to +10.5 points with no training, whereas a fitted bias on the label logits gains at most +1.2.</p><div class="sum-table"><table><thead><tr><th>Base</th><th>Release</th><th>Remainder</th><th>Offset</th><th>Shared Offset</th></tr></thead><tbody><tr><td>Qwen3.5-4B</td><td>+12.9</td><td>+12.1</td><td>+8.0</td><td>+10.5</td></tr><tr><td>Qwen3.5-2B</td><td>+11.7</td><td>+12.0</td><td>+6.1</td><td>+8.8</td></tr><tr><td>Gemma-4-E4B</td><td>+9.2</td><td>+7.1</td><td>+7.2</td><td>+8.8</td></tr></tbody></table><div class="tbl-cap">Median gains over base (Decision Index points)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
