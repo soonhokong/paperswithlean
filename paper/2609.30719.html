@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werracle v2.0: Constant-Storage EVM Procedural Oracles, Multi-Chain OEV Surveillance, and Formally Verified Liquidation Models · Papers With Lean</title>
+<meta name="description" content="Decentralized finance (DeFi) protocols face a severe storage and latency barrier when embedding adaptive risk scoring directly inside Ethereum Virtual Machine (EVM) smart contracts: storing 100,000 FP32 neural weights on-chain demands  250M SSTORE gas (or  80M gas via bytecode…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Werracle v2.0: Constant-Storage EVM Procedural Oracles, Multi-Chain OEV Surveillance, and Formally Verified Liquidation Models">
+<meta property="og:description" content="Decentralized finance (DeFi) protocols face a severe storage and latency barrier when embedding adaptive risk scoring directly inside Ethereum Virtual Machine (EVM) smart contracts: storing 100,000 FP32 neural weights on-chain demands  250M SSTORE gas (or  80M gas via bytecode…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2609.30719.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2609.30719.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2609.30719v2" target="_blank" rel="noopener"><img src="../thumbs/2609.30719.jpg" alt="First page of Werracle v2.0: Constant-Storage EVM Procedural Oracles, Multi-Chain OEV Surveillance, and Formally Verified Liquidation Models"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Werracle v2.0: Constant-Storage EVM Procedural Oracles, Multi-Chain OEV Surveillance, and Formally Verified Liquidation Models</h1>
+        <p class="authors">Volkan Dagli, Zerrin Dagli, Daghan Dagli</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Sep 25, 2026 · v2</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.DC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2609.30719v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2609.30719" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/pCwOrM/werracle" target="_blank" rel="noopener" title="pCwOrM/werracle">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 with Mathlib proves 13 theorems about abstract models of an EVM decision kernel: fixed-point boundedness, Z/9Z ring properties, packing invariants and halting.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Decentralized finance (DeFi) protocols face a severe storage and latency barrier when embedding adaptive risk scoring directly inside Ethereum Virtual Machine (EVM) smart contracts: storing 100,000 FP32 neural weights on-chain demands  250M SSTORE gas (or  80M gas via bytecode storage), while Zero-Knowledge Machine Learning (ZK-ML) incurs 10–300 s off-chain proving latency and  380k verification gas. We present Werracle v2.0, a constant-storage on-chain procedural decision kernel packed into a single 32-byte EVM storage slot (PackedSeed; 100 gas warm SLOAD) and paired with a read-only multi-chain Oracle Extractable Value (OEV) observatory. Replacing v1.0&#x27;s dense 16-point loop with a 12-point, 3-plane Sparse Harmonic Tripod using native int256 unchecked Q16.16 arithmetic (WerracleTripodZMod9.sol) cuts pure view forward gas by 92.49% across a 25-vector Solidity 0.8.20 sweep – from 226,363 +/- 51 gas to 16,993 +/- 8 gas (full warm transactions: 38.5k–55.6k net gas, 4.9x–6.3x below EZKL verification). Alongside live Aurora Testnet Q16.16 parity and standalone fee-governor adapters (WerracleFeeHook.sol), we report a live read-only observatory snapshot across 12 Aave v3 chains (7-day rolling window) and Morpho Blue (5.65-day window): Chainlink SVR captures 75.0%–85.7% of meaningful Arbitrum/Base Aave liquidations (n = 7–8), whereas Ethereum L1 Aave ($125.8k, 0% SVR) and L1 Morpho Blue (1,130 markets, $899.1k liquid gross bonus, 87.2% Gate-A pre/same-block capture) remain predominantly open-race. Formal models comprise 13 core EVM-kernel Lean 4 theorems (0 sorry), 27 extended discrete-dynamics theorems locally, and 43 theorems in companion runtime-verification packages.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Embedding adaptive risk scoring in EVM smart contracts is limited by storage gas costs, and ZK-ML adds off-chain proving latency and high verification gas. DeFi liquidation competition also varies by venue, with some markets using oracle auctions and others remaining open races.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Werracle v2.0 packs a procedural decision kernel, derived from the complex quadratic map, into a single 32-byte storage slot. It evaluates a 12-point, 3-plane sparse probe using unchecked int256 Q16.16 arithmetic. A read-only observatory monitors liquidations on 12 Aave v3 chains and Morpho Blue. Lean 4/Mathlib models prove core kernel properties; the authors state these proofs cover abstract mathematical models, not the compiled bytecode.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Pure view forward gas drops 92.49%, from 226,363 to 16,993 gas, and full warm transactions cost 38.5k–55.6k net gas. Chainlink SVR captures 75–85.7% of meaningful Arbitrum/Base Aave liquidations, while Ethereum L1 venues remain mostly open-race. The Lean files contain 13 core theorems with 0 sorry; the Phase-2 loop and 256-bit overflow-freedom are not yet mechanized.</p><div class="sum-table"><table><thead><tr><th>Suite</th><th>Scope</th><th>Thms</th></tr></thead><tbody><tr><td>Core EVM Kernel (WerracleProof.lean)</td><td>Q16.16 boundedness, Z/9Z ring ideals, 32-B packing invariants, halting (≤9 steps)</td><td>13</td></tr><tr><td>Extended Bio-Swarm</td><td>Discrete metabolic/turnover models (no Solidity counterpart)</td><td>27</td></tr><tr><td>Radar v3.0.0</td><td>External companion: cross-chain monitors</td><td>21</td></tr><tr><td>OrakExecRV</td><td>External companion: EIP-1153 TSTORE solver</td><td>22</td></tr></tbody></table><div class="tbl-cap">Decomposition of Lean 4 formal models (0 sorry)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
