@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bipartite Edge Recovery in Formalized Mathematics · Papers With Lean</title>
+<meta name="description" content="Several major recent breakthroughs in mathematics were enabled by machine-driven, large-scale autoformalization of mathematics, with the translation of whole papers and textbooks into machine-checked libraries. However, there remains an open problem of verifying that the two…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bipartite Edge Recovery in Formalized Mathematics">
+<meta property="og:description" content="Several major recent breakthroughs in mathematics were enabled by machine-driven, large-scale autoformalization of mathematics, with the translation of whole papers and textbooks into machine-checked libraries. However, there remains an open problem of verifying that the two…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.02458.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.02458.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.02458v1" target="_blank" rel="noopener"><img src="../thumbs/2612.02458.jpg" alt="First page of Bipartite Edge Recovery in Formalized Mathematics"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Bipartite Edge Recovery in Formalized Mathematics</h1>
+        <p class="authors">Bockman Cheung, Ryan Divan, Eli Perman, Justin M. Baker, Matthew Sottile, Andrea L. Bertozzi</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Oct 22, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.CL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-indigo" href="../#tag=autoformalization">autoformalization</a> <a class="tag c-lime" href="../#tag=dataset">dataset</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.02458v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.02458" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Extracts Lean declarations from six leanblueprint projects and predicts NL–Lean correspondence edges, then applies the method to autoformalization in Lean.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Several major recent breakthroughs in mathematics were enabled by machine-driven, large-scale autoformalization of mathematics, with the translation of whole papers and textbooks into machine-checked libraries. However, there remains an open problem of verifying that the two representations, a natural-language (NL) source and a formal-language (FL) library, are equivalent. We model the pairing as a bipartite knowledge graph (KG) whose cross-edges, labeled formalizes, link NL statement(s) to the corresponding FL declaration(s). We study the recovery and generation of these cross-edges as a link-prediction problem. Recovery predicts human-labeled cross-edges between existing NL-FL corpora; generation is autoformalization of NL that produces these cross-edges together with the formal declarations. These problems are particularly challenging as they may be sparse and many-to-many: a statement may be split into several declarations, a declaration may serve several statements, and many vertices may have no counterpart. We leverage community-developed projects with labeled \LaTeX{} (NL) and Lean (FL) cross-edges to train a model combining gradient-boosted edge scores, a global assignment that may leave a statement unmatched, and deferral of uncertain edges to an LLM. Across six projects, our pipeline improves edge precision and $F_1$ over an LLM-only baseline at less than half of its API cost, and it transfers to improved formalization of research mathematics.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Autoformalization at scale leaves open whether natural-language statements and formal Lean declarations actually correspond. These correspondences are sparse and many-to-many, so pairing them is hard.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">NL statements and Lean declarations are modeled as a bipartite knowledge graph extracted from six leanblueprint projects (1,932 NL statements, 16,710 Lean declarations). Candidate pairs are embedded with Lean Finder and enriched with KG metadata, then scored by gradient-boosted models. Maximum-weight bipartite matching selects a set of cross-edges and may leave statements unmatched. Uncertain candidates are deferred to an LLM judge.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Under leave-one-project-out cross-validation, the hybrid pipeline reaches 0.837 precision and 0.816 F1. The LLM-only judge reaches 0.721 precision and 0.787 F1, and costs more than twice as much in API fees. The pipeline also transfers to a textbook setting and improves autoformalization of research mathematics.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>Prec.</th><th>Recall</th><th>F1</th><th>Cost</th></tr></thead><tbody><tr><td>Lean Finder cosine</td><td>0.293</td><td>0.652</td><td>0.405</td><td>-</td></tr><tr><td>LLM Judge (Opus 5.5)</td><td>0.721</td><td>0.866</td><td>0.787</td><td>$68.57</td></tr><tr><td>Deterministic Pipeline</td><td>0.695</td><td>0.774</td><td>0.733</td><td>-</td></tr><tr><td>Hybrid Pipeline (Opus 5.5)</td><td>0.837</td><td>0.796</td><td>0.816</td><td>$28.23</td></tr></tbody></table><div class="tbl-cap">Method comparison under leave-one-project-out cross-validation</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
