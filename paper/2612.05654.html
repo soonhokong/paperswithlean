@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TensorLean: Formal Verification of Production GPU Kernels · Papers With Lean</title>
+<meta name="description" content="GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TensorLean: Formal Verification of Production GPU Kernels">
+<meta property="og:description" content="GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.05654.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.05654.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.05654v1" target="_blank" rel="noopener"><img src="../thumbs/2612.05654.jpg" alt="First page of TensorLean: Formal Verification of Production GPU Kernels"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">TensorLean: Formal Verification of Production GPU Kernels</h1>
+        <p class="authors">Wei Qiang, Ganxiang Yang, Yi Rong, Ronghui Gu</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          <span class="badge">cs.DC</span> <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.05654v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.05654" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/TensorLean/TensorLean" target="_blank" rel="noopener" title="TensorLean/TensorLean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Implements a GPU kernel verifier in Lean 4, mechanizing PTX semantics, the weak memory model, and soundness proofs, with tensor specifications built on Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">GPU kernels are the computational core of modern AI, yet a single correctness bug can silently corrupt frontier models and ML frameworks, putting training and inference at risk. Formal verification promises correctness across all inputs, launch configurations, and schedules, but it has never reached production GPU kernels. We present TensorLean, the first framework to formally verify production GPU kernels. To reduce manual effort, TensorLean verifies the kernel&#x27;s compiled PTX against tensor-level specifications that can be shared across kernels and their thousands of instances. Given the kernel&#x27;s PTX, TensorLean builds a symbolic happens-before graph over formalized PTX semantics to capture all valid inputs, launch configurations, and concurrent schedules in a single run. On this graph, it first verifies data-race freedom and termination, thereby reducing concurrent executions to finite, sequential ones. It then uses a push/pull model to compute PTX memory updates and proves their functional correctness against the specification over reals with SMT solvers. Finally, TensorLean extends the correctness guarantee to the kernel&#x27;s actual floating-point PTX via inductive round-off bound inference. For scalability, TensorLean further automatically infers tile-loop invariants and decomposes proof goals via user-provided assertion hints. We mechanize the PTX semantics and soundness proofs in Lean 4 and evaluate TensorLean on 2,078 kernel instances covering all 143 kernels in FlashAttention-2, -3, and -4, DeepSeek DeepGEMM, and LinkedIn Liger Kernel. It proves 1,180 instances correct and uncovers 66 unique, previously unknown correctness bugs in 888 of the remaining instances, all reported to developers.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Production GPU kernels such as FlashAttention and DeepGEMM contain subtle concurrency, memory, and floating-point bugs. Existing verifiers cannot handle symbolic shapes, asynchronous operations, or low-precision floating point at production scale.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">TensorLean verifies compiled PTX against tensor-level specifications written in Lean on top of a Mathlib-based tensor library. It formalizes PTX operational semantics (108 instruction families) and the PTX weak memory model in Lean 4. It builds a symbolic happens-before graph to check data-race freedom and termination, and proves functional correctness over the reals using a push/pull model with SMT solvers. Floating-point correctness follows from inductive round-off bounds, supported by tile-loop invariant inference and assertion hints, with soundness theorems proved in Lean.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Across 2,078 instances of all 143 kernels in FlashAttention-2/3/4, DeepGEMM, and Liger Kernel, TensorLean proved 1,180 instances correct. It found 66 previously unknown bugs affecting 888 instances. The implementation is 80.7K lines of Lean 4 and is open source.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

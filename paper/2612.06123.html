@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uniform Subexponential $\mathsf{TC}^0$-Frege Refutations of CNFs · Papers With Lean</title>
+<meta name="description" content="We give a deterministic algorithm that writes a bounded-depth threshold Frege ($\mathsf{TC}^0$-Frege) refutation of every unsatisfiable CNF in subexponential time. Up to polynomial factors in the input length, both the running time and the proof size are $2^{o(n)}$ for…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Uniform Subexponential $\mathsf{TC}^0$-Frege Refutations of CNFs">
+<meta property="og:description" content="We give a deterministic algorithm that writes a bounded-depth threshold Frege ($\mathsf{TC}^0$-Frege) refutation of every unsatisfiable CNF in subexponential time. Up to polynomial factors in the input length, both the running time and the proof size are $2^{o(n)}$ for…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.06123.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.06123.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.06123v1" target="_blank" rel="noopener"><img src="../thumbs/2612.06123.jpg" alt="First page of Uniform Subexponential $\mathsf{TC}^0$-Frege Refutations of CNFs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Uniform Subexponential $\mathsf{TC}^0$-Frege Refutations of CNFs</h1>
+        <p class="authors">Yuya Uezato, Sho Sonoda</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          <span class="badge">cs.CC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.06123v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.06123" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/shosonoda/lean-cs" target="_blank" rel="noopener" title="shosonoda/lean-cs">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The subexponential TC0-Frege refutation algorithm and its time, size and depth bounds are formalized in Lean 4 with Mathlib, in a public repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We give a deterministic algorithm that writes a bounded-depth threshold Frege ($\mathsf{TC}^0$-Frege) refutation of every unsatisfiable CNF in subexponential time. Up to polynomial factors in the input length, both the running time and the proof size are $2^{o(n)}$ for fixed-width CNFs on $n$ variables and $2^{O(m/\log\log m)}$ for arbitrary CNFs with $m$ literal occurrences. The refutations use only the input variables. We use a determinant to express the satisfaction test as a signed sum. We sum the squared values of the current expression over one block of bits at a time and prove each identity in constant depth. A sum of integer squares is zero only if every term is zero. Working backward from the final zero, we prove that the satisfaction test vanishes on every assignment. We formalize the algorithm and prove these bounds in Lean 4 with Mathlib. We also obtain three applications. (1) Every unsatisfiable $3$-CNF on $n$ variables has an ordinary Frege refutation of size $2^{o(n)}$. On inputs of length polynomial in $n$, we can write it in $2^{o(n)}$ time. The size bound also holds for Extended Frege, answering a question of Szeider unconditionally. (2) $\mathsf{TC}^0$-Frege simulates Hitting in polynomial time. Filmus et al. proved this for Extended Frege and asked how weak a proof system would suffice. (3) Fix $0&lt;\varepsilon&lt;1/8$ and take a random $3$-CNF at a suitable constant density. With high probability, we can write in $2^{o(n)}$ time a $\mathsf{TC}^0$-Frege proof that every assignment satisfies at most a $7/8+\varepsilon$ fraction of its clauses. On the same instances, Atserias and Hakoniemi showed that any sum-of-squares proof of an upper bound below $1$ requires $2^{Ω(n)}$ monomials.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The goal is to construct, deterministically and in subexponential time, bounded-depth threshold Frege (TC0-Frege) refutations of every unsatisfiable CNF that use only the input variables. A related open question asked how weak a proof system can be and still simulate Hitting proofs.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The satisfaction test is expressed as a signed sum via a cube determinant combined with a balanced atlas decomposition. Squared values are summed over blocks of bits, and each identity is certified in constant depth in the sequent calculus PTK through an intermediate certified-arithmetic calculus. A descent argument uses the fact that a sum of integer squares is zero only if every term is zero. The main theorems (A and B), including their time, size and depth bounds, are formalized in Lean 4 with Mathlib (repository shosonoda/lean-cs); an AI assistant helped generate the Lean proofs.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Refutations have depth at most 4546 and size 2^{O(m/log log m)} for arbitrary CNFs and 2^{o(n)} for fixed-width CNFs. Applications give unconditional 2^{o(n)} Frege and Extended Frege refutations of 3-CNFs, a polynomial simulation of Hitting by TC0-Frege, and certificates bounding the maximum fraction of satisfiable clauses of random 3-CNFs. The applications are not formalized in Lean.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

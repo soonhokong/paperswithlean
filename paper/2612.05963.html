@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracepiler: Reasoning Traces as Programs: A Language and Checked Verdicts for Natural-Language Reasoning · Papers With Lean</title>
+<meta name="description" content="Language models now write out their reasoning, and people act on it. Yet a right answer can rest on a step that is false, or on one that is true and does not follow from the reason it gives. Checking the answer sees neither, and a prover that finds its own proof of the final…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tracepiler: Reasoning Traces as Programs: A Language and Checked Verdicts for Natural-Language Reasoning">
+<meta property="og:description" content="Language models now write out their reasoning, and people act on it. Yet a right answer can rest on a step that is false, or on one that is true and does not follow from the reason it gives. Checking the answer sees neither, and a prover that finds its own proof of the final…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.05963.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.05963.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.05963v1" target="_blank" rel="noopener"><img src="../thumbs/2612.05963.jpg" alt="First page of Tracepiler: Reasoning Traces as Programs: A Language and Checked Verdicts for Natural-Language Reasoning"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Tracepiler: Reasoning Traces as Programs: A Language and Checked Verdicts for Natural-Language Reasoning</h1>
+        <p class="authors">Yeqi Gao, Xujie Si</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.05963v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.05963" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Obligations from reasoning traces are stated in Lean 4&#x27;s logic over Mathlib, checked by a Lean kernel, re-proved by Lean, and LM-written Lean proofs close open goals.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Language models now write out their reasoning, and people act on it. Yet a right answer can rest on a step that is false, or on one that is true and does not follow from the reason it gives. Checking the answer sees neither, and a prover that finds its own proof of the final claim says nothing about the inference the text made. We treat a reasoning trace as a program: its steps are actions on a reasoning world, and checking the trace is giving that program a semantics. Ore is a small language in which a model rewrites a trace step by step. Every action, right or wrong, has a defined effect on the world and owes two obligations: that its claim follows from the world, and that it follows from the reason the step states. A claim refuted by a checked countermodel is withdrawn, which makes the first error of a trace well defined and keeps the world consistent. A domain is a library written in Ore, with definitions, checked theorems, and named assumptions that verdicts carry. Evidence is found by untrusted search and accepted only by small checkers and a kernel. On word problems, Tracepiler certifies every correct trace and is more accurate than the strongest of seven models used as judges, and Lean independently re-proves every verdict; a substantial share of the correct traces contain a true step that its stated reason does not support. On olympiad number theory Tracepiler locates more first errors than any judge, and a small language model used as an untrusted prover, each proof checked by Lean, proves most of the obligations its own search leaves open.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Natural-language reasoning traces from language models can reach right answers through false steps or steps that do not follow from their stated reasons. Answer checking, LLM judges, and provers of the final claim do not detect these faults or give a semantics for the trace as a whole.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Ore is a small language with a calculus that treats a trace as a program acting on a reasoning world. Each step owes a truth obligation and a support obligation, and a claim refuted by a checked countermodel is withdrawn. Domain knowledge lives in libraries: WordLib for word problems and Mathlib for mathematics. Obligations are Lean 4 statements, settled by untrusted search and accepted only by certificate checkers or a Lean-logic kernel; a small LM writes Lean proofs for obligations the search leaves open.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On GSM300, all 135 correct traces are certified, and Lean independently re-proves all 43,379 proofs and 1,088 refutations. Tracepiler is more accurate than the strongest of seven LLM judges. On Hard2Verify number theory it locates more first errors than any judge, and LM-written Lean proofs raise the share of proved obligations from about half to 96%.</p><div class="sum-table"><table><thead><tr><th>benchmark</th><th>obligations</th><th>proved</th><th>refuted</th><th>open</th></tr></thead><tbody><tr><td>GSM300, truth</td><td>44,472</td><td>43,379</td><td>1,088</td><td>5</td></tr><tr><td>GSM300, support</td><td>3,671</td><td>2,527</td><td>1,139</td><td>5</td></tr><tr><td>H2V</td><td>4,187</td><td>2,092</td><td>58</td><td>2,037</td></tr><tr><td>H2V, with model-written proofs</td><td>4,187</td><td>3,264</td><td>58</td><td>865</td></tr></tbody></table><div class="tbl-cap">Obligations decided</div></div><div class="sum-table"><table><thead><tr><th>system</th><th>GSM300 exact (of 300)</th><th>H2V exact (of 41)</th></tr></thead><tbody><tr><td>Opus 5.5</td><td>283</td><td>29</td></tr><tr><td>Qwen3.8 2.4T</td><td>280</td><td>31</td></tr><tr><td>DeepSeek V4 Pro</td><td>273</td><td>30</td></tr><tr><td>Tracepiler</td><td>289</td><td>36</td></tr></tbody></table><div class="tbl-cap">Comparison with LLM judges (exact verdicts)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

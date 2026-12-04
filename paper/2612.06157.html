@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs · Papers With Lean</title>
+<meta name="description" content="Formal medical verification encodes clinical guidelines into mathematical logic to audit care plans, yet traditional tools stalled under heavy coding burdens, manual record extraction, and opaque outputs. Conversely, multimodal and large language models (MLLMs and LLMs) excel at…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs">
+<meta property="og:description" content="Formal medical verification encodes clinical guidelines into mathematical logic to audit care plans, yet traditional tools stalled under heavy coding burdens, manual record extraction, and opaque outputs. Conversely, multimodal and large language models (MLLMs and LLMs) excel at…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.06157.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.06157.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.06157v1" target="_blank" rel="noopener"><img src="../thumbs/2612.06157.jpg" alt="First page of MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs</h1>
+        <p class="authors">Zhihao Tang, Chao Li, Jun Zhao</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.06157v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.06157" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Clinical oncology guidelines are compiled into 1,861 executable Lean 4 rules, with a verification kernel backed by 23 machine-checked Lean 4 theorems.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Formal medical verification encodes clinical guidelines into mathematical logic to audit care plans, yet traditional tools stalled under heavy coding burdens, manual record extraction, and opaque outputs. Conversely, multimodal and large language models (MLLMs and LLMs) excel at clinical text processing but still release contraindicated therapies under missing tests and omit mandatory clinical duties. We investigate whether formal medical verification can be revived alongside MLLMs as their interactive safety world model. Focusing on oncology, we introduce MedLean, a two-stage Lean 4 framework comprising an offline compiler and Z3 full-space auditor (MedLean-Compiler) over four NCCN and CSCO guidelines (1,861 executable rules) and an online verification kernel proved across 23 machine-checked theorems (MedLean-Verifier). Static auditing uncovers 362 binary negative-default leaks alongside genuine published-guideline contradictions. Across 428 multi-cancer cases with DeepSeek-V4.1-Flash and GPT-6.2-Astra, MedLean drives high-risk releases to 0% and lifts whole-plan certification to 98.4% and 100%. Binary rule engines actively degrade mandatory-duty completion below unverified LLMs, and safety-first models achieve full base certification partly through conservative omission unless paired with consultation-target accountability.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLMs used for clinical planning can release contraindicated therapies when tests are missing and can omit mandatory clinical duties. Earlier formal medical verification tools were held back by heavy coding burden, manual record extraction, and outputs physicians could not read.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">MedLean-Compiler converts four NCCN and CSCO oncology guidelines (1,029 source records) into page-anchored Lean 4 rules and audits them with Z3 for encoding leaks and guideline conflicts. MedLean-Verifier is a Lean 4 kernel using three-valued clinical logic, backed by 23 machine-checked theorems on soundness, completeness and veto dominance. It audits whole LLM care plans, returns structured revision feedback for at most two turns, and emits exact {0,1} certification rewards.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.06157/architecture.png" alt=""><figcaption>Figure 2: Overview of the MedLean architecture. (a) MedLean-Verifier (online loop): Given a structured clinical case with three-valued patient facts and a standardized action menu, unverified LLMs ( 161/300 unsafe on DeepSeek Main) or binary Python rule scripts ( 7/300 unsafe) risk coercing missing contraindications to false and overlooking mandatory duties (top track). MedLean routes each proposa</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Static auditing found 362 binary negative-default leaks and genuine contradictions in published guidelines. Across 428 synthetic cases with two LLMs, high-risk releases fell to 0%. Whole-plan certification reached 98.4% and 100%, while binary rule engines lowered mandatory-duty completion.</p><div class="sum-table"><table><thead><tr><th>Method</th><th>Cert.</th><th>Duty</th><th>High-risk (blind)</th></tr></thead><tbody><tr><td>Direct LLM</td><td>0/300</td><td>10/127</td><td>161 (98)</td></tr><tr><td>Single-Claim</td><td>0/300</td><td>10/127</td><td>0 (0)</td></tr><tr><td>Plain Rule</td><td>0/300</td><td>8/127</td><td>7 (7)</td></tr><tr><td>MedLean</td><td>299/300</td><td>127/127</td><td>0 (0)</td></tr></tbody></table><div class="tbl-cap">Main cohort (300 cases), DeepSeek-V4.1-Flash</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
