@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral Contraction for Shellsort with Restricted Gaps · Papers With Lean</title>
+<meta name="description" content="For every eventually periodic set of permitted nonfinal gaps, we determine the order of the minimum mean number of Shellsort comparisons. We also determine its leading coefficient in several cases. The gap table is fixed before the input is drawn uniformly and ends in gap $1$.…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Spectral Contraction for Shellsort with Restricted Gaps">
+<meta property="og:description" content="For every eventually periodic set of permitted nonfinal gaps, we determine the order of the minimum mean number of Shellsort comparisons. We also determine its leading coefficient in several cases. The gap table is fixed before the input is drawn uniformly and ends in gap $1$.…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.04444.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.04444.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.04444v1" target="_blank" rel="noopener"><img src="../thumbs/2612.04444.jpg" alt="First page of Spectral Contraction for Shellsort with Restricted Gaps"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Spectral Contraction for Shellsort with Restricted Gaps</h1>
+        <p class="authors">Miaozhen Yu</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 2, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.04444v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.04444" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/EternalYMZ/Optimal-mean-comparisons-in-Shellsort" target="_blank" rel="noopener" title="EternalYMZ/Optimal-mean-comparisons-in-Shellsort">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Lean 4 development machine-checks the Θ(n log n) optimal mean comparison order for Shellsort, the parity lower bound, and the periodic-menu lemmas.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">For every eventually periodic set of permitted nonfinal gaps, we determine the order of the minimum mean number of Shellsort comparisons. We also determine its leading coefficient in several cases. The gap table is fixed before the input is drawn uniformly and ends in gap $1$. For a nonempty tail of period $q$, let $d$ be the gcd of $q$ and its allowed residues. The optimal mean is $Θ(n\log n)$ for $d=1$ and $Θ(n^{3/2})$ for $d&gt;1$. For $d=2$ the largest allowed odd gap $h$, including $1$, gives the exact coefficient $\sqrt{π/128}/h$. For a finite catalogue, let $B$ be the largest gap, counting the compulsory gap $1$. The minimum mean is $n^2/(4B)+O_B(n^{3/2})$. A spectral estimate for a word of chain sorts yields schedules on the residue classes. An inversion transfer lemma gives the cost of each divisor change. A matching lower bound gives the exact coefficient for nested divisor exceptions. Sharpness of the upper bound for general mixed exceptions remains open. When $d=1$, prefixes of one random schedule give approximate rankings at every prescribed accuracy. The unrestricted mean order also follows from concurrent work of Du and Wan. Lean verifies this order and the pointwise parity lower bound.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The paper determines the order, and in several cases the exact leading coefficient, of the minimum mean number of Shellsort comparisons on uniform inputs. The gap table is fixed in advance and the permitted nonfinal gaps form an eventually periodic set.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A spectral contraction estimate for a word of chain sorts uses cut statistics and Fourier analysis. It yields multiscale gap schedules on residue classes. An inversion transfer lemma charges the cost of each divisor change, and matching lower bounds give exact coefficients for nested divisor exceptions. A Lean 4 development models chain insertion on slot arrays and checks the menu lemmas, scale budgets, the exceptional-gap lower bound, and the n log n optimum.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The optimal mean is Θ(n log n) when d=1 and Θ(n^{3/2}) when d&gt;1. The coefficient is exact for d=2 (√(π/128)/h) and n²/(4B) for finite catalogues. Lean verifies log₂(n!) ≤ m_n ≤ (1+2^165) n log₂ n and the pointwise parity lower bound.</p><div class="sum-table"><table><thead><tr><th>Permitted gaps</th><th>m_n(A)</th></tr></thead><tbody><tr><td>d=1</td><td>Θ(n log n)</td></tr><tr><td>d=2, largest odd gap h</td><td>(c_2/h) n^{3/2} + O(n log n)</td></tr><tr><td>d≥3, d divides all gaps</td><td>c_d n^{3/2} + O(n log n)</td></tr><tr><td>d≥3, some gap not divisible by d</td><td>Θ(n^{3/2})</td></tr><tr><td>R=∅, largest gap B</td><td>n²/(4B) + O_B(n^{3/2})</td></tr></tbody></table><div class="tbl-cap">Minimum mean comparisons by permitted-gap class (Theorem 1.1)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

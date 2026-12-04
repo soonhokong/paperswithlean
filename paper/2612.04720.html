@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formalizing Leray-Hopf Nonuniqueness for the Unforced Navier-Stokes Equations · Papers With Lean</title>
+<meta name="description" content="Hou, Wang and Yang gave a computer-assisted proof that suitable Leray-Hopf solutions of the unforced three-dimensional Navier-Stokes equations are not unique: infinitely many of them share one compactly supported initial datum. We formalize their proof in Lean 4, including the…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Formalizing Leray-Hopf Nonuniqueness for the Unforced Navier-Stokes Equations">
+<meta property="og:description" content="Hou, Wang and Yang gave a computer-assisted proof that suitable Leray-Hopf solutions of the unforced three-dimensional Navier-Stokes equations are not unique: infinitely many of them share one compactly supported initial datum. We formalize their proof in Lean 4, including the…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.04720.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.04720.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.04720v1" target="_blank" rel="noopener"><img src="../thumbs/2612.04720.jpg" alt="First page of Formalizing Leray-Hopf Nonuniqueness for the Unforced Navier-Stokes Equations"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Formalizing Leray-Hopf Nonuniqueness for the Unforced Navier-Stokes Equations</h1>
+        <p class="authors">Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou, Anima Anandkumar</p>
+        <div class="row">
+          <span class="badge">math.NA</span>
+          <span class="date">Dec 2, 2026 · v1</span>
+          <span class="badge">cs.SC</span> <span class="badge">math.AP</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.04720v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.04720" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/lean-dojo/BlowupZoo" target="_blank" rel="noopener" title="lean-dojo/BlowupZoo">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes the Hou–Wang–Yang computer-assisted Navier–Stokes nonuniqueness proof in Lean 4 with Mathlib, checking over 117,000 numerical certificates in Lean&#x27;s kernel.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Hou, Wang and Yang gave a computer-assisted proof that suitable Leray-Hopf solutions of the unforced three-dimensional Navier-Stokes equations are not unique: infinitely many of them share one compactly supported initial datum. We formalize their proof in Lean 4, including the construction of an exact self-similar profile and unstable eigenpair, the analytic estimates, and over 117,000 numerical certificate checks in Lean&#x27;s kernel without trusting the compiler or runtime. The formalization also yields three modifications of the argument: an $L^2$ remainder at infinity that, with the other profile hypotheses, replaces the pointwise decay estimate in the localization step, an explicit divergence-free cutoff for homogeneous far fields, and a finite-rank determinant criterion for spectral instability that avoids the second fixed-point construction of an unstable eigenpair. The numerical proofs use exact integration identities, rigorous residual estimates and certified spectral bounds. The numerical verification uses exact symbolic and rational arithmetic in SymLean and verified floating-point and interval arithmetic at configurable precision in FloatLib. Motivated by recent advances in AI-assisted mathematics, we release BlowupZoo, PDEAtlas and SymLean as open-source libraries for studying singularity formation and nonuniqueness in the spirit of the Polymath projects.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Hou, Wang and Yang gave a computer-assisted proof that suitable Leray–Hopf solutions of the unforced 3D Navier–Stokes equations are nonunique for a compactly supported initial datum. The goal is to machine-check the full argument, including its large numerical component, in a proof assistant.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The theorem statement is written independently, importing only Mathlib. The proof covers the self-similar profile construction, localization, the nonlinear argument and the analytic estimates. The original binary64 data, about 9.4M numbers, are interpreted as exact dyadic rationals defining trigonometric expansions. Residual and spectral bounds use exact integration identities and certified matrix inequalities, computed with exact rational arithmetic (SymLean) and verified floating-point/interval arithmetic (FloatLib). A new finite-rank determinant criterion of Birman–Schwinger type gives an alternative proof of spectral instability without the second fixed-point construction.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Both the original and the alternative constructions are fully formalized in BlowupZoo. In the default build every numerical certificate is checked by Lean&#x27;s kernel, and the main theorems rely only on the three standard axioms. The work also yields an L^2-remainder replacement for the pointwise decay estimate, an explicit divergence-free cutoff for homogeneous far fields, and the open-source libraries BlowupZoo, PDEAtlas and SymLean.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
