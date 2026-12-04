@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feasible by Construction, Wrong by Interpretation: A Reference Architecture for Operational Decision Systems with Learned Interpreters · Papers With Lean</title>
+<meta name="description" content="Source resolution can discard a correct interpretation of a supplier notice before it reaches the release gate, allowing a decision to violate a hard constraint. We specify five checkable requirements for a six-layer reference architecture and characterize when its release gate…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Feasible by Construction, Wrong by Interpretation: A Reference Architecture for Operational Decision Systems with Learned Interpreters">
+<meta property="og:description" content="Source resolution can discard a correct interpretation of a supplier notice before it reaches the release gate, allowing a decision to violate a hard constraint. We specify five checkable requirements for a six-layer reference architecture and characterize when its release gate…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.04764.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.04764.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.04764v1" target="_blank" rel="noopener"><img src="../thumbs/2612.04764.jpg" alt="First page of Feasible by Construction, Wrong by Interpretation: A Reference Architecture for Operational Decision Systems with Learned Interpreters"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Feasible by Construction, Wrong by Interpretation: A Reference Architecture for Operational Decision Systems with Learned Interpreters</h1>
+        <p class="authors">Spurthi Tallam, Hemanth Kumar Kolluru</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          <span class="badge">cs.AI</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.04764v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.04764" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Five propositions and corollaries, including the soundness of a box-robust release gate, are machine-checked in Lean 4 with Mathlib, with proofs in replication materials.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Source resolution can discard a correct interpretation of a supplier notice before it reaches the release gate, allowing a decision to violate a hard constraint. We specify five checkable requirements for a six-layer reference architecture and characterize when its release gate can guarantee compliance. Under the stated assumptions, a gate without further observation guarantees compliance almost surely if and only if every action in its release support is feasible in all states consistent with its observations. For linear constraints with interval-valued inputs, a box-robust gate guarantees compliance when the reported set contains the true state, the encoded constraints are correct, and execution follows the release. We compared two source-resolution rules in a paired post hoc replay on development data. We used stored replies to constructed capacity notices from models shown the output schema. Readings from Qwen2.5 and Llama 3.1 covered true capacity in 64 and 55 of 176 change-notice case-repeats, respectively. When the capacity master took precedence, 15 and 14 of those readings reached the planner. Giving single-source notices precedence reduced violations from 110 to 51 and from 141 to 70 at unchanged release rates, with lower delivered output. For Phi-4, violations changed from 25 to 24. The replay locates the loss of coverage in this implementation. The effect of the precedence rule on fresh notices remains unmeasured. Operational utility and independent semantic validation remain open.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Operational decision systems that use language models to interpret unstructured inputs such as supplier notices can release plans that are feasible for the interpreted state yet violate the true hard constraints. Source-resolution rules can also discard a correct uncertain interpretation before it reaches the release gate.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors specify a six-layer reference architecture (interpreter, procedural, bitemporal state, decision, constraint/assurance gate, audit) and express five requirements as checkable predicates. They prove propositions characterizing when a gate guarantees compliance, including a box-robust gate based on Soyster worst-case substitution for linear constraints with interval inputs. Five of these results are machine-checked in Lean 4 using Mathlib. A paired post hoc replay on development data compares two source-resolution rules using stored replies from Qwen2.5, Llama 3.1 and Phi-4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">A gate without further observation guarantees compliance almost surely if and only if every action in its release support is feasible in all consistent states. Giving single-source notices precedence cut violations from 110 to 51 (Qwen2.5) and from 141 to 70 (Llama 3.1) at unchanged release rates; for Phi-4 violations went from 25 to 24. The reference implementation passes 291 tests, and its mutation run caught 93% of mutants.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>Capacity master precedence</th><th>Single-source notice precedence</th></tr></thead><tbody><tr><td>Qwen2.5</td><td>110</td><td>51</td></tr><tr><td>Llama 3.1</td><td>141</td><td>70</td></tr><tr><td>Phi-4</td><td>25</td><td>24</td></tr></tbody></table><div class="tbl-cap">Violations under the two source-resolution rules (paired replay, 176 change-notice case-repeats)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

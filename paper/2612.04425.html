@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cost of Balance in Order-Sampled Model Comparisons · Papers With Lean</title>
+<meta name="description" content="How should two models share a limited sample of answer orders when estimating their mean accuracy gap? With $n$ options and $n$ shared orders, exact position balance incurs worst-case variance of at least $(n-2)/(n^2-3n+1)$ times single-order variance for every $n\ge4$. Explicit…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Cost of Balance in Order-Sampled Model Comparisons">
+<meta property="og:description" content="How should two models share a limited sample of answer orders when estimating their mean accuracy gap? With $n$ options and $n$ shared orders, exact position balance incurs worst-case variance of at least $(n-2)/(n^2-3n+1)$ times single-order variance for every $n\ge4$. Explicit…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.04425.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.04425.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.04425v1" target="_blank" rel="noopener"><img src="../thumbs/2612.04425.jpg" alt="First page of The Cost of Balance in Order-Sampled Model Comparisons"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Cost of Balance in Order-Sampled Model Comparisons</h1>
+        <p class="authors">Ricardo Fitas</p>
+        <div class="row">
+          <span class="badge">stat.ME</span>
+          <span class="date">Dec 1, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.04425v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.04425" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/ricardofitas/cost-of-balance" target="_blank" rel="noopener" title="ricardofitas/cost-of-balance">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 verifies the four-option finite minimax certificates at four, eight and twelve calls, risk scaling for complementary samples, and selected variance and calibration results.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">How should two models share a limited sample of answer orders when estimating their mean accuracy gap? With $n$ options and $n$ shared orders, exact position balance incurs worst-case variance of at least $(n-2)/(n^2-3n+1)$ times single-order variance for every $n\ge4$. Explicit samplers attain the bound for $6\le n\le10$, $n=12$, and every $n=2p$ with prime $p\ge131$. At four options we derive the exact minimax risks at every position-balanced budget. With eight calls, adding directed adjacency to precedence balance raises the optimum from $2/11$ to $2/5$. An exact residual-variance criterion determines which design has lower error on a fixed panel. Across seven four-option panels, matching the precision of eight precedence-balanced calls requires 15–18 uniformly sampled distinct orders. We estimate the difference in design risk without bias using eight orders per labeled calibration question. In a prospective test with two 3B models, the registered pilot selected the lower-error design on all four held-out benchmarks. Fixed precedence made the same four choices. Across pilot randomizations, including calibration in the gap estimate raised full-panel mean squared error by $4.50$–$7.39\%$ over fixed precedence at identical call counts. When the ordered elements were demonstrations, rotations and reversals had lower point error on both tasks.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">When two models are compared on multiple-choice questions using a limited sample of answer orders, the design of that order sample affects the variance of the estimated accuracy gap. The question is what precision exact position, precedence and adjacency balance can guarantee, and at what worst-case cost.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Position-balanced blocks are treated as Latin squares, and a trace argument on dyad-slot weights gives a lower bound on worst-case normalized variance. Explicit samplers built from pairs of Latin squares attain this bound at several option counts. For four options, exact minimax risks are computed by enumerating block supports at every position-balanced budget. Lean 4 checks the finite certificates and selected variance results. The designs are evaluated on full-order panels of 3B models and in a preregistered HellaSwag study and a prospective calibration study.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Exact position balance has worst-case risk at least (n-2)/(n^2-3n+1), and this bound is attained for 6≤n≤10, n=12, and n=2p with prime p≥131. With eight calls, adding adjacency balance to precedence balance raises the minimax risk from 2/11 to 2/5. On seven panels, eight precedence-balanced calls match the precision of 15–18 uniform orders. Charging calibration calls to adaptive design selection raised MSE by 4.50–7.39% relative to fixed precedence.</p><div class="sum-table"><table><thead><tr><th>Calls</th><th>Unrestricted</th><th>Position</th><th>+ Precedence</th><th>+ Adjacency</th></tr></thead><tbody><tr><td>4</td><td>5/23</td><td>1/2</td><td>3/4</td><td>1</td></tr><tr><td>8</td><td>2/23</td><td>1/7</td><td>2/11</td><td>2/5</td></tr><tr><td>12</td><td>1/23</td><td>1/14</td><td>1/11</td><td>1/6</td></tr><tr><td>16</td><td>1/46</td><td>1/28</td><td>1/22</td><td>1/10</td></tr></tbody></table><div class="tbl-cap">Four-option minimax normalized risk by call budget and balance constraint</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
