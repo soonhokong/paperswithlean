@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved endpoint theorems · Papers With Lean</title>
+<meta name="description" content="Planners implementing the Bühlmann ZHL-16C model with gradient factors (GF) are rarely tested against their own settings. We asked whether four open-source planners (dive-deco, OSTC4, hwOS, Subsurface) keep the GF line reconstructed from their settings and reported anchor…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved endpoint theorems">
+<meta property="og:description" content="Planners implementing the Bühlmann ZHL-16C model with gradient factors (GF) are rarely tested against their own settings. We asked whether four open-source planners (dive-deco, OSTC4, hwOS, Subsurface) keep the GF line reconstructed from their settings and reported anchor…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.05016.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.05016.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.05016v1" target="_blank" rel="noopener"><img src="../thumbs/2612.05016.jpg" alt="First page of Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved endpoint theorems"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Do dive planners keep their own gradient factors? An audit of four open-source decompression codes with Lean-proved endpoint theorems</h1>
+        <p class="authors">Hiroki Fukui</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.05016v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.05016" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/hirokifukui/zhl16c-gf-verify" target="_blank" rel="noopener" title="hirokifukui/zhl16c-gf-verify">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proves in Lean 4 with Mathlib endpoint theorems showing when ceiling checks at both ends certify an entire constant-rate ascent; these underpin a certified scorer.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Planners implementing the Bühlmann ZHL-16C model with gradient factors (GF) are rarely tested against their own settings. We asked whether four open-source planners (dive-deco, OSTC4, hwOS, Subsurface) keep the GF line reconstructed from their settings and reported anchor depths, and which code is responsible when they do not. We proved in Lean 4 when endpoint ceiling checks certify a whole constant-rate ascent and built an interval-arithmetic scorer on these theorems. Each planner, built at a pinned commit on a host computer, planned 720 air profiles; observation builds logged internal state and comparison builds made one change each. dive-deco violated 372 of 720 schedules (required GF up to 0.101 above the line; schedules up to 2.30 m shallower than the ceiling); recomputing all compartments removed every violation. Subsurface violated 64 at surfacing through a 1-mbar rounding, removed by an unrounded final check. hwOS&#x27;s own state left its line in 178 of 719 plans and none after an exact ceiling round-up; its displayed schedules violated in 90, then 57. In OSTC4, four 10-s exposure-table entries are mistyped; with tissues updated every second as in the firmware, 283 of 720 schedules violated on reference coefficients and 2 after correcting them; on OSTC4&#x27;s own constants 407 and 225 did on rebuilt stop tables, but only 15 of 605 along the ascent the corrected planner adopted. In a US Navy trial pair with equal stop time, the deep-stop schedule had the lower certified GF (0.762 vs 0.943) and more decompression sickness (10/198 vs 3/192). A certified GF measures compliance with a model, not risk.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Dive planners implementing the Bühlmann ZHL-16C model with gradient factors are rarely tested against their own configured GF line. Users cannot tell whether a displayed schedule actually respects the settings they chose.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Lean 4 theorems with Mathlib (110 audited declarations, standard axioms only) establish when compliance at the endpoints of a constant-rate ascent implies compliance throughout. A Python interval-arithmetic scorer built on these theorems, tested against 59 regression cases, checks 720 air profiles from each of four open-source planners (dive-deco, OSTC4, hwOS, Subsurface). Each planner is built at a pinned commit. Observation builds log internal state, and comparison builds each make a single code change to isolate the cause of a violation.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">All four planners violate their own GF line. Examples include dive-deco in 372 of 720 schedules, Subsurface in 64 through a 1-mbar rounding, and OSTC4 through four mistyped exposure-table entries. Single code changes remove most or all violations. In a US Navy trial pair, the deep-stop schedule had the lower certified GF but more decompression sickness, showing that certified GF measures compliance with the model, not risk.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.05016/fig2_grid.png" alt=""><figcaption>Figure 2: Violations on the grid. Each panel shows the 720 profiles: depth 18–60 m (rows) and, within each GF block, bottom times 10, 15, 20, 25, 30, 40, 50 and 60 min (columns). Red: the schedule violates the planner’s own GF line; grey: it complies; dark grey: the planner flagged the plan as incomplete (not scored as complete). Left: original code; right: the comparison build that makes one chan</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>planner</th><th>condition</th><th>violate</th><th>worst margin</th><th>after comparison build</th></tr></thead><tbody><tr><td>dive-deco (bottom logged once)</td><td>own constants</td><td>24</td><td>-0.0264</td><td>0</td></tr><tr><td>dive-deco (bottom logged every 1 s)</td><td>own constants</td><td>372</td><td>-0.1007</td><td>0</td></tr><tr><td>OSTC4 (1 s)</td><td>reference coefficients</td><td>283</td><td>-0.0322</td><td>2</td></tr><tr><td>OSTC4 (1 s)</td><td>own constants</td><td>407</td><td>-0.0423</td><td>225</td></tr></tbody></table><div class="tbl-cap">Selected violations against each planner&#x27;s own GF line (720-profile grid)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

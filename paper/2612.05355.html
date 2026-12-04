@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4 · Papers With Lean</title>
+<meta name="description" content="As LLMs become increasingly capable of generating RTL, ensuring that AI-generated hardware faithfully implements designer intent remains a fundamental challenge. This requires addressing two correctness gaps: natural-language specifications may not accurately capture intended…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4">
+<meta property="og:description" content="As LLMs become increasingly capable of generating RTL, ensuring that AI-generated hardware faithfully implements designer intent remains a fundamental challenge. This requires addressing two correctness gaps: natural-language specifications may not accurately capture intended…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.05355.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.05355.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.05355v1" target="_blank" rel="noopener"><img src="../thumbs/2612.05355.jpg" alt="First page of LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">LeanHardware: Bringing Formal Assurance to Vibe Hardware Development from Intent to RTL via Lean 4</h1>
+        <p class="authors">Wenji Fang, Ziyi Yang, Peichen Xie, Xian Zhang, Ruize Tang, Tianyu Chen, Fan Yang, Jing Wang, Yao Lu, Mengming Li, Wenkai Li, Zhiyuan Yan, Hongce Zhang, Zhiyao Xie</p>
+        <div class="row">
+          <span class="badge">cs.AR</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-indigo" href="../#tag=autoformalization">autoformalization</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.05355v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.05355" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/wjfang838-coder/LeanHardware" target="_blank" rel="noopener" title="wjfang838-coder/LeanHardware">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Translates LLM-generated Verilog into a Lean 4 RTL model and has LLM agents construct Lean-checked refinement proofs against executable Lean specifications.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">As LLMs become increasingly capable of generating RTL, ensuring that AI-generated hardware faithfully implements designer intent remains a fundamental challenge. This requires addressing two correctness gaps: natural-language specifications may not accurately capture intended behavior, and generated RTL may not satisfy the resulting specifications. To address these challenges, we present LeanHardware, a formal-methods-based framework that brings end-to-end assurance to vibe hardware development from designer intent to RTL in two stages. In Stage 1, LeanHardware uses executable LeanSpec models to identify specification uncertainties through concrete execution and clarify intended behavior through designer feedback. In Stage 2, LeanHardware directly generates Verilog, translates it into LeanRTL using a deterministic parser, and constructs Lean-checked refinement proofs against the clarified LeanSpec reference models. Across 329 designs from four benchmarks, LeanHardware achieves 98%, 98%, 94%, and 91% functional correctness on VerilogEval, RTLLM, CVDP, and ChipBench, respectively. With the same backbone LLM, Stage 1 improves RTL correctness from 81.5% to 96.0% on corrected benchmarks, while Stage 2 establishes unbounded refinement proofs for 79.0% and 92.1% of designs against cycle-level and transaction-level specifications, respectively. Our results show that proof-guided correction further improves weaker LLMs, while for stronger LLMs, specification clarification drives most correctness gains and formal proving primarily provides certification.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLM-generated RTL may not match designer intent. Natural-language specifications can be ambiguous, incomplete, or contradictory, and the generated RTL may not satisfy even a correct specification.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Stage 1 has an LLM formalize the specification into multiple executable LeanSpec models in Lean 4. Running these models on concrete inputs exposes ambiguity, incompleteness, and contradiction, which are resolved through clarification questions to the designer. Stage 2 generates Verilog directly, translates it with a deterministic parser into LeanRTL (a Lean 4 RTL semantics), and has an LLM agent build refinement relations, invariants, and lemmas proving that LeanRTL refines LeanSpec, checked by Lean 4.29.0.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.05355/workflow.png" alt=""><figcaption>Fig. 2: Overview of the two-stage LeanHardware workflow: (1) specification formalization and designer intent clarification, and (2) proof-guided RTL generation and certification.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.05355/method.png" alt=""><figcaption>Fig. 3: LeanHardware framework illustrated with a Hill cipher design from the CVDP benchmark. Stage 1 uses executable LeanSpec models and designer feedback to resolve specification ambiguity, incompleteness, and contradiction. Stage 2 generates Verilog, translates it into LeanRTL , and proves refinement against the clarified LeanSpec reference.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 329 designs, final RTL reaches 98%, 98%, 94%, and 91% functional correctness on VerilogEval, RTLLM, CVDP, and ChipBench. Unbounded refinement proofs are fully completed for 79.0% of designs against cycle-level specifications and 92.1% against transaction-level specifications. A five-stage RISC-V CPU supporting 38 instructions was also verified against an ISA-level specification.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.05355/bench.png" alt=""><figcaption>Fig. 4: RTL generation results before and after LeanHardware specification clarification.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.05355/ablation.png" alt=""><figcaption>Fig. 6: Ablation studies and LLM capability scaling.</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Method</th><th>VerilogEval</th><th>RTLLM</th><th>CVDP</th><th>ChipBench</th></tr></thead><tbody><tr><td>Vanilla LLM (original spec)</td><td>92%</td><td>76%</td><td>59%</td><td>44%</td></tr><tr><td>LLM Review</td><td>95%</td><td>94%</td><td>90%</td><td>87%</td></tr><tr><td>SpecLens</td><td>92%</td><td>82%</td><td>67%</td><td>64%</td></tr><tr><td>LeanHardware</td><td>98%</td><td>98%</td><td>94%</td><td>91%</td></tr></tbody></table><div class="tbl-cap">Functional correctness with clarified specifications</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
