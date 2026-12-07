@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DGPType: A Lean-Verified Assumption Checker for Statistical Data-Generating Processes · Papers With Lean</title>
+<meta name="description" content="The guarantees of a statistical procedure hold only under assumptions on the data-generating process (DGP): finite moments, overlap of propensity scores, independent clusters, or a well-defined target parameter. Simulation studies routinely compose DGPs whose assumptions nobody…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DGPType: A Lean-Verified Assumption Checker for Statistical Data-Generating Processes">
+<meta property="og:description" content="The guarantees of a statistical procedure hold only under assumptions on the data-generating process (DGP): finite moments, overlap of propensity scores, independent clusters, or a well-defined target parameter. Simulation studies routinely compose DGPs whose assumptions nobody…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.06863.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.06863.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.06863v1" target="_blank" rel="noopener"><img src="../thumbs/2612.06863.jpg" alt="First page of DGPType: A Lean-Verified Assumption Checker for Statistical Data-Generating Processes"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">DGPType: A Lean-Verified Assumption Checker for Statistical Data-Generating Processes</h1>
+        <p class="authors">Lei Yang, Fei Jiang, Tianyu Ding, Yi Wang</p>
+        <div class="row">
+          <span class="badge">stat.ME</span>
+          <span class="date">Dec 4, 2026 · v1</span>
+          <span class="badge">stat.CO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.06863v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.06863" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Lean 4 checker for statistical DGP assumptions, compiled to a native binary, proved sound against a Mathlib measure-theoretic semantics with no sorry.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">The guarantees of a statistical procedure hold only under assumptions on the data-generating process (DGP): finite moments, overlap of propensity scores, independent clusters, or a well-defined target parameter. Simulation studies routinely compose DGPs whose assumptions nobody checks. We present DGPType, a static checker for compositional DGPs written in Python as abstract syntax trees. Given a DGP and a contract, a checker written in Lean 4 and compiled to a native binary returns CERTIFIED, REFUTED or UNKNOWN. Assumption contracts state what a method&#x27;s theorem requires of the DGP: support and overlap, moment and tail bounds, (conditional) independence, exchangeability and cluster structure, distributional laws, and regularity conditions. Target contracts state which population quantity an estimator aims at: a regression coefficient vector, an average treatment effect, or a policy value. We prove in Lean, against a measure-theoretic semantics built in Mathlib, that CERTIFIED implies the contract and REFUTED implies its negation; the theorems have no hypotheses and depend only on Lean&#x27;s standard axioms. On a 390-specification benchmark labelled independently of the checker, it decides 245 of the 354 well-formed queries, answers UNKNOWN on the other 109, rejects all 36 malformed inputs, and makes no unsound verdict. A sound per-primitive baseline certifies 26 of the 194 valid specifications, against 157 for DGPType; an unsound one makes 40 wrong verdicts. In a clustered-regression simulation study, DGPType certifies all 973 proposals that satisfy the contract, including 560 outside the original parameter bounds, and none of the 27 that violate it. On ten published simulation designs (20 checks, including unconfoundedness, missingness at random and exogeneity), it certifies 15 and refutes 5, with no unsound verdict. Code: <a href="https://github.com/yangleicq/dgptype" target="_blank" rel="noopener">https://github.com/yangleicq/dgptype</a>.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Statistical methods come with guarantees only under assumptions on the data-generating process, such as overlap, finite moments, independence, or a well-defined target parameter. Simulation studies compose DGPs whose assumptions are rarely checked, and an assumption that silently fails can make a correct method look broken.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">DGPType lets users write compositional DGPs and assumption or target contracts as Python ASTs. These are serialized to JSON and passed to a checker written in Lean 4 and compiled to a native binary, which returns CERTIFIED, REFUTED, or UNKNOWN. Soundness (CERTIFIED implies the contract, REFUTED implies its negation) is proved against an interface of 246 probabilistic laws. That interface is instantiated by an infinite product-measure model in Mathlib, so the theorems are not vacuous. The development is about 17.7k lines with no sorry and uses only Lean&#x27;s standard axioms.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On a 390-specification benchmark, DGPType decides 245 of 354 well-formed queries, rejects all 36 malformed inputs, and makes no unsound verdict. It certifies 157 valid specifications, against 26 for a sound local baseline. In a clustered-regression study it certifies all 973 valid proposals and none of the 27 invalid ones. On ten published simulation designs (20 checks) it certifies 15 and refutes 5 with no unsound verdict.</p><div class="sum-table"><table><thead><tr><th>Checker</th><th>Valid C/U/R</th><th>Invalid C/U/R</th><th>Malformed rejected</th><th>Unsound</th></tr></thead><tbody><tr><td>dgptype</td><td>157/37/0</td><td>0/72/88</td><td>36/36</td><td>0</td></tr><tr><td>local (sound)</td><td>26/168/0</td><td>0/143/17</td><td>11/36</td><td>0</td></tr><tr><td>tag conjunction</td><td>67/109/18</td><td>22/109/29</td><td>11/36</td><td>40</td></tr></tbody></table><div class="tbl-cap">Verdicts on the labelled benchmark (C=Certified, U=Unknown, R=Refuted)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

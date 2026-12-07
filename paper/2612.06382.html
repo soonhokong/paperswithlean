@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences · Papers With Lean</title>
+<meta name="description" content="In three-sided matching with cyclic preferences there are n men, n women and n dogs; men rank women, women rank dogs, dogs rank men, with complete strict lists. A matching into triples is weakly stable if no man, woman and dog all strictly prefer each other to their partners. A…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences">
+<meta property="og:description" content="In three-sided matching with cyclic preferences there are n men, n women and n dogs; men rank women, women rank dogs, dogs rank men, with complete strict lists. A matching into triples is weakly stable if no man, woman and dog all strictly prefer each other to their partners. A…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.06382.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.06382.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.06382v1" target="_blank" rel="noopener"><img src="../thumbs/2612.06382.jpg" alt="First page of An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences</h1>
+        <p class="authors">Tohid Atashbar</p>
+        <div class="row">
+          <span class="badge">econ.TH</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          <span class="badge">math.CO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-lime" href="../#tag=economics">economics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.06382v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.06382" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/tatashbar/cyclic-three-sided-small-instances" target="_blank" rel="noopener" title="tatashbar/cyclic-three-sided-small-instances">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 developments machine-check that the size-13 and size-14 instances have no weakly stable matching, using a verified unit-propagation refutation checker evaluated in the kernel.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In three-sided matching with cyclic preferences there are n men, n women and n dogs; men rank women, women rank dogs, dogs rank men, with complete strict lists. A matching into triples is weakly stable if no man, woman and dog all strictly prefer each other to their partners. A weakly stable matching exists whenever n &lt;= 5; instances without one were known for sizes 90 and 45 (from a reduction of Lam and Plaxton), 24 and 20 (Lerner), and 14 and 13 (earlier versions of this note). We give an explicit instance of size 7 with no weakly stable matching. Hence the least such size is 6 or 7, and by a simple padding argument such instances exist for every size from 7 on; size 6 is the only size left open. The instance was found by a counterexample-guided search over instances in which nine lists begin with the lists of the unsolvable instance of size 3 with incomplete lists that is the core of Lerner&#x27;s construction. That each of its 25,401,600 matchings has a blocking triple was checked by exhaustive enumeration with four separately written programs, and by Boolean formulas that several solvers find unsatisfiable, with refutations accepted by three checkers, one of which is proved sound in Lean 4. This is a computation, not a formal proof: the statement about size 7 is not itself in Lean. The earlier results are kept: instances of sizes 13 and 14 for which the tops of the lists (141 of 507 entries, 171 of 588) already force the conclusion, both machine-checked in Lean 4. There is no proof that a person can follow by hand. The results have not yet been peer reviewed.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">In three-sided matching with cyclic preferences (men, women, dogs), the smallest size n of an instance with no weakly stable matching was known only to lie between 6 and 20. The question is to narrow this range.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Instances were found by counterexample-guided SAT search starting from Lerner&#x27;s unsolvable size-3 core with incomplete lists. Non-existence was checked by exhaustive enumeration with four independent programs and by SAT refutations accepted by several checkers, including Lean 4&#x27;s standard-library LRAT checker. For the earlier sizes 13 and 14, core Lean 4 developments compute a CNF formula from the list tops, prove its relation to stability, prove a unit-propagation refutation checker sound, and check external refutations in the kernel with decide +kernel.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">An explicit size-7 instance with no weakly stable matching is given, so the least such size is 6 or 7, and padding gives instances for every size from 7 on. The size-7 result is computational and not kernel-checked in Lean. The size-13 and size-14 results, including versions where only the list tops (141 of 507 and 171 of 588 entries) are fixed, are kernel-checked in Lean 4.</p><div class="sum-table"><table><thead><tr><th>formula</th><th>variables</th><th>clauses</th><th>proof clauses</th><th>checker</th></tr></thead><tbody><tr><td>F(I_13)</td><td>1014</td><td>11,063</td><td>560</td><td>accepted</td></tr><tr><td>F(I_14)</td><td>1176</td><td>13,804</td><td>578</td><td>accepted</td></tr><tr><td>reduced system, tops of Table 3</td><td>213</td><td>1897</td><td>383</td><td>accepted</td></tr><tr><td>F(I_19)</td><td>2166</td><td>34,409</td><td>1849</td><td>accepted</td></tr></tbody></table><div class="tbl-cap">Selected SAT formulas and Glucose refutation sizes</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
