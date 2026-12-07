@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization · Papers With Lean</title>
+<meta name="description" content="We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three agents using Claude…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization">
+<meta property="og:description" content="We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three agents using Claude…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.07926.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.07926.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.07926v1" target="_blank" rel="noopener"><img src="../thumbs/2612.07926.jpg" alt="First page of UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization</h1>
+        <p class="authors">Xinyu Guo, Zelin Zhao, Cassie S. Mitchell, Yongxin Chen</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 4, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-cyan" href="../#tag=tactic-automation">tactic-automation</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.07926v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.07926" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Xinyu-XC/underpar" target="_blank" rel="noopener" title="Xinyu-XC/underpar">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">LLM agent harness that shortens Lean 4 proofs and reduces heartbeats, gating every patch by compiling against Lean toolchains, including Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We present UnderPar, our entry to the closed-source track of the Lean Refactor Arena. It shortens Lean 4 proofs and reduces their elaboration cost while preserving their statements, under a model budget of USD 3 per problem at OpenRouter list prices. Three agents using Claude Opus 5.5 propose patches. A patch must compile on every listed toolchain and improve the local score. The harness rests on three ideas. First, the delta conversation: within a cached conversation, later turns append only new information. Across two successive runs on the same 47 problems, the run with delta conversations used 24% more input tokens per call at about 10% lower mean input cost. Uncached input billed at the standard rate fell from 5,793 to 175 tokens per call. Second, a rule-based search that calls no model: eight families of text edits, each kept only if Lean accepts it and the score rises, lift the mean score of 47 problems from 33.2 to 39.8 before the first model call. Third, we use category-specialized agents across six corpora (Strata, PhysLib, CSLib, ArkLib, LeanPool and PutnamBench). On 18 benchmark problems, four recipe variants differed by at most 1.7 points in overall mean score and by up to 10.8 points in the three-problem category means. Our final submission includes 47 proofs from the reported run and 13 from earlier runs. Each was generated from its original benchmark proof under a USD 3 model budget. Together they achieved a combined leaderboard score of 84.71% (length reduction 74.04%, heartbeat reduction 80.08%, zero-shot 100%). Code: <a href="https://github.com/Xinyu-XC/underpar" target="_blank" rel="noopener">https://github.com/Xinyu-XC/underpar</a>.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Lean Refactor Arena asks entrants to shorten Lean 4 proofs and cut their elaboration cost without changing their statements. This entry works under a model budget of US$3 per problem at OpenRouter list prices.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Three Claude Opus 5.5 agents propose patches. A patch is kept only if it compiles on every listed Lean toolchain and raises the locally computed Arena score. &#x27;Delta conversations&#x27; reuse the cached conversation prefix across turns to cut uncached input cost. Before any model call, a model-free rule-based search applies eight families of text edits, gated by Lean. Agents are specialized by corpus: Strata, PhysLib, CSLib, ArkLib, LeanPool and PutnamBench.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.07926/figure1.png" alt=""><figcaption>Figure 1: The UnderPar pipeline. Preprocessing edits each proof by rule, with no model. In the golf step, three agents propose patches through one model, and the Lean gate keeps a patch only if the proof compiles on every listed toolchain and scores higher; the promoted proof and the agents’ notes go back to all agents.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.07926/figure2.png" alt=""><figcaption>Figure 2: Delta conversations. Left: the full prompt repeats the turn message. Middle: the delta conversation reuses the cached prefix and appends the last reply and new information ( \Delta ). Right: mean input tokens and input cost per call in the two runs (Table 4 ).</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Rule-based preprocessing raised the mean score of 47 problems from 33.2 to 39.8. Delta conversations cut uncached input from 5,793 to 175 tokens per call and lowered mean input cost by about 10%. The final submission of 60 proofs reached a combined leaderboard score of 84.71% (length reduction 74.04%, heartbeat reduction 80.08%, zero-shot 100%).</p><div class="sum-table"><table><thead><tr><th>Variant</th><th>Original</th><th>Preproc.</th><th>Model only</th><th>Model + search</th><th>Length first</th></tr></thead><tbody><tr><td>All 18</td><td>33.26</td><td>40.41</td><td>62.74</td><td>63.47</td><td>61.86</td></tr><tr><td>US$ per problem</td><td>0</td><td>0</td><td>2.45</td><td>2.45</td><td>2.49</td></tr></tbody></table><div class="tbl-cap">Mean local score on 18 problems by recipe variant</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
