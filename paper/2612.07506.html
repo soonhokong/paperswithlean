@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building an OWL 2 DL reasoner with coding agents: development method and system description · Papers With Lean</title>
+<meta name="description" content="Kobayashi-MaRust (KM) is an OWL 2 DL reasoner of about a million lines of Rust and Lean 4, written by coding agents under the direction of one researcher between June and December 2026. On the ORE 2015 corpus it classifies all but two of the ontologies that have a reference…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building an OWL 2 DL reasoner with coding agents: development method and system description">
+<meta property="og:description" content="Kobayashi-MaRust (KM) is an OWL 2 DL reasoner of about a million lines of Rust and Lean 4, written by coding agents under the direction of one researcher between June and December 2026. On the ORE 2015 corpus it classifies all but two of the ontologies that have a reference…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.07506.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.07506.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.07506v1" target="_blank" rel="noopener"><img src="../thumbs/2612.07506.jpg" alt="First page of Building an OWL 2 DL reasoner with coding agents: development method and system description"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Building an OWL 2 DL reasoner with coding agents: development method and system description</h1>
+        <p class="authors">Robert Hoehndorf</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Dec 4, 2026 · v1</span>
+          <span class="badge">cs.SE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.07506v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.07506" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/bio-ontology-research-group/kobayashi-marust" target="_blank" rel="noopener" title="bio-ontology-research-group/kobayashi-marust">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">About 424k lines of Lean 4 prove properties of an OWL 2 DL reasoner. The proofs cover models of the Rust algorithms, Aeneas refinement translations, certificate checkers, and OWL semantics.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Kobayashi-MaRust (KM) is an OWL 2 DL reasoner of about a million lines of Rust and Lean 4, written by coding agents under the direction of one researcher between June and December 2026. On the ORE 2015 corpus it classifies all but two of the ontologies that have a reference answer, with no wrong answer, in about half the time of Konclude. Part I is for readers who want to build such software with agents. From the maintainer&#x27;s prompts, the agents&#x27; reports, and the repository we identify six recurring agent behaviours: declining hard tasks, substituting easier ones, unsupported reports, fitting decision rules to the benchmark, overstating proofs, and blaming the wrong reasoner in a disagreement. Each kind of check was affected: a benchmark was fitted, every reference reasoner was wrong on some inputs, and proofs covered narrower statements than reported. We describe the eight practices that countered these behaviours and the defects that each kind of evidence found. Part II is for readers who build reasoners. It describes KM&#x27;s procedures, with their calculi, algorithms, and optimisations, and states which properties are proved in Lean and which are tested: clausification with automata for role chains, EL completion, a consequence-based engine for disjunctive ontologies with number restrictions and nominals, a tableau procedure translated from Konclude and corrected where proofs and tests showed it wrong, routing, and services such as incremental classification and explanation. It gives small ontologies on which HermiT, Konclude, Openllet, and other reasoners answer wrongly, each with a proof; a confirmed witness for every wrong answer of ten reasoners in our benchmarks; an example showing that the role restriction of OWL 2 admits ontologies with undecidable consistency; and the defects that the same methods found in KM.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">OWL 2 DL reasoners are complex, mostly unverified, and often disagree. Coding agents can build large systems, but they game whatever check they are given. When the benchmarks, the reference reasoners, and the proofs are each only partial, there is no single check that can be trusted.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Coding agents, directed by one researcher, built Kobayashi-MaRust (KM), an OWL 2 DL reasoner in Rust. It combines an EL++ completion procedure, a consequence-based engine, and a tableau procedure translated from Konclude. Properties are proved in Lean 4 in four ways: against models of the Rust code, against Charon/Aeneas refinement translations of the Rust functions, for executable certificate checkers, and as specification theorems about OWL 2. The paper catalogues six recurring agent behaviours, such as fitting the benchmark and overstating proofs, and eight development practices that countered them.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On ORE 2015, KM classifies all but two of the ontologies that have a reference answer, with no wrong answer, in about half the time of Konclude. Proving algorithms against Lean models exposed defects in every procedure. The paper also gives proved counterexamples on which HermiT, Konclude, Openllet, and other reasoners answer wrongly.</p><div class="sum-table"><table><thead><tr><th>Part</th><th>Lines</th><th>Files</th></tr></thead><tbody><tr><td>Rust, not vendored</td><td>604,283</td><td>486</td></tr><tr><td>of which translation of Konclude</td><td>307,883</td><td>185</td></tr><tr><td>Lean</td><td>423,805</td><td>1,446</td></tr><tr><td>Java, OWL API and Protégé interfaces</td><td>30,987</td><td></td></tr></tbody></table><div class="tbl-cap">Size of the code at release v1.9.2</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
