@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stably Wrong: Temporal Filtering Stabilises Hallucination in Generative Video Super-Resolution · Papers With Lean</title>
+<meta name="description" content="Generative super-resolution synthesises convincing fine texture, but applied frame by frame to video it flickers. A common, training-free remedy is a flow-guided recursive filter that warps the previous output and blends it with the new frame, and its success is judged by…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Stably Wrong: Temporal Filtering Stabilises Hallucination in Generative Video Super-Resolution">
+<meta property="og:description" content="Generative super-resolution synthesises convincing fine texture, but applied frame by frame to video it flickers. A common, training-free remedy is a flow-guided recursive filter that warps the previous output and blends it with the new frame, and its success is judged by…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.08166.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.08166.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.08166v1" target="_blank" rel="noopener"><img src="../thumbs/2612.08166.jpg" alt="First page of Stably Wrong: Temporal Filtering Stabilises Hallucination in Generative Video Super-Resolution"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Stably Wrong: Temporal Filtering Stabilises Hallucination in Generative Video Super-Resolution</h1>
+        <p class="authors">Guofu Tang, Jiaxing Lai</p>
+        <div class="row">
+          <span class="badge">cs.CV</span>
+          <span class="date">Dec 3, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.08166v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.08166" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/PLANCK234/stably-wrong" target="_blank" rel="noopener" title="PLANCK234/stably-wrong">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The algebra behind every proposition on recursive-filter frequency response is machine-checked in Lean 4 with Mathlib (103 theorems, no open proofs).</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Generative super-resolution synthesises convincing fine texture, but applied frame by frame to video it flickers. A common, training-free remedy is a flow-guided recursive filter that warps the previous output and blends it with the new frame, and its success is judged by frame-difference metrics, which implicitly equate temporal stability with faithful restoration. We question this assumption and show that the filtered video is often stably wrong: beyond the input&#x27;s resolution limit, the generated texture is largely unrelated to the true texture, and the filter averages away the part that flickers while keeping the part that persists. Unlike prior work, which designs alignment modules or treats stabilisation as purely beneficial, we provide a diagnostic framework for this setting: a per-band measure of how much generated texture is true and how persistent the rest is, a motion-compensated Fourier model that separates interpolation dissipation from correlated averaging, a sharper transport used as a controlled probe, and a lower bound that locates where no filter that sees only the video can separate true texture from stable hallucination.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Flow-guided recursive filters are a common training-free way to remove flicker from frame-by-frame generative video super-resolution, and they are judged by frame-difference metrics. These metrics treat temporal stability as if it meant faithful restoration, even though generated texture beyond the input&#x27;s resolution limit may be hallucinated.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors define a per-band measure of how much generated texture is true and how persistent the rest is. They also build a motion-compensated Fourier model of the recursive filter that separates interpolation dissipation from correlated averaging, and prove closed-form responses and a lower bound on separability. The supporting algebra is machine-checked in Lean 4 with Mathlib. A sharper BFECC transport serves as a controlled probe, and the models are tested on REDS with three Real-ESRGAN-family generators, partly under pre-registration.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08166/fig_pipeline.png" alt=""><figcaption>Figure 2 : Overview. (a) A frozen per-frame generator followed by a flow-guided recursive filter, which blends each generated frame with the previous output warped along the flow. The output is stable, which frame-difference metrics reward, while agreement with the ground truth does not improve (thumbnails: scene 192, official Real-ESRGAN, bilinear warp, a=0.4 ). (b) Schematic spectra: beyond the </figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The closed forms match measurements on 400 frames of real generator output, with coherent gain within 4e-4. Above 0.25 cycles/pixel, generators reproduce only a few percent of the true texture, yet the filter stabilises the rest. Sharper transports improve perceptual scores and keep more high-band energy without increasing correlation with the ground truth.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08166/fig_qualitative_main.png" alt=""><figcaption>Figure 4 : Sharper transports keep more of the generator’s texture, and that texture is not the truth’s. Main-validation scene 192 (hard degradation, our pipeline, a=0.8 ; the largest LPIPS gain of BFECC over bilinear): crop of frame 40, its high band ( \sigma=1.5 , \times 4 ), and the crop’s centre row over 50 frames (time downwards). Below: high-band energy relative to the ground truth, and corr</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

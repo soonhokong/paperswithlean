@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyper Hoare Logic, Relationally (Extended version) · Papers With Lean</title>
+<meta name="description" content="Many important program properties relate executions of several programs: for instance, an implementation refines a specification if each of its executions corresponds to some execution of the specification. Such relational properties combine universal and existential…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hyper Hoare Logic, Relationally (Extended version)">
+<meta property="og:description" content="Many important program properties relate executions of several programs: for instance, an implementation refines a specification if each of its executions corresponds to some execution of the specification. Such relational properties combine universal and existential…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.08364.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.08364.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.08364v1" target="_blank" rel="noopener"><img src="../thumbs/2612.08364.jpg" alt="First page of Hyper Hoare Logic, Relationally (Extended version)"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Hyper Hoare Logic, Relationally (Extended version)</h1>
+        <p class="authors">Thibault Dardinier, Matej Martinček, Peter Müller</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 4, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.08364v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.08364" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The program logic RHHL, its soundness and relative completeness proofs, and all case-study derivations are mechanized in Lean, with AI coding assistants helping complete proofs.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Many important program properties relate executions of several programs: for instance, an implementation refines a specification if each of its executions corresponds to some execution of the specification. Such relational properties combine universal and existential quantification over executions. However, existing program logics either support arbitrary quantifier alternation, but only over executions of a single program, or relate several programs, but only for properties with a $\forall^*\exists^*$ quantifier prefix. Thus, no existing logic can express important relational properties, such as the violation of refinement ($\exists\forall$) or robust declassification of non-deterministic programs ($\exists^*\forall^*\exists^*$), or compose relational properties with different quantifier structures. This paper presents Relational Hyper Hoare Logic (RHHL), the first program logic for relational properties with arbitrary quantifier alternation over any number of programs. Its key idea is to track an indexed family of sets of reachable states, one set per program, and to let assertions quantify universally and existentially over the states of each set, in any order. Despite this expressiveness, reasoning in RHHL is simple and compositional. Its rules apply to every quantifier structure, by treating universal and existential quantifiers dually: for instance, a novel rule runs the branches of a conditional as additional programs, so that a universal quantifier ranges over all branches, whereas an existential quantifier chooses one. Loops of any number of programs can be aligned depending on their current states, and properties with different quantifier structures can be combined. We use RHHL to prove and to disprove relational properties with quantifier structures that no existing logic supports. We prove that RHHL is sound and relatively complete. All our results are mechanized in Lean.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Relational program properties, such as refinement, robust declassification and recoverable robustness, can require arbitrary alternation of universal and existential quantifiers over executions of several programs. Existing logics either allow arbitrary quantifier alternation over a single program, or relate several programs only for ∀*∃* properties.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Relational Hyper Hoare Logic (RHHL) tracks an indexed family of sets of reachable states, one set per program. Its assertions quantify universally and existentially over each set in any order. The rules treat the two quantifiers dually: for example, conditional branches run as extra programs, and loops of several programs can be aligned depending on their current states. The logic, its metatheory, and the case studies are mechanized in Lean.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">RHHL is proved sound and relatively complete in Lean. It is used to prove or disprove 15 properties of 13 hyper-programs, all mechanized in Lean. These include violation of refinement (∃∀), robust declassification of non-deterministic programs, recoverable robustness, Pareto improvement, domain separation, and noninterference.</p><div class="sum-table"><table><thead><tr><th>Property</th><th>Hyper-program</th><th>Shape</th><th>LoC</th><th>Loops</th></tr></thead><tbody><tr><td>Robust declassification</td><td>Resend</td><td>(∀₁∃₂∧∀₂∃₁)⇒(∀₃∃₄∧∀₄∃₃)</td><td>32</td><td>none</td></tr><tr><td>Recoverable robustness</td><td>Train transfer</td><td>∃₁∀₂∃₃</td><td>8</td><td>none</td></tr><tr><td>Pareto improvement</td><td>Tax reform</td><td>∃₁∀₂</td><td>8</td><td>none</td></tr><tr><td>Domain separation</td><td>Hash sessions</td><td>∀₁∀₂∃₃</td><td>24</td><td>unsynchronized</td></tr></tbody></table><div class="tbl-cap">Selected Lean-mechanized case studies (subset of Table 1)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

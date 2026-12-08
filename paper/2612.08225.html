@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib&#x27;s Riemann hypothesis · Papers With Lean</title>
+<meta name="description" content="In November 2026 Levent Alpöge announced a proof of the Riemann hypothesis found with Claude, with a Lean formalisation of about 17.4 million lines. Luke Sernau and colleagues at Anthropic have since released a readable rewrite whose Lean text was written by Claude: about…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib&#x27;s Riemann hypothesis">
+<meta property="og:description" content="In November 2026 Levent Alpöge announced a proof of the Riemann hypothesis found with Claude, with a Lean formalisation of about 17.4 million lines. Luke Sernau and colleagues at Anthropic have since released a readable rewrite whose Lean text was written by Claude: about…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.08225.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.08225.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.08225v1" target="_blank" rel="noopener"><img src="../thumbs/2612.08225.jpg" alt="First page of The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib&#x27;s Riemann hypothesis"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Riemann Proof Atlas: organising a distributed human audit of a Lean 4 development that targets Mathlib&#x27;s Riemann hypothesis</h1>
+        <p class="authors">Ahmad B. Hassanat</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 4, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.08225v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.08225" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/ahmadhassant/riemann-proof-atlas" target="_blank" rel="noopener" title="ahmadhassant/riemann-proof-atlas">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds review infrastructure around a Lean 4/Mathlib proof of RiemannHypothesis, using a Lean metaprogram to extract dependency graphs and reproducing the build and axiom check.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In November 2026 Levent Alpöge announced a proof of the Riemann hypothesis found with Claude, with a Lean formalisation of about 17.4 million lines. Luke Sernau and colleagues at Anthropic have since released a readable rewrite whose Lean text was written by Claude: about 300,000 lines of code that compile against Mathlib and prove Mathlib&#x27;s RiemannHypothesis using only Lean&#x27;s three standard axioms. Kernel checking does not by itself give mathematicians a human understanding of the argument, or a check that the formal statement says what is intended, and the readable edition is far longer than one person can review. We describe the Riemann Proof Atlas, an open infrastructure for dividing that review among many mathematicians. A Lean metaprogram extracts the dependency graph of the headline theorem from the compiled environment; the 802 source files it reaches, each under 1,500 lines, become review units, together with one unit that asks whether the formal statement says the classical Riemann hypothesis. Reviews are filed through GitHub or by email and recorded in a public register; a unit meets the register&#x27;s threshold after approvals from two distinct accounts with no open gap, and status rolls up a 16-step reading map that follows Michael Rubinstein&#x27;s outline. We report our reproduction of the build and axiom check, a cross-check of the dependency graph against the source imports, a first end-to-end test of the review loop, and the start of an expert review of the formal statement. Lean kernel-checked. The Atlas&#x27;s structured human audit is pending. We are auditing the argument as presented in Anthropic&#x27;s readable rewrite of Alpöge&#x27;s proof. We invite analytic number theorists, specialists in automorphic forms, and Lean users to take part.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">A Lean 4 development of about 300,000 lines, written by Claude, proves Mathlib&#x27;s RiemannHypothesis using only the three standard axioms. It is far too long for one person to review. Kernel checking also does not confirm that the formal statement means the classical hypothesis, or give mathematicians a human understanding of the argument.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A Lean metaprogram walks the compiled environment from the headline theorems and records the dependency graph. A script folds compiler-generated auxiliary declarations into their owners and groups the rest by source file. The 802 reachable files, plus one unit on whether the formal statement is faithful, become review units. Reviews are filed through GitHub issues or email into a public register. A unit meets the threshold after approvals from two distinct accounts with no open gap, and status rolls up a 16-step reading map that follows Rubinstein&#x27;s outline.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The pinned build was reproduced with cached Mathlib: 9,852 jobs, 0 errors, and only propext, Classical.choice and Quot.sound as axioms. File-to-file edges of the dependency graph were cross-checked against transitive imports. A newcomer test of the review loop surfaced six usability fixes. No expert review has been completed yet.</p><div class="sum-table"><table><thead><tr><th>Stage</th><th>Count</th><th>Five roots</th><th>RH root only</th></tr></thead><tbody><tr><td>Extraction</td><td>project nodes (with auxiliary)</td><td>49,823</td><td>49,815</td></tr><tr><td>Extraction</td><td>external leaves</td><td>31,935</td><td>31,935</td></tr><tr><td>Processing</td><td>named project declarations</td><td>28,161</td><td>28,153</td></tr><tr><td>Processing</td><td>edges</td><td>471,261</td><td>471,246</td></tr><tr><td>Processing</td><td>source files</td><td>802 of 803</td><td>802 of 803</td></tr></tbody></table><div class="tbl-cap">Dependency graph of the pinned build</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
