@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Null Spaces: From Local Jacobian Kernels to Classification · Papers With Lean</title>
+<meta name="description" content="This paper proposes a geometric formalism for analyzing how deep neural networks solve classification tasks through the structure of their null spaces. Using existing notions from nonlinear geometry and linearization, we make the null-space intuition precise by describing global…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Neural Null Spaces: From Local Jacobian Kernels to Classification">
+<meta property="og:description" content="This paper proposes a geometric formalism for analyzing how deep neural networks solve classification tasks through the structure of their null spaces. Using existing notions from nonlinear geometry and linearization, we make the null-space intuition precise by describing global…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.08862.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.08862.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.08862v1" target="_blank" rel="noopener"><img src="../thumbs/2612.08862.jpg" alt="First page of Neural Null Spaces: From Local Jacobian Kernels to Classification"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Neural Null Spaces: From Local Jacobian Kernels to Classification</h1>
+        <p class="authors">Shokorov Viacheslav, Egor Shvetsov, Aleksei Shestov, Valeriya Kirova, Alexey Samosyuk</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 5, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-purple" href="../#tag=algebra">algebra</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.08862v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.08862" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/diff7/Neural-Null-Spaces" target="_blank" rel="noopener" title="diff7/Neural-Null-Spaces">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The algebraic core of the ReLU cell-wise null-space theorem is machine-checked in Lean 4 with Mathlib, provided as ancillary files with an axiom report.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">This paper proposes a geometric formalism for analyzing how deep neural networks solve classification tasks through the structure of their null spaces. Using existing notions from nonlinear geometry and linearization, we make the null-space intuition precise by describing global invariance through the full preimage of a fixed output representation and its local structure through the kernel of the Jacobian matrix. On this basis, we formulate the hypothesis that a well-trained network not only separates classes but also transfers intra-class variations into its null spaces, thereby making the output invariant to inessential input changes. For ReLU networks, we show that within each activation cell the null space is affine and is determined by the kernel of the local linear operator. We also introduce the $\varepsilon$-tube as an approximate null space - a tool for analyzing and visualizing invariance zones in trained models. Finally, we discuss how depth, width, and architectural constraints influence null spaces and how these spaces connect to the geometry of the data manifold.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Several phenomena, including ReLU local linearity, neural collapse and representation collapse, suggest that trained networks become invariant to intra-class variation. A unified formal description of this invariance mechanism is lacking.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The paper defines the global nonlinear null space of a network as the preimage of a fixed output and the local null subspace as the kernel of the input–output Jacobian. For ReLU networks, the null space within each activation cell is shown to be affine and determined by the kernel of the local linear operator, and null subspaces of adjacent cells are shown to agree up to codimension one. It introduces ε-tubes as approximate null spaces for visualization. The algebraic core of the main theorem is machine-checked in Lean 4 using Mathlib results such as rank–nullity and the affine-map structure.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08862/depth_increase.png" alt=""><figcaption>Figure 1 : Merging null spaces through increased depth. Three fully connected layers (left to right) of the network of width 2 with ReLU. Top row: point shifts after each layer; bottom row: corresponding null spaces ( \mathcal{N}_{\varepsilon} ). With depth, the region not covered by null spaces shrinks, while null spaces become elongated, forming connected invariance zones.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08862/local_basis_relu.png" alt=""><figcaption>Figure 4 : Local basis for a network with ReLU (left) and with ELU (right). Colored lines represent the level lines of “signal preservation” (the null spaces). The red line is the null space of zero, which corresponds to the decision boundary. Black lines are tangent lines to the local basis defined by the Jacobian matrix at each point. The pair of the null space and the local basis defines a loca</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Experiments show that the Jacobian rank contracts over training; on synthetic data it falls to exactly the number of label-bearing coordinates. Within-class sensitivity relative to between-class sensitivity decreases with depth. The training hypothesis is supported only in part, since same-class displacements are suppressed but not fully placed in the Jacobian kernel.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08862/synth_threshold_rank.png" alt=""><figcaption>(a) Synthetic codebook experiment, plotted against training step.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08862/r_fig_depth.png" alt=""><figcaption>Figure 6 : Within-class invariance increases with depth. Sensitivity ratio S_{\mathrm{within}}/S_{\mathrm{between}} at each layer, one line per checkpoint (dark - initialization and light - final). The initial profile is flat near 1.0 . Trained checkpoints decrease with depth, as within class invariance increases. Error bars are the standard deviation across three runs.</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KQE-FM: a training-free quantum foundation model for reproducible single-cell discovery · Papers With Lean</title>
+<meta name="description" content="Single-cell foundation models are pretrained on millions of cells, yet their reproducibility remains largely untested. Here we show that a foundation model for cells need not be trained at scale and should not be judged by accuracy alone. We introduce KQE-FM, a training-free…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KQE-FM: a training-free quantum foundation model for reproducible single-cell discovery">
+<meta property="og:description" content="Single-cell foundation models are pretrained on millions of cells, yet their reproducibility remains largely untested. Here we show that a foundation model for cells need not be trained at scale and should not be judged by accuracy alone. We introduce KQE-FM, a training-free…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.08567.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.08567.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.08567v1" target="_blank" rel="noopener"><img src="../thumbs/2612.08567.jpg" alt="First page of KQE-FM: a training-free quantum foundation model for reproducible single-cell discovery"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">KQE-FM: a training-free quantum foundation model for reproducible single-cell discovery</h1>
+        <p class="authors">Henry Han</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 5, 2026 · v1</span>
+          <span class="badge">q-bio.GN</span> <span class="badge">q-bio.QM</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-teal" href="../#tag=geometry">geometry</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.08567v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.08567" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/hank08819/QFM" target="_blank" rel="noopener" title="hank08819/QFM">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proposition 1, on the robustness of nearest-neighbor ordering under outlier shifts, is machine-checked in Lean 4 with Mathlib; the proof file is in the QFM repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Single-cell foundation models are pretrained on millions of cells, yet their reproducibility remains largely untested. Here we show that a foundation model for cells need not be trained at scale and should not be judged by accuracy alone. We introduce KQE-FM, a training-free quantum foundation model built from a single exact decomposition of 2,990,000 cells across 13 atlases and paired with an entanglement-free quantum encoding. When run twice on three new atlases, trained models gave inconsistent results: with Universal Cell Embeddings (UCE), 87.5% of brain nuclei lost all 15 of their nearest neighbors. In contrast, KQE-FM produced identical neighbors, clusters and markers, while achieving the highest zero-shot accuracy across all three atlases (adjusted mutual information 0.81 to 0.95). It also outperformed a trained classifier in cell-label transfer, retained its accuracy on a brain atlas using just 5% of sequencing reads, and kept cell types well separated despite outliers.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Single-cell foundation models such as UCE, scGPT and scVI are trained at scale, but whether they give the same results across repeated runs has gone largely untested. Random gene sampling at inference can change neighbors, clusters and markers between runs.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">KQE-FM is a training-free model built from one deterministic exact singular value decomposition (132 components) of 2.99 million cells drawn from 13 CELLxGENE atlases. Cells are projected to whitened scores and passed through an entanglement-free quantum (Bloch-sphere) encoding. A proposition bounding how much an outlier shift can change nearest-neighbor ordering is proved, and the proof is machine-checked in Lean 4 with Mathlib.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08567/ed1_knowledge_base.png" alt=""><figcaption>Extended Data Fig. 1 | The knowledge base of KQE-FM holds 193 cell types of nine tissues in one frozen coordinate system. a , 121,000 labeled reference cells (11,000 per atlas, seed 0) in the frozen coordinates of KQE-FM, colored by atlas; SR-tSNE map [ 17 ] of their quantum features. b , The same cells colored by Cell Ontology label; the 16 largest labels are named. c , Size of the reference and </figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">KQE-FM gave identical neighbors, clusters and markers across runs on all 17 atlases tested, while the trained models failed all 38 of their two-run reproducibility tests. It reached zero-shot AMI of 0.81 to 0.95 on the three new atlases, outperformed CellTypist in label transfer, and held accuracy on a brain atlas down to 5% of sequencing reads.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08567/kqefm_fig1_v5.png" alt=""><figcaption>Figure 1: A trained foundation model changes its answer between runs; the quantum foundation model KQE-FM does not. a , UCE and KQE-FM, each run twice on the same 693,677 brain nuclei of the Rush Alzheimer’s Disease Center (RADC) atlas. Maps: SR-tSNE maps [ 17 ] of 50,000 nuclei, colored by cluster. For UCE, the second run is drawn on the positions of the first; red, nuclei whose cluster changed. </figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08567/kqefm_fig4.png" alt=""><figcaption>Figure 4: KQE-FM is the most accurate zero-shot model, needs neither a large reference nor the atlases closest to the test atlas, and its accuracy follows the share of an atlas that the reference spans. a , Zero-shot AMI of every model on each test atlas: KQE-FM (Q-PSC; stars), scGPT, scVI, scanpy, and UCE where it was run (values of Supplementary Fig. 1a). Right, the margin of KQE-FM over the bes</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Reads kept (per nucleus)</th><th>KQE-FM</th><th>scanpy</th><th>scVI</th></tr></thead><tbody><tr><td>100%</td><td>0.961 (0.994)</td><td>0.950 (0.994)</td><td>0.948 (0.994)</td></tr><tr><td>20% (2,623)</td><td>0.957 (0.991)</td><td>0.915 (0.980)</td><td>0.929 (0.983)</td></tr><tr><td>10% (1,311)</td><td>0.949 (0.987)</td><td>0.852 (0.934)</td><td>0.885 (0.944)</td></tr><tr><td>5% (656)</td><td>0.943 (0.979)</td><td>0.646 (0.807)</td><td>0.721 (0.784)</td></tr></tbody></table><div class="tbl-cap">Zero-shot AMI (with values in parentheses as reported) on the RADC brain atlas under read downsampling</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
