@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>declarativeNetRequest is Turing-complete · Papers With Lean</title>
+<meta name="description" content="Chrome Extensions Manifest V3 replaces the JavaScript-based webRequest blocking API with declarativeNetRequest (DNR), a static JSON rule engine evaluated natively by the browser without executing extension code per request. Pattern matching is restricted to Google&#x27;s RE2 regular…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="declarativeNetRequest is Turing-complete">
+<meta property="og:description" content="Chrome Extensions Manifest V3 replaces the JavaScript-based webRequest blocking API with declarativeNetRequest (DNR), a static JSON rule engine evaluated natively by the browser without executing extension code per request. Pattern matching is restricted to Google&#x27;s RE2 regular…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.11089.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.11089.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.11089v1" target="_blank" rel="noopener"><img src="../thumbs/2612.11089.jpg" alt="First page of declarativeNetRequest is Turing-complete"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">declarativeNetRequest is Turing-complete</h1>
+        <p class="authors">Chan Shue Long</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 7, 2026 · v1</span>
+          <span class="badge">cs.CC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.11089v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.11089" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/KatsuragiCSL/dnr-is-turing-complete" target="_blank" rel="noopener" title="KatsuragiCSL/dnr-is-turing-complete">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 mechanization (core library, no sorry) of the Turing machine simulation lemma and theorems relative to a relational semantics of anchored regexes.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Chrome Extensions Manifest V3 replaces the JavaScript-based webRequest blocking API with declarativeNetRequest (DNR), a static JSON rule engine evaluated natively by the browser without executing extension code per request. Pattern matching is restricted to Google&#x27;s RE2 regular expression engine, which runs in linear time and forbids backreferences and lookarounds. We prove that DNR&#x27;s redirect mechanism is nevertheless Turing-complete under idealized unbounded-redirect semantics, with zero JavaScript, zero service workers, and zero backend servers. Any deterministic single-tape Turing machine with transition function δcompiles directly into 2|δ|+1 static DNR rules with 1:1 step count and linear tape encoding. Furthermore, by simulating Cook&#x27;s Cyclic Tag Systems, we exhibit a fixed universal ruleset requiring only two static JSON rules in the abstract model (plus one optional display rule in real browsers, for three rules in practice), bypassing Manifest V3&#x27;s cap of 1,000 static regexFilter rules altogether. In real Chromium browsers, where kMaxRedirects = 20 aborts chains of pure HTTP redirects, we combine zero-JS DNR with a non-computing, state-carrying data:text/html HTML meta-refresh trampoline and B-step redirect batching to achieve unbounded step counts. We verify all constructions end-to-end in Microsoft Edge 158 (Chromium 158), including full step-by-step Chrome DevTools Protocol (CDP) trace verification for the universal machine.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Chrome Manifest V3 replaces JavaScript request blocking with declarativeNetRequest (DNR), a static JSON rule engine restricted to linear-time RE2 regexes. The question is whether this restricted mechanism can still perform arbitrary computation.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Any deterministic single-tape Turing machine is compiled into 2|δ|+1 static DNR redirect rules with 1:1 step correspondence and a linear tape encoding. A fixed universal ruleset simulates Cook&#x27;s cyclic tag systems. Real Chromium limits chains to 20 redirects, which is worked around with a data:text/html meta-refresh trampoline and batched redirect steps. Lemma 1 and Theorems 1–2 are mechanized in Lean 4 against a relational semantics of regexes with capturing groups.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">DNR is Turing-complete under idealized unbounded-redirect semantics. A universal ruleset needs only two static rules, plus one optional display rule in practice. All constructions are verified end-to-end in Microsoft Edge 158 via Chrome DevTools Protocol traces, and the Lean proofs cover one-step simulation in both directions, n-step run correspondence, halting equivalence, and rule uniqueness.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

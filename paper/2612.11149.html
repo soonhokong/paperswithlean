@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An exact formula for the density of sets without $\{n,2n,3n\}$ · Papers With Lean</title>
+<meta name="description" content="Let $F(N)$ be the largest size of a subset of $\{1,\dots,N\}$ containing no triple $\{n,2n,3n\}$. Graham, Spencer and Witsenhausen showed in 1977 that $F(N)/N$ converges to a limit $ρ$, given by a series over the $3$-smooth numbers whose terms involve $τ(t)$, the least number of…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An exact formula for the density of sets without $\{n,2n,3n\}$">
+<meta property="og:description" content="Let $F(N)$ be the largest size of a subset of $\{1,\dots,N\}$ containing no triple $\{n,2n,3n\}$. Graham, Spencer and Witsenhausen showed in 1977 that $F(N)/N$ converges to a limit $ρ$, given by a series over the $3$-smooth numbers whose terms involve $τ(t)$, the least number of…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.11149.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.11149.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.11149v1" target="_blank" rel="noopener"><img src="../thumbs/2612.11149.jpg" alt="First page of An exact formula for the density of sets without $\{n,2n,3n\}$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">An exact formula for the density of sets without $\{n,2n,3n\}$</h1>
+        <p class="authors">Jianbo Li, Shisheng Li, Xicheng Yang</p>
+        <div class="row">
+          <span class="badge">math.CO</span>
+          <span class="date">Dec 7, 2026 · v1</span>
+          <span class="badge">math.NT</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.11149v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.11149" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/daizisheng/erdos-168" target="_blank" rel="noopener" title="daizisheng/erdos-168">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Full Lean 4/Mathlib formalization of the corrected formula and density series, with the finite induction base checked by kernel reduction of certificates.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Let $F(N)$ be the largest size of a subset of $\{1,\dots,N\}$ containing no triple $\{n,2n,3n\}$. Graham, Spencer and Witsenhausen showed in 1977 that $F(N)/N$ converges to a limit $ρ$, given by a series over the $3$-smooth numbers whose terms involve $τ(t)$, the least number of points meeting every corner $\{(a,b),(a+1,b),(a,b+1)\}$ of the staircase $\{(a,b)\in\mathbb{N}^2: 2^a3^b\le t\}$. Chung, Erdős and Graham proposed a three-colour formula for $τ(t)$ and asked whether it always holds; it fails first at $t=1536$. We prove a corrected formula: for every real $t\ge0$, $τ(t)=\min_{c\in\{0,1,2\}}(N_c(t)-γ_c(t))$, where $N_c(t)$ is the number of points with $a+2b\equiv c \pmod 3$ and $γ_c(t)\in\{0,1\}$ is a correction determined by the first four row lengths of the staircase. Consequently the limit in the first part of Erdős Problem 168 is given by an explicit series, $ρ=0.80096575500655898909\ldots$. Geometrically, some minimum cover is a colour class modified by at most one of two local changes at the right boundary. The proof is an induction on $t$; its main new ingredient is an elementary packing of disjoint corners that bounds covers containing a full colour class of the bottom row. The results, including the finite base of the induction, are formalized in Lean 4 with Mathlib. The irrationality of $ρ$, asked in the second part of the problem, remains open.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Erdős Problem 168 asks for the limit density ρ of the largest subsets of {1,…,N} avoiding triples {n,2n,3n}. The limit is given by a series involving τ(t), the minimum cover size of corners in a 3-smooth staircase. A three-colour formula for τ(t) proposed by Chung, Erdős and Graham fails first at t=1536.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A corrected formula τ(t)=min_c(N_c(t)−γ_c(t)) is proved, with corrections γ_c determined by the first four row lengths. The proof inducts on t using restrictions to quadrants, rigidity of width-three strips, and a packing of disjoint corners. The finite base (256≤n≤55296) is handled by dual certificates for a column dynamic program, and small cases by weighted corner packings. Everything is formalized in Lean 4 with Mathlib, and the certificates are checked by the kernel via decide +kernel.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The formula holds for all real t≥0, which gives ρ=0.80096575500655898909… as an explicit series. The Lean project has a counterpart for every lemma and theorem and builds in about 260 CPU seconds. The irrationality of ρ remains open.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

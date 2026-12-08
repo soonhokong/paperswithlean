@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-Checked Single-Seed Procedural XOR and Complete Two-Input Boolean Expressivity in Lean 4 · Papers With Lean</title>
+<meta name="description" content="Since Minsky and Papert (1969), the exclusive-OR (XOR) parity task has stood as the canonical mathematical obstruction demonstrating that a single affine linear threshold unit achieves at most 3/4 (75%) accuracy without parameterized hidden layers. Preserving that affine…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Checked Single-Seed Procedural XOR and Complete Two-Input Boolean Expressivity in Lean 4">
+<meta property="og:description" content="Since Minsky and Papert (1969), the exclusive-OR (XOR) parity task has stood as the canonical mathematical obstruction demonstrating that a single affine linear threshold unit achieves at most 3/4 (75%) accuracy without parameterized hidden layers. Preserving that affine…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.10752.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.10752.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.10752v1" target="_blank" rel="noopener"><img src="../thumbs/2612.10752.jpg" alt="First page of Machine-Checked Single-Seed Procedural XOR and Complete Two-Input Boolean Expressivity in Lean 4"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Machine-Checked Single-Seed Procedural XOR and Complete Two-Input Boolean Expressivity in Lean 4</h1>
+        <p class="authors">Volkan Dagli, Zerrin Dagli, Daghan Dagli</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 4, 2026 · v1</span>
+          <span class="badge">cs.LO</span> <span class="badge">cs.NE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.10752v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.10752" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/pCwOrM/fractal-neural-synthesis" target="_blank" rel="noopener" title="pCwOrM/fractal-neural-synthesis">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A dependency-free Lean 4.21.0 file machine-checks 27 theorems in exact rational arithmetic: the XOR affine impossibility and witnesses for all 16 Boolean gates.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Since Minsky and Papert (1969), the exclusive-OR (XOR) parity task has stood as the canonical mathematical obstruction demonstrating that a single affine linear threshold unit achieves at most 3/4 (75%) accuracy without parameterized hidden layers. Preserving that affine impossibility theorem intact, we prove–both formally in the Lean 4 kernel and empirically under continuous Gaussian perturbations–that a single procedural boundary neuron parameterized by one three-scalar coordinate seed $Θ= (c_x, c_y, s)$ over a canonical Quadro ($2\times 2$) sampling aperture resolves XOR, XNOR, and all 16/16 two-input Boolean functions with zero parameterized hidden layers and zero stored synaptic weight matrices. Using exact dyadic rational arithmetic in $\mathbb{Q}[i]$ ($H=7$, $R=2$, denominator $64$), our zero-dependency Lean 4 artifact (XorBoundaryProof.lean, Lean 4.21.0) machine-checks 27 theorems with zero sorry, zero warnings, zero custom axioms, and zero trustCompiler reliance, certifying both the 1969 affine obstruction (over $\mathbb{Z}^4$ and $\mathbb{Q}^4$) and constructive 3-scalar witnesses for all 16/16 Boolean gates under one globally fixed boundedness predicate ($ψ_7 = 8$, 0 stored threshold bytes; 3 B int8, 12 B float32, 24 B float64). Across 30 Monte Carlo noise batches (12,000 samples/level), a genuine 8-byte SplitMix64 seed on raw float64 bits collapses to 49.50% at $σ=10^{-12}$ (49.87% at $σ=0.15$) and the optimal max-margin affine perceptron ($x_1+x_2&gt;-1$) stays capped at 75.00% / 74.80% / 73.17%, whereas our smooth $R=256$ Quadro neuron (16 B float32 w/$τ$) holds 95.49%, 91.61%, and 86.55% at $σ=0.15, 0.25, 0.35$ (30/30 paired wins, $p_{\mathrm{Bonf}} \le 1.03\times 10^{-5}$). Global scans of 100,000 seeds confirm positive-measure abundance (0.646% log-uniform; 0.209% linear-uniform).</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Minsky and Papert showed that a single affine threshold unit cannot compute XOR and is capped at 75% accuracy. The question is whether a single non-affine procedural neuron, parameterized only by a three-scalar seed on the complex quadratic (Mandelbrot) dynamical plane, can realize XOR and all two-input Boolean functions without hidden layers.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Each input pair is mapped to a point c = (c_x + s x1) + i(c_y + s x2), and the output is decided by an escape-iteration predicate of z_{k+1} = z_k^2 + c. A zero-dependency Lean 4 file (no Mathlib) defines exact dyadic rationals in Q[i] with structurally positive denominators. It evaluates the bailout test with cleared-denominator integer arithmetic and proves both the affine impossibility (over Z^4 and Q^4) and constructive witnesses under one fixed predicate (psi_7 = 8). Separately, Monte Carlo experiments test a smooth continuous seed under Gaussian input noise against affine, MLP, and hash baselines.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.10752/fig2_quadro_xor_decision_surface.png" alt=""><figcaption>Figure 2: Decision surfaces of single-seed Quadro XOR neurons in the input plane (x_{1},x_{2})\in[-1.75,1.75]^{2} : (a) Exact Lean 4 certified 3\text{-scalar} dyadic witness c=(-9/64,66/64) , s=5/64 ( H=7,R=2 , fixed predicate \psi_{7}=8 , 0 threshold bytes), yielding exact rational escape counts [7,8,8,5] with zero sorry . (b) Wide-basin continuous R=256 smooth Quadro XOR seed c=(-1.2170,+0.3177)</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The Lean artifact checks 27 theorems with no sorry, no warnings, and no custom axioms, giving 3-scalar witnesses for all 16 Boolean gates. Under noise, the smooth Quadro neuron reaches 95.49%, 91.61%, and 86.55% at sigma = 0.15, 0.25, and 0.35. The affine unit stays at or below 75%, and a SplitMix64 hash seed collapses to about 50%.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.10752/fig3_complete_16_boolean_basis.png" alt=""><figcaption>Figure 3: Complete 4\times 4 visual gallery of all 16/16 two-input Boolean functions machine-checked in Lean 4 ( XorBoundaryProof.lean ) under the single globally fixed zero-parameter predicate \psi_{7}(c)=8 ( 0 stored threshold bytes). Each tile displays the exact R=2 finite-horizon ( H=7 ) escape-iteration field over [-1.55,1.55]^{2} , the \psi_{7}=8 decision contour (mint curve), corner labels </figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Model</th><th>Storage</th><th>σ=0.15</th><th>σ=0.25</th><th>σ=0.35</th></tr></thead><tbody><tr><td>Max-margin affine</td><td>12 B</td><td>75.00</td><td>74.80</td><td>73.17</td></tr><tr><td>SplitMix64 hash</td><td>8 B</td><td>49.87</td><td>48.98</td><td>50.23</td></tr><tr><td>2-2-1 MLP</td><td>36 B</td><td>100.00</td><td>99.72</td><td>96.70</td></tr><tr><td>Lean 4 H=7 witness</td><td>12 B FP32</td><td>82.56</td><td>74.61</td><td>71.67</td></tr><tr><td>Smooth Quadro neuron</td><td>16 B FP32</td><td>95.49</td><td>91.61</td><td>86.55</td></tr></tbody></table><div class="tbl-cap">Noisy XOR accuracy (%) by model</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
