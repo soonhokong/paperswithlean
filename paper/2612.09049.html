@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unknown-scale sharp mean estimation under finite covariance · Papers With Lean</title>
+<meta name="description" content="We obtain the sharp Gaussian leading constant for mean estimation from $N$ iid observations in $\mathbb{R}^d$ with finite covariance and unknown scale as $L\to\infty$, $d=o(L)$ and $L=o(N)$. Write $σ^2=\|\operatorname{Cov}(X)\|_{\mathrm{op}}$, $L=\log(1/δ)$, and $R=L/d$. The…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Unknown-scale sharp mean estimation under finite covariance">
+<meta property="og:description" content="We obtain the sharp Gaussian leading constant for mean estimation from $N$ iid observations in $\mathbb{R}^d$ with finite covariance and unknown scale as $L\to\infty$, $d=o(L)$ and $L=o(N)$. Write $σ^2=\|\operatorname{Cov}(X)\|_{\mathrm{op}}$, $L=\log(1/δ)$, and $R=L/d$. The…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.09049.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.09049.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.09049v1" target="_blank" rel="noopener"><img src="../thumbs/2612.09049.jpg" alt="First page of Unknown-scale sharp mean estimation under finite covariance"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Unknown-scale sharp mean estimation under finite covariance</h1>
+        <p class="authors">Bogdan Rubtsov</p>
+        <div class="row">
+          <span class="badge">math.ST</span>
+          <span class="date">Dec 5, 2026 · v1</span>
+          <span class="badge">cs.DS</span> <span class="badge">stat.ML</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.09049v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.09049" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.09049v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Lean 4 proof certifies a scalar inequality and its coefficient bounds over a parameter range via kernel-checked rational inequalities, and the Lean source ships as a supplement.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We obtain the sharp Gaussian leading constant for mean estimation from $N$ iid observations in $\mathbb{R}^d$ with finite covariance and unknown scale as $L\to\infty$, $d=o(L)$ and $L=o(N)$. Write $σ^2=\|\operatorname{Cov}(X)\|_{\mathrm{op}}$, $L=\log(1/δ)$, and $R=L/d$. The estimator has radius $σ\sqrt{2L/N}[1+O(\log(2+R)/R+\sqrt{L/N}+L^{-1})]$ at failure probability $δ$, uniformly over finite-second-moment laws for sufficiently large $L$, $R$, and $N/L$. The explicit sample-size guards are large. Deterministic implementations take polynomial bit time on rational input and polynomially many unit-cost arithmetic operations and comparisons on exact-real input. The estimator fits hard-trimming weights with a spectral penalty and a mass tolerance. Trace-compensated Gaussian averaging controls the fitted weights. A Gaussian quantile lower bound matches the order of the dimension remainder for $d\ge4$.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The goal is the sharp Gaussian leading constant for estimating a mean from N iid observations in R^d with finite covariance and unknown scale. It should hold uniformly as L=log(1/δ)→∞ with d=o(L) and L=o(N). Prior work by LMVW required d^2 log L = o(L).</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The estimator keeps the hard-trimming weights of LMVW and adds a spectral penalty and a mass tolerance, so approximate convex optimization and bisection suffice. Trace-compensated Gaussian averaging, factor entropy and a direction net control the fitted weights. One scalar inequality and its coefficient conditions on c∈[0.414,1.081] (Appendix C.8) are proved in Lean 4 through kernel-certified rational inequalities, with separate external replays.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The estimator attains radius σ√(2L/N)[1+O(log(2+R)/R+√(L/N)+1/L)] with R=L/d, and runs in deterministic polynomial time. A Gaussian quantile lower bound matches the order of the dimension remainder for d≥4.</p><div class="sum-table"><table><thead><tr><th>Property</th><th>LMVW</th><th>Theorem 1</th></tr></thead><tbody><tr><td>Sharpness window</td><td>d^2 log L = o(L), L=o(N)</td><td>d=o(L), L=o(N)</td></tr><tr><td>Scale supplied</td><td>None</td><td>None</td></tr><tr><td>Scalar verification</td><td>Lemma 13 and computer-assisted range</td><td>Lean proof of ordinary C.8 and separate quadratic margin checks</td></tr></tbody></table><div class="tbl-cap">Comparison with LMVW</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

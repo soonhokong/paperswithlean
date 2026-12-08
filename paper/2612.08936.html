@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO · Papers With Lean</title>
+<meta name="description" content="When a language model learns from its own attempts at a task with a checkable outcome, should it imitate only its successes, or should every step be rewarded by how much it helped? We study this choice in formal theorem proving, where Lean 4 checks every proof exactly. Our…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO">
+<meta property="og:description" content="When a language model learns from its own attempts at a task with a checkable outcome, should it imitate only its successes, or should every step be rewarded by how much it helped? We study this choice in formal theorem proving, where Lean 4 checks every proof exactly. Our…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.08936.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.08936.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.08936v1" target="_blank" rel="noopener"><img src="../thumbs/2612.08936.jpg" alt="First page of Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO</h1>
+        <p class="authors">Bertil Braun</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 5, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=benchmark">benchmark</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.08936v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.08936" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/BertilBraun/LLM-Search-Lean-Proofs" target="_blank" rel="noopener" title="BertilBraun/LLM-Search-Lean-Proofs">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Trains a 4B LLM tactic policy with a value model and best-first search over Lean 4/Mathlib proof states, using Lean as the exact verifier for RL rewards.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">When a language model learns from its own attempts at a task with a checkable outcome, should it imitate only its successes, or should every step be rewarded by how much it helped? We study this choice in formal theorem proving, where Lean 4 checks every proof exactly. Our prover combines a 4-billion-parameter policy, a 2-billion-parameter value model that estimates how far a proof state is from done, and best-first search, trained in a closed loop on its own search trees. A first reinforcement-learning run raised the share of 2,000 held-out problems from the training distribution that the system proves from 36% to 62%. A follow-up study then trained several recipes for the same number of generated search tokens. At the full budget, expert iteration, which fine-tunes on the model&#x27;s own verified proofs, and the best step-level reward we designed for Group Relative Policy Optimization (GRPO) solved nearly the same number of problems, although GRPO was 3.5 points ahead at half the budget. The value model mattered: swapping in the trained one accounted for roughly 30% of the first run&#x27;s gain. Each step-level reward we tested favoured a different unwanted habit, and a cheap evaluation used during training ranked the recipes wrongly. Each comparison rests on a single training run; on miniF2F, outside the training distribution, the strongest variants gained about 6 points.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">When a model learns from attempts with checkable outcomes, it is unclear whether imitating successes (expert iteration) or rewarding individual steps (step-level GRPO) gives more for the same compute. Formal theorem proving in Lean 4 offers an exact final check and search trees from which step credit can be derived.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A Qwen3.5-4B LoRA policy writes short explanations followed by Lean tactic blocks. A 2B value model estimates the distance of a proof state to completion and orders a best-first search run against an interactive Lean server. The system is trained in a closed loop on its own search trees. A follow-up study compares expert iteration and several GRPO step-level rewards at matched generated-token budgets on a 2,000-problem held-out benchmark and on miniF2F-valid.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The first RL run raised held-out solve rate from 35.7% to 61.8%, with the trained value model accounting for about 30% of the gain. At the full budget, expert iteration and the best GRPO reward (progress fraction) solved nearly the same number of problems, though GRPO led by 3.5 points at half budget. Each step reward induced a different unwanted habit, such as opening blocks with bare unproved claims. On miniF2F-valid the strongest variants gained about 6 points.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.08936/fig_bands.png" alt=""><figcaption>Figure 10: Gain over v0 in points for each phase-16 checkpoint, by the length of the problems’ shortest known proof (the benchmark’s seven length groups, with the number of problems in each). Bold: the paired 95% interval excludes zero. Compared directly with C (not shown), D’s only significant difference is −6.0 points under 500 characters (−10.0 to −2.7), one of seven groups, which may be chance</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Arm</th><th>Solved</th><th>vs v0, points [95%]</th></tr></thead><tbody><tr><td>C, expert iteration</td><td>1,049</td><td>+16.7 [+15.0, +18.5]</td></tr><tr><td>F, progress fraction GRPO</td><td>1,059</td><td>+17.2 [+15.4, +18.9]</td></tr><tr><td>D, C + F&#x27;s GRPO</td><td>1,036</td><td>+16.1 [+14.3, +17.9]</td></tr><tr><td>A, per-tactic GRPO</td><td>822</td><td>+5.4 [+3.7, +7.1]</td></tr><tr><td>v35, first run&#x27;s final</td><td>1,236</td><td>+26.1 [+24.2, +28.1]</td></tr></tbody></table><div class="tbl-cap">Problems solved of 2,000 at phase 16 (192M tokens), gain over v0</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

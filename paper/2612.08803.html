@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision · Papers With Lean</title>
+<meta name="description" content="ML-DSA-44 implementations can write a candidate signature to a caller-visible buffer before local verification finishes. We compare direct publication, private staging and key-bound masked publication on emulated RV32IMC and Cortex-M3 binaries. A signature can pass public…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision">
+<meta property="og:description" content="ML-DSA-44 implementations can write a candidate signature to a caller-visible buffer before local verification finishes. We compare direct publication, private staging and key-bound masked publication on emulated RV32IMC and Cortex-M3 binaries. A signature can pass public…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.08803.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.08803.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.08803v1" target="_blank" rel="noopener"><img src="../thumbs/2612.08803.jpg" alt="First page of Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision</h1>
+        <p class="authors">Georgios Feretzakis, Alexandros Papaspyridis</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 5, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-amber" href="../#tag=cryptography">cryptography</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.08803v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.08803" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/securagenai/mldsa44-fault-limits-lean" target="_blank" rel="noopener" title="securagenai/mldsa44-fault-limits-lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 proofs verify key-binding and mask arithmetic properties and a hand-transcribed model of the hardened signature release decision; artifact on GitHub/Zenodo.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">ML-DSA-44 implementations can write a candidate signature to a caller-visible buffer before local verification finishes. We compare direct publication, private staging and key-bound masked publication on emulated RV32IMC and Cortex-M3 binaries. A signature can pass public verification while its response is inconsistent with the signer&#x27;s mask. Under predictable-seed faults in hedged signing, full recovery of the secret vector $s_1$ occurred in 800/800 trials across direct publication and private staging, and in 0/400 trials with key-bound masking. Separate tests nevertheless exposed complete candidates on all four tested binaries. We then evaluated two release decisions using private staging, a signer-side mask check and two fixed faulty candidates. With a single release comparison, 524,485 enumerated post-sign trials yielded 154 complete disclosures of the publicly valid, mask-inconsistent candidate and 10 of the invalid candidate. With a hardened release decision, none of 528,861 enumerated trials exposed a complete candidate, met the partial-exposure threshold or returned success. The hardening added 0.04-0.07 percentage points of guest-instruction overhead. Other buffer writes, corrupted lengths and halts still occurred. Lean 4 proofs cover stated arithmetic properties and a hand-transcribed model of the release decision. The experimental findings apply to the tested binaries under emulation.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">ML-DSA-44 implementations may write a candidate signature to a caller-visible buffer before verify-after-sign completes. A fault-induced signature can pass public verification while being inconsistent with the signer&#x27;s mask, leaking the secret vector s1.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Direct publication, private staging and key-bound masked publication wrappers are compared on emulated RV32IMC and Cortex-M3 binaries under fault injection, including predictable-seed and post-sign faults. Two release decisions are evaluated: a single comparison and a hardened decision. Lean 4 proofs cover the key binding, the token and mask arithmetic, and a model of the hardened release decision transcribed by hand from its C code.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Full s1 recovery occurred in 800/800 trials for direct publication and private staging, and in 0/400 trials with key-bound masking. A single release comparison gave 164 complete disclosures over 524,485 enumerated trials. The hardened decision exposed no complete candidate in 528,861 trials, at 0.04–0.07 percentage points of guest-instruction overhead. The Lean model shows that the only modelled single fault that publishes the candidate overwrites the shared evidence record with its expected value.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
