@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebraic Properties of Integer Division for Compilers · Papers With Lean</title>
+<meta name="description" content="Integer quotient and remainder are pervasive in compiler-generated code. nvFuser, a GPU tensor compiler, uses them to recover tensor coordinates from linearized GPU indices and construct memory-access predicates. Simplifying them can reduce address arithmetic and remove division…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Algebraic Properties of Integer Division for Compilers">
+<meta property="og:description" content="Integer quotient and remainder are pervasive in compiler-generated code. nvFuser, a GPU tensor compiler, uses them to recover tensor coordinates from linearized GPU indices and construct memory-access predicates. Simplifying them can reduce address arithmetic and remove division…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.09449.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.09449.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.09449v1" target="_blank" rel="noopener"><img src="../thumbs/2612.09449.jpg" alt="First page of Algebraic Properties of Integer Division for Compilers"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Algebraic Properties of Integer Division for Compilers</h1>
+        <p class="authors">Xiang Gao</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 6, 2026 · v1</span>
+          <span class="badge">cs.SC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.09449v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.09449" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/zasdfgbnm/int-div" target="_blank" rel="noopener" title="zasdfgbnm/int-div">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All fourteen integer quotient/remainder law families across four division conventions are formalized and proved in a public Lean 4 package that uses Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Integer quotient and remainder are pervasive in compiler-generated code. nvFuser, a GPU tensor compiler, uses them to recover tensor coordinates from linearized GPU indices and construct memory-access predicates. Simplifying them can reduce address arithmetic and remove division from bounds checks, but requires laws that vary with the division convention. We unify and extend integer quotient and remainder algebra across Euclidean, truncating, floor, and ceiling division. Using unrounded rational division as a common reference, we develop fourteen law families: preserved identities, conditional laws, replacement formulas, and properties arising from discreteness. Remainder constraints connect quotient and remainder laws and their conditions. The catalogue identifies equivalent formulations and distinguishes exact characterizations from simpler sufficient tests. New truncating results characterize remainder equality for congruent inputs and quotient additivity exactly. For addition with an exactly divisible addend and remainder reduction of sums, we strengthen sufficient sign conditions to necessary and sufficient conditions. We formalize and prove the laws in a public Lean package. An audit of LLVM, MLIR, TVM, GCC, HotSpot, and Binaryen produces 30 proposed changes: 8 correctness repairs and 22 optimizations. The repairs expose omitted premises in rules, analyses, and lowering code; the optimizations relax guards and enable additional rewrites using the theorem conditions. The algebra also underpins nvFuser&#x27;s scalar simplifier: selected truncating laws become rewrites and their conditions become fact checks. A complete simplification trace shows how the rewrites compose. An ablation study examines effects on index hoisting, generated code, GPU performance, and compilation time.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Compilers simplify integer quotient and remainder expressions, but which algebraic laws hold depends on the division convention (Euclidean, truncating, floor, ceiling). Existing results are fragmented, and compiler guards are often too weak, which is unsound, or too strong, which misses optimizations.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Unrounded rational division serves as a common reference for developing fourteen law families: preserved identities, conditional laws, replacement formulas, and discreteness properties, with exact characterizations separated from sufficient tests. Every claim is formalized and proved in a Lean package (Lean 4.35.0, Mathlib) that can be checked with lake build and lake lint. The catalogue is then used to audit LLVM, MLIR, TVM, GCC, HotSpot and Binaryen, and it underpins nvFuser&#x27;s scalar simplifier.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">New exact characterizations are given for truncating division, including remainder equality for congruent inputs and quotient additivity. The audit yields 30 proposed compiler changes, 8 correctness repairs and 22 optimizations. An ablation study in nvFuser examines effects on index hoisting, generated code, GPU performance and compile time.</p><div class="sum-table"><table><thead><tr><th>System</th><th>Optimization</th><th>Repair</th><th>Total</th></tr></thead><tbody><tr><td>LLVM</td><td>1</td><td>2</td><td>3</td></tr><tr><td>MLIR</td><td>10</td><td>4</td><td>14</td></tr><tr><td>TVM</td><td>2</td><td>1</td><td>3</td></tr><tr><td>GCC/HotSpot/Binaryen</td><td>9</td><td>1</td><td>10</td></tr><tr><td>Total</td><td>22</td><td>8</td><td>30</td></tr></tbody></table><div class="tbl-cap">Proposed compiler changes from the non-exhaustive audit</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

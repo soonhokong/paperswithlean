@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONSENSUS: Secure Cooperative Positioning for Autonomous Systems · Papers With Lean</title>
+<meta name="description" content="Large fleets of autonomous devices require frequent and secure position updates. Existing secure-positioning approaches rely on dedicated bidirectional ranging between each UE and multiple trusted infrastructure anchors, causing infrastructure resource use to grow with the…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CONSENSUS: Secure Cooperative Positioning for Autonomous Systems">
+<meta property="og:description" content="Large fleets of autonomous devices require frequent and secure position updates. Existing secure-positioning approaches rely on dedicated bidirectional ranging between each UE and multiple trusted infrastructure anchors, causing infrastructure resource use to grow with the…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.09281.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.09281.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.09281v1" target="_blank" rel="noopener"><img src="../thumbs/2612.09281.jpg" alt="First page of CONSENSUS: Secure Cooperative Positioning for Autonomous Systems"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">CONSENSUS: Secure Cooperative Positioning for Autonomous Systems</h1>
+        <p class="authors">Arslan Mumtaz, Mridula Singh</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 6, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-teal" href="../#tag=geometry">geometry</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.09281v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.09281" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The geometric position-integrity security theorems for the cooperative secure-positioning schemes are formalized and machine-checked in Lean 4, with the development in an appendix.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Large fleets of autonomous devices require frequent and secure position updates. Existing secure-positioning approaches rely on dedicated bidirectional ranging between each UE and multiple trusted infrastructure anchors, causing infrastructure resource use to grow with the number of UEs and the update rate. Sidelink TWR between nearby UEs offers a lower-cost alternative because cooperating UEs are within direct communication range and can use shorter, lower-power links without additional infrastructure exchanges. One-way anchor broadcasts provide another scalable option because a single transmission can serve many UEs. However, neither measurement is sufficient for secure positioning on its own. Sidelink TWR measures distance between mobile UEs whose positions may be manipulated jointly, while one-way broadcast ranging can be manipulated to make the apparent distance either smaller or larger than the true distance. We present CONSENSUS, a cooperative secure-positioning framework that combines scalable sidelink and broadcast measurements with fewer authenticated anchor–UE TWRs and verifies UE positions jointly. We characterize when sidelink TWR can securely replace anchor–UE ranging and prove that when further sidelink-only replacement is impossible under joint UE manipulation. We overcome this limit using broadcast-assisted verification, and introduce region containment to support changing UE geometries. We prove the main position-integrity results geometrically and machine-check them in Lean 4. A robotic prototype using UWB hardware chips validates the schemes under mobility, ranging noise, link conditions, and controlled delay attacks, while 5G-LENA evaluation under realistic resource allocation, propagation, interference, retransmissions, and sidelink reuse shows reduced infrastructure ranging and improved scalability of secure position updates.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Secure positioning for large fleets of autonomous devices normally needs authenticated two-way ranging (TWR) between each device and several trusted anchors. This load grows with fleet size and update rate. Cheaper sidelink TWR between devices and one-way anchor broadcasts are each insecure on their own: they allow joint manipulation of several devices or delay-based manipulation of distances.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">CONSENSUS combines sidelink TWR and broadcast measurements with fewer authenticated anchor–UE TWRs and verifies UE positions jointly using geometric containment checks. The authors characterize when sidelink TWR can securely replace anchor ranging and prove the limits of sidelink-only replacement under joint manipulation. They then add broadcast-assisted verification and region containment, which reduce the requirement to one anchor TWR per UE. The main security results are encoded in Lean 4, with strict interior containment represented via positive barycentric coordinates.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.09281/CON-SchemeI.png" alt=""><figcaption>Fig. 3 : Scheme I uses two anchor–UE TWRs per UE and one sidelink; each UE must lie inside the triangle formed by its two anchors and the other UE.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.09281/Consensus-Page-41.png" alt=""><figcaption>Fig. 7 : Position verification by region containment. Anchor–UE TWR and TWR–broadcast measurements first restrict each UE relative to the infrastructure. Sidelink TWR then removes positions that are inconsistent with neighboring UEs.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The position-integrity theorems for Scheme I, Scheme II and the noiseless region-containment guarantee are machine-checked in Lean 4. A UWB robotic prototype and 5G-LENA simulations show reduced infrastructure ranging and better scalability under noise, mobility and delay attacks.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.09281/CON-Experimental-setup.png" alt=""><figcaption>Fig. 8 : UWB robotic testbed used to evaluate verification availability under controlled and mobile geometries and verification under measurement noise and delay manipulation.</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
