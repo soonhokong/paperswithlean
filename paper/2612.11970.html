@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models · Papers With Lean</title>
+<meta name="description" content="A contact world model can predict each action&#x27;s outcomes and still give a touch too much weight when forecasting an untried action. SWAP (Shared World, Alternate Patch) tests that update using one observed touch and two replays of the same target action. Sharing or redrawing the…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models">
+<meta property="og:description" content="A contact world model can predict each action&#x27;s outcomes and still give a touch too much weight when forecasting an untried action. SWAP (Shared World, Alternate Patch) tests that update using one observed touch and two replays of the same target action. Sharing or redrawing the…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.11970.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.11970.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.11970v1" target="_blank" rel="noopener"><img src="../thumbs/2612.11970.jpg" alt="First page of One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">One Touch, Two Futures: Counterfactual Evaluation and Calibration for Contact World Models</h1>
+        <p class="authors">Biswa Sengupta, Jinhua Wang</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 7, 2026 · v1</span>
+          <span class="badge">cs.RO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.11970v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.11970" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean formalizes and checks the paper&#x27;s theoretical claims: redraw law, excess-risk identity, loss equivalence, and commitment-regret bounds, with an axiom audit.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A contact world model can predict each action&#x27;s outcomes and still give a touch too much weight when forecasting an untried action. SWAP (Shared World, Alternate Patch) tests that update using one observed touch and two replays of the same target action. Sharing or redrawing the local friction field at fixed bulk mechanics isolates local evidence while preserving action marginals. The paired score measures squared update error relative to its oracle. Lean verifies the population target and relates the score gap to fit variance and commitment regret. On registered ManiSkill holdouts, state and frozen V-JEPA 2.1 readouts detected local evidence and overstated its size. On fresh groups the factorized model still overshot, and adding the paired loss gave no clear improvement. Fitting the observation likelihood and gating the update by geometry each reduced update size and improved matched scores against their respective controls on all fresh splits. Recovery on the short-field shift remained poor. In live control, using the touch improved reward at fixed probe cost. Carrying beliefs helped with a simulator-supervised mechanics prior, while the joint model&#x27;s learned bulk belief barely changed across contacts. These results show why contact world models need separate tests of update calibration and persistent beliefs.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Contact world models can match each action&#x27;s outcome distribution yet still misweight how much one observed touch should update predictions for an untried action. Matching per-action outcome marginals leaves this local update undetermined.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">SWAP (Shared World, Alternate Patch) replays the same target action in simulation after one observed touch. One replay shares the local friction field and the other redraws it at fixed bulk mechanics, which gives a paired score whose gap from the oracle equals squared update error. Lean machine-checks the population target, the finite redraw law, the excess-risk identity, loss equivalence, and regret and value decompositions, and an axiom audit is included. Experiments use ManiSkill holdouts with state and frozen V-JEPA 2.1 readouts.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.11970/fig1_benchmark.png" alt=""><figcaption>Figure 1: One touch, two futures. Restore the same state for the same target action. The shared future keeps U_{A} and the redraw uses a fresh U_{B} at fixed W . Both forecasts condition on the factual reading and use the same bulk posterior. The paired outcomes give an observable score for the local update and supervision for the factorized reference model. The held-out score tests the size of th</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.11970/fig_lean_dependencies.png" alt=""><figcaption>Figure 10: The 135 prerequisite links across both audits, grouped by Lean module. Rows contain proofs and columns contain their prerequisites. Diagonal entries are within-module reuse. 38 links cross modules. Project helpers are followed until an audited theorem is reached. Blank cells are zero.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Models detected local evidence but overstated the update size. Adding the paired loss gave no clear gain, while fitting the observation likelihood and geometry gating each improved matched scores against their controls. In live control, using the touch improved reward at fixed probe cost, but the learned bulk belief barely changed across contacts.</p><div class="sum-table"><table><thead><tr><th>Cohort</th><th>Endpoint</th><th>Estimate [interval]</th></tr></thead><tbody><tr><td>Stage 1</td><td>Raw twin heads, near scalar reading</td><td>-0.69 [-1.18, -0.20]</td></tr><tr><td>Stage 1</td><td>Same update scaled on validation</td><td>+0.36 [+0.13, +0.61]</td></tr><tr><td>Stage 2, fresh</td><td>Paired loss on minus off (primary)</td><td>-0.05 [-0.28, +0.18]</td></tr><tr><td>Stage 2, fresh</td><td>Observation likelihood minus base, standard</td><td>+0.79 [+0.46, +1.12]</td></tr><tr><td>Stage 2, fresh</td><td>Geometry gate minus geometry features, standard</td><td>+0.32 [+0.04, +0.60]</td></tr></tbody></table><div class="tbl-cap">Selected local-update recovery endpoints</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
