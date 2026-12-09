@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Line Connectivity Is All You Need to Compile Quantum Conditionals · Papers With Lean</title>
+<meta name="description" content="Quantum conditionals (multi-controlled X gates) are widely used in quantum algorithms, but restricted qubit connectivity makes their compilation costly. Previously known circuits without helper qubits either require quadratically many CNOTs on a line or achieve a linear CNOT…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Line Connectivity Is All You Need to Compile Quantum Conditionals">
+<meta property="og:description" content="Quantum conditionals (multi-controlled X gates) are widely used in quantum algorithms, but restricted qubit connectivity makes their compilation costly. Previously known circuits without helper qubits either require quadratically many CNOTs on a line or achieve a linear CNOT…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.11763.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.11763.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.11763v1" target="_blank" rel="noopener"><img src="../thumbs/2612.11763.jpg" alt="First page of Line Connectivity Is All You Need to Compile Quantum Conditionals"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Line Connectivity Is All You Need to Compile Quantum Conditionals</h1>
+        <p class="authors">John Zhuoyang Ye, Jens Palsberg</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Nov 13, 2026 · v1</span>
+          <span class="badge">quant-ph</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.11763v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.11763" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Correctness and CNOT/T-gate/rotation bounds of the line-connectivity multi-controlled X circuits, including the helper-qubit circuit, are formalized in Lean 4 with Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Quantum conditionals (multi-controlled X gates) are widely used in quantum algorithms, but restricted qubit connectivity makes their compilation costly. Previously known circuits without helper qubits either require quadratically many CNOTs on a line or achieve a linear CNOT count only with unrestricted connectivity. We overcome this limitation with an exact $N$-qubit conditional using at most $66(N-1)$ CNOTs, all between adjacent qubits on a line, and no helper qubits. It runs on any path of $N$ qubits without routing. It also needs fewer T gates than the state of the art: at most $36(N-1)$ T gates and $4N-1$ rotations, where the linear-size scheme of Huang and Palsberg uses about $100N$ T gates. With one clean helper qubit, we give a line circuit with $10n-12$ CNOTs for $n$ controls. We formalize the correctness and resource bounds of both circuits in Lean 4. Compared with the best quadratic scheme placed on a line by hand, our circuit uses 1.8x fewer CNOTs on geometric mean over 8-33 qubits, reaching 3.0x at 33 qubits. Against the best of four existing schemes after compilation, the geometric-mean reductions are 2.6x on a line, 2.7x on a heavy-hex lattice, and 2.1x on a square grid. These savings extend to Grover&#x27;s search and quantum walks, and the estimated T count after rotation synthesis is 2.1x below the best existing scheme. We also show that our scheme works better than the baselines on real IBM quantum hardware. On four processors, it achieves a higher fidelity than the scheme of Huang and Palsberg for conditionals on 4 to 6 qubits, Grover&#x27;s search, a qubitization step, and table lookup, for example 0.45 against 0.09 for Grover&#x27;s search on five qubits. It is also ahead of the scheme of da Silva and Park on Grover&#x27;s search, qubitization, and table lookup.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Multi-controlled X gates (quantum conditionals) are costly to compile under restricted qubit connectivity. Known helper-free circuits either need quadratically many CNOTs on a line or reach linear CNOT counts only with unrestricted connectivity.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The construction keeps the phase–increment structure of Huang and Palsberg but lets the increment add input-dependent phases, which cancel when the increment is composed with its inverse. This yields an exact N-qubit conditional using only adjacent CNOTs on a line and no helper qubits. A second circuit uses one clean helper qubit. Correctness and resource bounds of both circuits, along with the four baseline circuits, are formalized in Lean 4 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The helper-free circuit uses at most 66(N-1) adjacent CNOTs, 36(N-1) T gates and 4N-1 rotations; the helper-qubit variant uses 10n-12 CNOTs for n controls. After compilation, geometric-mean CNOT reductions over the best of four baselines are 2.6x on a line, 2.7x on heavy-hex and 2.1x on a square grid, and fidelity is higher on IBM hardware.</p><div class="sum-table"><table><thead><tr><th>Scheme</th><th>Line</th><th>CNOT count</th></tr></thead><tbody><tr><td>HP24</td><td>✗</td><td>124N-214 (even), 132N-358 (odd)</td></tr><tr><td>Vale</td><td>✗</td><td>8N^2-32N-36</td></tr><tr><td>dSP22</td><td>✗</td><td>4N^2-12N+10</td></tr><tr><td>dSP22 by hand</td><td>✓</td><td>6N^2-19N+18</td></tr><tr><td>Ours</td><td>✓</td><td>66N-198 (even), 66N-180 (odd)</td></tr></tbody></table><div class="tbl-cap">CNOT counts of helper-free conditional schemes</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

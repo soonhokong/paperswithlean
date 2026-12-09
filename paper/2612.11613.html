@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact Prefix Counts and Conditional Collision Costs for 39-Step SHA-256 · Papers With Lean</title>
+<meta name="description" content="We study two-block collisions for SHA-256 reduced to 39 steps from the standard initial value. Extending the joint message-word pinning method of Gong et al., we fix W_{16} and W_{17} via Dual-Q_0 inversion while allowing an inner state word (a_2) to vary alongside outer a_0…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exact Prefix Counts and Conditional Collision Costs for 39-Step SHA-256">
+<meta property="og:description" content="We study two-block collisions for SHA-256 reduced to 39 steps from the standard initial value. Extending the joint message-word pinning method of Gong et al., we fix W_{16} and W_{17} via Dual-Q_0 inversion while allowing an inner state word (a_2) to vary alongside outer a_0…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.11613.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.11613.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.11613v1" target="_blank" rel="noopener"><img src="../thumbs/2612.11613.jpg" alt="First page of Exact Prefix Counts and Conditional Collision Costs for 39-Step SHA-256"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Exact Prefix Counts and Conditional Collision Costs for 39-Step SHA-256</h1>
+        <p class="authors">Sebastian R. Wain</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 7, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-amber" href="../#tag=cryptography">cryptography</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.11613v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.11613" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/sraiw/sha256-39step-collision" target="_blank" rel="noopener" title="sraiw/sha256-39step-collision">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Lean file (SHA256_R39_DualQ0.lean) formally verifies the bit-permutation bijections used for cache-line packing, as perm4_roundtrip and perm5_roundtrip.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We study two-block collisions for SHA-256 reduced to 39 steps from the standard initial value. Extending the joint message-word pinning method of Gong et al., we fix W_{16} and W_{17} via Dual-Q_0 inversion while allowing an inner state word (a_2) to vary alongside outer a_0 trials. Under the uniform chaining-value model, we derive the exact expected number of eligible prefixes for a fixed differential path with full root enumeration and characterize the distribution of their continuations. We also derive first-collision bounds for single-path variants. We pack candidates from several related paths into shared cache lines. On a 10-core Apple M1 Max CPU using 48.01 GiB of precomputed table payload, our implementation processes 121.8 million prefix trials per second. We verified all 3,182 reported prefix hits through step 17. Combining this throughput with modeled root retention and tail probability gives a conditional estimate of 2^{87.68} scalar 39-step compression equivalents per expected collision on that platform. The estimate amortizes table construction and excludes the cost of checking rare continuations.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The work estimates the cost of two-block collisions for SHA-256 reduced to 39 steps from the standard initial value. It aims for tighter bounds and cost estimates than prior below-birthday attacks, such as Gong et al.&#x27;s 2^108.80.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Message words W16 and W17 are fixed by Dual-Q0 inversion while the inner state word a2 varies alongside outer a0 trials. A uniform chaining-value transfer theorem gives exact expected prefix counts and tail transfer, and an exhaustive 2^32 audit gives Q0 preimage multiplicities. Precomputed root tables are packed into 128-byte cache lines using bit-permuted indexing whose bijections are formally verified in Lean. Multiple related E11 paths share these lookups.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On a 10-core Apple M1 Max with 48.01 GiB of tables, the implementation processes 121.8M prefix trials per second, and all 3,182 reported prefix hits were verified through step 17. Combining this throughput with modeled root retention and tail probability gives a conditional estimate of 2^87.68 scalar 39-step compression equivalents per expected collision.</p><div class="sum-table"><table><thead><tr><th>Engine</th><th>GiB</th><th>ns/a0</th><th>Cond. Scalar</th><th>Live Hits</th></tr></thead><tbody><tr><td>32G-PureFlat 1L</td><td>32.00</td><td>6.73</td><td>2^89.04 (2^89.22)</td><td>2,583/2,583</td></tr><tr><td>DoublePerm-48G 1.5L</td><td>48.01</td><td>8.04</td><td>2^88.46 (2^88.64)</td><td>4,502/4,502</td></tr><tr><td>Compact-48G k=7</td><td>48.01</td><td>28.68</td><td>2^88.36 (2^88.55)</td><td>5,259/5,259</td></tr><tr><td>Centroid-48G k=6,7</td><td>48.01</td><td>11.18/16.75</td><td>2^88.14 (2^88.32)</td><td>9,708</td></tr></tbody></table><div class="tbl-cap">Selected multi-E11 engines on M1 Max (conditional cost per expected collision, 99% LCB in parentheses)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
