@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polynomial Equivalence of DRAT and Deletion Substitution Redundancy Without New Variables · Papers With Lean</title>
+<meta name="description" content="Clausal proof systems without new variables capture what SAT solvers can certify on the input alphabet. Buss and Thapen (2021) showed that, with clause deletion, DRAT$^-$, DSPR$^-$ and DPR$^-$ are polynomially equivalent, and singled out the relative strength of DPR$^-$ and…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Polynomial Equivalence of DRAT and Deletion Substitution Redundancy Without New Variables">
+<meta property="og:description" content="Clausal proof systems without new variables capture what SAT solvers can certify on the input alphabet. Buss and Thapen (2021) showed that, with clause deletion, DRAT$^-$, DSPR$^-$ and DPR$^-$ are polynomially equivalent, and singled out the relative strength of DPR$^-$ and…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.13640.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.13640.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.13640v1" target="_blank" rel="noopener"><img src="../thumbs/2612.13640.jpg" alt="First page of Polynomial Equivalence of DRAT and Deletion Substitution Redundancy Without New Variables"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Polynomial Equivalence of DRAT and Deletion Substitution Redundancy Without New Variables</h1>
+        <p class="authors">Shu Chi</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Dec 8, 2026 · v1</span>
+          <span class="badge">cs.CC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-slate" href="../#tag=logic">logic</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.13640v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.13640" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.13640v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes polynomial simulations between clausal redundancy proof systems (DSR, DBC, DRAT) in Lean 4 with Mathlib, about 28,000 lines with no sorry.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Clausal proof systems without new variables capture what SAT solvers can certify on the input alphabet. Buss and Thapen (2021) showed that, with clause deletion, DRAT$^-$, DSPR$^-$ and DPR$^-$ are polynomially equivalent, and singled out the relative strength of DPR$^-$ and deletion substitution redundancy (DSR$^-$) as an open question. We prove that DSR$^-$ is not stronger: deletion blocked-clause proofs without new variables (DBC$^-$) polynomially simulate DSR$^-$, also in the more general form of substitution redundancy checked by current SR proof checkers, so all these systems are polynomially equivalent. A substitution step for a clause $C$ is simulated in place: after one Davis-Putnam elimination, a variable of $C$ acts as a switch, the substituted clauses are renamed on the branch where $C$ is false, and the database is restored exactly. With deletion, a constant number of fresh variables adds no power either. We further show that DBC$^-$ is polynomially equivalent to Kullmann&#x27;s generalized extended resolution with deletion whose extension variables reuse input variables not in use. Hence DRAT$^-$ simulates extended resolution if and only if extension variables can always be recycled into $n+O(1)$ names; Cook&#x27;s refutation of the pigeonhole principle admits such a schedule. On sparse bounded-width formulas, DBC$^-$ simulates bounded-width extended resolution with linearly many live extension variables, and streaming systems such as tree-like Res(MOD$_p$)$_k$, constant-degree cutting planes and constant-width ordered decision diagrams, which gives polynomial-size refutations of bounded-width linear systems modulo $p$ and of graph pigeonhole formulas of bounded pigeon degree. The main results are formally verified in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Buss and Thapen left open how deletion substitution redundancy without new variables (DSR^-) relates in strength to DPR^- and the other clausal proof systems that SAT solvers use. A related question was whether these systems simulate extended resolution.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Each guarded substitution-redundancy step is simulated in place by deletion blocked-clause steps (DBC^-). After one Davis-Putnam elimination, a variable acts as a switch and the substituted clauses are renamed on one branch. Further results cover eliminating a constant number of fresh variables, recycling extension variables, and simulating bounded-width extended resolution and streaming systems on sparse formulas. All theorems of Sections 2-5, with their explicit bounds, are formalized in Lean 4 with Mathlib (about 28,000 lines, no sorry, standard axioms only).</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">DBC^-, DRAT^-, DSPR^-, DPR^-, DSR^- and guarded DSR^- are polynomially equivalent, also at any constant fresh-variable budget. DRAT^- simulates extended resolution if and only if extension variables can always be recycled into n+O(1) names. On sparse formulas this yields polynomial-size refutations of bounded-width mod-p linear systems and of graph pigeonhole formulas of bounded pigeon degree.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -8,6 +8,50 @@
     <language>en</language>
     <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Why Does Deep Learning Generalize? Coherent Fitting</title>
+      <link>https://paperswithlean.com/paper/2612.13660.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13660.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Takuo Hamaguchi</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>ml-theory</category>
+      <description>The algebraic, variational, and discrete-dynamical core of the main generalization theorems is formalized in a standalone Lean 4 package on Mathlib, with zero sorry.
+
+Why do deep learning models memorize 100% random labels yet generalize on structured data? How do they avoid overfitting? We find a ratchet mechanism in which Cancellation Tension forces models to progress from simple, shared features to finer ones ahead of memorization–whereas random labels offer no shared features and jump straight to memorization. We call this process coherent fitting. To establish it, we begin with an inherent Kronecker structure that stratifies neural networks into nested stages, along which Cancellation Tension gates effective capacity regardless of width. To connect these stages to mild data assumptions that hold broadly in practice, we introduce two bridges between model and data: the Cross-Hessian and discrete holonomy. Together, they show how SGD pinches Cancellation Tension early in training and cross-entropy loss releases it stage by stage. Remarkably, this resolves the rethinking-generalization puzzle directly in the actual and practical setting of deep learning–without infinite-width limits, continuous-time or SDE approximations, full-batch assumptions, linear or squared-loss surrogates, or synthetic data generators–and the algebraic, variational, and discrete-dynamical core of all main theorems is machine-checked in Lean 4.</description>
+    </item>
+    <item>
+      <title>Nonconvex Chebyshev sets in real Hilbert spaces</title>
+      <link>https://paperswithlean.com/paper/2612.13653.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13653.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ilia Bardamov, Yury Skvortsov</dc:creator>
+      <category>formalization</category><category>analysis</category><category>mathlib</category>
+      <description>Both nonconvex Chebyshev set existence theorems are formalized in two Lean 4.19.0 projects provided as ancillary files, independently checked with Nanoda.
+
+We construct two nonconvex Chebyshev sets. The first lies in the nonseparable real Hilbert space $\ell^2(\mathbb{R}\times\mathbb{R};\mathbb{R})$ and the second in the separable real Hilbert space $\ell^2(\mathbb{N};\mathbb{R})$, both with their standard norms. Each set has bounded open convex complement. It follows that every infinite-dimensional real Hilbert space contains a nonconvex Chebyshev set.</description>
+    </item>
+    <item>
+      <title>Polynomial Equivalence of DRAT and Deletion Substitution Redundancy Without New Variables</title>
+      <link>https://paperswithlean.com/paper/2612.13640.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13640.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Shu Chi</dc:creator>
+      <category>formalization</category><category>verification</category><category>logic</category><category>mathlib</category>
+      <description>Formalizes polynomial simulations between clausal redundancy proof systems (DSR, DBC, DRAT) in Lean 4 with Mathlib, about 28,000 lines with no sorry.
+
+Clausal proof systems without new variables capture what SAT solvers can certify on the input alphabet. Buss and Thapen (2021) showed that, with clause deletion, DRAT$^-$, DSPR$^-$ and DPR$^-$ are polynomially equivalent, and singled out the relative strength of DPR$^-$ and deletion substitution redundancy (DSR$^-$) as an open question. We prove that DSR$^-$ is not stronger: deletion blocked-clause proofs without new variables (DBC$^-$) polynomially simulate DSR$^-$, also in the more general form of substitution redundancy checked by current SR proof checkers, so all these systems are polynomially equivalent. A substitution step for a clause $C$ is simulated in place: after one Davis-Putnam elimination, a variable of $C$ acts as a switch, the substituted clauses are renamed on the branch where $C$ is false, and the database is restored exactly. With deletion, a constant number of fresh variables adds no power either. We further show that DBC$^-$ is polynomially equivalent to Kullmann&#x27;s generalized extended resolution with deletion whose extension variables reuse input variables not in use. Hence DRAT$^-$ simulates extended resolution if and only if extension variables can always be recycled into $n+O(1)$ names; Cook&#x27;s refutation of the pigeonhole principle admits such a schedule. On sparse bounded-width formulas, DBC$^-$ simulates bounded-width extended resolution with linearly many live extension variables, and streaming systems such as tree-like Res(MOD$_p$)$_k$, constant-degree cutting planes and constant-width ordered decision diagrams, which gives polynomial-size refutations of bounded-width linear systems modulo $p$ and of graph pigeonhole formulas of bounded pigeon degree. The main results are formally verified in Lean 4.</description>
+    </item>
+    <item>
+      <title>Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</title>
+      <link>https://paperswithlean.com/paper/2612.13627.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13627.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Manjeet Singh</dc:creator>
+      <category>verification</category>
+      <description>Proves 22 compiler rules (bit-exact sub-byte codec unpacking, swizzle bijections, loop rewrites) in Lean 4, hash-anchored to C++ compiler code via CI.
+
+Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile size forces coordinated edits across pointer math, shared-memory swizzles, and barriers, leaving memory safety and backward passes unverified and locked to a single vendor. We present Blaze, a typed loop language (.blz), declarative schedule language (Lum, .lum), and MLIR compiler targeting six native backends: NVIDIA CUDA/PTX, AMD ROCm/HSACO, Apple Metal, Arm SME, x86-64/NEON CPUs, and the Apple Neural Engine (ANE). Blaze lowers plain scalar loops over typed views and a 23-format quantization registry into one hardware-neutral tile program (blaze_tile.program), differentiating loops ahead of fusion (–autodiff) and scheduling execution pipelines (blaze_tile.pipeline) from probed hardware tables. Four verification stages guard compilation and execution (checkpoint header checks via verify-spec, 22 hash-anchored Lean 4 compiler theorems, per-compile Z3 and IR checks via –verify, and dual-emitted float64 shadow runs), producing standalone C-ABI shared libraries with @graph capture and replay. Across NVIDIA Blackwell and Ada GPUs, AMD Instinct MI350X, Apple Silicon, and x86-64 CPUs with zero vendor math libraries linked, Blaze matches or outperforms specialized inference engines, torch.compile (TorchInductor), and on-device training frameworks, while enabling live C++17 online speculative draft training and compact, safe schedule search for coding agents.</description>
+    </item>
+    <item>
       <title>Geodesics with a common direction in the planar corner growth model</title>
       <link>https://paperswithlean.com/paper/2612.13572.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13572.html</guid>
@@ -622,50 +666,6 @@ Since Minsky and Papert (1969), the exclusive-OR (XOR) parity task has stood as 
       <description>A Lean 4 development verifies the deduction of the main theorem, including uniqueness and the collision case, from externally checked certificate facts.
 
 The Thomson problem asks how equal electric charges should be placed on a sphere to minimize the sum of the reciprocals of their pairwise distances. We prove that for eleven points on the unit sphere the minimum energy is $40.5964505081906053866\ldots$. The minimizing configuration has two perpendicular mirror planes, with symmetry group $C_{2v}$, and is unique up to rotations, reflections and relabelling. The proof combines a global energy lower bound with geometric localization and a quantitative local estimate. Low energy forces exactly two nearly antipodal pairs. Their four endpoints provide a frame, and an exact decomposition of the energy bounds the possible positions of the other seven points. A finite cover of frame space then places every possible minimizer near the candidate, where local rigidity proves uniqueness. The finite certificates are verified by exact rational arithmetic and rigorous interval arithmetic. The accompanying Lean 4 formalization checks the deduction from the certificate facts.</description>
-    </item>
-    <item>
-      <title>The thermodynamic limit of classical lattice dipoles in an applied field</title>
-      <link>https://paperswithlean.com/paper/2612.10503.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.10503.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Yuan Jiang, Zhongpu Qiu, Jiazhen Liu, Hongxia Hao, Xin-Ya Zhang</dc:creator>
-      <category>formalization</category><category>physics</category><category>probability</category><category>ai-agents</category>
-      <description>The proofs are formalized in Lean as part of the MP-012 Lean development, with LLM agents assisting the formalization.
-
-For classical spins of fixed length on $\mathbb{Z}^3$ interacting through the bare dipole–dipole potential, we prove the existence of the thermodynamic limit in open ellipsoids at every positive temperature and in every uniform applied field. A single shape-independent bulk pressure determines the limiting free energy of every ellipsoid. Its convex conjugate gives the bulk cost of magnetization, and the demagnetizing tensor gives the shape-dependent quadratic term. The empirical magnetization satisfies a full large-deviation principle with a unique equilibrium value, and the limiting free energy is continuously differentiable in the applied field. The proof isolates the uniform spin mode in the finite-volume Hamiltonian. To obtain the fluctuation lower bound at phase coexistence, we arrange blocks sampled from ergodic phases into macroscopic divergence-free profiles.</description>
-    </item>
-    <item>
-      <title>A uniform closed formula for local densities of dyadic quadratic lattices</title>
-      <link>https://paperswithlean.com/paper/2612.10202.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.10202.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Sungmun Cho, Chul-hee Lee, Jungin Lee</dc:creator>
-      <category>formalization</category><category>number-theory</category><category>algebra</category>
-      <description>The main local density formula (Theorem 1.2), with density defined via the counting limit, is formalized in Lean.
-
-We give a uniform closed formula for the local density of an arbitrary quadratic lattice over the ring of integers of any finite extension of $\mathbb{Q}_2$, using O&#x27;Meara&#x27;s lattice invariants from any one Jordan splitting, together with canonical quadratic spaces over the residue field. The proof identifies the integral Lie lattice of the associated smooth integral model and establishes a uniform structure theorem for its special fiber, proving the first author&#x27;s conjecture. Together with the known factors at other places, the formula gives an explicit evaluation of the Smith–Minkowski–Siegel mass formula for totally definite quadratic lattices of rank at least two over totally real number fields. Our local density formula has also been formalized in Lean.</description>
-    </item>
-    <item>
-      <title>A Sharp Four-Point CAT(0)-Copositive Bound on the Petersen Graph and Its Conditional Consequence for Graph Tensor Rank</title>
-      <link>https://paperswithlean.com/paper/2612.10117.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.10117.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Justin Bronder</dc:creator>
-      <category>formalization</category><category>combinatorics</category><category>geometry</category><category>ai-agents</category>
-      <description>The main Petersen CAT(0) edge-sum bound is formally verified in Lean 4 with Mathlib, using a kernel-checked 57-term polynomial identity and no native_decide.
-
-The Petersen graph has 15 edges and maximum cut 12. We prove unconditionally that for every 10-point CAT(0) pseudometric obeying Zhou&#x27;s copositive mass bound, the sum of distances on the 15 Petersen edges is at most 12, with equality attained by the five cut metrics on maximum independent sets. More strongly, the edge sum of any 10-point pseudometric satisfying the Berg-Nikolaev (or Ptolemy) four-point CAT(0) inequality on 12 induced $2K_2$ edge pairs is bounded above by 24 times its quadratic form at one of five explicit rational distributions placing mass 1/2 on each side of the (4,6) cut with lightest complementary 3-edge matching. Unlike $C_5$, whose sharp CAT(0)-copositive bound $49/12$ exceeds $\mathrm{MaxCut}(C_5) = 4$, the Petersen graph collapses to 12 via four-point CAT(0) geometry alone, without Reshetnyak majorization or semidefinite programming. Reducing $S_5$ symmetry to $S_4$ yields an explicit 57-term homogeneous degree-2 integer polynomial identity verified in Lean 4 and exact rational arithmetic. We also give exact rational PSD witnesses showing that Anand&#x27;s five-cycle inequalities on all 12 induced pentagons (in graph orderings) cannot reach 12: $325/27 \approx 12.037$ under the full longest-side selector and $280/23 \approx 12.174$ under its existential relaxation. Conditional on the unrefereed preprints of Zhou (arXiv:2610.34273v3) and OpenAI (Nov 24, 2026, build/curvature.tex) as combined in Anand (arXiv:2611.36285v1), this implies $\widetilde{\mathrm{R}}_{\mathbb{F}}(\mathrm{GT}_n(\mathrm{Petersen})) = n^{12}$ for every field $\mathbb{F}$ and $n \ge 2$, closing the $[12, 49/4]$ gap in Anand (Section 6.3).</description>
-    </item>
-    <item>
-      <title>Arctic edge fluctuations of the domain-wall six-vertex model</title>
-      <link>https://paperswithlean.com/paper/2612.09921.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.09921.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Yuchen Liao, Jianan Zhang</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>probability</category><category>physics</category>
-      <description>A companion Lean 4/Mathlib formalization verifies the main theorems on arctic edge fluctuations, plus the cited standard results, using only standard axioms.
-
-We study the six-vertex model on the $N\times N$ square with domain-wall boundary conditions and weights $0&lt;a,b\le c$. Combining a probabilistic version of the tangent method of Colomo–Sportiello, based on a new observable that we call the rejection threshold, with Gibbs resampling and the Aggarwal–Huang characterization of the Airy line ensemble, we rigorously identify the four outer arctic arcs, establish a one-point upper-tail large deviation principle for the outermost path, and prove that near any point of these arcs away from the tangency points, the outermost paths, rescaled by $N^{1/3}$ transversally and $N^{2/3}$ tangentially, converge to the parabolic Airy line ensemble.</description>
     </item>
   </channel>
 </rss>

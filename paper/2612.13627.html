@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blaze: Portable ML Compilation From Plain Loops for Humans and Agents · Papers With Lean</title>
+<meta name="description" content="Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Blaze: Portable ML Compilation From Plain Loops for Humans and Agents">
+<meta property="og:description" content="Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.13627.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.13627.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.13627v1" target="_blank" rel="noopener"><img src="../thumbs/2612.13627.jpg" alt="First page of Blaze: Portable ML Compilation From Plain Loops for Humans and Agents"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</h1>
+        <p class="authors">Manjeet Singh</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 8, 2026 · v1</span>
+          <span class="badge">cs.AR</span> <span class="badge">cs.DC</span> <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.13627v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.13627" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proves 22 compiler rules (bit-exact sub-byte codec unpacking, swizzle bijections, loop rewrites) in Lean 4, hash-anchored to C++ compiler code via CI.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile size forces coordinated edits across pointer math, shared-memory swizzles, and barriers, leaving memory safety and backward passes unverified and locked to a single vendor. We present Blaze, a typed loop language (.blz), declarative schedule language (Lum, .lum), and MLIR compiler targeting six native backends: NVIDIA CUDA/PTX, AMD ROCm/HSACO, Apple Metal, Arm SME, x86-64/NEON CPUs, and the Apple Neural Engine (ANE). Blaze lowers plain scalar loops over typed views and a 23-format quantization registry into one hardware-neutral tile program (blaze_tile.program), differentiating loops ahead of fusion (–autodiff) and scheduling execution pipelines (blaze_tile.pipeline) from probed hardware tables. Four verification stages guard compilation and execution (checkpoint header checks via verify-spec, 22 hash-anchored Lean 4 compiler theorems, per-compile Z3 and IR checks via –verify, and dual-emitted float64 shadow runs), producing standalone C-ABI shared libraries with @graph capture and replay. Across NVIDIA Blackwell and Ada GPUs, AMD Instinct MI350X, Apple Silicon, and x86-64 CPUs with zero vendor math libraries linked, Blaze matches or outperforms specialized inference engines, torch.compile (TorchInductor), and on-device training frameworks, while enabling live C++17 online speculative draft training and compact, safe schedule search for coding agents.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Fast ML kernels depend on hardware-specific memory hierarchies, matrix instructions and synchronization. Existing kernel languages mix these details into operator code, which ties each kernel to one vendor and leaves memory safety, precision bugs and backward passes unverified.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Blaze has three parts: a typed loop language (.blz), a declarative schedule language (Lum), and an MLIR compiler that lowers plain loops to one hardware-neutral tile program for six backends. Verification runs in four stages: checkpoint header checks, 22 Lean 4 theorems, per-compile Z3 and structural IR checks, and float64 shadow runs. The Lean theorems cover sub-byte/SWAR codecs (via bv_decide), tile and swizzle bijections, loop-normalization rewrites and safeMax/splitK algebra. 57 C++ code blocks are hash-anchored to these theorems, and CI blocks any C++ change that drifts from its theorem.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The Lean proofs build with Lean 4.36.0 with zero sorry and zero custom axioms. With no vendor math libraries linked, Blaze matches or outperforms llama.cpp, vLLM, SGLang and TorchInductor on NVIDIA, AMD, Apple and x86 hardware, for example 1.14x–1.42x llama.cpp LLM decode throughput on B200/B300.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>Decode (tok/s)</th><th>Peer baselines</th></tr></thead><tbody><tr><td>Qwen3.5-9B Q4_K_M</td><td>355.1</td><td>llama.cpp 250.0 (1.42x), vLLM 269.9 (1.32x), SGLang 276.5 (1.28x)</td></tr><tr><td>Qwen3.6-27B Q4_K_M</td><td>113.4</td><td>llama.cpp 89.2 (1.27x)</td></tr><tr><td>Gemma-4 26B Q4_K_M</td><td>271.5</td><td>llama.cpp 223.2 (1.22x)</td></tr><tr><td>Qwen3-4B BF16</td><td>347.1</td><td>vLLM 356.4 (0.97x)</td></tr></tbody></table><div class="tbl-cap">Selected HGX B200 end-to-end decode results</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
