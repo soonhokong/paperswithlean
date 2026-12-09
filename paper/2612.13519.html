@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proteus: A WebAssembly Analyzer Proved Sound Against Its Own Control-Flow Graph · Papers With Lean</title>
+<meta name="description" content="A WebAssembly branch can discard operands as it unwinds the runtime stack. A control-flow graph (CFG) that records only the branch target can therefore propagate an interval for the wrong operand, even when the solver returns a valid post-fixpoint for that graph. We present…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Proteus: A WebAssembly Analyzer Proved Sound Against Its Own Control-Flow Graph">
+<meta property="og:description" content="A WebAssembly branch can discard operands as it unwinds the runtime stack. A control-flow graph (CFG) that records only the branch target can therefore propagate an interval for the wrong operand, even when the solver returns a valid post-fixpoint for that graph. We present…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.13519.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.13519.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.13519v1" target="_blank" rel="noopener"><img src="../thumbs/2612.13519.jpg" alt="First page of Proteus: A WebAssembly Analyzer Proved Sound Against Its Own Control-Flow Graph"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Proteus: A WebAssembly Analyzer Proved Sound Against Its Own Control-Flow Graph</h1>
+        <p class="authors">Ryan Williams</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 8, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.13519v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.13519" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Implements a WebAssembly interval analyzer in Lean 4 atop SolidWasm and machine-checks its soundness against the CFG builder and interpreter.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A WebAssembly branch can discard operands as it unwinds the runtime stack. A control-flow graph (CFG) that records only the branch target can therefore propagate an interval for the wrong operand, even when the solver returns a valid post-fixpoint for that graph. We present Proteus, an executable WebAssembly interval analyzer in Lean 4. We relate the CFG produced by its builder to the steps of SolidWasm&#x27;s executable interpreter. For a function that passes three checks on stack heights, convergence, and call arities, the theorem describes successful executions under explicit instance, store, and entry-frame assumptions. Whenever the function&#x27;s frame has remained active and is executing an instruction represented in the CFG, some node with the corresponding CFG instruction has a converged interval state containing the concrete values. The proof follows the builder through nested control and uses step locality to account for calls. It exposed two soundness bugs involving discarded operands at branches and stale globals after calls. Every function in our 120 PolyBench and 8 library modules passes the three checks, as do 97.2% of functions in our spec-test corpus. Across the three corpora, a dynamic checker found no violation in 192,589,945 comparisons in functions that passed. Only 5.8% of typed local facts in PolyBench exclude any value of their type.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Static analyzers for WebAssembly build a control-flow graph and compute an abstract fixpoint. Verifying the domain, transfer functions, and solver separately does not make the analyzer sound, because the CFG itself is never related to execution. Wasm branches discard operands while unwinding the stack, so a CFG edge that records only the branch target can propagate intervals for the wrong operands.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Proteus is an executable interval analyzer written in Lean 4 on top of SolidWasm, a Lean 4 Wasm infrastructure with a decoder, validator, small-step interpreter, CFG builder, and worklist solver. A simulation runs the CFG builder, defunctionalized into phases and frames, alongside SolidWasm&#x27;s step function, and uses step locality to account for direct and indirect calls. The main theorem holds for functions passing three executable checks (stack heights, solver convergence, call arities), under explicit instance, store, and entry-frame assumptions. The development is about 7,400 lines with no sorry, admit, or project axioms.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The proof exposed two soundness bugs: operands retained after branches that discard them, and stale global intervals after calls. All functions in 120 PolyBench and 8 library modules, and 97.2% of spec-suite functions, pass the checks. A dynamic checker found no violations in 192,589,945 comparisons, though only 5.8% of typed local facts in PolyBench exclude any value of their type.</p><div class="sum-table"><table><thead><tr><th>Corpus</th><th>Modules</th><th>Functions</th><th>Covered</th></tr></thead><tbody><tr><td>PolyBench</td><td>120</td><td>7,386</td><td>7,386 (100.0%)</td></tr><tr><td>Libraries</td><td>8</td><td>615</td><td>615 (100.0%)</td></tr><tr><td>Spec suite</td><td>833</td><td>3,104</td><td>3,018 (97.2%)</td></tr></tbody></table><div class="tbl-cap">Coverage of the theorem&#x27;s executable premises</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

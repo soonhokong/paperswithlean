@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What exact recall costs, and what it misses · Papers With Lean</title>
+<meta name="description" content="Attention keeps a key and a value for every token; fixed-state models work at constant cost per token but recall less. How much of attention&#x27;s gain from distant context, its far-context gain, is exact recall of repeated text, and where does the rest come from? Here we show that,…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What exact recall costs, and what it misses">
+<meta property="og:description" content="Attention keeps a key and a value for every token; fixed-state models work at constant cost per token but recall less. How much of attention&#x27;s gain from distant context, its far-context gain, is exact recall of repeated text, and where does the rest come from? Here we show that,…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.13325.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.13325.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.13325v1" target="_blank" rel="noopener"><img src="../thumbs/2612.13325.jpg" alt="First page of What exact recall costs, and what it misses"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">What exact recall costs, and what it misses</h1>
+        <p class="authors">Jinhua Wang, Leo Brunswic, Biswa Sengupta</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 8, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.13325v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.13325" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proves the paper&#x27;s theorems in Lean 4 with Mathlib, including the forgetting law for bounded memories and correctness of a verified pointer index.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Attention keeps a key and a value for every token; fixed-state models work at constant cost per token but recall less. How much of attention&#x27;s gain from distant context, its far-context gain, is exact recall of repeated text, and where does the rest come from? Here we show that, in the models we measured, far context helps mainly through a few keys per head, not exact repeats. Exact recall recovers a minority of the far-context gain in the five models where we measured it. In Gemma-3-1B, exact recall costs constant work per token but recovers only 12% of the gain on prose and 38% on code. The few far keys per head with the highest attention scores recover most of the gain in the seven models where we measured them. In four of these, an index that returns keys in proportion to the square root of the length recovers nearly all of their share with sub-linear work over the lengths tested. On exact key-value retrieval at 128K tokens, both kept much less of full attention&#x27;s accuracy in two of three models. We prove in Lean that, for uniformly random values, no bounded memory escapes forgetting.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Attention keeps a key and value for every token, while fixed-state models run at constant cost but recall less. It is unclear how much of a Transformer&#x27;s gain from distant context comes from exact recall of repeated text, and what bounded memories can recall in principle.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors build a verified hashed pointer index that proposes the token following the longest verified earlier match. They measure the share of the far-context gain it recovers in frozen pretrained models and compare it with top-k oracle far keys and an approximate square-root-budget index (IVF-PQ). They prove a forgetting law: for uniformly random values, a memory with M states has squared excess recall summed over lags of at most ln(M)/2. The index&#x27;s correctness, the survival law for its pointers, and the forgetting bounds are proved in Lean 4 with Mathlib, using only the standard axioms and checked by a comparator script.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Exact recall recovers a minority of the far-context gain, for example 12% on prose and 38% on code in Gemma-3-1B. The 128 top-scoring far keys per head recover most of the gain, and in four models a square-root-budget index recovers nearly all of the oracle&#x27;s share with sub-linear work. At 128K-token key-value retrieval, both the oracle and the index lose much of full attention&#x27;s accuracy in two of three models.</p><div class="sum-table"><table><thead><tr><th>model</th><th>mixer</th><th>1K</th><th>16K</th><th>64K</th></tr></thead><tbody><tr><td>Ministral-3-8B</td><td>full attention</td><td>0.98–1.00</td><td>0.97–1.00</td><td>0.92–1.00</td></tr><tr><td>Mistral-7B</td><td>sliding window</td><td>1.00</td><td>0.14–0.27</td><td>fail</td></tr><tr><td>Mamba-Codestral</td><td>Mamba-2</td><td>0.98–1.00</td><td>0.25–0.80</td><td>0.00–0.17</td></tr><tr><td>pointer index</td><td>verified, exact</td><td>1.00</td><td>1.00</td><td>1.00</td></tr></tbody></table><div class="tbl-cap">Exact key-value recall at N tokens (selected models)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

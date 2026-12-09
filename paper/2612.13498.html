@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type-Correct Is Not Enough: Lessons from Policy Monitors at WebAssembly Component Boundaries · Papers With Lean</title>
+<meta name="description" content="The Wasm Interface Type (WIT) language lets separately compiled components agree on the shape of exchanged values. How can an interface owner enforce rules about which values are acceptable while preserving the provider&#x27;s signature? We built LiquidWasm, which compiles refinement…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Type-Correct Is Not Enough: Lessons from Policy Monitors at WebAssembly Component Boundaries">
+<meta property="og:description" content="The Wasm Interface Type (WIT) language lets separately compiled components agree on the shape of exchanged values. How can an interface owner enforce rules about which values are acceptable while preserving the provider&#x27;s signature? We built LiquidWasm, which compiles refinement…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.13498.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.13498.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.13498v1" target="_blank" rel="noopener"><img src="../thumbs/2612.13498.jpg" alt="First page of Type-Correct Is Not Enough: Lessons from Policy Monitors at WebAssembly Component Boundaries"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Type-Correct Is Not Enough: Lessons from Policy Monitors at WebAssembly Component Boundaries</h1>
+        <p class="authors">Ryan Williams</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 8, 2026 · v1</span>
+          <span class="badge">cs.SE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.13498v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.13498" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 proves predicate-lowering adequacy and abstract monitor trace properties, and checks per-contract certificates for generated WebAssembly policy monitors.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">The Wasm Interface Type (WIT) language lets separately compiled components agree on the shape of exchanged values. How can an interface owner enforce rules about which values are acceptable while preserving the provider&#x27;s signature? We built LiquidWasm, which compiles refinement contracts into WebAssembly components that import and export the provider&#x27;s interface. Each monitor checks arguments, calls the provider at most once, preserves provider errors, checks successful results, and reports violations through declared payload-free error cases. Lean proofs cover predicate lowering and an abstract monitor. Per-contract certificates and a structural validator check the generated plan and Rust source. On owner-designed interfaces, monitors guard Rust and JavaScript providers, compose sequentially, and permit policy changes without rebuilding providers. On Wasmtime 41 each adds about 50 ns to a 3-byte call. The added cost grows by about 0.5 ns per payload byte. None of 638 published host functions or 3,197 extension functions from 12 applications fits the prototype unchanged. Even after relaxing value-type, resource, and async restrictions, its rejection design admits none of 373 export-only callbacks. Of these, 278 return string or payload-bearing errors and 95 have no result channel. Five of six selected host-function excerpts became monitorable after caller-visible interface revisions. In three plugin hosts, returning a policy rejection through an existing string error produced a diagnostic, additional calls, a failed language-server startup, or a successful listing with missing fields, depending on the caller. These results connect rejection design to caller conventions, show why assurance tools need adversarial testing, and quantify the cost of independent policy deployment for small calls and bulk data on one runtime.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Wasm Interface Type (WIT) language fixes the shape of values exchanged between WebAssembly components, but it cannot enforce value-level rules such as size limits or relations between arguments and results. Interface owners need a way to impose such policies without changing the provider&#x27;s signature.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">LiquidWasm compiles declarative refinement contracts into same-signature WebAssembly component monitors that check arguments, call the provider at most once, and check successful results. Violations are reported through payload-free error cases already declared in the interface. Lean 4 proofs show that predicate lowering preserves evaluation and that an abstract monitor has exactly one of four trace classes, with provider-call and transparency properties. Per-contract Lean certificates and a Rust structural validator check generated plans and source, and the pipeline is tested on 77 component scenarios plus a census of published WIT interfaces.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Each monitor adds about 50 ns to a 3-byte call on Wasmtime 41, plus about 0.5 ns per payload byte. None of 638 published host functions or 3,197 extension functions fits the prototype unchanged. Probes of plugin hosts show that returning a policy rejection through an existing string error leads to caller-dependent behavior.</p><div class="sum-table"><table><thead><tr><th>Payload</th><th>Direct</th><th>1 monitor</th><th>2 monitors</th><th>Per monitor</th></tr></thead><tbody><tr><td>0 B</td><td>107</td><td>133</td><td>160</td><td>27</td></tr><tr><td>256 B</td><td>137</td><td>336</td><td>532</td><td>198</td></tr><tr><td>64 KiB</td><td>1,902</td><td>34,805</td><td>67,485</td><td>32,792</td></tr><tr><td>1 MiB</td><td>34,126</td><td>551,793</td><td>1,081,319</td><td>523,844</td></tr></tbody></table><div class="tbl-cap">Call latency (ns) by payload size and number of chained monitors</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
