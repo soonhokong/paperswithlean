@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition · Papers With Lean</title>
+<meta name="description" content="When a speech-to-text (STT) model transcribes an air-traffic-control (ATC) clearance, the safety question for one transmission is: &quot;for this message, over the noise the very-high-frequency (VHF) radio channel will add, how likely is the decoded content to change?&quot; We give every…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition">
+<meta property="og:description" content="When a speech-to-text (STT) model transcribes an air-traffic-control (ATC) clearance, the safety question for one transmission is: &quot;for this message, over the noise the very-high-frequency (VHF) radio channel will add, how likely is the decoded content to change?&quot; We give every…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.10157.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.10157.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.10157v1" target="_blank" rel="noopener"><img src="../thumbs/2612.10157.jpg" alt="First page of Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition</h1>
+        <p class="authors">Ben Wooding, Taylor T. Johnson</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Dec 7, 2026 · v1</span>
+          <span class="badge">cs.LG</span> <span class="badge">cs.SD</span> <span class="badge">eess.AS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.10157v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.10157" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.24513539" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Appendix A&#x27;s probabilistic certificate theorems (Clopper-Pearson coverage, semantic bounds) are formalized sorry-free in Lean 4/Mathlib in lean/Roger.lean, using two labeled binomial axioms.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">When a speech-to-text (STT) model transcribes an air-traffic-control (ATC) clearance, the safety question for one transmission is: &quot;for this message, over the noise the very-high-frequency (VHF) radio channel will add, how likely is the decoded content to change?&quot; We give every message its own distribution-free certificate. For each message, model, specification, and channel quality, we count k violations among N=1000 i.i.d. noise draws, giving an exact-binomial upper limit on the probability that channel noise changes the decoded message. We certify decode robustness relative to the model&#x27;s own (possibly incorrect) clean decode, under a specified channel model, rather than recognition accuracy, and we provide 452,544 per-message certificates covering four publicly available STT systems (QuartzNet15x5, DeepSpeech2, Whisper, and the 1.54B-parameter Whisper-ATC) on two public ATC datasets; none can be handled by sound, worst-case verification. We consider three specifications of equivalence between sent and received messages: exact, semantic, and call-sign. Semantic specifications delegate equivalent meaning to an unverified learned embedding; we show this relaxation is currently too dangerous to trust, as critical call-sign flips can pass the semantic floor undetected. Our audit shows the in-domain fine-tuned model produces by far the fewest call-sign flips, yet the flips it does produce are the most forgiven, i.e. the least visible to a semantic specification. As the certificate needs no ground-truth transcript, we can also certify audio that Whisper-ATC was not fine-tuned on: across seven datasets disjoint from the fine-tuning sets, including live ATC messages, certified fractions fall from 0.93 to 0.81 at 60 dB on the most closely matched pair. For the first time, our framework separates the four models by their robustness to a specified channel-noise perturbation.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Speech-to-text models that transcribe air-traffic-control clearances can have their decoded content, especially call-signs, changed by VHF channel noise. Sound worst-case neural verification does not scale to deployed STT models. The safety question needs a per-message answer.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">For each message, model, specification and SNR, the method draws N=1000 i.i.d. band-limited Gaussian noise samples and counts how often the decode changes relative to the model&#x27;s own clean decode. An exact-binomial (Clopper-Pearson) upper limit on the violation probability serves as the certificate. Three equivalence specifications are compared: exact transcript, semantic (cosine embedding floor), and call-sign. The supporting theorems are machine-checked in Lean 4 / Mathlib, with a table mapping each paper result to its Lean declaration.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">452,544 per-message certificates cover QuartzNet, DeepSpeech2, Whisper and Whisper-ATC on ATCOSIM and ATCO2. Whisper-ATC certifies the most messages, for example 0.9687 of ATCOSIM at 60 dB under exact match. Semantic specifications let critical call-sign flips pass undetected. On data disjoint from Whisper-ATC&#x27;s fine-tuning sets, certified fractions fall from 0.93 to 0.81 at 60 dB on the most closely matched pair.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>60 dB</th><th>40 dB</th><th>20 dB</th><th>WER</th></tr></thead><tbody><tr><td>QuartzNet</td><td>0.5433</td><td>0.0567</td><td>0.0073</td><td>0.573</td></tr><tr><td>DeepSpeech2</td><td>0.5413</td><td>0.0227</td><td>0.0</td><td>0.867</td></tr><tr><td>Whisper</td><td>0.846</td><td>0.3807</td><td>0.05</td><td>0.452</td></tr><tr><td>Whisper-ATC</td><td>0.9687</td><td>0.9107</td><td>0.7333</td><td>0.200</td></tr></tbody></table><div class="tbl-cap">Certified fraction of ATCOSIM messages, exact specification, by SNR</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

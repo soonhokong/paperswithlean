@@ -6,7 +6,18 @@
     <atom:link href="https://paperswithlean.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>arXiv papers that use Lean, the interactive theorem prover. Updated daily.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Roger? Probabilistic Certificates for Safety-Critical ATC Speech Recognition</title>
+      <link>https://paperswithlean.com/paper/2612.10157.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.10157.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Ben Wooding, Taylor T. Johnson</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>probability</category><category>ml-theory</category>
+      <description>Appendix A&#x27;s probabilistic certificate theorems (Clopper-Pearson coverage, semantic bounds) are formalized sorry-free in Lean 4/Mathlib in lean/Roger.lean, using two labeled binomial axioms.
+
+When a speech-to-text (STT) model transcribes an air-traffic-control (ATC) clearance, the safety question for one transmission is: &quot;for this message, over the noise the very-high-frequency (VHF) radio channel will add, how likely is the decoded content to change?&quot; We give every message its own distribution-free certificate. For each message, model, specification, and channel quality, we count k violations among N=1000 i.i.d. noise draws, giving an exact-binomial upper limit on the probability that channel noise changes the decoded message. We certify decode robustness relative to the model&#x27;s own (possibly incorrect) clean decode, under a specified channel model, rather than recognition accuracy, and we provide 452,544 per-message certificates covering four publicly available STT systems (QuartzNet15x5, DeepSpeech2, Whisper, and the 1.54B-parameter Whisper-ATC) on two public ATC datasets; none can be handled by sound, worst-case verification. We consider three specifications of equivalence between sent and received messages: exact, semantic, and call-sign. Semantic specifications delegate equivalent meaning to an unverified learned embedding; we show this relaxation is currently too dangerous to trust, as critical call-sign flips can pass the semantic floor undetected. Our audit shows the in-domain fine-tuned model produces by far the fewest call-sign flips, yet the flips it does produce are the most forgiven, i.e. the least visible to a semantic specification. As the certificate needs no ground-truth transcript, we can also certify audio that Whisper-ATC was not fine-tuned on: across seven datasets disjoint from the fine-tuning sets, including live ATC messages, certified fractions fall from 0.93 to 0.81 at 60 dB on the most closely matched pair. For the first time, our framework separates the four models by their robustness to a specified channel-noise perturbation.</description>
+    </item>
     <item>
       <title>Why Does Deep Learning Generalize? Coherent Fitting</title>
       <link>https://paperswithlean.com/paper/2612.13660.html</link>
@@ -655,17 +666,6 @@ Given positive integers $a_1,\dots,a_n$ with $a_1+\dots+a_n&lt;2^n-1$, two disti
       <description>A dependency-free Lean 4.21.0 file machine-checks 27 theorems in exact rational arithmetic: the XOR affine impossibility and witnesses for all 16 Boolean gates.
 
 Since Minsky and Papert (1969), the exclusive-OR (XOR) parity task has stood as the canonical mathematical obstruction demonstrating that a single affine linear threshold unit achieves at most 3/4 (75%) accuracy without parameterized hidden layers. Preserving that affine impossibility theorem intact, we prove–both formally in the Lean 4 kernel and empirically under continuous Gaussian perturbations–that a single procedural boundary neuron parameterized by one three-scalar coordinate seed $Θ= (c_x, c_y, s)$ over a canonical Quadro ($2\times 2$) sampling aperture resolves XOR, XNOR, and all 16/16 two-input Boolean functions with zero parameterized hidden layers and zero stored synaptic weight matrices. Using exact dyadic rational arithmetic in $\mathbb{Q}[i]$ ($H=7$, $R=2$, denominator $64$), our zero-dependency Lean 4 artifact (XorBoundaryProof.lean, Lean 4.21.0) machine-checks 27 theorems with zero sorry, zero warnings, zero custom axioms, and zero trustCompiler reliance, certifying both the 1969 affine obstruction (over $\mathbb{Z}^4$ and $\mathbb{Q}^4$) and constructive 3-scalar witnesses for all 16/16 Boolean gates under one globally fixed boundedness predicate ($ψ_7 = 8$, 0 stored threshold bytes; 3 B int8, 12 B float32, 24 B float64). Across 30 Monte Carlo noise batches (12,000 samples/level), a genuine 8-byte SplitMix64 seed on raw float64 bits collapses to 49.50% at $σ=10^{-12}$ (49.87% at $σ=0.15$) and the optimal max-margin affine perceptron ($x_1+x_2&gt;-1$) stays capped at 75.00% / 74.80% / 73.17%, whereas our smooth $R=256$ Quadro neuron (16 B float32 w/$τ$) holds 95.49%, 91.61%, and 86.55% at $σ=0.15, 0.25, 0.35$ (30/30 paired wins, $p_{\mathrm{Bonf}} \le 1.03\times 10^{-5}$). Global scans of 100,000 seeds confirm positive-measure abundance (0.646% log-uniform; 0.209% linear-uniform).</description>
-    </item>
-    <item>
-      <title>The Thomson problem for eleven points</title>
-      <link>https://paperswithlean.com/paper/2612.10505.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.10505.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Katherine Xie, Jie Wu, Xiaohui Xie</dc:creator>
-      <category>formalization</category><category>geometry</category><category>verification</category>
-      <description>A Lean 4 development verifies the deduction of the main theorem, including uniqueness and the collision case, from externally checked certificate facts.
-
-The Thomson problem asks how equal electric charges should be placed on a sphere to minimize the sum of the reciprocals of their pairwise distances. We prove that for eleven points on the unit sphere the minimum energy is $40.5964505081906053866\ldots$. The minimizing configuration has two perpendicular mirror planes, with symmetry group $C_{2v}$, and is unique up to rotations, reflections and relabelling. The proof combines a global energy lower bound with geometric localization and a quantitative local estimate. Low energy forces exactly two nearly antipodal pairs. Their four endpoints provide a frame, and an exact decomposition of the energy bounds the possible positions of the other seven points. A finite cover of frame space then places every possible minimizer near the candidate, where local rigidity proves uniqueness. The finite certificates are verified by exact rational arithmetic and rigorous interval arithmetic. The accompanying Lean 4 formalization checks the deduction from the certificate facts.</description>
     </item>
   </channel>
 </rss>
