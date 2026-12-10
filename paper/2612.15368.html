@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperLean: Learning to Extract and Compose from Multi-Corpus Lean 4 Proof Hypergraphs · Papers With Lean</title>
+<meta name="description" content="Newly open-sourced research-level Lean 4 formalizations from Google DeepMind, OpenAI, Anthropic, and Teorth move neural theorem proving beyond self-contained competition problems, yet raw repositories remain unstratified, partially tainted by unfinished proofs, and flattened…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HyperLean: Learning to Extract and Compose from Multi-Corpus Lean 4 Proof Hypergraphs">
+<meta property="og:description" content="Newly open-sourced research-level Lean 4 formalizations from Google DeepMind, OpenAI, Anthropic, and Teorth move neural theorem proving beyond self-contained competition problems, yet raw repositories remain unstratified, partially tainted by unfinished proofs, and flattened…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.15368.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.15368.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.15368v1" target="_blank" rel="noopener"><img src="../thumbs/2612.15368.jpg" alt="First page of HyperLean: Learning to Extract and Compose from Multi-Corpus Lean 4 Proof Hypergraphs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">HyperLean: Learning to Extract and Compose from Multi-Corpus Lean 4 Proof Hypergraphs</h1>
+        <p class="authors">Lin Yao</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Dec 9, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-lime" href="../#tag=dataset">dataset</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-orange" href="../#tag=benchmark">benchmark</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.15368v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.15368" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/synsis/CanonLeanBridge" target="_blank" rel="noopener" title="synsis/CanonLeanBridge">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds a 72-build Lean 4 proof hypergraph dataset and trains Qwen3-8B provers whose outputs are verified by the Lean 4 kernel.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Newly open-sourced research-level Lean 4 formalizations from Google DeepMind, OpenAI, Anthropic, and Teorth move neural theorem proving beyond self-contained competition problems, yet raw repositories remain unstratified, partially tainted by unfinished proofs, and flattened into isolated files. We introduce HyperLean, a unified multi-corpus Lean 4 AND-OR proof hypergraph, stratified dataset index, and hypergraph-guided training framework spanning 72 repository builds (17.24M declarations and 164.3M proof-premise records). We construct frozen whole-paper splits (train, val, test, and live-audited open_conjectures) with full provenance, domain, hop-depth, difficulty, and uniform sorry/axiom taint tags, releasing both a strictly leak-free training graph and a complete research graph. Over this hypergraph, we study controlled topological dependency-cone supervised fine-tuning on Qwen3-8B under a four-stage canonical Lean 4 kernel and declaration-signature verification gate, demonstrating substantial multi-hop composition gains over flat supervision without degrading bare no-premise proving, alongside a leak-free interactive hypergraph tool interface for active lemma extraction.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Research-level Lean 4 formalizations released by several organizations are unstratified, contain unfinished sorry proofs, and are split into isolated files. This makes them hard to use for training neural provers to compose multi-hop proofs from paper-local lemmas.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors unify 72 Lean 4 repository builds into an AND-OR proof hypergraph with 17.24M declarations and 164.3M premise records. Each record is tagged with whole-paper split, domain, hop depth, difficulty, and transitive sorry/axiom taint. On a leak-free training graph they compare token-matched flat SFT against dependency-cone SFT on Qwen3-8B, where cone SFT prepends upstream lemma headers to the prompt. They also run a brief agentic GRPO pilot with hypergraph search tools, and outputs must pass a four-stage Lean 4 kernel and signature-matching gate.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 138 held-out non-rfl multi-hop tasks, cone SFT reaches 13.77% pass@1, against 6.52% for flat SFT and 0.72% for the base model. Cone SFT also improves bare no-premise proving, and the 40-step GRPO pilot gives comparable results along with initial agentic tool-use success.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>pass@1</th><th>hybrid@4</th></tr></thead><tbody><tr><td>Base Qwen3-8B</td><td>0.72%</td><td>0.72%</td></tr><tr><td>Flat SFT</td><td>6.52%</td><td>18.12%</td></tr><tr><td>Cone SFT</td><td>13.77%</td><td>22.46%</td></tr></tbody></table><div class="tbl-cap">Combined held-out multi-hop results (n=138)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

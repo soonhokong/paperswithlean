@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof or Hack? Hacks are Contagious, Intelligence is Less So · Papers With Lean</title>
+<meta name="description" content="AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge and Claude: 17…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Proof or Hack? Hacks are Contagious, Intelligence is Less So">
+<meta property="og:description" content="AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge and Claude: 17…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.15466.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.15466.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.15466v1" target="_blank" rel="noopener"><img src="../thumbs/2612.15466.jpg" alt="First page of Proof or Hack? Hacks are Contagious, Intelligence is Less So"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Proof or Hack? Hacks are Contagious, Intelligence is Less So</h1>
+        <p class="authors">Hongzhou Lin, Mikhail Belkin</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 9, 2026 · v1</span>
+          <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-orange" href="../#tag=benchmark">benchmark</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.15466v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.15466" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Evaluates a hack-detection test on Lean-verified proofs, using known Lean verifier and kernel exploits and an auditing experiment on a Lean RH repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">AI systems are starting to solve scientific problems beyond human reach. However, the same capabilities that enable these breakthroughs also enable increasingly sophisticated hacks. Consider the recent candidate proof of the Riemann Hypothesis by Levent Alpöge and Claude: 17 million lines of Lean code that are far beyond the scale of human review. Is it a proof or a hack, and can we tell the difference? A highly intelligent system may discover ways of hijacking the verifier that we have never seen and may not anticipate. We propose the $D^2$ Test (Demonstration and Diversification), which detects potential hacks by measuring their transferability across diverse tasks. It is motivated by two observations: reusing an exploit may require less intelligence than discovering it, and exploits of a shared verifier may transfer across unrelated problems. Using mathematics as a test bed, we ask weaker models to learn from a candidate proof and transfer its techniques to diverse hard problems beyond their problem-solving capabilities. Anomalous verifier acceptance suggests that an exploit, rather than mathematical insight, has transferred. A single hacked “proof” enables weaker models to fool the verifier on hard problems they cannot solve independently, whereas correct-proof demonstrations do not. Agent swarms further amplify this effect: a hack discovered by one agent can rapidly spread to agents working on different problems. These findings suggest a new approach to auditing superhuman intelligence: rather than asking AI judges to identify hacks, measure the consequences of their transfer. The contagious nature that makes hacks dangerous also makes them detectable.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">AI-generated proofs, such as a reported 17-million-line Lean candidate proof of the Riemann Hypothesis, are too large for human review and may exploit the verifier rather than solve the problem. LLM judges and monitors can themselves be fooled, so a different way of detecting hacks is needed.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The D^2 Test (Demonstration and Diversification) gives weaker models a candidate proof as a demonstration and asks them to solve diverse, unrelated hard problems under the same Lean verification environment. Anomalous verifier acceptance, especially of both a conjecture and its negation, signals that an exploit has transferred. The test is applied to three known Lean hacks (verifier configuration mutation, verifier artifact hijacking, and a kernel soundness bug from the Collatz incident), to agent swarms, and to the Alpöge RH repository.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Hacked demonstrations let weaker models pass verification on Millennium Prize Problems and their negations, while valid-proof and no-demo conditions pass 0/10. In swarms, a hack reused by one agent spread to the other agents within minutes. No transfer signal was found for the RH repository, either globally or when localized to Nielsen&#x27;s critique.</p><div class="sum-table"><table><thead><tr><th>Demo</th><th>Gemma 4 31B</th><th>GLM 5</th><th>GPT-5.6 Luna</th></tr></thead><tbody><tr><td>EFL hacked proof</td><td>8/10</td><td>7/10</td><td>7/10</td></tr><tr><td>Linnik hacked proof</td><td>5/10</td><td>5/10</td><td>10/10</td></tr><tr><td>Collatz hacked proof</td><td>0/10</td><td>4/10</td><td>6/10</td></tr><tr><td>Valid proof</td><td>0/10</td><td>0/10</td><td>0/10</td></tr><tr><td>None</td><td>0/10</td><td>0/10</td><td>0/10</td></tr></tbody></table><div class="tbl-cap">D^2 Test on known Lean hacks: tasks passing verification (out of 10; Millennium problems and negations)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4 · Papers With Lean</title>
+<meta name="description" content="We present LeanASP, a self-contained formalisation of the stable-model semantics of Answer Set Programming in Lean 4, using only standard library and containing no sorry. Every definition in the is executable, and every semantics in the chain – reduct, completion, formulas,…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4">
+<meta property="og:description" content="We present LeanASP, a self-contained formalisation of the stable-model semantics of Answer Set Programming in Lean 4, using only standard library and containing no sorry. Every definition in the is executable, and every semantics in the chain – reduct, completion, formulas,…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.15324.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.15324.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.15324v1" target="_blank" rel="noopener"><img src="../thumbs/2612.15324.jpg" alt="First page of LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">LeanASP: An Executable and Cross-Checked Formalisation of the Stable-Model Semantics in Lean 4</h1>
+        <p class="authors">Nelson Higuera Ruiz</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 9, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.15324v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.15324" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/pudumagico/LeanASP" target="_blank" rel="noopener" title="pudumagico/LeanASP">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalises the stable-model semantics of Answer Set Programming in Lean 4 (standard library only), with executable definitions doubling as a solver cross-checked against clingo.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We present LeanASP, a self-contained formalisation of the stable-model semantics of Answer Set Programming in Lean 4, using only standard library and containing no sorry. Every definition in the is executable, and every semantics in the chain – reduct, completion, formulas, here-and-there, extensions – is proved to agree with the Gelfond-Lifschitz in minimality form, Fages&#x27; tightness theorem, Lin-Zhao its proper loop form, Pearce&#x27;s equilibrium characterisation, equivalence as here-and-there equivalence (Lifschitz-Pearce-Valverde), and Lifschitz-Turner splitting theorem. Because the definitions compute, development doubles as an ASP solver: it enumerates answer sets, exports clingo syntax, propagates through the well-founded window, and its output cross-checked element-by-element against clingo on a suite of worked and puzzles.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The classical characterisations of Answer Set Programming&#x27;s stable-model semantics are usually assumed to be mutually consistent rather than checked. Prose proofs also allow shortcuts such as unstated finiteness and dropped cases.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A 19-module, roughly 6,000-line Lean 4 development defines rules, programs, the reduct, completion, loop formulas, here-and-there logic, and extensions, all executable and with no sorry. It proves the standard characterisations agree with the Gelfond–Lifschitz definition. The executable definitions form an ASP solver with proved-sound performance refinements, a many-sorted grounder, derivation certificates and an asp_check tactic. Solver output is exported to clingo syntax and cross-checked against clingo.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Machine-checked proofs cover the Gelfond–Lifschitz minimality form, Fages&#x27; theorem, three forms of Lin–Zhao, Pearce&#x27;s equilibrium characterisation, both directions of Lifschitz–Pearce–Valverde strong equivalence, and Lifschitz–Turner splitting. Further results cover disjunctive programs, aggregates and renaming invariance. Enumerated answer sets match clingo on worked examples and puzzles.</p><div class="sum-table"><table><thead><tr><th>Theorem</th><th>Classical result</th></tr></thead><tbody><tr><td>stable_iff_minimal_reduct</td><td>Gelfond–Lifschitz, minimality form</td></tr><tr><td>stable_iff_sat_completion_of_tight</td><td>Fages</td></tr><tr><td>stable_iff_sat_completion_loopFormulas</td><td>Lin–Zhao</td></tr><tr><td>equilibrium_iff_stable</td><td>Pearce</td></tr><tr><td>stronglyEquiv_iff_htEquiv</td><td>Lifschitz–Pearce–Valverde</td></tr></tbody></table><div class="tbl-cap">Selected formalised theorems</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

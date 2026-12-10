@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffo: Differential Auditing of Formalizations of Code · Papers With Lean</title>
+<meta name="description" content="Developers and coding agents increasingly label existing software &quot;verified in Lean&quot; after writing a formal verification model in a proof assistant and proving theorems about the model. Yet &quot;verified in Lean&quot; does not mean the program is correct: Lean checks only the model, and…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Diffo: Differential Auditing of Formalizations of Code">
+<meta property="og:description" content="Developers and coding agents increasingly label existing software &quot;verified in Lean&quot; after writing a formal verification model in a proof assistant and proving theorems about the model. Yet &quot;verified in Lean&quot; does not mean the program is correct: Lean checks only the model, and…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.15219.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.15219.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.15219v1" target="_blank" rel="noopener"><img src="../thumbs/2612.15219.jpg" alt="First page of Diffo: Differential Auditing of Formalizations of Code"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Diffo: Differential Auditing of Formalizations of Code</h1>
+        <p class="authors">Yifeng He, Yinzhe Zhao, Hao Chen</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 9, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.LO</span> <span class="badge">cs.PL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-slate" href="../#tag=meta-study">meta-study</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.15219v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.15219" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds Diffo, a differential-testing auditor that pairs executable Lean model definitions with their original code; the transfer framework is mechanized in Lean.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Developers and coding agents increasingly label existing software &quot;verified in Lean&quot; after writing a formal verification model in a proof assistant and proving theorems about the model. Yet &quot;verified in Lean&quot; does not mean the program is correct: Lean checks only the model, and without evidence that theorems transfer, valid proofs routinely coexist with bugs in both the model and the original program. We formulate this transfer problem: a theorem about a model transfers to the original at an input if its statement holds of the original&#x27;s outcome there. We give three conditions under which proved theorems rule out a discrepancy between the model and the original, derive five exhaustive, minimal reasons why proved theorems and a discrepancy can coexist (mechanized in Lean), and characterize what proofs, translators, and tests establish. We survey 279 public Lean repositories that formalize software and find that only 20 (7.2%) run the original and an executable model on shared inputs. Existing checks fail outside the inputs or definitions their authors chose. We present Diffo, which audits a finished formalization of an original in any language by pairing every executable Lean definition (including every copy) with its counterpart, validating test harnesses against silent agreement, running property-based differential testing, and classifying discrepancies against proved theorems. Across 34 public Lean models, Diffo finds 148 distinct errors in 19 repositories (138 in models and 10 across six originals, spanning all five reasons). We reported 144 of them, and maintainers have fixed 37 and confirmed six more so far.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Software labeled &quot;verified in Lean&quot; through a hand-written or agent-written Lean model carries no guarantee that the original program is correct. Lean checks only the model, and projects rarely establish that theorems about the model transfer to the original.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors formalize the transfer problem, give three conditions under which proved theorems rule out model–original discrepancies, and derive five exhaustive, minimal reasons why proofs and discrepancies can coexist, all mechanized in Lean. They survey 279 public Lean software formalizations. Diffo pairs every executable Lean definition, including duplicate copies, with its counterpart in the original. It then validates test harnesses against silent agreement, runs property-based differential testing, and classifies discrepancies against the proved theorems.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Only 20 of 279 repositories (7.2%) run the original and an executable model on shared inputs. Across 34 public Lean models, Diffo found 148 distinct errors in 19 repositories: 138 in models and 10 in six originals, covering all five reasons. Of these, 144 were reported, and maintainers have fixed 37 and confirmed six more.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.15219/rq1-repos.png" alt=""><figcaption>Figure 8: Distinct errors per repo ( marks agent signals).</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.15219/rq2-dist.png" alt=""><figcaption>Figure 12: Five-reason breakdown ( HP = hand-picked).</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Lean model</th><th>Original</th><th>Agree/Run</th><th>Model errors</th><th>Orig. errors</th></tr></thead><tbody><tr><td>julia-in-lean</td><td>Julia stdlib</td><td>453/462</td><td>3</td><td>0</td></tr><tr><td>lean-jinja2</td><td>Jinja2 (Python)</td><td>67/138</td><td>22</td><td>1</td></tr><tr><td>elk-lean</td><td>Eclipse ELK (Java)</td><td>189/249</td><td>29</td><td>2</td></tr><tr><td>python-formalization</td><td>CPython</td><td>856/877</td><td>7</td><td>0</td></tr><tr><td>Total (14 models)</td><td>8 languages</td><td>2,718/3,028</td><td>86</td><td>8</td></tr></tbody></table><div class="tbl-cap">Selected hand-picked Lean models audited by Diffo</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
