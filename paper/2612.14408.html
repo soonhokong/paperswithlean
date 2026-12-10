@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformal: Towards Semantically Faithful Formal Repository Translation in the Wild · Papers With Lean</title>
+<meta name="description" content="Large verified developments are scattered across proof systems with different logics, such as Coq, Isabelle, and Lean. Formal repository translation enables their reuse across systems, but checking translation faithfulness, i.e., whether a translation preserves the meaning of…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Transformal: Towards Semantically Faithful Formal Repository Translation in the Wild">
+<meta property="og:description" content="Large verified developments are scattered across proof systems with different logics, such as Coq, Isabelle, and Lean. Formal repository translation enables their reuse across systems, but checking translation faithfulness, i.e., whether a translation preserves the meaning of…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.14408.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.14408.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.14408v1" target="_blank" rel="noopener"><img src="../thumbs/2612.14408.jpg" alt="First page of Transformal: Towards Semantically Faithful Formal Repository Translation in the Wild"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Transformal: Towards Semantically Faithful Formal Repository Translation in the Wild</h1>
+        <p class="authors">Hantao Lou, Zhe Ye, Hao Wang, Dawn Song</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 9, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.PL</span> <span class="badge">cs.SE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-orange" href="../#tag=benchmark">benchmark</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.14408v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.14408" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds an LLM agent and benchmarks for judging and repairing translations of Coq and Isabelle repositories into Lean, replaying counterexamples in Lean.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Large verified developments are scattered across proof systems with different logics, such as Coq, Isabelle, and Lean. Formal repository translation enables their reuse across systems, but checking translation faithfulness, i.e., whether a translation preserves the meaning of its source, is difficult. Most existing faithfulness metrics check a statement against a reference or an informal description within a single logic, so they do not directly apply to translation. To bridge this gap, we propose counterexample-based faithfulness (CEF), a reference-free metric that reduces faithfulness checking to counterexample finding. A counterexample consists of source and target inputs that semantically represent the same object but lead to incompatible observations. To make counterexample search more reliable and efficient, we build Transformal, an LLM agent supported by four stages of program-analysis tools. The stages extract dependencies and elaborated signatures from the compilers, derive candidate inputs from branch conditions, and replay each candidate in both proof systems. To evaluate Transformal, we construct TF-judge, a benchmark of 297 expert-labeled declaration pairs from 18 real-world Coq and Isabelle repositories translated into Lean. With GPT-5.6 Sol, Transformal reaches 94.92% accuracy and 93.30% balanced accuracy, compared with 80.54% and 78.33% for the same model judging directly. The counterexamples of Transformal also provide precise feedback for translation by showing where a translation diverges. On our translation benchmark TF-translation, using Transformal judge as feedback raises GPT-5.6 Sol&#x27;s pass rate from 80.25% to 92.48%, four times the gain of compiler feedback. Counterexamples thus make translation faithfulness both measurable and repairable, and Transformal finds them more reliably and efficiently than baselines.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Translating verified repositories between proof systems such as Coq, Isabelle, and Lean enables reuse. Checking whether a translation preserves the meaning of its source is hard. Existing faithfulness metrics compare against a reference or an informal description within a single logic.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors propose counterexample-based faithfulness (CEF), a reference-free metric that reduces faithfulness checking to finding matched source and target inputs that lead to incompatible observations. Transformal is an LLM agent supported by four program-analysis stages: it extracts dependencies and elaborated signatures from the compilers, matches input roles, derives candidate inputs from branch conditions, and replays each candidate in both proof systems. Two benchmarks are built from real-world Coq and Isabelle repositories translated into Lean. TF-judge has 297 expert-labeled declaration pairs, and TF-translation has 4 repositories with 1,185 declarations.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.14408/transformal_overview_arxiv.png" alt=""><figcaption>Figure 1: Overview of Transformal . A translation agent translates a verified source repository into a target repository that preserves its dependency structure. For each translated declaration, Transformal searches for a two-sided replayed counterexample using the dependency slices of the paired declarations. A counterexample returns to the agent as feedback. The acceptance branch denotes passing</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.14408/transformal_pipeline_arxiv.png" alt=""><figcaption>Figure 2: Counterexample search in Transformal . Each stage produces the input of the next. S_{0} selects a bounded dependency slice of each declaration, with its upstream definitions and downstream uses. S_{1} matches the input roles of the two declarations from their elaborated signatures. S_{2} derives equations and boundary values, from which the agent constructs a candidate that consists of p</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">With GPT-5.6 Sol, Transformal reaches 94.92% accuracy and 93.30% balanced accuracy on TF-judge. Judging directly, the same model gets 80.54% and 78.33%. Using Transformal&#x27;s counterexamples as feedback over three rounds raises the CEF pass rate on TF-translation from 80.25% to 92.48%, four times the gain from compiler feedback.</p><div class="sum-table"><table><thead><tr><th>Method</th><th>Acc. (%)</th><th>Macro-F1 (%)</th><th>MCC</th><th>Bal. acc. (%)</th></tr></thead><tbody><tr><td>Round-trip + BEq</td><td>22.56</td><td>19.38</td><td>0.061</td><td>50.85</td></tr><tr><td>Raw LLM</td><td>80.54</td><td>74.44</td><td>0.507</td><td>78.33</td></tr><tr><td>Agent+CE</td><td>84.15</td><td>76.37</td><td>0.527</td><td>76.53</td></tr><tr><td>Transformal</td><td>94.92</td><td>92.56</td><td>0.852</td><td>93.30</td></tr></tbody></table><div class="tbl-cap">Faithfulness judging on TF-judge (GPT-5.6 Sol)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

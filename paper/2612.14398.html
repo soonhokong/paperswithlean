@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-Boundary Assurance for Authorization Compilation Across Data Platforms · Papers With Lean</title>
+<meta name="description" content="An authorization policy can change meaning when a compiler translates it for a new data platform or when deployed privileges drift. We present Four-Boundary Assurance for Authorization Compilation (4BAC). For a finite set of requests, it checks intended decisions against Cedar…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Four-Boundary Assurance for Authorization Compilation Across Data Platforms">
+<meta property="og:description" content="An authorization policy can change meaning when a compiler translates it for a new data platform or when deployed privileges drift. We present Four-Boundary Assurance for Authorization Compilation (4BAC). For a finite set of requests, it checks intended decisions against Cedar…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.14398.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.14398.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.14398v1" target="_blank" rel="noopener"><img src="../thumbs/2612.14398.jpg" alt="First page of Four-Boundary Assurance for Authorization Compilation Across Data Platforms"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Four-Boundary Assurance for Authorization Compilation Across Data Platforms</h1>
+        <p class="authors">Chunhui Shi</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 9, 2026 · v1</span>
+          <span class="badge">cs.AI</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.14398v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.14398" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Implements Lean-verified checkers that re-derive Cedar policy decisions and prove that translated target authorization models (Ranger, PostgreSQL, Snowflake, Unity Catalog) preserve them.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">An authorization policy can change meaning when a compiler translates it for a new data platform or when deployed privileges drift. We present Four-Boundary Assurance for Authorization Compilation (4BAC). For a finite set of requests, it checks intended decisions against Cedar semantics, an executable target model, and a running evaluator. It also compares installed authorization state with the checked deployment plan over time. Our implementation, authz-verify, uses Lean-verified validators for structural policy translation and grant-based enforcement, with an extension for typed row policies. The proof starts at the admitted Cedar abstract syntax tree and trusts the text parser. Apache Ranger agreed with the expected decisions on all 122,880 generated requests. Pinned PostgreSQL and open-source Unity Catalog fixtures agreed on eight and four decisions, respectively. Snowflake and managed Databricks results are development evidence because their evaluators cannot be pinned. The fault study rejected all 157 registered corrupted artifacts, including the 93 later classified as decision-changing. Comparing installed state with the plan also detected an ownership change that left every tested decision unchanged, and reconciliation repaired it. The condition-free table-grant fragment admitted none of 226 CedarBench scenarios, limiting the scope of these results.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Authorization policies written once must be compiled into distinct native mechanisms on several data platforms, such as Ranger, PostgreSQL, Unity Catalog, Snowflake and Databricks. Their meaning can change during translation or drift after deployment. Successful compilation and installation are not evidence that the deployed system preserves the source policy&#x27;s decisions.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">4BAC uses one finite decision contract over a declared request universe as the shared reference for four checks. These compare source Cedar semantics against the contract (E1), an executable target model (E2), a running evaluator (E3) and installed state read back over time (E4). Lean checkers start from the admitted Cedar AST, re-run a proved normalizer and validate equality with the Lean target models. Theorems cover structural Ranger lowering, grant closure, and typed row-level predicates (PostgreSQL RLS, Snowflake row access policies, Ranger row filters).</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Ranger agreed with expected decisions on all 122,880 generated requests. Pinned PostgreSQL and Unity Catalog fixtures agreed on 8 and 4 decisions, and all 157 injected faulty artifacts were rejected. State read-back detected and repaired decay vectors, including an ownership change that altered no tested decision. However, the condition-free fragment admitted none of 226 CedarBench scenarios.</p><div class="sum-table"><table><thead><tr><th>Target</th><th>Certification (RQ1)</th><th>Production agreement (RQ2)</th><th>Class</th></tr></thead><tbody><tr><td>Ranger (static)</td><td>157/157 injected faults detected, 8/8 controls accepted</td><td>122,880/122,880 requests</td><td>primary</td></tr><tr><td>PostgreSQL (static)</td><td>8-row contract accepted; 3/3 corrupted certificates rejected</td><td>8/8 SQL decisions</td><td>primary</td></tr><tr><td>Unity Catalog (static)</td><td>4-row contract accepted; 3/3 corrupted certificates rejected</td><td>4/4 Spark SELECT decisions</td><td>primary</td></tr></tbody></table><div class="tbl-cap">Selected results by target</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
