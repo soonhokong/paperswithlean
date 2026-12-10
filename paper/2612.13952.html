@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primes Between Consecutive Cubes in Lean · Papers With Lean</title>
+<meta name="description" content="We formalize in Lean 4 the assertion that between the cubes of any two consecutive positive integers there is a prime. For integers $n \geq 511$, an explicit bound of Schoenfeld for Chebyshev&#x27;s function yields a prime in $(n^3,(n+1)^3)$; below this threshold, the Lean kernel…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Primes Between Consecutive Cubes in Lean">
+<meta property="og:description" content="We formalize in Lean 4 the assertion that between the cubes of any two consecutive positive integers there is a prime. For integers $n \geq 511$, an explicit bound of Schoenfeld for Chebyshev&#x27;s function yields a prime in $(n^3,(n+1)^3)$; below this threshold, the Lean kernel…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.13952.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.13952.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.13952v1" target="_blank" rel="noopener"><img src="../thumbs/2612.13952.jpg" alt="First page of Primes Between Consecutive Cubes in Lean"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Primes Between Consecutive Cubes in Lean</h1>
+        <p class="authors">Dian Chen</p>
+        <div class="row">
+          <span class="badge">math.NT</span>
+          <span class="date">Dec 8, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.13952v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.13952" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/okcd00/primes-between-cubes" target="_blank" rel="noopener" title="okcd00/primes-between-cubes">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes in Lean 4 with Mathlib that a prime lies between consecutive cubes, combining an imported Schoenfeld bound with kernel-checked Pratt certificates.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We formalize in Lean 4 the assertion that between the cubes of any two consecutive positive integers there is a prime. For integers $n \geq 511$, an explicit bound of Schoenfeld for Chebyshev&#x27;s function yields a prime in $(n^3,(n+1)^3)$; below this threshold, the Lean kernel checks a finite family of Pratt certificates. The final declarations do not assume the Riemann hypothesis: the imported Schoenfeld bound is derived from a pinned Lean formalization of that hypothesis. A separate check with con-leche compares the exported proof with an independently built specification. The contribution is the formalization and its verification artifacts, rather than a new prime-gap theorem.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The goal is to give a machine-checked proof that for every positive integer n there is a prime strictly between n^3 and (n+1)^3. The proof must not assume the Riemann hypothesis. The result was previously known conditionally on RH, through Caldwell and Cheng.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">For n ≥ 511, an imported Lean formalization of Schoenfeld&#x27;s bound on Chebyshev&#x27;s ψ function shows θ((n+1)^3) &gt; θ(n^3), using explicit numerical estimates on log m. For 1 ≤ n ≤ 512, Pratt primality certificates are checked by the Lean kernel via decide +kernel. The Schoenfeld bound comes from a pinned upstream Lean development that derives it from a formalization of RH. The exported proof is then compared, using the con-leche checker, against an independently built specification.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Two declarations, CubePrime.primeBetweenCubes and CubePrime.primeStrictlyBetweenConsecutiveCubes, are checked in Lean 4.35.0 with Mathlib without an RH hypothesis. Axiom audits report only propext, Classical.choice and Quot.sound. The independent con-leche comparison succeeded, and reproducibility archives are released.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

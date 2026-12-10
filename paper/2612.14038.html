@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OddDot: Formally Verified, Correctly Rounded Dot Products under Round-to-Odd · Papers With Lean</title>
+<meta name="description" content="Correctly rounded dot products are vital for reproducibility in scientific computing and machine learning. Existing algorithms assume round-to-nearest arithmetic, whereas emerging accelerators and standards such as IEEE P3109 increasingly adopt round-to-odd (sticky rounding).…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OddDot: Formally Verified, Correctly Rounded Dot Products under Round-to-Odd">
+<meta property="og:description" content="Correctly rounded dot products are vital for reproducibility in scientific computing and machine learning. Existing algorithms assume round-to-nearest arithmetic, whereas emerging accelerators and standards such as IEEE P3109 increasingly adopt round-to-odd (sticky rounding).…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.14038.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.14038.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.14038v1" target="_blank" rel="noopener"><img src="../thumbs/2612.14038.jpg" alt="First page of OddDot: Formally Verified, Correctly Rounded Dot Products under Round-to-Odd"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">OddDot: Formally Verified, Correctly Rounded Dot Products under Round-to-Odd</h1>
+        <p class="authors">Sehyeok Park, Tung-Che Chang, Jay P. Lim, Santosh Nagarakatte</p>
+        <div class="row">
+          <span class="badge">cs.MS</span>
+          <span class="date">Dec 8, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.14038v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.14038" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">End-to-end correctness of the OddDot round-to-odd dot-product algorithm is mechanized in Lean 4 on the FLoPS library, with AI-assisted proof scripts.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Correctly rounded dot products are vital for reproducibility in scientific computing and machine learning. Existing algorithms assume round-to-nearest arithmetic, whereas emerging accelerators and standards such as IEEE P3109 increasingly adopt round-to-odd (sticky rounding). Because round-to-odd uniquely guarantees error-free double rounding, a single $p$-bit round-to-odd result can be rounded once to yield the exact correctly rounded answer in any standard rounding mode for any precision up to $p-2$ bits. However, classical round-to-nearest distillation algorithms lose their exactness guarantees when executed in round-to-odd arithmetic. This paper proposes Odddot and OddSum, the first algorithms for correctly rounded dot products and summations using purely round-to-odd operations. After expanding $n$ pairwise products into $2n$ exact terms, our approach combines three ideas. (1) Lossless high-to-low bit extraction to iteratively peel off and sum aligned leading bits without rounding error. (2) Constant-time tight candidate synthesis to fold the extracted partial sums into a faithfully rounded candidate using just three synthesized round-to-nearest additions. (3) Odd-parity (sticky-bit) early exit and fast sign inference, which returns immediately whenever the candidate&#x27;s significand is odd and otherwise resolves the remainder&#x27;s sign in $O(1)$ time in common cases. We verify our algorithms with both paper-and-pencil proofs and an end-to-end Lean 4 mechanization. Our prototype runs over $4\times$ faster than MPFR while achieving $100\%$ correct rounding across all five standard rounding modes for target precisions $p \le 51$.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Existing correctly rounded summation and dot-product algorithms assume round-to-nearest. They lose their exactness guarantees when run under round-to-odd arithmetic, which emerging accelerators and the IEEE P3109 standard are adopting. Round-to-odd avoids double-rounding errors, so a correctly rounded round-to-odd result could serve every rounding mode at lower precisions.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">OddDot expands the n pairwise products into 2n exact terms with TwoProd. OddSum then sums them using three ideas: lossless high-to-low bit extraction with odd masks, a faithful candidate built from three synthesized round-to-nearest additions, and an odd-parity early exit with O(1) sign inference. Correctness is proved on paper over general p-bit formats and mechanized in Lean 4 on the FLoPS library. The Lean proof scripts were drafted with Aristotle and Codex, then checked by Lean and manually reviewed.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">OddDot achieves 100% correct rounding across all five standard rounding modes for target precisions p &lt;= 51. A recursive dot product and cublasDdot fail on many such cases. OddDot runs over 4x faster than MPFR&#x27;s mpfr_dot.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.14038/n_speedup.png" alt=""><figcaption>(a)</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.14038/cond_speedup.png" alt=""><figcaption>(b)</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Precision</th><th>OddDot</th><th>Recursive</th><th>cublasDdot</th></tr></thead><tbody><tr><td>1 &lt;= p &lt; 10</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>10 &lt;= p &lt; 20</td><td>✓</td><td>✗ (0%-15.4%)</td><td>✗ (0%-9.2%)</td></tr><tr><td>20 &lt;= p &lt; 30</td><td>✓</td><td>✗ (40.9%-99.9%)</td><td>✗ (28.6%-83.6%)</td></tr><tr><td>30 &lt;= p &lt; 40</td><td>✓</td><td>✗ (99.3%-100%)</td><td>✗ (80.3%-84.6%)</td></tr><tr><td>40 &lt;= p &lt;= 51</td><td>✓</td><td>✗ (99.3%-100%)</td><td>✗ (80.1%-83.3%)</td></tr></tbody></table><div class="tbl-cap">Correct rounding across target precisions (✗ entries show the range of incorrectly rounded results)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

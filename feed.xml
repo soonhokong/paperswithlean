@@ -8,6 +8,83 @@
     <language>en</language>
     <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels</title>
+      <link>https://paperswithlean.com/paper/2612.14258.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.14258.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Francois Costa, Mark Chen, Merritt Vassallo, Christos Kozyrakis, Thomas Bourgeat, Alex Aiken, Charly Castes, Azalia Mirhoseini</dc:creator>
+      <category>verification</category><category>ai-agents</category><category>tooling</category>
+      <description>Uses a Lean backend where LLM agents prove kernel equivalence and approximation error-bound theorems over the reals, checked by leanchecker replay.
+
+AI agents have become very effective at generating and optimizing machine learning kernels, enabling the development of highly-specialized kernels at scale across a wide variety of accelerators. Automated kernel verification is the bottleneck of that process, both for quick validation within the agent loop and to enable the safe deployment of optimized kernels. Yet, existing verification tools provide limited support for asynchronous execution, target a single accelerator, and do not support common optimization patterns such as direct bit manipulations and mathematical approximations. We present Revolta, an accelerator-agnostic kernel verification framework with support for features and optimizations found in production-grade kernels. With Revolta, accelerator-specific frontends emit a shared representation consisting of an event graph and typed expressions. We show how the event graph enables synchronization and race detection checks across accelerator families. For well-synchronized kernels, we recover high-level mathematical intent despite approximations and bit-level manipulation. A fast canonicalization backend checks exact equivalence, while Lean handles harder proofs and error bounds. We implement support for NVIDIA PTX, AMD assembly, and AWS Trainium&#x27;s NKI.ISA, and evaluate Revolta across 841 kernels. Revolta successfully verifies all 72 tested matrix multiplications with fused activations, as well as kernels with bit-level manipulations. We uncover bugs in 111 kernels, with 28 fixes accepted by maintainers so far, including in vLLM, CUTLASS, TensorRT-LLM, HipKittens, FlyDSL, AITER, and the NKI Library, spanning all three ISAs.</description>
+    </item>
+    <item>
+      <title>LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels</title>
+      <link>https://paperswithlean.com/paper/2612.14168.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.14168.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Tianle Liu, Zeyu Wang, Sihan Liu, Yiheng Duan, Chuan He, Liang Liu</dc:creator>
+      <category>verification</category><category>tooling</category><category>ml-theory</category>
+      <description>Builds a Lean 4 framework that translates Mosaic MLIR and JAX programs into Lean models and proves execution safety and functional equivalence of TPU kernels.
+
+While custom TPU Pallas kernels are widely deployed to drive the performance of large-scale machine learning workloads, they are vulnerable to subtle defects in block tiling, output-block revisits, asynchronous Direct Memory Access (DMA) synchronization, or discrepancies with JAX references. We present LePallas, a Lean 4 formal verification framework that verifies TPU Pallas kernels against these defects directly on their Mosaic MLIR through two complementary workflows. First, for standalone execution safety, LePallas parses the lowered IR into an AST and proves, against a Lean 4 execution model of TPU grids, VMEM memory, and asynchronous DMA, that the kernel respects tiling and on-chip memory rules and that its DMA transfers are race-free. Second, for functional equivalence against a JAX reference, LePallas encodes the kernel&#x27;s Mosaic MLIR and the reference program through two independent translators into a common Lean 4 value model, and proves that they agree functionally and numerically. For the execution safety workflow, across 202 open source TPU Pallas kernels supported, the framework certifies the reliability of 138 kernel implementations. Among the 64 kernels without LePallas&#x27;s certification, 26 are confirmed to have violations. For the JAX equivalence workflow, across 240 open source TPU Pallas kernels supported, the framework certifies the reliability of 155 kernel implementations. Among the 85 kernels without LePallas&#x27;s certification, 39 are confirmed to have violations.</description>
+    </item>
+    <item>
+      <title>Logical Compiler for Pauli-based Computation with QLDPC Codes</title>
+      <link>https://paperswithlean.com/paper/2612.14103.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.14103.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Pratyush Anand, Dhruv Devulapalli, Brendan Pankovich, Dirk R. Englund, Johannes Borregaard</dc:creator>
+      <category>verification</category><category>quantum</category>
+      <description>Key compiler transformations (Clifford commutation, scheduling, tiers, depth budget, recombination, canonicalization) are formally verified in Lean 4, with proofs in the repository.
+
+A fault-tolerant quantum compiler translates a high-level quantum algorithm into a logical instruction set architecture (ISA) suited to the underlying error-correcting code and system architecture. For quantum low-density parity-check (QLDPC) codes, Pauli-based computation (PBC) is a natural logical ISA because multi-qubit Pauli product measurements (PPMs) can be executed natively via generalized code surgery. PBC decomposes a circuit into Clifford and non-Clifford operations, with the non-Clifford operations requiring external magic states supplied by dedicated, throughput-limited factories. In this work, we design a logical compiler for QLDPC codes that maximizes the parallel execution of commuting non-Clifford operations in PBC, reducing circuit depth while scheduling execution under magic-state factory supply constraints. Our compiler uses graph-based scheduling to group commuting operations into minimum-depth batches, then exploits the idle time between magic-state deliveries to lower their Pauli weights - shuffling measurement generators and selectively reintroducing Clifford gates to reduce QLDPC code-surgery space overhead with minimal change in total runtime. Our approach hence co-optimizes both the schedule and representation degrees of freedom of the circuit. Benchmarked across 63 QASMBench circuits and 11 FTCircuitBench Hamiltonian-simulation circuits, our compiler achieves average logical-depth reductions of 30-70% over a greedy parallelizer and further reduces space overhead by 18.6-25.0% through canonicalization for a representative factory and code configuration. Finally, to establish rigorous correctness guarantees for the core compiler stages, we formally verify key transformations of our pipeline in Lean 4.</description>
+    </item>
+    <item>
+      <title>OddDot: Formally Verified, Correctly Rounded Dot Products under Round-to-Odd</title>
+      <link>https://paperswithlean.com/paper/2612.14038.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.14038.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sehyeok Park, Tung-Che Chang, Jay P. Lim, Santosh Nagarakatte</dc:creator>
+      <category>verification</category><category>formalization</category><category>ai-agents</category>
+      <description>End-to-end correctness of the OddDot round-to-odd dot-product algorithm is mechanized in Lean 4 on the FLoPS library, with AI-assisted proof scripts.
+
+Correctly rounded dot products are vital for reproducibility in scientific computing and machine learning. Existing algorithms assume round-to-nearest arithmetic, whereas emerging accelerators and standards such as IEEE P3109 increasingly adopt round-to-odd (sticky rounding). Because round-to-odd uniquely guarantees error-free double rounding, a single $p$-bit round-to-odd result can be rounded once to yield the exact correctly rounded answer in any standard rounding mode for any precision up to $p-2$ bits. However, classical round-to-nearest distillation algorithms lose their exactness guarantees when executed in round-to-odd arithmetic. This paper proposes Odddot and OddSum, the first algorithms for correctly rounded dot products and summations using purely round-to-odd operations. After expanding $n$ pairwise products into $2n$ exact terms, our approach combines three ideas. (1) Lossless high-to-low bit extraction to iteratively peel off and sum aligned leading bits without rounding error. (2) Constant-time tight candidate synthesis to fold the extracted partial sums into a faithfully rounded candidate using just three synthesized round-to-nearest additions. (3) Odd-parity (sticky-bit) early exit and fast sign inference, which returns immediately whenever the candidate&#x27;s significand is odd and otherwise resolves the remainder&#x27;s sign in $O(1)$ time in common cases. We verify our algorithms with both paper-and-pencil proofs and an end-to-end Lean 4 mechanization. Our prototype runs over $4\times$ faster than MPFR while achieving $100\%$ correct rounding across all five standard rounding modes for target precisions $p \le 51$.</description>
+    </item>
+    <item>
+      <title>Exponentially mixing SRB measures satisfy the weak invariance principle: a renormalisation approach</title>
+      <link>https://paperswithlean.com/paper/2612.13991.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13991.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Matheus M. Castro</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>probability</category><category>analysis</category>
+      <description>Main theorems (WIP, CLT for exponentially mixing SRB measures) and cited Pesin-theory results are formally verified in Lean 4 with Mathlib, with public repository.
+
+Let $T$ be a $\mathcal C^{1+β}$ diffeomorphism of a compact manifold and let $μ$ be an SRB measure of $T$. We prove that if $μ$ is exponentially mixing for $\mathcal C^α$ observables for some $α&gt;0$, then every centred Hölder observable satisfies the weak invariance principle with Green-Kubo variance and hence the central limit theorem. In particular, the result applies to every exponentially mixing smooth invariant volume without any additional hypothesis on its Lyapunov exponents. The main results have been formally verified in Lean 4.</description>
+    </item>
+    <item>
+      <title>Primes Between Consecutive Cubes in Lean</title>
+      <link>https://paperswithlean.com/paper/2612.13952.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13952.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Dian Chen</dc:creator>
+      <category>formalization</category><category>number-theory</category><category>mathlib</category>
+      <description>Formalizes in Lean 4 with Mathlib that a prime lies between consecutive cubes, combining an imported Schoenfeld bound with kernel-checked Pratt certificates.
+
+We formalize in Lean 4 the assertion that between the cubes of any two consecutive positive integers there is a prime. For integers $n \geq 511$, an explicit bound of Schoenfeld for Chebyshev&#x27;s function yields a prime in $(n^3,(n+1)^3)$; below this threshold, the Lean kernel checks a finite family of Pratt certificates. The final declarations do not assume the Riemann hypothesis: the imported Schoenfeld bound is derived from a pinned Lean formalization of that hypothesis. A separate check with con-leche compares the exported proof with an independently built specification. The contribution is the formalization and its verification artifacts, rather than a new prime-gap theorem.</description>
+    </item>
+    <item>
+      <title>Satisfiability of Word Equations with Length Constraints Is Undecidable</title>
+      <link>https://paperswithlean.com/paper/2612.13897.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13897.html</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sankalp Gambhir</dc:creator>
+      <category>formalization</category><category>verification</category><category>logic</category>
+      <description>The computable reduction from Diophantine equations to word equations with length constraints is implemented and its satisfiability preservation verified in Lean 4.
+
+We prove that satisfiability of a finite conjunction of word equations and length equalities is undecidable over the binary alphabet, with variables ranging over possibly empty words. We reduce from Diophantine satisfiability through existential Presburger arithmetic with divisibility extended with a binary scale predicate. We realize such a predicate with word equations and length equalities by encoding the lengths of words generated by repeatedly traversing a cycle in a Nielsen graph backwards. We implement the computable reduction and verify its satisfiability-preservation property in the Lean 4 proof assistant.</description>
+    </item>
+    <item>
       <title>Vertex-disjoint rainbow odd cycles of prescribed lengths</title>
       <link>https://paperswithlean.com/paper/2612.12595.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2612.12595.html</guid>
@@ -589,83 +666,6 @@ Relative to the consistency of Zermelo-Fraenkel set theory with Choice (ZFC), we
       <description>The analytic deformation argument proving Theorem A is formalized in Lean 4 with Mathlib. It is conditional on fourteen hypotheses that are checked separately by interval arithmetic.
 
 This is a report of an AI-discovered solution of S. S. Chern&#x27;s Spherical Bernstein problem on the existence of non-equatorial embedded minimal hyperspheres in odd dimensional round spheres of dimension at least nine. Namely, for every odd dimension $n+1\ge 9$, it is shown that the round sphere $\mathbb{S}^{n+1}$ contains a smooth embedded minimal hypersurface diffeomorphic to $S^n$ that is not congruent to an equatorial $n$-sphere. Together with the work of Almgren, Calabi, Hsiang, and Tomter, this completely solves Chern&#x27;s spherical Bernstein problem for every ambient dimension $n+1\ge 3$. The new non-equatorial examples are obtained by explicitly constructing certain almost minimal equivariant $n$-spheres and subsequently deforming them into minimal ones. The inequalities required for these almost minimal $n$-spheres are verified by computer programs in interval arithmetic, and the analytic deformation argument is checked in Lean 4.</description>
-    </item>
-    <item>
-      <title>A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2,9]</title>
-      <link>https://paperswithlean.com/paper/2612.11578.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.11578.html</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Adel Javanmard, Vahab Mirrokni, David P. Woodruff</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>probability</category><category>combinatorics</category>
-      <description>All q=1/2 and q=9 theorems, balanced consequences, and interval-arithmetic certificates are formalized in Lean 4 with Mathlib, with no sorry and no native_decide.
-
-We prove the symmetric $q$-stability conjecture for Boolean functions at both critical endpoints $q = 1/2$ and $q = 9$ for all correlations $ρ\in [-1, 1]$, with exact characterization of extremizers. For all $n \ge 1$, $ρ\in [-1, 1]$, and balanced Boolean functions $g : \{-1,1\}^n \to \{0,1\}$ ($\mathbb{E}[g] = 1/2$), we prove $\mathbb{E}[\sqrt{T_ρg} + \sqrt{1 - T_ρg}] \ge \sqrt{(1-ρ)/2} + \sqrt{(1+ρ)/2}$ and $\mathbb{E}[(T_ρg)^9 + (1 - T_ρg)^9] \le ((1-ρ)/2)^9 + ((1+ρ)/2)^9$, where $T_ρ$ is the Bonami-Beckner noise operator. For $0 &lt; |ρ| &lt; 1$, equality holds in either inequality if and only if $g$ is a dictator or anti-dictator; both inequalities extend to balanced $g : \{-1,1\}^n \to [0,1]$, strictly on non-Boolean inputs when $ρ\ne 0$. Via $[a,b]$ interval interpolation, these endpoints resolve the symmetric $q$-stability conjecture (Yu, 2026) for all $q \in [1/2, 1) \cup (1, 9]$ and $ρ\in [-1, 1]$, recovering the balanced Courtade-Kumar inequality as $q \to 1$. Both endpoints are sharp: odd Majority violates dictator optimality for every $0 &lt; q &lt; 1/2$, while in the integer-order Mossel-O&#x27;Donnell correlation distillation problem (previously known up to $q = 5$; Yu, 2023), three-bit majority beats dictators at $q = 10$ (Mossel and O&#x27;Donnell, 2005), making $q = 9$ the sharp integer ceiling. We also prove the unbalanced order-$1/2$ Tsallis mutual information inequality for $|ρ| \in [9/10, 1]$. All $q = 1/2$ and $q = 9$ theorems, balanced consequences on $[1/2, 9]$, and numerical certificates are formally verified in Lean 4 (no sorry, no native_decide, standard axioms only; available at the GitHub repository), with $q = 9$ certificates independently cross-checked in exact rational and flint.arb arithmetic.</description>
-    </item>
-    <item>
-      <title>Obstructions to local null controllability of the KdV equation at all critical lengths</title>
-      <link>https://paperswithlean.com/paper/2612.11055.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.11055.html</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Yuesheng Zhuo, Zhaobo Liu</dc:creator>
-      <category>formalization</category><category>analysis</category>
-      <description>The main obstruction theorems and the checks in Section 3.2 are formalized in a self-contained Lean 4 development archived on GitHub.
-
-This paper is devoted to the local null controllability of the Korteweg-de Vries equation on the interval $(0,L)$ with homogeneous Dirichlet boundary conditions and a single right Neumann control in the natural energy class with $L^2(0,T)$ inputs. We prove two nonlinear obstructions that settle the small-time local null controllability question in $L^2(0,T)$ at every critical length $L$. First, for every critical length of the form $L=2πn$ ($n\ge 1$), we show that the difference between the $n$-th Dirichlet eigenvalue of the KdV Lax operator and $1/4$ satisfies a homogeneous scalar equation along every distributional energy trajectory. It follows that arbitrarily small smooth states cannot be joined to zero in either direction in any finite time $T&gt;0$, with no smallness restriction on the control. Second, for every critical length whose linearized unreachable space has real dimension at least two, we construct a single nondecreasing weighted moment, based on a zero-energy solution of the same Lax operator, yielding a uniform terminal $L^2$ lower bound over sufficiently short times and a fixed small $L^2(0,T)$ control ball. Combined with known positive results, these theorems yield a complete classification of small-time and finite-time local controllability across all lengths $L&gt;0$, distinguishing small-control and unrestricted controllability, and show that in the natural Sobolev endpoint scale of order $s\ge 0$ the smallest exponent for which the obstruction holds is $s=0$ at every critical length.</description>
-    </item>
-    <item>
-      <title>Photon counting sets the visible-port quantum limit of spontaneous cavity Raman sensing</title>
-      <link>https://paperswithlean.com/paper/2612.09060.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.09060.html</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Carolle Tchodimou, Jean-Pierre Tchapet Njafa, Serge Guy Nana Engo</dc:creator>
-      <category>formalization</category><category>physics</category><category>quantum</category>
-      <description>Four core algebraic and integral inequalities underlying the main no-advantage theorem for passive cavity networks are machine-checked in Lean 4, with proofs archived.
-
-Whether exceptional points, nonreciprocal couplings, or auxiliary mid-infrared channels improve molecular cavity Raman sensing at the quantum limit remains unsettled because competing designs are rarely compared at equal resources. We evaluate the classical and quantum Fisher information for vibrational frequency-shift estimation in a linearized Gaussian model of a plasmonic nanogap hosting biphenyl-4-thiol molecules under matched optical output, detection efficiency, and a single-phonon occupation cap. Across weak-to-strong optomechanical couplings, passive exceptional-point, nonreciprocal-cascade, and unpumped mid-infrared architectures yield no Fisher-information advantage over an optimized Hermitian cavity, attaining the reference bound only in their decoupled Hermitian limits. We prove analytically that for passive linear networks with independent thermal baths and uniform molecular damping, passive couplings form convex Lorentzian mixtures bounded by the single-ensemble visible-port limit; coherent mid-infrared probing and active gain under a matched phonon cap likewise yield no passive non-Hermitian advantage and eliminate active gain at cap-saturating flux. Instead, the measurement statistic governs weak-coupling sensitivity: whereas homodyne and heterodyne quadrature readouts suffer a local-oscillator vacuum-noise penalty scaling quartically with coupling, frequency-resolved Stokes and anti-Stokes photon counting eliminates vacuum noise, restores quadratic scaling, and improves Fisher information by nearly five orders of magnitude (8.3 x 10^4), resolving a 2.6 x 10^-3 cm^-1 shift in 1 s at 60 nW circulating power. External squeezing improves the assumed-linear quantum limit only when total optical losses remain below 2.5 x 10^-4. In passive cavity Raman sensing at equal resources, the architecture does not create information; the measurement that counts photons accesses it.</description>
-    </item>
-    <item>
-      <title>An Upper Bound of $L^* + \frac{5}{4}D$ for the Ring Loading Problem</title>
-      <link>https://paperswithlean.com/paper/2612.08877.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.08877.html</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Francisco Unda</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>combinatorics</category>
-      <description>The main rounding theorem for pairwise crossing demands (load change at most 5/4) is formally verified in Lean 4 using Mathlib.
-
-In the Ring Loading Problem, nonnegative traffic demands between pairs of nodes on an undirected cycle must be routed unsplittably—either clockwise or counter-clockwise—so as to minimize the maximum edge load. Let $L$ and $L^*$ denote the minimum maximum edge load over all unsplittable and fractional (split) routings, respectively, and let $D$ denote the maximum single demand value. Improving upon the classical $L^* + \frac{3}{2}D$ bound of Schrijver, Seymour, and Winkler (1998), the $L^* + \frac{19}{14}D$ bound of Skutella (2016), and the $L^* + \frac{13}{10}D$ bound of Däubel (2022), we prove that every split routing can be converted into an unsplittable routing while increasing the load on any edge by at most $\frac{5}{4}D = 1.25\,D$; in particular, $L \le L^* + \frac{5}{4}D$. After uncrossing parallel demands and normalizing to $D = 1$, if some crossing demand equals $\frac{1}{2}$, a single modified greedy pattern of Skutella (2016) already achieves load increase at most $\frac{5}{4}$. Otherwise, we unwrap forward and backward greedy patterns from the unit strip $[-\frac{1}{2}, \frac{1}{2}]$ onto integer sheets of $\mathbb{R}$ across the $\pm\frac{1}{2}$ seam, establish pairwise lifted non-crossing invariants that certify closeness on $[-\frac{1}{2}, \frac{1}{2}]$, and exhibit an explicit finite family of greedy patterns and splices containing a rounding of load increase at most $\frac{5}{4}$.</description>
-    </item>
-    <item>
-      <title>Neural Null Spaces: From Local Jacobian Kernels to Classification</title>
-      <link>https://paperswithlean.com/paper/2612.08862.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.08862.html</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Shokorov Viacheslav, Egor Shvetsov, Aleksei Shestov, Valeriya Kirova, Alexey Samosyuk</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>ml-theory</category><category>algebra</category>
-      <description>The algebraic core of the ReLU cell-wise null-space theorem is machine-checked in Lean 4 with Mathlib, provided as ancillary files with an axiom report.
-
-This paper proposes a geometric formalism for analyzing how deep neural networks solve classification tasks through the structure of their null spaces. Using existing notions from nonlinear geometry and linearization, we make the null-space intuition precise by describing global invariance through the full preimage of a fixed output representation and its local structure through the kernel of the Jacobian matrix. On this basis, we formulate the hypothesis that a well-trained network not only separates classes but also transfers intra-class variations into its null spaces, thereby making the output invariant to inessential input changes. For ReLU networks, we show that within each activation cell the null space is affine and is determined by the kernel of the local linear operator. We also introduce the $\varepsilon$-tube as an approximate null space - a tool for analyzing and visualizing invariance zones in trained models. Finally, we discuss how depth, width, and architectural constraints influence null spaces and how these spaces connect to the geometry of the data manifold.</description>
-    </item>
-    <item>
-      <title>Planar Straight-line Dominance Drawings of st-Planar Graphs Always Exist</title>
-      <link>https://paperswithlean.com/paper/2612.08760.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.08760.html</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Patrizio Angelini, Michael A. Bekos, Giuseppe Di Battista, Fabrizio Frati, Luca Grilli, Giacomo Ortali</dc:creator>
-      <category>formalization</category><category>ai-agents</category><category>combinatorics</category><category>geometry</category>
-      <description>The authors state that ChatGPT, working from their notes, derived the solution and formalized the proof of the main theorem in Lean 4.
-
-An $st$-planar graph is a directed acyclic graph with a unique source $s$ and a unique sink $t$ that admits a planar embedding in which $s$ and $t$ are incident to the outer face. A dominance drawing of an $st$-planar graph maps vertices to points in the plane so that the geometry of the drawing represents the reachability between the vertices in the graph: There exists a directed path from a vertex $u$ to a vertex $v$ if and only if $x(u)\leq x(v)$ and $y(u)\leq y(v)$. In this paper, we prove that every $st$-planar graph admits a planar straight-line dominance drawing. This is a problem that has been investigated since the late 80&#x27;s. Despite many research efforts, only restricted classes of $st$-planar graphs are known to admit such drawings. Our approach builds upon one of such results, namely the existence of planar straight-line dominance drawings for $st$-planar graphs without transitive edges [Di Battista, Tamassia, Tollis, SoCG &#x27;89].</description>
-    </item>
-    <item>
-      <title>KQE-FM: a training-free quantum foundation model for reproducible single-cell discovery</title>
-      <link>https://paperswithlean.com/paper/2612.08567.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.08567.html</guid>
-      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Henry Han</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>geometry</category>
-      <description>Proposition 1, on the robustness of nearest-neighbor ordering under outlier shifts, is machine-checked in Lean 4 with Mathlib; the proof file is in the QFM repository.
-
-Single-cell foundation models are pretrained on millions of cells, yet their reproducibility remains largely untested. Here we show that a foundation model for cells need not be trained at scale and should not be judged by accuracy alone. We introduce KQE-FM, a training-free quantum foundation model built from a single exact decomposition of 2,990,000 cells across 13 atlases and paired with an entanglement-free quantum encoding. When run twice on three new atlases, trained models gave inconsistent results: with Universal Cell Embeddings (UCE), 87.5% of brain nuclei lost all 15 of their nearest neighbors. In contrast, KQE-FM produced identical neighbors, clusters and markers, while achieving the highest zero-shot accuracy across all three atlases (adjusted mutual information 0.81 to 0.95). It also outperformed a trained classifier in cell-label transfer, retained its accuracy on a brain atlas using just 5% of sequencing reads, and kept cell types well separated despite outliers.</description>
     </item>
   </channel>
 </rss>

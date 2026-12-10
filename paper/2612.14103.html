@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logical Compiler for Pauli-based Computation with QLDPC Codes · Papers With Lean</title>
+<meta name="description" content="A fault-tolerant quantum compiler translates a high-level quantum algorithm into a logical instruction set architecture (ISA) suited to the underlying error-correcting code and system architecture. For quantum low-density parity-check (QLDPC) codes, Pauli-based computation (PBC)…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Logical Compiler for Pauli-based Computation with QLDPC Codes">
+<meta property="og:description" content="A fault-tolerant quantum compiler translates a high-level quantum algorithm into a logical instruction set architecture (ISA) suited to the underlying error-correcting code and system architecture. For quantum low-density parity-check (QLDPC) codes, Pauli-based computation (PBC)…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.14103.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.14103.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.14103v1" target="_blank" rel="noopener"><img src="../thumbs/2612.14103.jpg" alt="First page of Logical Compiler for Pauli-based Computation with QLDPC Codes"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Logical Compiler for Pauli-based Computation with QLDPC Codes</h1>
+        <p class="authors">Pratyush Anand, Dhruv Devulapalli, Brendan Pankovich, Dirk R. Englund, Johannes Borregaard</p>
+        <div class="row">
+          <span class="badge">quant-ph</span>
+          <span class="date">Dec 8, 2026 · v1</span>
+          <span class="badge">cs.AR</span> <span class="badge">cs.ET</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.14103v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.14103" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/panand2257/ionq-qldpc-compiler" target="_blank" rel="noopener" title="panand2257/ionq-qldpc-compiler">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Key compiler transformations (Clifford commutation, scheduling, tiers, depth budget, recombination, canonicalization) are formally verified in Lean 4, with proofs in the repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A fault-tolerant quantum compiler translates a high-level quantum algorithm into a logical instruction set architecture (ISA) suited to the underlying error-correcting code and system architecture. For quantum low-density parity-check (QLDPC) codes, Pauli-based computation (PBC) is a natural logical ISA because multi-qubit Pauli product measurements (PPMs) can be executed natively via generalized code surgery. PBC decomposes a circuit into Clifford and non-Clifford operations, with the non-Clifford operations requiring external magic states supplied by dedicated, throughput-limited factories. In this work, we design a logical compiler for QLDPC codes that maximizes the parallel execution of commuting non-Clifford operations in PBC, reducing circuit depth while scheduling execution under magic-state factory supply constraints. Our compiler uses graph-based scheduling to group commuting operations into minimum-depth batches, then exploits the idle time between magic-state deliveries to lower their Pauli weights - shuffling measurement generators and selectively reintroducing Clifford gates to reduce QLDPC code-surgery space overhead with minimal change in total runtime. Our approach hence co-optimizes both the schedule and representation degrees of freedom of the circuit. Benchmarked across 63 QASMBench circuits and 11 FTCircuitBench Hamiltonian-simulation circuits, our compiler achieves average logical-depth reductions of 30-70% over a greedy parallelizer and further reduces space overhead by 18.6-25.0% through canonicalization for a representative factory and code configuration. Finally, to establish rigorous correctness guarantees for the core compiler stages, we formally verify key transformations of our pipeline in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Fault-tolerant compilation for QLDPC codes using Pauli-based computation must reduce logical depth and code-surgery space overhead while respecting limited magic-state factory throughput.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A three-stage compiler rewrites Clifford+T circuits into T-like Pauli product rotations with a Clifford tail. It schedules commuting rotations into minimum-depth batches with a dependency-graph (Kahn) scheduler that accounts for magic-state supply. It then uses idle time between factory deliveries to canonicalize batches, recombining generators and inserting Clifford basis changes to lower Pauli weight and surgery cost. Key transformations are formally verified in Lean 4, and the compiler is extended to modular architectures with routing-aware costs.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 63 QASMBench and 11 FTCircuitBench circuits, the scheduler reduces logical depth by 30-70% on average relative to a greedy parallelizer. Canonicalization reduces surgery space by 18.6-25% without increasing makespan. Routing-aware canonicalization reduces makespan by 10-17% in two-module benchmarks.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.14103/fig_5.png" alt=""><figcaption>Figure 5: Factory sweep for qram_n20 at (F,p)\in\{1,4,8\}\times\{20,40,80\} , d{=}8 : (a) surgery space, (b) post-canon makespan, (c) space reduction, and (d) space \times makespan; (b) and (d) use logarithmic colour scales. The full 5\times 6 grid for sat_n11 and multiplier_n45 can be found in the Appendix C.3 .</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.14103/fig_6.png" alt=""><figcaption>Figure 6: Routing-aware canonicalization for qram_n20 (two modules, F{=}10 , p{=}100 , d{=}8 ) with the objective of Equation 10 , as a function of the link weight \lambda (columns) and the inter-module slowdown \beta (rows). (a) Inter-module PPM links \sum R_{\rm meas} , (b) inter-module CNOTs \sum R_{\rm circ} , (c) surgery space \sum S_{\tau} , and (d) post-canon makespan T_{\rm post} . Above t</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
