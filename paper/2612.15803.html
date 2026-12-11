@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vCheck: Formally Verified Checkpointing for LLM Training · Papers With Lean</title>
+<meta name="description" content="Large-scale LLM training jobs run across thousands of accelerators for weeks. Link flaps, hardware faults, and software crashes can routinely interrupt them. To avoid restarting from scratch, a job periodically checkpoints its state and resumes from the most recent snapshot…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="vCheck: Formally Verified Checkpointing for LLM Training">
+<meta property="og:description" content="Large-scale LLM training jobs run across thousands of accelerators for weeks. Link flaps, hardware faults, and software crashes can routinely interrupt them. To avoid restarting from scratch, a job periodically checkpoints its state and resumes from the most recent snapshot…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.15803.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.15803.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.15803v1" target="_blank" rel="noopener"><img src="../thumbs/2612.15803.jpg" alt="First page of vCheck: Formally Verified Checkpointing for LLM Training"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">vCheck: Formally Verified Checkpointing for LLM Training</h1>
+        <p class="authors">Qinyu Xu, Jinkun Geng, Weiyang Wang, Anirudh Sivaraman</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 9, 2026 · v1</span>
+          <span class="badge">cs.LG</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.15803v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.15803" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Go implementation of an asynchronous LLM checkpointer is translated via Goose and verified in Lean 4 atop a Lean port of Grove, including an RDMA library.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Large-scale LLM training jobs run across thousands of accelerators for weeks. Link flaps, hardware faults, and software crashes can routinely interrupt them. To avoid restarting from scratch, a job periodically checkpoints its state and resumes from the most recent snapshot after a failure. To checkpoint frequently without stalling training, recent checkpointers are asynchronous: they save a checkpoint while training keeps running. This concurrency is where bugs hide. Such bugs are dangerous because an incorrect checkpoint restores without any error, so the job silently trains an incorrect set of model weights. Conventional testing cannot rule them out, because a bounded number of test cases cannot cover every interleaving and crash point. We present vCheck, the first formally verified checkpointer for LLM training. vCheck verifies the efficient, asynchronous design instead of falling back to a synchronous one, which is arguably easier to verify. It isolates the checkpointer from the training stack through a narrow byte-level interface, and its machine-checked proof in Lean covers the Go code that actually runs as part of the asynchronous checkpointer. The proof guarantees that recovery returns a checkpoint such that resuming the crashed job from this checkpoint leads to the same output as a crash-free run. The proof also uncovered bugs in vCheck that extensive testing could have missed. On four models of up to 13 billion parameters, vCheck checkpoints every iteration while keeping the training throughput of dense models within 2% of a run without checkpointing, and it matches or outperforms three state-of-the-art checkpointers, none of which is verified. vCheck will be open-sourced.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Asynchronous checkpointers for large-scale LLM training can contain concurrency bugs that silently restore inconsistent checkpoints, and testing cannot cover all interleavings and crash points. The authors found four such bugs in PyTorch&#x27;s torch.async_save.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">vCheck runs a standalone checkpointer process beside each trainer and connects to it through a narrow byte-level interface. It replicates checkpoints to peer DRAM over one-sided RDMA and periodically persists them to disk. The Go implementation is translated into Lean with Goose and verified in a Lean 4 port of the Grove separation-logic framework, using a protocol layer, an implementation layer, and a new verified RDMA library. A Lean composition proof then establishes end-to-end run reproduction: resuming from a recovered checkpoint yields the same output as a crash-free run.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.15803/sd-overview.png" alt=""><figcaption>Figure 1 : Architecture and checkpoint lifecycle of vCheck .</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The proof totals about 35.9K lines of Lean, roughly 11.9 lines per verified Go line, and found bugs in vCheck that testing could have missed. On models up to 13B parameters, vCheck checkpoints every iteration while keeping dense-model throughput within 2% of a run without checkpointing. It matches or outperforms three unverified state-of-the-art checkpointers.</p><div class="sum-table"><table><thead><tr><th>Component</th><th>Lines of Lean</th></tr></thead><tbody><tr><td>Protocol layer</td><td>6,838</td></tr><tr><td>Implementation layer</td><td>21,940</td></tr><tr><td>RDMA data plane</td><td>5,413</td></tr><tr><td>Top-level &amp; end-to-end theorems</td><td>1,667</td></tr><tr><td>vCheck total</td><td>35,858</td></tr></tbody></table><div class="tbl-cap">Lines of Lean proof by component</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
