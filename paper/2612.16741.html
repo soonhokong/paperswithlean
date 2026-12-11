@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit-Averaged Gradients for Neuro-Symbolic Learning under Reward Symmetry · Papers With Lean</title>
+<meta name="description" content="We study neuro-symbolic learning with a neural perceptor, a fixed symbolic program, and task labels as the only training supervision. Sampled concept assignments approximate label-likelihood gradients when summing over all assignments is intractable. When relabeling concept…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Orbit-Averaged Gradients for Neuro-Symbolic Learning under Reward Symmetry">
+<meta property="og:description" content="We study neuro-symbolic learning with a neural perceptor, a fixed symbolic program, and task labels as the only training supervision. Sampled concept assignments approximate label-likelihood gradients when summing over all assignments is intractable. When relabeling concept…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.16741.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.16741.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.16741v1" target="_blank" rel="noopener"><img src="../thumbs/2612.16741.jpg" alt="First page of Orbit-Averaged Gradients for Neuro-Symbolic Learning under Reward Symmetry"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Orbit-Averaged Gradients for Neuro-Symbolic Learning under Reward Symmetry</h1>
+        <p class="authors">Fernando Zhapa-Camacho, Robert Hoehndorf</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 10, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.16741v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.16741" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/bio-ontology-research-group/OrbitA" target="_blank" rel="noopener" title="bio-ontology-research-group/OrbitA">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 with Mathlib machine-checks the unbiasedness, variance-reduction, and evaluation-count propositions for orbit-averaged gradient estimators, plus a finite-M bound, in a released code supplement.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We study neuro-symbolic learning with a neural perceptor, a fixed symbolic program, and task labels as the only training supervision. Sampled concept assignments approximate label-likelihood gradients when summing over all assignments is intractable. When relabeling concept values leaves the symbolic program&#x27;s answer unchanged, we can reuse that answer across the relabelings. These relabelings connect concept assignments into an orbit. OrbitA averages their scores, the gradients of their log probabilities, with model-probability weights. Exact averaging is a Rao–Blackwellization: conditioning on the orbit preserves the expected reward-weighted score and removes its within-orbit variance. The average requires no additional program evaluations; we machine-check these exact properties in Lean 4. The practical estimator approximates this average with $M$ sampled relabelings. For a fixed sampled assignment, it can be biased at finite $M$ and is consistent as $M$ grows. On Hamiltonicity, whose reward is decided by an NP-complete solver call, OrbitA reaches $0.88$ and $0.93$ accuracy with $16\times$ and $4\times$ fewer solver calls, respectively, versus $0.80$ for the leave-one-out sampling baseline (RLOO). On ten-vertex connectivity, it escapes (exceeds $0.7$ test accuracy) on $16$ of $16$ seeds using $K=16$ sampled assignments per input and update, versus RLOO&#x27;s $10$ at $K=256$. On four-hop reachability, it escapes on $15$ of $16$ seeds at $K=64$, while the baselines escape on at most $2$ through $K=256$. Controls show that a large symmetry group alone does not ensure a learning advantage.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Neuro-symbolic learners train a neural perceptor from task labels alone through a fixed symbolic program, using sampled concept assignments. When the reward is invariant under relabeling of concept values, scores vary within orbits and add variance to the gradient estimate.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">OrbitA averages the score of each sampled assignment over M sampled relabelings from a reward-preserving group, weighted by model probability. Because the reward is constant on each orbit, this requires no extra program evaluations. Exact orbit averaging is a Rao–Blackwellization. Its unbiasedness, variance reduction, MSE reduction, evaluation-count property, and a finite-M error bound are machine-checked in Lean 4 with Mathlib over ℚ, with sorry-free proofs.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On Hamiltonicity, OrbitA reaches 0.88 and 0.93 accuracy with 16× and 4× fewer solver calls, versus 0.80 for RLOO. On ten-vertex connectivity it escapes on 16/16 seeds at K=16, versus RLOO&#x27;s 10 at K=256. Controls show that a large symmetry group alone does not guarantee a learning advantage.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.16741/gradflow_camera_ready.png" alt=""><figcaption>Figure 1: Initial NLL/RLOO gradients: RLOO (red, dashed) and OrbitA (blue, solid), K{=}8 , M{=}16 . For six seeds with fixed batches, we project 200 draws per estimator onto the NLL-gradient reference and the leading singular direction of the orthogonal vanilla components, normalizing by the reference norm before pooling. Arrows mark g^{\star}_{\mathrm{NLL}} ; ellipses show one and two covariance </figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Method</th><th>K</th><th>test acc</th><th>escaped</th><th>calls/input/update</th></tr></thead><tbody><tr><td>RLOO</td><td>256</td><td>0.80 ± .20</td><td>11/16</td><td>256</td></tr><tr><td>IndeCateR</td><td>256</td><td>0.51 ± .00</td><td>0/16</td><td>36,864</td></tr><tr><td>OrbitA</td><td>16</td><td>0.88 ± .14</td><td>14/16</td><td>16</td></tr><tr><td>OrbitA</td><td>64</td><td>0.93 ± .01</td><td>16/16</td><td>64</td></tr></tbody></table><div class="tbl-cap">Hamiltonicity (V=8): test accuracy, escaped seeds, and solver calls per input per update</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
