@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classification of Five-Dimensional Reflexive Polytopes Arising from Single Weight Systems · Papers With Lean</title>
+<meta name="description" content="We present a computational pipeline, along with two layers of formal verification, for the complete $\mathrm{GL}(5,\mathbb{Z})$-classification of the Newton polytopes of single weight systems in dimension five. This is one of the two input layers of the Kreuzer-Skarke reduction…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Classification of Five-Dimensional Reflexive Polytopes Arising from Single Weight Systems">
+<meta property="og:description" content="We present a computational pipeline, along with two layers of formal verification, for the complete $\mathrm{GL}(5,\mathbb{Z})$-classification of the Newton polytopes of single weight systems in dimension five. This is one of the two input layers of the Kreuzer-Skarke reduction…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.15577.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.15577.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.15577v1" target="_blank" rel="noopener"><img src="../thumbs/2612.15577.jpg" alt="First page of Classification of Five-Dimensional Reflexive Polytopes Arising from Single Weight Systems"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Classification of Five-Dimensional Reflexive Polytopes Arising from Single Weight Systems</h1>
+        <p class="authors">Andreas Hatziiliou, Eldar Sultanow, Malik Amir</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Nov 14, 2026 · v1</span>
+          <span class="badge">cs.LO</span> <span class="badge">math.CO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-teal" href="../#tag=geometry">geometry</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.15577v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.15577" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/L-series/refpoly-5d" target="_blank" rel="noopener" title="L-series/refpoly-5d">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Lean 4 formalization of the Kreuzer–Skarke reduction chain proves completeness of the single-weight-system enumeration and the container coverage theorems.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We present a computational pipeline, along with two layers of formal verification, for the complete $\mathrm{GL}(5,\mathbb{Z})$-classification of the Newton polytopes of single weight systems in dimension five. This is one of the two input layers of the Kreuzer-Skarke reduction in dimension five; the combined-weight-system (CWS) census and the subsequent reflexive-subpolytope search lie outside the scope of this work, so the catalogues reported here are complete for the single-weight-system sector and are not a classification of all five-dimensional reflexive polytopes. Starting from the Schoeller-Skarke dataset of approximately 185 billion reflexive and 137 billion IP weight systems, we compute the $\mathrm{GL}(5,\mathbb{Z})$ normal form of each associated polytope, hash the resulting canonical matrix, and deduplicate across the full dataset using a two-phase sort-merge algorithm. The pipeline processes the 4.7 TB input dataset across distributed compute nodes, producing two single-weight-system catalogues: 2,377,115,412 unique reflexive polytopes and 11,469,405,637 unique IP polytopes (non-reflexive), each with frequency counts and associated geometric invariants. Correctness is established at two levels. At the theoretical level, we report a Lean 4 formalization of the Kreuzer-Skarke classification chain whose main result is the completeness of the single-weight-system enumeration algorithm. At the level of the implementation, bounded model checking (CBMC) and abstract interpretation (Frama-C) establish the correctness of the C/C++ models and routines.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Classifying five-dimensional reflexive polytopes requires, as one input layer of the Kreuzer–Skarke reduction, the GL(5,Z)-classification of Newton polytopes from single weight systems. At this data scale, correctness cannot be established by manual inspection or testing alone.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A distributed pipeline processes about 322 billion Schöller–Skarke weight systems (4.7 TB). For each, it computes the PALP GL(5,Z) normal form, hashes it with xxHash128, and deduplicates via a two-phase external sort-merge. A Lean 4 formalization covers polar duality, reflexivity, finiteness, the IP simplex weight criterion, the Sylvester bounds and the coverage theorems, with completeness of the enumeration proved as algorithm_enumerates_reflexive. CBMC and Frama-C verify properties of the C/C++ implementation.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The pipeline yields 2,377,115,412 unique reflexive polytopes and 11,469,405,637 unique IP non-reflexive polytopes, each with multiplicities and geometric invariants. The reflexive catalogue realizes 532,600,483 distinct Hodge triples. Combined weight systems and the reflexive-subpolytope search remain out of scope.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
