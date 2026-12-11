@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verifying Distributed Systems with Self-Checking Workloads · Papers With Lean</title>
+<meta name="description" content="Formal verification can establish the correctness of a distributed system across all executions, including concurrency, crashes, and network failures. While modern LLMs can write formal proofs with little human effort, formulating the right top-level theorems for complex systems…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Verifying Distributed Systems with Self-Checking Workloads">
+<meta property="og:description" content="Formal verification can establish the correctness of a distributed system across all executions, including concurrency, crashes, and network failures. While modern LLMs can write formal proofs with little human effort, formulating the right top-level theorems for complex systems…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.15270.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.15270.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.15270v1" target="_blank" rel="noopener"><img src="../thumbs/2612.15270.jpg" alt="First page of Verifying Distributed Systems with Self-Checking Workloads"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Verifying Distributed Systems with Self-Checking Workloads</h1>
+        <p class="authors">Upamanyu Sharma, Joseph Tassarotti, M. Frans Kaashoek, Nickolai Zeldovich</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 9, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.15270v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.15270" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/mit-pdos/etcd-grove" target="_blank" rel="noopener" title="mit-pdos/etcd-grove">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Holt implements a Go operational semantics, concurrent separation logic, and Grove/Perennial libraries in Lean; AI agents write machine-checked Lean proofs of distributed-system correctness.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Formal verification can establish the correctness of a distributed system across all executions, including concurrency, crashes, and network failures. While modern LLMs can write formal proofs with little human effort, formulating the right top-level theorems for complex systems remains challenging. We propose formulating correctness theorems for distributed systems using self-checking workloads (SCWs): executable programs that drive a system with client operations and assert end-to-end correctness properties, such as linearizability, on the results. Unlike traditional formal specifications, SCWs are as easy to write and understand as end-to-end tests, yet proving that an SCW never fails guarantees correctness across all concurrent interleavings, crashes, and network failures. Holt is our framework for using AI agents to automatically construct machine-checked proofs of SCW safety for Go distributed systems. Using Holt, we verified correctness properties for nine open-source production and research systems, including linearizability of etcd&#x27;s production Raft library. Proving these theorems required several code changes to the systems, some of which have since been adopted by their developers.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLMs can now write formal proofs, but stating the right top-level correctness theorems for complex distributed systems is still hard. Specifications in formalisms such as concurrent separation logic or TLA+ are difficult for developers to audit.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Developers write self-checking workloads (SCWs): executable Go programs that drive a distributed system with client operations and assert end-to-end properties such as linearizability. The theorem to prove is that the SCW never panics under any interleaving, crash, or network failure. Holt translates Go code into a formal language with an operational semantics in Lean, building on Goose, Perennial, Grove, and Iris ported to Lean. AI agents (Claude Code) write the specifications and proofs, which Lean checks.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Correctness properties were verified for nine systems, including linearizability of etcd&#x27;s production Raft library, HashiCorp Raft, and seven research prototypes; agents proved the prototypes in 3 to 25 hours. The proofs uncovered dozens of bugs, and the verified etcd stays within 5% of upstream throughput.</p><div class="sum-table"><table><thead><tr><th>System</th><th>Verified lines of Go</th><th>Lines of proof</th><th>Hours</th><th>Tokens</th></tr></thead><tbody><tr><td>CRAQ</td><td>4,770</td><td>90,070</td><td>3.4</td><td>1.0B</td></tr><tr><td>VR</td><td>3,256</td><td>69,348</td><td>3.5</td><td>1.4B</td></tr><tr><td>EPaxos</td><td>6,021</td><td>146,882</td><td>7.8</td><td>3.2B</td></tr><tr><td>SwiftPaxos</td><td>10,426</td><td>182,598</td><td>24.5</td><td>6.5B</td></tr></tbody></table><div class="tbl-cap">SCW theorems proved for research systems (agent time and tokens)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

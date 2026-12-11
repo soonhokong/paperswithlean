@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForceEdit: Scaling Multi-Turn Image Editing to 1,000 Turns · Papers With Lean</title>
+<meta name="description" content="Few-step rectified-flow editors face a sharp stability-plasticity dilemma in multi-turn editing: chaining edits under pixel-space re-encoding compounds reconstruction and guidance drift until scenes collapse, whereas pinning every turn to the source preserves backgrounds only by…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ForceEdit: Scaling Multi-Turn Image Editing to 1,000 Turns">
+<meta property="og:description" content="Few-step rectified-flow editors face a sharp stability-plasticity dilemma in multi-turn editing: chaining edits under pixel-space re-encoding compounds reconstruction and guidance drift until scenes collapse, whereas pinning every turn to the source preserves backgrounds only by…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.16323.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.16323.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.16323v1" target="_blank" rel="noopener"><img src="../thumbs/2612.16323.jpg" alt="First page of ForceEdit: Scaling Multi-Turn Image Editing to 1,000 Turns"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">ForceEdit: Scaling Multi-Turn Image Editing to 1,000 Turns</h1>
+        <p class="authors">Chia-Ming Lee, Ming-Ching Chang, Xin Li, Yu-Lun Liu, Chih-Chung Hsu</p>
+        <div class="row">
+          <span class="badge">cs.CV</span>
+          <span class="date">Dec 10, 2026 · v1</span>
+          <span class="badge">cs.GR</span> <span class="badge">cs.LG</span> <span class="badge">cs.MM</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.16323v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.16323" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/ming053l/ForceEdit" target="_blank" rel="noopener" title="ming053l/ForceEdit">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The paper&#x27;s theoretical proofs were formalized and machine-checked in Lean 4 (v4.15.0) with Mathlib, with zero unproved obligations; the verification code is in the project repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Few-step rectified-flow editors face a sharp stability-plasticity dilemma in multi-turn editing: chaining edits under pixel-space re-encoding compounds reconstruction and guidance drift until scenes collapse, whereas pinning every turn to the source preserves backgrounds only by reverting deletions and stalling global edits. We separate these failures into operator-level error accumulation and a state-level transport conflict, and introduce ForceEdit to address each independently. At the operator level, Debiased Self-Forcing (DSF) subtracts uniform teacher bias over unedited tokens on pixel-space self-rollouts, training a mergeable rank-16 LoRA in &lt;1.5 GPU-hours without paired targets. At the state level, Progressive Anchor Blending (PAB) replaces growing caches with one constant-memory anchor that steers unedited flow trajectories, commits verified local edits via a guarded mask, and resets on global shifts. Across 11 open-weight editors (four families), ForceEdit outperforms filtering, rollout-tuned, KV-cached, and sparse-token baselines at flat cost, scaling preserve-heavy and consecutive active editing to 1,000 turns, composing orthogonally with sparse acceleration, and transferring zero-shot to 3D video editing (Wan2.2-5B, LTX-2.5 22B) through 100 active turns.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Few-step rectified-flow image editors degrade over many editing turns. Chaining edits through pixel re-encoding compounds reconstruction error and guidance color bias until scenes collapse. Pinning every turn to the source image avoids that drift but reverts deletions and stalls global edits.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ForceEdit separates operator-level error accumulation from state-level transport conflict. Debiased Self-Forcing (DSF) trains a mergeable rank-16 LoRA on pixel-space self-rollouts, subtracting uniform teacher bias over unedited tokens, in under 1.5 GPU-hours without paired targets. Progressive Anchor Blending (PAB) keeps a single constant-memory anchor that steers unedited flow trajectories, commits verified local edits via a guarded mask, and resets on global edits. The supporting theoretical proofs were machine-verified in Lean 4 with Mathlib.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.16323/fig_overview.png" alt=""><figcaption>Figure 2: Overview of ForceEdit. Blue marks parameter-free operations and anchor zones; red and amber mark student and critic LoRAs and gradients. (a) Training ( DSF ): pixel-space rollouts and keep-turn recovery distilled toward a 1D-Otsu/median debiased origin-conditioned teacher (Eqs. 3 – 4 ). (b) Inference ( PAB ): single-anchor pre-DiT blending of \mathbf{z}_{\text{anc}}^{(e-1)} (Eq. 5 ), Ble</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.16323/fig_pab_idea.png" alt=""><figcaption>Figure 4: High-level idea of PAB. One progressive anchor pulls unedited regions back to the clean manifold inside each turn while committing verified local edits (or resetting on global edits), keeping edits permanent and backgrounds spotless through Turn 15.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Across 11 open-weight editors from four families, ForceEdit outperforms filtering, rollout-tuned, KV-cached, and sparse-token baselines at flat cost. It scales both preserve-heavy and consecutive active editing to 1,000 turns. It also transfers zero-shot to video editing (Wan2.2-5B, LTX-2.5 22B) through 100 active turns.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.16323/fig_teaser.png" alt=""><figcaption>Figure 6: Qualitative comparison through 1,000 autoregressive turns on SenseNova-U1.5-8B-MoT. Columns show the source (Turn 0), five cumulative edits interleaved with keep turns (Turns 6–30), and keep-turn milestones at Turns 50, 100, and 1,000 under pixel-space re-encoding. Rows above the dashed line compare six baselines (unanchored, pixel-copying, latent filtering, rollout-tuned, 8-frame KV mem</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.16323/fig_activeedit_1000.png" alt=""><figcaption>Figure 14: ActiveEdit-1000 Quantitative Trajectories and 1,000-Edit Visual Progression (SenseNova-U1.5-8B-MoT). Top (a–d): 3-scene mean outside-box PSNR, SSIM, LPIPS, and DINOv2 drift across three orders of magnitude ( 1\to 10^{3} active edits, log scale). Bottom (e): Kitchen scene across 1,000 consecutive object insertions; Vanilla shatters by Turn 100, Emu Edit fractures the cabinets by Turn 500</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Method</th><th>T10 PSNR ↑</th><th>T10 SSIM ↑</th><th>T100 PSNR ↑</th><th>T100 Flicker ↓</th></tr></thead><tbody><tr><td>Vanilla</td><td>12.35</td><td>0.758</td><td>8.58</td><td>19.39</td></tr><tr><td>3D Emu Edit</td><td>15.37</td><td>0.814</td><td>24.57</td><td>2.84</td></tr><tr><td>Revelio Video</td><td>15.53</td><td>0.803</td><td>8.40</td><td>31.71</td></tr><tr><td>ForceEdit 3D-PAB</td><td>18.71</td><td>0.902</td><td>24.43</td><td>2.59</td></tr></tbody></table><div class="tbl-cap">Video editing on LTX-2.5 22B (EditAnything v2, 73 frames, pixel re-encoding)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
