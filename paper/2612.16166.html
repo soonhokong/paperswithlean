@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost · Papers With Lean</title>
+<meta name="description" content="When a quantitative-finance library changes a pricing engine, what guarantees the change meets its claimed value? We report on a practice in which an engine change ships with a proof companion: a machine-checked Lean theorem that states, under named hypotheses, the value, limit…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost">
+<meta property="og:description" content="When a quantitative-finance library changes a pricing engine, what guarantees the change meets its claimed value? We report on a practice in which an engine change ships with a proof companion: a machine-checked Lean theorem that states, under named hypotheses, the value, limit…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.16166.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.16166.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.16166v1" target="_blank" rel="noopener"><img src="../thumbs/2612.16166.jpg" alt="First page of Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Machine-Checked Proof Companions for a Quant Library: What Derived Limits Disclose, and What They Cost</h1>
+        <p class="authors">Ye Yang</p>
+        <div class="row">
+          <span class="badge">q-fin.CP</span>
+          <span class="date">Dec 10, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.16166v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.16166" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/runchee/proof-companion" target="_blank" rel="noopener" title="runchee/proof-companion">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 proof companions on a Mathlib-based finance library verify limits and bounds that QuantLib pricing-engine changes claim, all with axiom-clean proofs.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">When a quantitative-finance library changes a pricing engine, what guarantees the change meets its claimed value? We report on a practice in which an engine change ships with a proof companion: a machine-checked Lean theorem that states, under named hypotheses, the value, limit or bound the change claims to meet, kept separate from the code. Nine items ran end to end against QuantLib (two defect fixes, six gap fills, one instrument extension), eight with a companion. AI coding agents produced the engines, proofs and tests under the author&#x27;s direction. In no item was the theorem written before the code, so we call it a companion, not a guide. Its product is disclosure. Formalizing the zero-variance substitution of a moment-matched Asian ansatz showed that the exact substitution is a midpoint, while the intrinsic value that the upstream fix (PR #2954) returns is only the limit. Deriving an American-exercise degenerate-rate limit showed that the engine silently depends on the smoothness of its interpolated exercise boundary, which the C++ cannot check. Companions state what they do not prove. The maintainer merged the first five companion pull requests but removed two modules and reworked others (29 of 47 declarations stand as filed). Costs range from 0.17M output tokens per item (the item without a companion) to 4.5M; mutation-harness yields are reported per item. The census companion paper (arXiv:2612.08991) shows that only 4.0% of real historical defects need a non-trivial derivation, so this paper covers that narrow slice: what companions buy there, and what they cannot see (floating-point behaviour, early returns, input validation). Artifact: doi.org/10.5281/zenodo.24670935.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">When a quantitative-finance library such as QuantLib changes a pricing engine, nothing guarantees that the change meets its claimed value, limit or bound. Census data shows only 4.0% of real defects need a non-trivial derivation, and that narrow slice is the target.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Each engine change ships with a proof companion: a machine-checked Lean 4 theorem, built on the Mathlib-based formal-mathfin stack. It states, under named hypotheses, the value, limit or bound the change claims, and it is kept separate from the C++ code. AI coding agents (Claude, GLM models) produced the engines, proofs and tests under the author&#x27;s direction. Nine items ran end to end against QuantLib, eight with a companion. Costs and mutation-harness results are reported per item.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Formalizing the Turnbull–Wakeman zero-variance case showed that the exact substitution is a midpoint, while the intrinsic value returned by the upstream fix is only the limit. An American-exercise limit exposed a hidden dependence on the smoothness of the interpolated exercise boundary. The maintainer merged the first five companion PRs with rework (29 of 47 declarations stand as filed); costs ranged from 0.17M to 4.5M output tokens per item.</p><div class="sum-table"><table><thead><tr><th>Property class</th><th>Caught</th><th>Share</th></tr></thead><tbody><tr><td>Domain totality</td><td>25</td><td>19.8%</td></tr><tr><td>Consistency limit</td><td>9</td><td>7.1%</td></tr><tr><td>Model-free bound</td><td>2</td><td>1.6%</td></tr><tr><td>Monotonicity</td><td>1</td><td>0.8%</td></tr><tr><td>None (implementation slip)</td><td>89</td><td>70.6%</td></tr></tbody></table><div class="tbl-cap">Census headline: spec-catchability of 126 real QuantLib bug fixes</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

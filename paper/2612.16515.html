@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications · Papers With Lean</title>
+<meta name="description" content="LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate. An agent proposes an implementation and a Lean proof, the gate translates…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications">
+<meta property="og:description" content="LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate. An agent proposes an implementation and a Lean proof, the gate translates…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.16515.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.16515.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.16515v1" target="_blank" rel="noopener"><img src="../thumbs/2612.16515.jpg" alt="First page of OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications</h1>
+        <p class="authors">Felix Arnold, Giulio Girelli, Ryan Amaudruz, Renzo Andri, Lukas Cavigelli</p>
+        <div class="row">
+          <span class="badge">cs.AR</span>
+          <span class="date">Dec 10, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.16515v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.16515" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/huawei-csl/optilean" target="_blank" rel="noopener" title="huawei-csl/optilean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">LLM agents optimize Spire RTL designs and write Lean proofs; a trusted gate translates designs to Lean and checks proofs against fixed contracts.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">LLM agents can optimize digital hardware rapidly, but their designs may exploit gaps in validation and violate specifications. We present OptiLean, an optimization loop with a trusted verification gate. An agent proposes an implementation and a Lean proof, the gate translates the design to Lean, checks the proof against a fixed specification, and admits only verified candidates. To scale verification, we extend a Python-based RTL language with functional combinators for structured proofs and introduce hierarchical contract composition. In a compute-array case study, a blueprint for contract-based optimization across core and network levels, we improve area and completion time while formally verifying functionality and a bound on the worst-case completion time. Code: <a href="https://github.com/huawei-csl/optilean" target="_blank" rel="noopener">https://github.com/huawei-csl/optilean</a></div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLM agents optimizing digital hardware can produce designs that pass tests but violate specifications, or they can weaken the specification itself. Whole-design equivalence checking and exhaustive simulation scale poorly as datapaths grow.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">OptiLean is an agentic optimization loop. An agent proposes a design in the Python HDL Spire together with a Lean proof. A trusted gate rebuilds the design, translates it to a Lean model, checks the proof against a fixed contract, and admits only verified candidates into a reusable library. Spire is extended with functional combinators to support structured proofs, and hierarchical contracts link a router network&#x27;s service-time guarantees to the assumptions used in the core proofs; a Lean composition theorem lifts these guarantees to a 4x4 array.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On a matrix-multiply-accumulate block, structured Lean proofs sustain about a 59% area-delay reduction up to 14-bit operands. Over the same range, CEC and whole-design SAT (bv_decide) fall below 10%. In the compute-array case study, the core, router and array are optimized with proved functionality and worst-case completion bounds; a second contract round lowers the core bound B_c from 945 to 494 cycles and the array warp by 42%.</p><div class="sum-table"><table><thead><tr><th>Part</th><th>Bound before (cycles)</th><th>warp before (10^6)</th><th>Bound after (cycles)</th><th>warp after (10^6)</th></tr></thead><tbody><tr><td>core, B_c</td><td>945</td><td>31.8</td><td>494</td><td>19.2</td></tr><tr><td>tile, B_c</td><td>945</td><td>37.0</td><td>494</td><td>21.6</td></tr><tr><td>array, B_c</td><td>945</td><td>593</td><td>494</td><td>346</td></tr></tbody></table><div class="tbl-cap">Array before/after second contract round (B̄s=20 → 10)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
