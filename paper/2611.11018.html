@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solving Large Rubik&#x27;s Cubes within a Factor of $1.15+o(1)$ of Optimal · Papers With Lean</title>
+<meta name="description" content="We design optimized algorithms to solve the $n \times n \times n$ Rubik&#x27;s Cube within $14.75 n^2 / \lg n + o(n^2 / \lg n)$ moves. This upper bound is asymptotically within a factor of $1.15$ of the known lower bound, which applies to almost all instances. The constant $14.75$ is…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Solving Large Rubik&#x27;s Cubes within a Factor of $1.15+o(1)$ of Optimal">
+<meta property="og:description" content="We design optimized algorithms to solve the $n \times n \times n$ Rubik&#x27;s Cube within $14.75 n^2 / \lg n + o(n^2 / \lg n)$ moves. This upper bound is asymptotically within a factor of $1.15$ of the known lower bound, which applies to almost all instances. The constant $14.75$ is…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.11018.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.11018.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.11018v2" target="_blank" rel="noopener"><img src="../thumbs/2611.11018.jpg" alt="First page of Solving Large Rubik&#x27;s Cubes within a Factor of $1.15+o(1)$ of Optimal"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Solving Large Rubik&#x27;s Cubes within a Factor of $1.15+o(1)$ of Optimal</h1>
+        <p class="authors">Jeremy Mrzyglocki, Tomas Rokicki, Maxine Perroni-Scharf, Erik D. Demaine</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Nov 7, 2026 · v2</span>
+          <span class="badge">cs.CC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.11018v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.11018" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/rokicki/brob-paper-data" target="_blank" rel="noopener" title="rokicki/brob-paper-data">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">An accompanying Lean 4 development formalizes the paper&#x27;s Rubik&#x27;s Cube algorithms and move bounds for n×n×n and n×n×1 cubes, including further reduced constants.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We design optimized algorithms to solve the $n \times n \times n$ Rubik&#x27;s Cube within $14.75 n^2 / \lg n + o(n^2 / \lg n)$ moves. This upper bound is asymptotically within a factor of $1.15$ of the known lower bound, which applies to almost all instances. The constant $14.75$ is also the first explicit constant factor for the known upper bound of $O(n^2 / \lg n)$, where the implicit constant of the previous algorithm was about $1.01 \cdot 10^{40}$ (ten duodecillion). Thus we improve the upper-bound constant by a factor of more than $6.82 \cdot 10^{38}$ (682 undecillion). Our algorithm runs in time linear in the input size $N = Θ(n^2)$, and uses $O(\sqrt{N} \lg N)$ extra space (beyond the state of the cube). Our implementation is the first practical cube solver to generate solutions of length $O(n^2/\lg n)$. Our latest solver outperforms existing solvers for $n$ as small as $512$.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The worst-case number of moves needed to solve an n×n×n Rubik&#x27;s Cube is known to be Θ(n²/lg n). The leading constant was unknown, and the previous algorithm&#x27;s implicit constant was about 10^40.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors start from the known O(n²/lg n) outline and optimize it with more extensive commutator 3-cycles, better solving stages, parallelized commutators, sorting and permutation networks, and dynamic programming for medium n. They analyze n×n×1 cubes as a warmup. The algorithms and move bounds are formalized in an accompanying Lean 4 development.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.11018/ess.png" alt=""><figcaption>Figure 3.4 : Partition of the grid of orbits into strips of width w and essential/additional vectors, shown for a 16\times 16 grid and w=2 .</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The algorithm solves any n×n×n cube in 14.75 n²/lg n + o(n²/lg n) moves, within a factor of about 1.15 of the lower bound. It runs in time linear in the input size. The implementation outperforms existing solvers for n as small as 512.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2611.11018/figure1_d62_256.png" alt=""><figcaption>Figure 1.1 : Eight evenly spaced frames of a render of an n=256 solve.</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
