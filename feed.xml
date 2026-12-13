@@ -19,6 +19,17 @@
 Frank-Wolfe with exact line search or short steps can exhibit an objective error of $Ω(T^{-2})$ after $T$ iterations, even for a quadratic over the $\ell_2$-ball in $\mathbb{R}^2$ (Halbey et al., 2026), matching the short-step upper bound of Garber and Hazan (2015). For methods that may query arbitrary linear directions, Grimmer and Liu (2026) and Pokutta (2026) prove lower bounds of order $LD^2/T^2$, where $D$ is the diameter of their hard set. These sets must shrink with the horizon: at fixed set curvature $α$ their diameter is $Θ(1/(αT))$, which turns the bound into order $T^{-4}$. For any prescribed $α$ and $D$, however, these constructions exist only for horizons $T=O(1/(αD))$ and give no rate as $T\to\infty$, so the optimal rate at fixed geometry was open. We fix $α$ and $D$ independently of $T$, with $0&lt;αD&lt;2$, and consider an $L$-smooth and $μ$-strongly convex objective. We give a deterministic algorithm that, in every dimension, attains objective error $O(T^{-4})$ after a total of $T$ gradient evaluations and linear minimizations, only $O(κ\log T)$ of which are gradient evaluations, where $κ=L/μ$; an accelerated outer loop lowers this to $O(\sqrtκ\log T)$ and improves the dependence of the constant on $κ$. We prove a matching lower bound of $Ω(T^{-4})$ on the expected error of every randomized method, on one distribution of instances for each $T$; a mixture over dyadic horizons gives one distribution for all $T$, up to a factor $(\log T)^2$. Even exact fully corrective Frank-Wolfe can leave error $Ω(T^{-2})$ after $T$ atom additions. Finally, both bounds extend to $(α,q)$-uniformly convex sets with $q\ge 2$: for $2^qαD^{q-1}\le 1$ the optimal rate is $T^{-(q+2)/(q-1)}$, which improves the Frank-Wolfe rate $T^{-q/(q-1)}$ by a factor $T^{-2/(q-1)}$.</description>
     </item>
     <item>
+      <title>Existence of Folkman graphs arrowing triangles</title>
+      <link>https://paperswithlean.com/paper/2612.06912.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.06912.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Richard M. Low, Stanisław Radziszowski, William J. Wesley</dc:creator>
+      <category>formalization</category><category>combinatorics</category>
+      <description>Provides a Lean certificate formally verifying Corollary 4, the existence of a Folkman graph arrowing triangles, in a public GitHub repository.
+
+Using the girth Ramsey theorem of Reiher and Rödl, we show that for every graph $H$ of treewidth at least three and every positive integer $k$, there exists an $H$-free graph such that every $k$-coloring of its edges contains a monochromatic triangle. In particular, this resolves the existence question for the edge Folkman number $F_e(K_3,K_3;\overline{P_2\cup P_3})$, completing the classification of the existence of $F_e(K_3,K_3;H)$ for graphs $H$ on at most five vertices. We also announce a complete classification for arbitrary forbidden graphs.</description>
+    </item>
+    <item>
       <title>Mixed updating unlocks cooperation on star graphs</title>
       <link>https://paperswithlean.com/paper/2612.17061.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2612.17061.html</guid>
@@ -655,17 +666,6 @@ We prove that every extended formulation of the spanning tree polytope of the co
       <description>Main results (Korn&#x27;s inequality, Friesecke–James–Müller geometric rigidity) are formalized in Lean 4 with Mathlib, with a public GitHub repository.
 
 Geometric rigidity estimates are fundamental tools in the vectorial calculus of variations, and in particular in problems arising from solid mechanics. These notes cover two by-now classical results: Korn&#x27;s inequality and the geometric rigidity estimate for gradient fields by Friesecke, James and Müller. Korn&#x27;s inequality states that a gradient field which is close, in an $L^p$ sense, to the set of skew-symmetric matrices is itself close to a single skew-symmetric matrix. The geometric rigidity estimate is its nonlinear counterpart, with the set of proper rotations in place of the skew-symmetric matrices. Both hold for $1&lt;p&lt;\infty$ but not at the endpoints $p=1$ and $p=\infty$. The counterexample for $p=1$ can be constructed using lamination. The proofs given here emphasize the common structure of the two arguments, and their geometric content. These notes are accompanied by a Lean formalization of the main results, available under github.com/sergioconti/rigidity.</description>
-    </item>
-    <item>
-      <title>FTCertQOS - A verified operating system for fault-tolerant quantum computers</title>
-      <link>https://paperswithlean.com/paper/2612.14674.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.14674.html</guid>
-      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>John Zhuoyang Ye, Junyi Liu, Xiaodi Wu, Jens Palsberg, Ke Sun, Hartmut Häffner</dc:creator>
-      <category>verification</category><category>quantum</category>
-      <description>Lean 4 proves deadlock freedom, starvation freedom, on-time fault tolerance, and refinement of a C microkernel imported into a Lean model of its C subset.
-
-Fault-tolerant quantum computation faces a system-level challenge. A large-scale fault-tolerant quantum computer requires a complex hybrid classical-quantum control system that not only executes correctly, but also responds fast and on time. A slow schedule makes encoded qubits idle, and the logical error rate (LER) rises. We present FTCertQOS, a verified operating system for fault-tolerant quantum computers, to address this challenge. We make FTCertQOS a microkernel of 1,838 lines of C that manages processes, qubit memory, fault-tolerance services, classical memory and classical traffic. We formalize four main properties of FTCertQOS in Lean and prove them: no deadlock, no starvation, on-time fault tolerance, and refinement of the C kernel. Since no such large-scale quantum computer exists yet, we build a novel full-stack digital design system for three kinds of quantum hardware to evaluate FTCertQOS. In evaluation, each of the 12,935 system calls with a proved latency bound finishes within its bound, across published experiments, small programs on seven hardware designs, and stress tests. In simulation, FTCertQOS completes workloads 2.9 times sooner than exclusive use of the machine, and no reserving process waits longer than in its exclusive run. FTCertQOS already scales to 16 concurrent processes on 1,436 physical qubits, where the worst code block has a logical error rate of $4.7 \times 10^{-4}$ per round on trapped ions. We also publish an interactive website, https://quantumos.it.com, to illustrate FTCertQOS and our full-stack digital design system.</description>
     </item>
   </channel>
 </rss>
