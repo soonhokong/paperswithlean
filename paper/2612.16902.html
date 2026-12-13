@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Optimal $T^{-4}$ Rate for Linear-Oracle Optimization over Strongly Convex Sets · Papers With Lean</title>
+<meta name="description" content="Frank-Wolfe with exact line search or short steps can exhibit an objective error of $Ω(T^{-2})$ after $T$ iterations, even for a quadratic over the $\ell_2$-ball in $\mathbb{R}^2$ (Halbey et al., 2026), matching the short-step upper bound of Garber and Hazan (2015). For methods…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Optimal $T^{-4}$ Rate for Linear-Oracle Optimization over Strongly Convex Sets">
+<meta property="og:description" content="Frank-Wolfe with exact line search or short steps can exhibit an objective error of $Ω(T^{-2})$ after $T$ iterations, even for a quadratic over the $\ell_2$-ball in $\mathbb{R}^2$ (Halbey et al., 2026), matching the short-step upper bound of Garber and Hazan (2015). For methods…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.16902.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.16902.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.16902v1" target="_blank" rel="noopener"><img src="../thumbs/2612.16902.jpg" alt="First page of The Optimal $T^{-4}$ Rate for Linear-Oracle Optimization over Strongly Convex Sets"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Optimal $T^{-4}$ Rate for Linear-Oracle Optimization over Strongly Convex Sets</h1>
+        <p class="authors">Sebastian Pokutta</p>
+        <div class="row">
+          <span class="badge">math.OC</span>
+          <span class="date">Dec 10, 2026 · v1</span>
+          <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.16902v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.16902" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Main theorems, lemmas and propositions are tagged [Lean], indicating machine-checked Lean proofs of the upper and lower bound results.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Frank-Wolfe with exact line search or short steps can exhibit an objective error of $Ω(T^{-2})$ after $T$ iterations, even for a quadratic over the $\ell_2$-ball in $\mathbb{R}^2$ (Halbey et al., 2026), matching the short-step upper bound of Garber and Hazan (2015). For methods that may query arbitrary linear directions, Grimmer and Liu (2026) and Pokutta (2026) prove lower bounds of order $LD^2/T^2$, where $D$ is the diameter of their hard set. These sets must shrink with the horizon: at fixed set curvature $α$ their diameter is $Θ(1/(αT))$, which turns the bound into order $T^{-4}$. For any prescribed $α$ and $D$, however, these constructions exist only for horizons $T=O(1/(αD))$ and give no rate as $T\to\infty$, so the optimal rate at fixed geometry was open. We fix $α$ and $D$ independently of $T$, with $0&lt;αD&lt;2$, and consider an $L$-smooth and $μ$-strongly convex objective. We give a deterministic algorithm that, in every dimension, attains objective error $O(T^{-4})$ after a total of $T$ gradient evaluations and linear minimizations, only $O(κ\log T)$ of which are gradient evaluations, where $κ=L/μ$; an accelerated outer loop lowers this to $O(\sqrtκ\log T)$ and improves the dependence of the constant on $κ$. We prove a matching lower bound of $Ω(T^{-4})$ on the expected error of every randomized method, on one distribution of instances for each $T$; a mixture over dyadic horizons gives one distribution for all $T$, up to a factor $(\log T)^2$. Even exact fully corrective Frank-Wolfe can leave error $Ω(T^{-2})$ after $T$ atom additions. Finally, both bounds extend to $(α,q)$-uniformly convex sets with $q\ge 2$: for $2^qαD^{q-1}\le 1$ the optimal rate is $T^{-(q+2)/(q-1)}$, which improves the Frank-Wolfe rate $T^{-q/(q-1)}$ by a factor $T^{-2/(q-1)}$.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The optimal convergence rate of linear-oracle (Frank-Wolfe type) methods for minimizing a smooth strongly convex function over a strongly convex set of fixed curvature and diameter was open. Earlier lower bounds of order T^{-4} required sets that shrink with the horizon.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors give an algorithm based on projected gradient descent in which each projection is computed approximately from linear minimizations, using an accelerated method in the dual. A matching lower bound for randomized methods extends earlier permutation-family constructions by intersecting balls, so that every instance has the prescribed diameter and curvature. Main results are marked as formalized in Lean.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The algorithm reaches error O(T^{-4}) with only O(κ log T) gradient evaluations, or O(√κ log T) with an accelerated outer loop. A matching Ω(T^{-4}) lower bound holds for every randomized method. Exact fully corrective Frank-Wolfe can still leave error Ω(T^{-2}). For (α,q)-uniformly convex sets the optimal rate is T^{-(q+2)/(q-1)}.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
