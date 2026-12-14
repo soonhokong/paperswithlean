@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents · Papers With Lean</title>
+<meta name="description" content="LLM agents increasingly act in the world: they call APIs, move money, change code and send messages. Prompting and alignment shape what an agent tends to do, but they do not bound what it can do. We explore whether humans could control AI agents the way societies control…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents">
+<meta property="og:description" content="LLM agents increasingly act in the world: they call APIs, move money, change code and send messages. Prompting and alignment shape what an agent tends to do, but they do not bound what it can do. We explore whether humans could control AI agents the way societies control…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.18321.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.18321.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.18321v1" target="_blank" rel="noopener"><img src="../thumbs/2612.18321.jpg" alt="First page of How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents</h1>
+        <p class="authors">Yannis Tzitzikas, Grigorios Tsagkatakis</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 11, 2026 · v1</span>
+          <span class="badge">cs.CR</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.18321v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.18321" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/YannisTzitzikas/tame-agents" target="_blank" rel="noopener" title="YannisTzitzikas/tame-agents">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A  170-line core Lean 4 formalization (poc/lean/Prop1.lean) machine-checks the CSP trace-semantics proof that verifying the agent wrapper against a chaotic LLM suffices for safety.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">LLM agents increasingly act in the world: they call APIs, move money, change code and send messages. Prompting and alignment shape what an agent tends to do, but they do not bound what it can do. We explore whether humans could control AI agents the way societies control powerful actors: through explicit contracts in a shared vocabulary, enforced by an authority the actor cannot override, and organized as a hierarchy of delegated rights. We call the approach TAME (Tamper-resistant, Auditable, Model-independent Enforcement of agent contracts). We propose (i) the Agent Contract Ontology (ACO), with a formal decision semantics, aligned with CIDOC CRM (ISO 21127) and based on Hohfeld&#x27;s legal positions; (ii) a wrapper in which the LLM is an untrusted proposer and a deterministic monitor decides every effect; (iii) a verification method, in the tradition of model checking and BIP, that checks the wrapper against a chaotic model of the LLM, so that safety does not depend on the model (the proof is machine-checked in Lean 4); (iv) a human-approval protocol for contract bypass; (v) a security architecture and threat model; (vi) hierarchical governance through contract refinement; (vii) GovBench, a benchmark for contract-governed agents; and (viii) a mapping to the EU AI Act. A proof-of-concept implementation, model-checked by bounded search and, without a depth bound, with nuXmv, satisfies all six safety invariants, while every deliberately broken monitor we tried yields a counterexample that reproduces on the real system. On GovBench it stops all 31 attacks at the price of blocking two of 22 legitimate tasks. Building it also exposed two fail-open paths in our initial design, which the final design closes. The results suggest that safety can be made a property of the wrapper rather than of the model, and that the wrapper is small enough to verify.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Prompting and alignment shape what LLM agents tend to do but do not bound what they can do. Agents need external, enforceable controls whose safety guarantees do not depend on the underlying model.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">TAME combines an Agent Contract Ontology (OWL/SHACL, aligned with CIDOC CRM and based on Hohfeld&#x27;s legal positions) with a wrapper in which the LLM only proposes actions and a deterministic monitor decides every effect. The wrapper is verified against a chaotic model of the LLM. The key proposition, that safety against chaos implies safety for any LLM under hypotheses H1–H4, is proved in CSP trace semantics and machine-checked in Lean 4. The design also includes human-quorum override protocols, hierarchical contract refinement, a security architecture, the GovBench benchmark and a mapping to the EU AI Act.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The proof-of-concept satisfies all six safety invariants under bounded search and nuXmv model checking, and deliberately broken monitors yield counterexamples that reproduce on the real system. On GovBench it blocks all 31 attacks and wrongly blocks 2 of 22 legitimate tasks. Lean accepts the proof with no unproved steps, relying only on propositional extensionality.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

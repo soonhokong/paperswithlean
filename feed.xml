@@ -8,6 +8,39 @@
     <language>en</language>
     <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents</title>
+      <link>https://paperswithlean.com/paper/2612.18321.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.18321.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yannis Tzitzikas, Grigorios Tsagkatakis</dc:creator>
+      <category>verification</category><category>formalization</category><category>logic</category>
+      <description>A  170-line core Lean 4 formalization (poc/lean/Prop1.lean) machine-checks the CSP trace-semantics proof that verifying the agent wrapper against a chaotic LLM suffices for safety.
+
+LLM agents increasingly act in the world: they call APIs, move money, change code and send messages. Prompting and alignment shape what an agent tends to do, but they do not bound what it can do. We explore whether humans could control AI agents the way societies control powerful actors: through explicit contracts in a shared vocabulary, enforced by an authority the actor cannot override, and organized as a hierarchy of delegated rights. We call the approach TAME (Tamper-resistant, Auditable, Model-independent Enforcement of agent contracts). We propose (i) the Agent Contract Ontology (ACO), with a formal decision semantics, aligned with CIDOC CRM (ISO 21127) and based on Hohfeld&#x27;s legal positions; (ii) a wrapper in which the LLM is an untrusted proposer and a deterministic monitor decides every effect; (iii) a verification method, in the tradition of model checking and BIP, that checks the wrapper against a chaotic model of the LLM, so that safety does not depend on the model (the proof is machine-checked in Lean 4); (iv) a human-approval protocol for contract bypass; (v) a security architecture and threat model; (vi) hierarchical governance through contract refinement; (vii) GovBench, a benchmark for contract-governed agents; and (viii) a mapping to the EU AI Act. A proof-of-concept implementation, model-checked by bounded search and, without a depth bound, with nuXmv, satisfies all six safety invariants, while every deliberately broken monitor we tried yields a counterexample that reproduces on the real system. On GovBench it stops all 31 attacks at the price of blocking two of 22 legitimate tasks. Building it also exposed two fail-open paths in our initial design, which the final design closes. The results suggest that safety can be made a property of the wrapper rather than of the model, and that the wrapper is small enough to verify.</description>
+    </item>
+    <item>
+      <title>NP-Completeness of Recognizing Planar B_2-CPG Graphs</title>
+      <link>https://paperswithlean.com/paper/2612.18218.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.18218.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Siyuan Tao, Chungong Yu, Dongbo Bu</dc:creator>
+      <category>formalization</category><category>verification</category><category>combinatorics</category><category>geometry</category>
+      <description>Gadget proofs, coordinate certificates, planarity, scaling lemmas, port-matching and the full CNF reduction are machine-checked in Lean 4 with Mathlib (318 modules).
+
+A $k$-bend path is a nontrivial simple grid polyline with at most $k+1$ axis-parallel segments. A graph is $B_k$-CPG (contact graph of $k$-bend paths on a grid) if its vertices are represented by $k$-bend grid paths with pairwise disjoint interiors and incident grid directions at every contact point so that two vertices are adjacent iff their paths touch. Champseix, Galby, Munaro, and Ries (Discrete Appl. Math. 290, 2021) proved planar $B_k$-CPG recognition is NP-complete for all fixed $k \ge 3$, leaving $k \in \{0, 1, 2\}$ open. Sun, Xu, and Yang (arXiv:2610.05838v1, 2026) resolved $k=0$ ($Δ\le 8$) and $k=1$ ($Δ\le 11$), leaving $k=2$ as the sole open case. We resolve this final open case by proving that recognizing planar $B_2$-CPG graphs is NP-complete even for maximum degree at most $10$ (and the same bound extends to all $k \ge 2$ and unbounded planar CPG graphs). Our key construction is a $52$-vertex planar end-eating gadget $F_{52}$ formed by joining the roots of four copies of a $13$-vertex stellated octahedron $H_{13}$ in an induced $4$-cycle. Via edge-based endpoint-capacity accounting (avoiding a double-counting failure of point-based weights on degree-$3$ vertices), we prove no root path of $F_{52}$ has a free endpoint in any CPG representation regardless of bend count, while an explicit $B_2$-CPG certificate realizes $F_{52}$ with an exposed interior point. We complete the reduction with a general integer-scaling attachment lemma, a self-contained core planarity proof (exposing a four-occurrence obstruction), a two-way bridge to Champseix et al., an $O(N \log N)$ complexity analysis, and a polynomial-time NP verifier. All gadget proofs, certificates, scaling bounds, port-matching theorems, and a $316$-module CNF reduction closure are machine-checked in Lean 4.33.0 across $318$ unique modules with zero sorrys and strictly standard axioms.</description>
+    </item>
+    <item>
+      <title>Gleaner: A Searchable Catalogue of What a Large AI-Written Proof Leaves Behind</title>
+      <link>https://paperswithlean.com/paper/2612.18066.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.18066.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Keyao Shen, Junzhe Shi, Yuan Gan</dc:creator>
+      <category>tooling</category><category>mathlib</category><category>dataset</category><category>ai-agents</category>
+      <description>Builds a searchable catalogue of a 17.4M-line AI-written Lean proof, using the Lean compiler to check standalone statements against Mathlib and extract theorems.
+
+Artificial intelligence (AI) systems can now produce mathematical proofs millions of lines long, consuming substantial computational resources and energy. When the knowledge generated along the way remains inaccessible, future research risks wasting energy by repeating work that has already been done. The proof of the Riemann Hypothesis released in November 2026, written as code that the program Lean checks, illustrates this challenge: its first release contains 17.4 million lines and about 825,000 theorems, without source comments or a searchable index. We estimate that producing it used up to the annual electricity of about 160 US households. We introduce Gleaner, an open-source framework and release procedure that turns large AI-generated formal artifacts into searchable catalogues. Gleaner combines dependency analysis, the proof checker and language models to record what each theorem states, what its reuse requires, whether existing mathematical libraries already have it, and which applied fields rely on it. Releasers run it once; researchers and their AI assistants search the catalogue and reuse theorems with their proofs. Applied to the Riemann Hypothesis proof, Gleaner catalogues over 81,000 theorems, most of which can be taken out with their proofs. For the facts that 30 applied fields rely on, it reports whether the proof holds each one, and it finds some stated in full, such as Hadamard&#x27;s inequality, used in post-quantum cryptography. With the catalogue, AI agents find most of the theorems they are asked for, more often than from the source with a search tool. By making knowledge recovery part of releasing AI-generated research, Gleaner aims to reduce redundant computation and turn individual scientific discoveries into cumulative knowledge for human researchers and future AI systems.</description>
+    </item>
+    <item>
       <title>An EPTAS for Comparing Clusterings with Prescribed Cluster Sizes</title>
       <link>https://paperswithlean.com/paper/2612.17939.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2612.17939.html</guid>
@@ -151,6 +184,28 @@ Graph tensors generalize the matrix multiplication tensor, and their asymptotic 
 Tambara-Yamagami categories are among the simplest fusion categories beyond the pointed case: one adds a single noninvertible simple object to a finite group of invertible ones. We ask what remains of their (diagrammatic) calculus when the group is replaced by a finite semigroup, and develop the resulting (diagrammatic) calculus.</description>
     </item>
     <item>
+      <title>Irregular subgraph in a regular graph</title>
+      <link>https://paperswithlean.com/paper/2607.06465.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2607.06465.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Tianyue Cao, Quanyu Tang, Hehui Wu</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>combinatorics</category>
+      <description>The main theorem (Theorem 2.1) on exact degree-count spanning subgraphs was fully formalized in Lean 4 with Mathlib, assisted by AI coding tools.
+
+A conjecture of Alon and Wei states that, for any $d$-regular graph $G$ with $n$ vertices, there exists a spanning subgraph $H$ such that for all $0\le i\le d$, we have $m(H, i)$, the number of vertices in $H$ with degree $i$, is between $\frac{n}{d+1}-2$ and $\frac{n}{d+1}+2$. We prove the conjecture for all fixed $d$ when $n$ is sufficiently large. More precisely, if $q=(q_0,\ldots,q_d)$ satisfies $$ \sum_{i=0}^d q_i=n,\qquad \sum_{i=0}^d i q_i\equiv 0\pmod 2,\qquad \left|q_i-\frac{n}{d+1}\right|\le 1 \quad (0\le i\le d), $$ then there is a spanning subgraph $H\subseteq G$ such that $$ m(H,i)=q_i \qquad (0\le i\le d). $$</description>
+    </item>
+    <item>
+      <title>Inequalities for the exponential remainder of the Taylor series</title>
+      <link>https://paperswithlean.com/paper/1608.08784.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/1608.08784.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>S. M. Sitnik</dc:creator>
+      <category>formalization</category><category>theorem-proving-ml</category><category>analysis</category>
+      <description>Reports a third-party AI-generated counterexample to the paper&#x27;s Conjecture 11, at parameters (k,n,x)=(3,1,1), that was verified in Lean.
+
+This is a preprint of 1992 with some updates of 2016 and 2026. We study sections of the exponential function Taylor series defined by \eqref{1}. Interesting inequalities for these sections were considered by G.Hardy, Kesava Menon, W. Gautschi, H.Alzer and others. The main aim of this preprint is to investigate new proofs for the main inequality \eqref{2} with the best possible constant and its multiple generalizations. Also a comment of 2026 is added concerning the recent result of Wenlin Zhang (National University of Singapore (NUS), The Omega Institute) on disprove of the conjecture 11 in the text by AI programs with Lean verification.</description>
+    </item>
+    <item>
       <title>Mixed updating unlocks cooperation on star graphs</title>
       <link>https://paperswithlean.com/paper/2612.17061.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2612.17061.html</guid>
@@ -278,7 +333,7 @@ We prove that any twelve points in the plane can be covered by closed unit disks
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
       <dc:creator>Chia-Ming Lee, Ming-Ching Chang, Xin Li, Yu-Lun Liu, Chih-Chung Hsu</dc:creator>
       <category>formalization</category><category>mathlib</category><category>ml-theory</category>
-      <description>The paper&#x27;s theoretical proofs were formalized and machine-checked in Lean 4 (v4.15.0) with Mathlib, with zero unproved obligations; the verification code is in the project repository.
+      <description>The theoretical proofs supporting the method&#x27;s analysis were formalized and machine-verified in Lean 4 with Mathlib, and the verification code is released in the project repository.
 
 Few-step rectified-flow editors face a sharp stability-plasticity dilemma in multi-turn editing: chaining edits under pixel-space re-encoding compounds reconstruction and guidance drift until scenes collapse, whereas pinning every turn to the source preserves backgrounds only by reverting deletions and stalling global edits. We separate these failures into operator-level error accumulation and a state-level transport conflict, and introduce ForceEdit to address each independently. At the operator level, Debiased Self-Forcing (DSF) subtracts uniform teacher bias over unedited tokens on pixel-space self-rollouts, training a mergeable rank-16 LoRA in &lt;1.5 GPU-hours without paired targets. At the state level, Progressive Anchor Blending (PAB) replaces growing caches with one constant-memory anchor that steers unedited flow trajectories, commits verified local edits via a guarded mask, and resets on global shifts. Across 11 open-weight editors (four families), ForceEdit outperforms filtering, rollout-tuned, KV-cached, and sparse-token baselines at flat cost, scaling preserve-heavy and consecutive active editing to 1,000 turns, composing orthogonally with sparse acceleration, and transferring zero-shot to 3D video editing (Wan2.2-5B, LTX-2.5 22B) through 100 active turns.</description>
     </item>
@@ -611,61 +666,6 @@ We study the large-depth behavior of randomly initialized residual networks trai
       <description>Appendix describes a Lean 4/Mathlib Lake project (124 modules) providing machine-checked certificates for the paper&#x27;s main theorems on long-range quantum spin chains.
 
 The focus of this work is twofold: first, we characterize the behavior of complex time evolution for long range models in one dimension; second, we study the analyticity of the free energy density for translational invariant Hamiltonians. We show that complex time evolution is entire in the thermodynamic limit for exponentially decaying interactions, but that it develops a finite time singularity for any quasi–exponential potential. This raises the question of whether thermal phase transitions can appear for long range systems, as the standard method to study one-dimensional quantum spin chains hinges on the analyticity of the complex time evolution. This is shown to not be the case: we prove the absence of phase transitions at all temperatures for any translationally invariant Hamiltonian with bound energy across surfaces (i.e., with interactions decaying at least as $O(1/r^α)$ with $α&gt;2$). To circumvent the limitation of previous methods, we introduce a modification of the transfer operator based on the quantum belief propagation operator, whose analyticity only relies on the existence of Lieb–Robinson bounds. In doing so, we also provide estimates for the decay of correlations that improve on previous results from the literature. Put together, the results complete the characterization of thermal properties of one–dimensional systems, and raise the question of whether the divergence of the complex time evolution has any concrete physical consequences.</description>
-    </item>
-    <item>
-      <title>Geometric deformations and topology in positive sectional curvature</title>
-      <link>https://paperswithlean.com/paper/2612.13073.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.13073.html</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Sadeeb Simon Ottenburger</dc:creator>
-      <category>formalization</category><category>geometry</category>
-      <description>A supplementary Lean 4 development verifies algebraic and analytic statements in the explicit coordinate model used for the curvature construction.
-
-Let $L^{a,b}$ denote the total space of the principal circle bundle over $S^2 \times S^2$ with first Chern class $ax+by$, where $x,y$ are the generators from the two factors. We construct metrics of strictly positive sectional curvature on $L^{a,b}$ for all integers $a,b$ with $ab\neq 0$. Together with the topology of these manifolds, this gives a negative answer to Yau&#x27;s finiteness question in dimension five, even within a fixed simple and tangential homotopy type. For each fixed integer $r&gt;1$ relatively prime to six, the family $M_k=L^{r,(1+kr)r}$, $k=0,1,2,\ldots$, consists of pairwise non-homeomorphic manifolds admitting positively curved metrics with uniformly bounded sectional curvature and diameter, collapsing to a fixed product of round spheres. Both the volume and the Gromov–Hausdorff distance to the limit are $O((k+1)^{-1})$ as $k\to\infty$. Further consequences include infinitely many topologically inequivalent free cyclic actions on $S^2\times S^3$, each preserving a suitable positively curved metric, and infinitely many pairwise non-homeomorphic positively curved souls on a single open eight-manifold. The construction combines Cheeger deformation with Codazzi interpolation, a second-order curvature correction and control of the first curvature variation near the zero planes, uniform to leading order in the fiber scale.</description>
-    </item>
-    <item>
-      <title>Silent Recall Errors Under Cue Rewiring in Redundant Modular Associative Memories</title>
-      <link>https://paperswithlean.com/paper/2612.12835.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.12835.html</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Hao Tan, Wenwen Jiang, Zekai Zuo</dc:creator>
-      <category>formalization</category><category>probability</category>
-      <description>The three main theorems on terminal defect localization and shared defects, plus both comparator identities, are formally verified in Lean 4 with an axiom audit.
-
-A bitwise comparator misses a recall error when both copies of an associative memory return the same wrong bit. We study how cue rewiring shifts these silent errors in two modular binary Hebbian arrays storing the same random pattern pairs under a shared clamped cue, with fixed fan-in and identical recurrent weights. In the thermodynamic limit followed by the weak cue-load limit, we prove that a local cue field identifies terminal defects with a mismatch count negligible relative to the defect count. The estimate covers ground states at any fixed positive cue gain, all one-flip stable states above unit gain, and endpoints of fair asynchronous relaxation from a competing memory below unit gain. The Husler-Reiss Gaussian tail law then gives the limiting shared defect fraction in terms of the scaled retrieval margin and the ratio of cue inputs replaced per row to the number of nontarget patterns. By strict convexity, the leading silent-error rate on the target branch is minimal at fixed mean budget precisely when all row classes have the same limiting replacement ratio. In million-site simulations, 24 replacements per row gave 5.56 silent errors per million sites, compared with 9.85 for 96 in every fourth row. When both copies stay near the competing memory, the flag rate vanishes while the fraction of all bits silently wrong approaches one half. We verified the three main theorems and both comparator identities in Lean 4.</description>
-    </item>
-    <item>
-      <title>A complete classification of modular Nahm sums of rank two</title>
-      <link>https://paperswithlean.com/paper/2611.12868.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.12868.html</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Cetin Hakimoglu-Brown</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>number-theory</category>
-      <description>The degree bounds (24, then reduction to 4) for the distinguished Nahm point are formalized in Lean 4 with Mathlib, using 502 compiled finite computations.
-
-We classify modular Nahm sums with a rational symmetric positive-definite two-by-two matrix and rational shifts. Up to coordinate exchange, every modular datum belongs to three explicit rational-point families, is a product of two modular rank-one sums, or is one of thirty-four exceptional triples on twelve matrices. The list consists of Zagier&#x27;s rank-two examples, the Vlasenko-Zwegers additions and split products; no further data occur. The proof first bounds the joint degree of the distinguished Nahm point by four, using an initial degree bound of twenty-four and exact local exclusions at the prime 7. Explicit height and exponent bounds then give exhaustive arithmetic classifications in degrees one through four. Exact polynomial elimination determines all rational shifts, and published identities of q-series establish modularity of the survivors. The degree bound is sharp, and its proof from the coefficient conditions implied by modularity has been formalized in Lean 4. The finite steps are accompanied by exact certificates, verification programs and independently implemented checks. An eighteen-page companion guide summarizes the results and the structure of the proof. Lean 4 companion: https://github.com/johnngy44/nahm-degree-reduction-lean</description>
-    </item>
-    <item>
-      <title>Sequential Candidate Entry: A Counterexample to the Osborne-Kats Conjecture</title>
-      <link>https://paperswithlean.com/paper/2611.10591.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2611.10591.html</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Dmitry Dagaev</dc:creator>
-      <category>formalization</category><category>economics</category>
-      <description>The main theorem, a 12-player counterexample to the Osborne–Kats conjecture, is formalized in Lean 4, with source code publicly available.
-
-Finitely many potential candidates sequentially choose an electoral position on the interval [0,1] or stay out, observing all prior choices. Voters have a uniform distribution of ideal positions on the same interval and vote non-strategically for a nearest candidate; candidates at the same position divide its votes. Candidates with the largest vote share divide a unit payoff equally, losing entrants receive a negative payoff, and staying out yields zero. In the mid-1980s, Osborne and Kats conjectured that, for every number $n\geq 2$ of players, the unique subgame-perfect Nash equilibrium (SPNE) outcome has only the first and last players entering at the median. We refute the conjecture by establishing the existence of a different SPNE outcome for 12 players. Starting from the first two entries proposed earlier by de Vries, we select an SPNE strategy profile after the first two locations 1/2 and 1/10 that gives the second player payoff at least 1/10.</description>
-    </item>
-    <item>
-      <title>Quantum complexity of minimum cut</title>
-      <link>https://paperswithlean.com/paper/2011.09823.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2011.09823.html</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Simon Apers, Troy Lee</dc:creator>
-      <category>formalization</category><category>verification</category><category>quantum</category><category>ai-agents</category>
-      <description>The paper&#x27;s quantum query complexity upper and lower bounds for minimum cut are formalized in Lean 4 within the authors&#x27; quantum query complexity libraries. The formalization was produced with AI assistance.
-
-The minimum cut problem in an undirected and weighted graph $G$ is to find the minimum total weight of a set of edges whose removal disconnects $G$. We completely characterize the quantum query and time complexity of the minimum cut problem in the adjacency matrix model. If $G$ has $n$ vertices and edge weights at least $1$ and at most $τ$, we give a quantum algorithm to solve the minimum cut problem using $\tilde O(n^{3/2}\sqrtτ)$ queries and time. Moreover, for every integer $1 \le τ&lt; n$ we show that solving the minimum cut problem on a graph with edge weights $1$ and $τ$ requires $\widetildeΩ(n^{3/2}\sqrtτ)$ queries to its adjacency matrix. These results contrast with the classical randomized case where $Ω(n^2)$ queries to the adjacency matrix are needed in the worst case even to decide if an unweighted graph is connected or not. In the adjacency array model, when $G$ has $m$ edges the classical randomized complexity of the minimum cut problem is $\tilde Θ(m)$. We show that the quantum time complexity is $\tilde O(\sqrt{mnτ})$ when again the edge weights are between $1$ and $τ$. For dense graphs we give a matching lower bound on the quantum query complexity of $Ω(n^{3/2} \sqrtτ)$ for any $1 \leq τ&lt; n$. Our algorithm uses a quantum algorithm for graph sparsification by Apers and de Wolf (FOCS 2020) and results on the structure of near-minimum cuts by Kawarabayashi and Thorup (STOC 2015) and Rubinstein, Schramm and Weinberg (ITCS 2018).</description>
     </item>
   </channel>
 </rss>
