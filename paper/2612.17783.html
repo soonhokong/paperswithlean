@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy · Papers With Lean</title>
+<meta name="description" content="The Lean 4 kernel checks the proof of a theorem, given definitions and axioms. It does not ensure that the theorem states what was originally intended, nor does it check further verification requirements. Since building a candidate proof may run arbitrary code, a malicious…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy">
+<meta property="og:description" content="The Lean 4 kernel checks the proof of a theorem, given definitions and axioms. It does not ensure that the theorem states what was originally intended, nor does it check further verification requirements. Since building a candidate proof may run arbitrary code, a malicious…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.17783.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.17783.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.17783v1" target="_blank" rel="noopener"><img src="../thumbs/2612.17783.jpg" alt="First page of Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Re-checking the Lean Formalization of the Riemann Hypothesis - QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy</h1>
+        <p class="authors">Vaibhav Bajpai, Oliver Rheinbach</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Dec 10, 2026 · v1</span>
+          <span class="badge">cs.CR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.17783v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.17783" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/vaibhav-baj/QED_LEAF" target="_blank" rel="noopener" title="vaibhav-baj/QED_LEAF">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds a Lean 4 release-gate tool whose decision function is written and proved correct in Lean, then applies it to re-check large Lean formalizations of RH and GRH.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">The Lean 4 kernel checks the proof of a theorem, given definitions and axioms. It does not ensure that the theorem states what was originally intended, nor does it check further verification requirements. Since building a candidate proof may run arbitrary code, a malicious candidate can even alter the statement it is checked against. Recently, Lean 4.35.0 added an outer validation layer (lake check, lake comparator). We present QED_LEAF, a tool that adds further checks on top. It protects the theorem statements, uses fixed tool versions, and allows only approved logical axioms as well as approved compiled code. Its Gate exports the specification before running any candidate code and re-verifies its build outputs afterwards. A decision function, written in Lean, then returns passed, failed or inconclusive; we prove 20 theorems about its decisions. We compared the Gate with lake comparator on 23 test cases (20 attacks, three legitimate candidates); all 69 preregistered predictions held. The Gate rejected or refused every attack and passed all legitimate candidates, one after a profile adjustment. In five cases with valid proofs using compiled code the release profile forbids, all three comparator modes accepted and the Gate rejected. At larger scale, two editions of a Lean formalization of the generalized Riemann Hypothesis for Dirichlet L-functions passed in two and four hours on one node. The Lean formalization of the Riemann Hypothesis (70,418 modules including its imports) passed in 8h39min, without two checks that do not finish at this size (lean4lean and a paranoid replay of all modules). Seven modules were judged only against the exported view of their imports, the view the compiler uses. On 279 variants of 24 core-Lean theorems, a logic-only equivalence check recognized all 96 rewordings and accepted none of the 93 Lean-refuted variants. These pilot counts are descriptive.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Lean kernel checks a proof against given definitions and axioms. It does not ensure that the statement is the intended one, that only approved compiled code is used, or that malicious build-time code has not tampered with the specification. These gaps matter when AI systems are rewarded for producing proofs that build.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">QED_LEAF adds a release Gate on top of Lean 4.35&#x27;s lake check and lake comparator. It protects specifications by digest, pins tool versions, and exports the specification before running any candidate code inside a Landlock sandbox. It then audits separate logical-axiom and execution ledgers and runs several independent kernel checkers. A three-valued decision function (passed/failed/inconclusive), written in Lean, has 20 proved theorems about its behavior.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 23 preregistered fixtures (20 attacks, 3 legitimate candidates), the Gate rejected or refused every attack and passed all legitimate candidates, one after a profile adjustment. In five cases using compiled code the profile forbids, all three comparator modes accepted and the Gate rejected. Two GRH formalizations passed in about 2 and 4 hours, and the 70,418-module Riemann Hypothesis formalization passed in 8h39min. A logic-only equivalence check recognized all 96 rewordings and accepted none of the 93 Lean-refuted variants.</p><div class="sum-table"><table><thead><tr><th>Development</th><th>Source</th><th>Verdict</th><th>Wall time</th><th>Modules replayed</th></tr></thead><tbody><tr><td>GRH, compact edition</td><td>76,000 lines</td><td>passed</td><td>1 h 53 min</td><td>11,770</td></tr><tr><td>GRH, readable edition</td><td>300,000 lines</td><td>passed</td><td>4 h 04 min</td><td>11,779</td></tr><tr><td>Riemann Hypothesis, commit 91b2735</td><td>14.3 million lines</td><td>passed</td><td>8 h 39 min</td><td>70,418</td></tr></tbody></table><div class="tbl-cap">Verdicts at scale (one run each)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
