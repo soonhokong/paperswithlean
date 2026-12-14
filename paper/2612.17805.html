@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAMPS: Trans-Dimensional Uncertainty Calibration for Contact-Rich Tasks · Papers With Lean</title>
+<meta name="description" content="Planning reliably for contact-rich tasks benefits from calibrated state uncertainty estimates across both free space and lower-dimensional contact surfaces. However, state uncertainty changes abruptly at contact in both shape and dimension, making it challenging to model. While…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CLAMPS: Trans-Dimensional Uncertainty Calibration for Contact-Rich Tasks">
+<meta property="og:description" content="Planning reliably for contact-rich tasks benefits from calibrated state uncertainty estimates across both free space and lower-dimensional contact surfaces. However, state uncertainty changes abruptly at contact in both shape and dimension, making it challenging to model. While…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.17805.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.17805.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.17805v1" target="_blank" rel="noopener"><img src="../thumbs/2612.17805.jpg" alt="First page of CLAMPS: Trans-Dimensional Uncertainty Calibration for Contact-Rich Tasks"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">CLAMPS: Trans-Dimensional Uncertainty Calibration for Contact-Rich Tasks</h1>
+        <p class="authors">Luís Marques, Dmitry Berenson</p>
+        <div class="row">
+          <span class="badge">cs.RO</span>
+          <span class="date">Dec 11, 2026 · v1</span>
+          <span class="badge">cs.LG</span> <span class="badge">eess.SY</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.17805v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.17805" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The conformal coverage proofs were formalized with AI assistance and machine-checked in Lean 4, with release promised alongside the full paper.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Planning reliably for contact-rich tasks benefits from calibrated state uncertainty estimates across both free space and lower-dimensional contact surfaces. However, state uncertainty changes abruptly at contact in both shape and dimension, making it challenging to model. While learning-based approaches can perform some contact tasks without explicit dynamics models, they lack formal coverage guarantees. Conformal prediction (CP) enables provable finite-sample calibration without imposing distributional assumptions. Yet existing CP methods do not maintain coverage across both free space and contact, include unsupported contact modes in their prediction regions, or become overconservative, preventing their use for planning under tight tolerances. We present CLAMPS (Conformal Local Anisotropic Manifold-aware Prediction Sets), a method that transforms uncalibrated particle-based uncertainty estimates into tight, calibrated trans-dimensional prediction regions. CLAMPS prevents calibration from adding unsupported contact modes via a manifold-aware nonconformity score, adapts its prediction regions to the local uncertainty shape via per-particle ellipsoids, and prevents constructing extremely overconservative regions through a novel symmetric Mondrian group merging strategy. Across simulated tilting marble maze and zero-chamfer peg-insertion tasks, CLAMPS achieves the user-specified coverage in both free space and contact, shrinks prediction regions up to 6.25x over calibrated baselines, and reaches 97% and 98% closed-loop planning success (vs. 68% and 80% for the best baselines).</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Planning for contact-rich manipulation needs calibrated next-state uncertainty across free space and lower-dimensional contact surfaces. Existing conformal prediction methods lose coverage across modes, leak into unsupported contact modes, or become overconservative.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">CLAMPS turns particle-based predictions into calibrated trans-dimensional prediction regions. A manifold-aware nonconformity score assigns infinite score across contact modes, so calibration cannot add unsupported modes. Per-particle local ellipsoids adapt each region to the local uncertainty shape. Symmetric Mondrian group merging avoids sparse groups whose thresholds would be infinite. Mode- and group-conditional coverage theorems were proven, and the proofs were verified in Lean 4.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.17805/title_figure.png" alt=""><figcaption>Fig. 1: CLAMPS (blue) calibrates trans-dimensional state uncertainty compared to baseline CP ( [ 13 ] , coral), with realized outcomes in green (headers report the best CP baseline per task). (a) Marble Maze : the baseline’s region overlaps both pits and the marble falls, whereas CLAMPS’s narrower uncertainty-aligned region clears the 4.5\,\text{mm} passage. (b) Zero-Chamfer Peg : the baseline ext</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On a simulated tilting marble maze and a zero-chamfer peg-insertion task, CLAMPS meets the target coverage in both free space and contact. Its prediction regions are up to 6.25x smaller than calibrated baselines. It reaches 97% and 98% closed-loop planning success, versus 68% and 80% for the best baselines.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.17805/marble_2d_cspace_cols.png" alt=""><figcaption>Fig. 3: 2-D marble regions \hat{\mathcal{C}} (arrow \Delta\hat{q} : predicted motion from q_{t} ). (a) Rounded corner: CLAMPS stays on \partial\mathcal{F} while baselines leak into \mathcal{F} and overshoot. (b) Curved wall: CLAMPS aligns ellipses ( 100\% cov.) while PCP/LUCCa are overly conservative and CaPTURe undercovers.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.17805/peg_3d_cspace_cols.png" alt=""><figcaption>Fig. 5: 3-D \mathrm{SE}(2) peg regions ( \lambda=25\,\text{mm/rad} ): (a) socket face ( 1.7\text{--}6.1\times smaller area) and (b) edge ( 4.7\text{--}8.2\times smaller vol., 3.0\text{--}6.8\times smaller area).</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
