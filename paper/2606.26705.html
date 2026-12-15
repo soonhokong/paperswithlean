@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size · Papers With Lean</title>
+<meta name="description" content="Feedforward neural network (NN) expressivity is typically studied by emulating optimal basis expansions. This perspective ties complexity to regularity, obscuring differences between simple and complicated objects of comparable regularity, such as the square-root function and a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size">
+<meta property="og:description" content="Feedforward neural network (NN) expressivity is typically studied by emulating optimal basis expansions. This perspective ties complexity to regularity, obscuring differences between simple and complicated objects of comparable regularity, such as the square-root function and a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2606.26705.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2606.26705.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2606.26705v2" target="_blank" rel="noopener"><img src="../thumbs/2606.26705.jpg" alt="First page of Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size</h1>
+        <p class="authors">Anastasis Kratsios, Simone Brugiapaglia, Bum Jun Kim, Gregory Cousins, Haitz Sáez de Ocáriz Borde</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Jun 25, 2026 · v2</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.LO</span> <span class="badge">math.NA</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2606.26705v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2606.26705" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/AnastasisKratsios/LEAN_FORMALIZATION__Algorithmic-Scaling-Laws" target="_blank" rel="noopener" title="AnastasisKratsios/LEAN_FORMALIZATION__Algorithmic-Scaling-Laws">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Core results (Lemma 6.7, Theorem 3.1, Theorem 3.2(i)) are formalized in Lean 4 with Mathlib, conditional on an o-minimal cell decomposition consequence.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Feedforward neural network (NN) expressivity is typically studied by emulating optimal basis expansions. This perspective ties complexity to regularity, obscuring differences between simple and complicated objects of comparable regularity, such as the square-root function and a typical Brownian path. We view NNs as both flexible basis functions and models of computation. We prove a quantitative circuit-to-NN compilation theorem: if $f:[-1,1]^d\to\mathbb{R}$ is computable to accuracy $\varepsilon&gt;0$ by a real-valued circuit over a prescribed elementary gate language, then an NN computes $f$ to comparable accuracy, with explicit depth, width, and non-zero-parameter bounds controlled by the circuit&#x27;s depth, width, gate count, and gate language. We then show that any definable feedforward NN model satisfying a natural parallelization condition, allowing multivariate nonlinearities such as attention or layer normalization, is a universal approximator if and only if it contains a non-affine nonlinearity. This extends universality characterizations beyond shallow multilayer perceptrons, where the criterion is non-polynomiality of the componentwise activation. Applications include universal approximation of continuous functions, minimax-optimal approximation of Besov classes, logarithmic-error complexity for holomorphic functions, and emulation of Newton-Raphson root finding and power iteration, without architecture-specific arguments. For shortest-path computation on $k$-vertex graphs, compiling the tropical dynamic-programming circuit yields NNs with $\mathcal{O}(\log(1/\varepsilon))$ non-zero parameters for fixed $k$, compared with the generic $\widetilde{\mathcal{O}}(\varepsilon^{-c k^2})$ Lipschitz-approximation scale, for an absolute constant $c&gt;0$.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Classical neural network approximation theory ties network size to the regularity of the target function. It cannot distinguish simple from complicated objects of comparable smoothness, such as the square-root function and a typical Brownian path.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors prove a quantitative circuit-to-network compilation theorem: a function computable by a real-valued circuit over an elementary gate language yields a network whose depth, width and parameter bounds are inherited from the circuit. The proof first builds a dictionary of networks that emulate each gate (arithmetic, algebraic and tropical), then composes them by an &#x27;abstract surgery&#x27; technique. Definability via o-minimal structures restricts which nonlinearities are allowed. Core results are machine-checked in Lean 4 with Mathlib, conditional on a stated consequence of o-minimal C^2 cell decomposition.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2606.26705/WhiteBox.png" alt=""><figcaption>(c) White box: explicit algorithms. The full algorithm is compiled gate-by-gate into a neural network.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">A definable feedforward model satisfying a parallelization condition is a universal approximator if and only if it contains a non-affine nonlinearity. Applications recover minimax Besov rates and logarithmic-error rates for holomorphic functions, and give emulation of Newton-Raphson and power iteration. For shortest paths on k-vertex graphs, networks need O(log(1/ε)) non-zero parameters for fixed k, versus ε^{-ck^2} from generic Lipschitz approximation.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2606.26705/APSP.png" alt=""><figcaption>Figure 4 : Realistic network sizes for structured problems, beyond worst-case regularity. The all-pairs shortest paths (APSP) problem on a k -vertex graph defines a map f:\mathbb{R}^{k(k-1)/2}\to\mathbb{R}^{k(k-1)/2} sending positive edge weights to the corresponding shortest-path distance matrix. Although this APSP map is 1 -Lipschitz, classical best-approximation rates for the Lipschitz class, c</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Max. Complexity</th><th>Classical Algorithm (No. Gates)</th><th>Neural Network (No. Scalar Parameters)</th></tr></thead><tbody><tr><td>Polylogarithmic</td><td>O(log^p(1/ε))</td><td>O(log^{p+1}(1/ε))</td></tr><tr><td>Polynomial</td><td>O(ε^{-p})</td><td>O(ε^{-p} log(1/ε))</td></tr><tr><td>Exponential</td><td>O(exp(ε^{-p}))</td><td>O(exp(ε^{-p}) log(1/ε))</td></tr></tbody></table><div class="tbl-cap">Circuit complexity vs. neural network size</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
