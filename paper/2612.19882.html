@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Governance with Formal Verification · Papers With Lean</title>
+<meta name="description" content="Institutions deploying AI agents built on large language models (LLMs) need assurance that their rules are followed. Current agent governance is typically model-centric: alignment training and prompt engineering reduce violations but cannot rule them out under hallucination,…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Agent Governance with Formal Verification">
+<meta property="og:description" content="Institutions deploying AI agents built on large language models (LLMs) need assurance that their rules are followed. Current agent governance is typically model-centric: alignment training and prompt engineering reduce violations but cannot rule them out under hallucination,…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.19882.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.19882.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.19882v1" target="_blank" rel="noopener"><img src="../thumbs/2612.19882.jpg" alt="First page of AI Agent Governance with Formal Verification"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">AI Agent Governance with Formal Verification</h1>
+        <p class="authors">Jie-Jing Shao, Xiao-Wen Yang, Tao Han, Lan-Zhe Guo, Haiyan Yin</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 12, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.19882v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.19882" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">SOPs are stated as Lean 4 contracts; a coding agent writes guards in Lean with machine-checked proofs that they allow exactly the compliant tool calls.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Institutions deploying AI agents built on large language models (LLMs) need assurance that their rules are followed. Current agent governance is typically model-centric: alignment training and prompt engineering reduce violations but cannot rule them out under hallucination, prompt injection, or jailbreaks. We argue that formal verification can serve as the foundation of agent governance. The model&#x27;s behavior cannot be proved, but the agent harness around it is deterministic software whose decisions can be verified for every possible input; with the rules enforced there, compliance can be proved rather than merely measured. We instantiate this view with TAP (Trustworthy Agentic Plugin), a runtime enforcement framework that holds enterprise agents to their institution&#x27;s Standard Operating Procedures (SOPs). The institution states its SOPs as a formal contract in Lean. A coding agent develops a guard with a machine-checked proof that it allows exactly the compliant tool calls, then translates it into a harness plugin validated by differential testing. The plugin checks every tool call before execution, so any run it admits provably complies with the SOP, regardless of which model drives the agent. Mounted in DeepSeek-Harness, TAP reaches 100% constraint satisfaction on 680 held-out tasks across the seven SOPBench domains, and raises average compliant task completion in all three trials from 56.2% to 85.2% on DeepSeek-V4.1-Flash and from 56.5% to 80.4% on Qwen4-35B-A3B. We therefore call for laws and regulations that agents can be proved to follow, with official formal versions published by the authorities that enact them. Proofs against such laws then become machine-checkable certificates of legal compliance that regulators, customers, and auditors can check for themselves. Keywords: AI Agent Governance, AI Safety, LLM Agents, DeepSeek-Harness, Formal Verification</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Institutions deploying LLM agents need guarantees that Standard Operating Procedures are followed. Model-centric methods such as alignment training and prompting reduce violations but cannot rule them out under hallucination, prompt injection, or jailbreaks.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">TAP (Trustworthy Agentic Plugin) moves enforcement into the deterministic agent harness. The institution states its SOP as a formal Lean 4 contract. A coding agent (Claude Code) writes a guard in Lean with a proof that it allows a tool call exactly when the SOP holds, revising until Lean accepts the proof. The guard is then translated into a harness plugin, checked against the Lean guard by differential testing, and mounted in DeepSeek-Harness to check every tool call before it executes.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.19882/stale-balance-comic.png" alt=""><figcaption>Figure 2 : One rule at work. The agent relies on a balance it read before the transfer. TAP looks back from the newest call, finds no current balance, and blocks the payment before it runs.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 680 held-out tasks across seven SOPBench domains, TAP reaches 100% constraint satisfaction. Average compliant task completion across all three trials rises from 56.2% to 85.2% on DeepSeek-V4.1-Flash and from 56.5% to 80.4% on Qwen4-35B-A3B.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.19882/sopbench-results.png" alt=""><figcaption>Figure 4 : Results on the 680 held-out tasks, with the SOP in the prompt only (hollow circles) and with TAP (solid circles). Top: the share of tasks in each domain for which all three trials follow the SOP (a, CSR) and all three complete the task compliantly (b, C-TCR). Bottom: average CSR (c) and C-TCR (d) over the seven domains, when at least one of three trials has to succeed ( pass@3 ), in a s</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Domain</th><th>Tasks</th><th>CSR</th><th>TCR</th><th>C-TCR</th></tr></thead><tbody><tr><td>Bank</td><td>104</td><td>61.5 → 100</td><td>71.2 → 93.3</td><td>56.7 → 93.3</td></tr><tr><td>DMV</td><td>77</td><td>67.5 → 100</td><td>67.5 → 90.9</td><td>59.7 → 90.9</td></tr><tr><td>Healthcare</td><td>104</td><td>76.0 → 100</td><td>65.4 → 80.8</td><td>65.4 → 80.8</td></tr><tr><td>Hotel</td><td>175</td><td>54.9 → 100</td><td>50.3 → 78.3</td><td>45.7 → 78.3</td></tr></tbody></table><div class="tbl-cap">DeepSeek-V4.1-Flash, pass^3 metrics, prompt only → with TAP (selected domains)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

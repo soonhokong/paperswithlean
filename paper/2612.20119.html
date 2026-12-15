@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Problem Is the Problem: REDUCE to Easier Representations for LLM Reasoning · Papers With Lean</title>
+<meta name="description" content="Mathematically equivalent problems need not be equally easy for language models to solve. Prior work demonstrates sensitivity to problem wording. We investigate whether restructuring the mathematics itself can improve solve probability while preserving valid answers. We…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Problem Is the Problem: REDUCE to Easier Representations for LLM Reasoning">
+<meta property="og:description" content="Mathematically equivalent problems need not be equally easy for language models to solve. Prior work demonstrates sensitivity to problem wording. We investigate whether restructuring the mathematics itself can improve solve probability while preserving valid answers. We…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.20119.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.20119.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.20119v1" target="_blank" rel="noopener"><img src="../thumbs/2612.20119.jpg" alt="First page of The Problem Is the Problem: REDUCE to Easier Representations for LLM Reasoning"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Problem Is the Problem: REDUCE to Easier Representations for LLM Reasoning</h1>
+        <p class="authors">Adar Avsian, Larry Heck</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Dec 12, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-indigo" href="../#tag=autoformalization">autoformalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.20119v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.20119" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Uses Lean to certify answer-equivalence between original and LLM-proposed reformulated problem statements before rendering them back into natural language.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Mathematically equivalent problems need not be equally easy for language models to solve. Prior work demonstrates sensitivity to problem wording. We investigate whether restructuring the mathematics itself can improve solve probability while preserving valid answers. We introduce REDUCE, a pipeline for generating alternative mathematical representations with certified answer equivalence. Given a trusted formalization, the same language model used for solving proposes structural reformulations, which are certified in Lean, rendered into natural language, and checked through automated verification and blind human fidelity auditing. Representations are frozen before their solve outcomes are observed. Across two datasets and four models, REDUCE improves solve accuracy on covered, prospectively identified hard problems by 8.9 to 24.0 percentage points on NuminaMath-LEAN, with positive gains for three of four models on FormalMATH. These results show that mathematical restructuring can make problems easier for the same solver under explicit checks on task preservation.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Mathematically equivalent problems can differ in how easy they are for language models to solve. Prior work studied surface wording, but it is unclear whether restructuring the mathematics itself, while provably preserving valid answers, can raise solve accuracy.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">REDUCE starts from a trusted Lean formalization A of a problem. The same LLM that will solve the problem proposes a structural reformulation B drawn from nine transformation families. Lean certifies that A(answer) ↔ B(answer) for every answer. B is then rendered into English and filtered through reformalization, semantic checks, answer-leak checks and blind human auditing. Views are frozen before any solve outcomes are observed, and evaluation is restricted to model-specific hard problems identified in advance.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.20119/main.png" alt=""><figcaption>Figure 1: Overview of REDUCE . Starting from a natural-language mathematics problem with a trusted Lean formalization A , the same language model generates an alternative formal representation B . Lean certifies that the transformation preserves the mathematical task, after which B is rendered back into natural language and verified through reformalization, semantic checks, answer-leak checks, and</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Across four models, REDUCE improves solve accuracy on covered hard problems by 8.9–24.0 percentage points on NuminaMath-LEAN. On FormalMATH, three of four models gain (+5.0 to +8.3 points), while Ministral-3-8B-Reasoning shows a -0.2-point change. REDUCE outperforms direct English transformations in all eight model–dataset settings, and English-rendering fidelity on the blind audit is 92–99%.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.20119/transfer_heatmap.png" alt=""><figcaption>Figure 2: Cross-model transfer on FormalMATH. Rows indicate view generators and columns indicate target solvers. Cells report accuracy differences (percentage points) ± problem-level bootstrap standard error.</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Model</th><th>Original</th><th>Rerendered</th><th>Transform</th><th>REDUCE</th></tr></thead><tbody><tr><td>Qwen3.5-4B</td><td>23.0</td><td>24.7</td><td>25.9</td><td>28.1</td></tr><tr><td>Qwen3.5-9B</td><td>30.5</td><td>32.1</td><td>28.1</td><td>35.5</td></tr><tr><td>Gemma-4-12B-it</td><td>25.0</td><td>30.6</td><td>29.8</td><td>33.3</td></tr></tbody></table><div class="tbl-cap">FormalMATH solve accuracy (%) on prospectively identified hard problems</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
