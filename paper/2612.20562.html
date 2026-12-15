@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuous Formal Verification of Control Planes in Reinforcement Learning Systems · Papers With Lean</title>
+<meta name="description" content="Reinforcement learning (RL) systems coordinate training, inference, and environment workers through a control plane, while the data plane executes backend operations such as computation and communication. However, mainstream RL systems couple control-plane logic tightly with the…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Continuous Formal Verification of Control Planes in Reinforcement Learning Systems">
+<meta property="og:description" content="Reinforcement learning (RL) systems coordinate training, inference, and environment workers through a control plane, while the data plane executes backend operations such as computation and communication. However, mainstream RL systems couple control-plane logic tightly with the…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.20562.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.20562.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.20562v1" target="_blank" rel="noopener"><img src="../thumbs/2612.20562.jpg" alt="First page of Continuous Formal Verification of Control Planes in Reinforcement Learning Systems"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Continuous Formal Verification of Control Planes in Reinforcement Learning Systems</h1>
+        <p class="authors">Zhenyuan Zhou, Ao Zhou, Tong Qiao, Lingkun Long, Yang Su, Yunuo Xia, Maocheng Zuo, Hao Lin, Chao Yu, Chunming Hu, Jianlei Yang</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 13, 2026 · v1</span>
+          <span class="badge">cs.LG</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.20562v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.20562" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Compiles a declarative control-plane spec into Python and a Lean 4 model. Safety invariants are proved in Lean 4, and an auditor checks untrusted proofs.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Reinforcement learning (RL) systems coordinate training, inference, and environment workers through a control plane, while the data plane executes backend operations such as computation and communication. However, mainstream RL systems couple control-plane logic tightly with the data plane, so rapid feature additions and coding agent edits easily introduce bugs that are difficult to verify. In this paper, we present a framework for building verifiable control planes in evolving RL systems. From one declarative specification, our framework derives concurrency constraints and translates it into an executable control plane and an aligned Lean 4 formal model. Its verifier prevents proof timeouts through static error detection, invariant synthesis, and modular decomposition, while an independent auditor validates untrusted proofs against frozen models, exact theorem signatures, and standard axioms. The verified control plane binds to the unmodified data plane through typed interfaces with hardware-aware scheduling and runtime guards. Evaluated on verl, slime, and RLinf, our framework covers 88.4%-92.9% of historical control-plane issues and 92.5%-96.1% of fix pull requests, uncovering 103 unreported bugs with all 38 RLinf bugs confirmed upstream. On passed evolution tasks, coding agents reuse 93.8%-98.5% of audited proofs, while verified scheduling and runtime guards adapt across GPUs, eliminate tested violations, and keep control-plane overhead below 0.001% of step latency.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Control planes of RL post-training systems (verl, slime, RLinf) are tightly coupled to data-plane code. Rapid feature additions and AI coding-agent edits introduce concurrency, residency, and consistency bugs that are hard to verify continuously.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A declarative DSL specifies the control plane as a state machine over acyclic workflows. A small dual compiler emits an executable Python control plane and an aligned Lean 4 model. Untrusted static analysis (difference-bound matrices over versions), invariant synthesis, and modular decomposition prevent proof timeouts. Lean 4 proofs of safety invariants are checked by an independent auditor against frozen models, exact theorem signatures, and standard axioms. Typed invokers bind the verified control plane to unmodified backends, with hardware-aware scheduling and runtime guards.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Specifications cover 88.4%-92.9% of historical control-plane issues and 92.5%-96.1% of fix PRs. They uncovered 103 unreported bugs, including 38 in RLinf, all confirmed upstream. Coding agents reuse 93.8%-98.5% of audited proofs on evolution tasks, cold verification finishes in about 1-2.6 minutes, and control-plane overhead stays below 0.001% of step latency.</p><div class="sum-table"><table><thead><tr><th>Metric</th><th>verl</th><th>slime</th><th>RLinf</th></tr></thead><tbody><tr><td>Proof obligations</td><td>100</td><td>108</td><td>163</td></tr><tr><td>Proof checking (s)</td><td>45.73</td><td>38.16</td><td>104.31</td></tr><tr><td>End-to-end wall time (s)</td><td>65.64</td><td>58.27</td><td>156.97</td></tr><tr><td>Peak memory (GiB)</td><td>2.71</td><td>3.41</td><td>2.91</td></tr></tbody></table><div class="tbl-cap">Cold verification time and memory</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
