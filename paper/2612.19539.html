@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal $3\times 3$ Matrix Multiplication over $\mathbb{Z}$ · Papers With Lean</title>
+<meta name="description" content="We prove that the rank of $3\times 3$ matrix multiplication over $\mathbb{F}_2$, and hence over $\mathbb{Z}$, is exactly 23, showing that Laderman&#x27;s algorithm is optimal. The proof builds on Wang&#x27;s substitution method, which reduces the problem to bounding the rank of 496…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Optimal $3\times 3$ Matrix Multiplication over $\mathbb{Z}$">
+<meta property="og:description" content="We prove that the rank of $3\times 3$ matrix multiplication over $\mathbb{F}_2$, and hence over $\mathbb{Z}$, is exactly 23, showing that Laderman&#x27;s algorithm is optimal. The proof builds on Wang&#x27;s substitution method, which reduces the problem to bounding the rank of 496…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.19539.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.19539.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.19539v1" target="_blank" rel="noopener"><img src="../thumbs/2612.19539.jpg" alt="First page of Optimal $3\times 3$ Matrix Multiplication over $\mathbb{Z}$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Optimal $3\times 3$ Matrix Multiplication over $\mathbb{Z}$</h1>
+        <p class="authors">Tejasvi Singh Tomar, Louis-Martin Rousseau, Isaac Rudich</p>
+        <div class="row">
+          <span class="badge">cs.CC</span>
+          <span class="date">Dec 12, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-purple" href="../#tag=algebra">algebra</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.19539v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.19539" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.25108742" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proves the rank of 3x3 matrix multiplication over F2 and Z is 23 in Lean, using AI-agent-generated certificates checked by the Lean kernel.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We prove that the rank of $3\times 3$ matrix multiplication over $\mathbb{F}_2$, and hence over $\mathbb{Z}$, is exactly 23, showing that Laderman&#x27;s algorithm is optimal. The proof builds on Wang&#x27;s substitution method, which reduces the problem to bounding the rank of 496 classes of subspaces, 469 of which we determine exactly. We design a custom solver inspired by dynamic programming and constraint programming techniques, then use it as the foundation for the automated design of search procedures and Lean certificates for these classes. Arguments that constrain the first factors of any hypothetical rank-22 decomposition reduce the solution space enough to admit exhaustive search, which finds none. The proof is formalized in Lean with a human-designed audit surface of approximately 1,000 lines; everything beyond it is checked mechanically by Lean and need not be read. Among the algorithms with 23 multiplications, the fewest nonzero coefficients is 139, over $\mathbb{F}_2$ and over $\mathbb{Z}$. Over $\mathbb{F}_2$ the optimum is unique up to symmetry. A computer search shows that with shared sums, every such algorithm over $\mathbb{F}_2$ or $\mathbb{Z}$ needs at least 50 additions; the best known uses 55.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Laderman&#x27;s 1976 algorithm multiplies 3x3 matrices with 23 multiplications. Whether fewer multiplications suffice, i.e. the exact rank of 3x3 matrix multiplication, was open. The lower bound had been stuck for years before recent results of 21 and then 22.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Builds on Wang&#x27;s substitution method, which splits the problem into 496 classes of subspaces whose rank bounds combine into a bound on the full rank. A custom symmetry-breaking depth-first solver was written in Julia and copied into Lean, where its correctness is proved. AI agents designed class-specific constraints and a recursive compression loop to turn search results into Lean certificates that each check in under an hour. Constraints on the first factors of a hypothetical rank-22 decomposition then shrink the search enough for an exhaustive search.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The rank over F2 and Z is exactly 23, so Laderman&#x27;s algorithm is optimal, and 469 of the 496 classes are determined exactly. The full proof is about 14.2 million Lean modules, took about 530,000 vCPU-hours to check, and has a human-audited surface of about 1,000 lines. The minimum weight of a 23-product decomposition is 139, unique up to symmetry over F2. A computer search shows such algorithms need at least 50 additions with shared sums, against a best known 55.</p><div class="sum-table"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Packages</td><td>about 151,000</td></tr><tr><td>Lean modules</td><td>14.2 million</td></tr><tr><td>Modules for the length-22 search</td><td>about 5.0 million</td></tr><tr><td>Elaboration and kernel checking</td><td>about 530,000 vCPU-hours</td></tr></tbody></table><div class="tbl-cap">Scale of the Lean proof</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
