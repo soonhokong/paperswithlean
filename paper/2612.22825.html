@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The FIFO Queue Is in Common2 · Papers With Lean</title>
+<meta name="description" content="We show that the FIFO queue is in Common2, answering a question open since Afek, Weisberger and Weisman defined the class in 1993. For every $n \ge 2$, we construct a deterministic, wait-free, linearizable $n$-process FIFO queue from registers and test-and-set bits in which…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The FIFO Queue Is in Common2">
+<meta property="og:description" content="We show that the FIFO queue is in Common2, answering a question open since Afek, Weisberger and Weisman defined the class in 1993. For every $n \ge 2$, we construct a deterministic, wait-free, linearizable $n$-process FIFO queue from registers and test-and-set bits in which…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.22825.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.22825.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.22825v1" target="_blank" rel="noopener"><img src="../thumbs/2612.22825.jpg" alt="First page of The FIFO Queue Is in Common2"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The FIFO Queue Is in Common2</h1>
+        <p class="authors">Laxman Dhulipala, Matěj Kripner, Goran Žužić</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 14, 2026 · v1</span>
+          <span class="badge">cs.DS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.22825v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.22825" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.22825v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All main results, including queue constructions, Common2 membership, and lower bounds, are formally verified in Lean 4 with Mathlib ( 132k lines).</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We show that the FIFO queue is in Common2, answering a question open since Afek, Weisberger and Weisman defined the class in 1993. For every $n \ge 2$, we construct a deterministic, wait-free, linearizable $n$-process FIFO queue from registers and test-and-set bits in which every operation takes $O(n)$ steps. This step complexity is optimal, since Dequeue requires at least $n-1$ steps from any historyless base objects. Rather than agreeing on an order for their items, enqueuers publish nested prefixes of a counter vector, and dequeuers match numbered tickets to items from these prefixes using test-and-set bits. We also show that the queue remains in Common2 under unbounded concurrency, and that deferring the order of concurrent enqueues is unavoidable for queues built from registers, test-and-set bits, swap objects and fetch-and-increment objects.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Whether the FIFO queue belongs to Common2, i.e. has a wait-free linearizable n-process implementation from registers and test-and-set bits for every n, had been open since 1993.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Enqueuers publish nested prefixes of a counter vector instead of agreeing on an order for their items. Dequeuers match numbered tickets to items from these prefixes using test-and-set bits. A readable fetch-and-increment object yields a simple O(n^2) queue, and a bounded fetch-and-increment object yields an optimal O(n) queue. Lower bounds come from perturbation arguments, and the whole development is machine-checked in Lean 4 against a frozen 1,611-line specification file.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The FIFO queue is in Common2, also under unbounded concurrency, with optimal O(n) step complexity matching an n-1 lower bound for Dequeue. Deferring the order of concurrent enqueues is shown to be unavoidable. All nine main theorems pass six kernel checkers using only the standard axioms.</p><div class="sum-table"><table><thead><tr><th>Enqueuers</th><th>Dequeuers</th><th>Values</th><th>Progress</th><th>Reference</th></tr></thead><tbody><tr><td>n</td><td>2</td><td>any</td><td>wait-free</td><td>Li</td></tr><tr><td>1</td><td>n</td><td>any</td><td>wait-free</td><td>David</td></tr><tr><td>2</td><td>n</td><td>any</td><td>wait-free</td><td>Eisenstat</td></tr><tr><td>n</td><td>n</td><td>any</td><td>wait-free</td><td>Theorem 1.1</td></tr></tbody></table><div class="tbl-cap">Wait-free Common2 queue constructions</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

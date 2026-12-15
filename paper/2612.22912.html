@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified Weakly Modular Function Guarantees · Papers With Lean</title>
+<meta name="description" content="Given a pool of unlabeled examples, which ones should we label together to maximize the information gained by a learning model? Given a large training dataset, which examples should we select so that their weighted gradients best approximate the gradient of the full dataset?…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Unified Weakly Modular Function Guarantees">
+<meta property="og:description" content="Given a pool of unlabeled examples, which ones should we label together to maximize the information gained by a learning model? Given a large training dataset, which examples should we select so that their weighted gradients best approximate the gradient of the full dataset?…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.22912.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.22912.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.22912v1" target="_blank" rel="noopener"><img src="../thumbs/2612.22912.jpg" alt="First page of Unified Weakly Modular Function Guarantees"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Unified Weakly Modular Function Guarantees</h1>
+        <p class="authors">Rares-Mihail Neagu, Sriram Pemmaraju, Bijaya Adhikari</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 14, 2026 · v1</span>
+          <span class="badge">cs.DS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.22912v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.22912" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Mordecai2001/weakly-modular-guarantees-lean" target="_blank" rel="noopener" title="Mordecai2001/weakly-modular-guarantees-lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All theorems and lemmas, including the batch greedy curvature guarantees, are formalized sorry-free in Lean 4 with Mathlib, and an appendix maps each result to its declarations.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Given a pool of unlabeled examples, which ones should we label together to maximize the information gained by a learning model? Given a large training dataset, which examples should we select so that their weighted gradients best approximate the gradient of the full dataset? These questions arise in batch active learning and gradient matching, respectively. Both problems can be formulated as maximizing a monotone set function under a cardinality constraint. A natural approach is batch greedy, which selects in each round the items with the largest individual marginal gains. The performance of batch greedy is characterized by the submodularity and supermodularity ratios $γ$ and $η$, which capture how the joint gain of a set of items differs from the sum of their individual gains. The standard approximation guarantee of $1-e^{-γη}$ never exceeds $1-1/e$ of the optimum, even for modular functions, on which batch greedy is optimal. We bridge this gap by incorporating curvature $α$, the largest fraction of its marginal gain that an item can lose as the selected set grows. We prove that batch greedy attains at least $\frac{1}α(1-e^{-αγη})$ of the optimum. This guarantee approaches $γη$ as $α$ tends to zero and recovers optimality for modular functions. We also derive a complementary guarantee based on inverse curvature, which captures how much marginal gains can increase. A unified recursive argument establishes both guarantees and recovers six known results. In batch active learning with label noise variance of at least $0.3$, our combined guarantee proves that batch greedy achieves greater information gain than a uniformly random set of the same size in expectation on 50 of 60 instances, compared with 33 for the corresponding guarantee without curvature.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Batch greedy for maximizing monotone weakly modular set functions under a cardinality constraint has a standard guarantee of 1-e^{-γη}. This bound never exceeds 1-1/e, even for modular functions, on which batch greedy is optimal.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Curvature α and inverse curvature β are added to the analysis. A single gap-recursion lemma proves new guarantees and recovers six known results. All theorems are formalized in Lean 4 with Mathlib, with no sorry and only the standard axioms. Experiments compare the bounds with exact worst cases computed by linear programs, and evaluate them on batch active learning and gradient matching.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.22912/fig_cube.png" alt=""><figcaption>Figure 1: Corollary 3 over all four parameters (exponential forms, batches of at least two items). Each cube fixes \gamma and each of its layers fixes \eta . A layer shows the guarantee over \alpha and \beta . Theorem 2 is larger than Theorem 1 inside the orange solid. No function has its parameters in the grey solids, which are the wedge \eta&lt;1-\alpha and the slab \gamma&lt;1-\beta ( Bogunovic et al</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Batch greedy attains at least (1/α)(1-e^{-αγη}) of the optimum, plus a complementary inverse-curvature bound. The curvature bound is within 0.021 of the exact worst case in tested classes. With label noise variance of at least 0.3, the combined guarantee certifies that batch greedy beats a random set on 50 of 60 active learning instances, versus 33 without curvature.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.22912/app_e4_thm2.png" alt=""><figcaption>Figure 8: Theorem 2 minus Theorem 1 as a median over twenty seeds, for the first family (top, against the synergy \sigma and the redundancy \rho ) and the second family (bottom, against the scale \epsilon and the covered fraction \lambda of the light items). Green cells mark functions where Theorem 2 is larger.</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
