@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last-Iterate Convergence with Optimal Regret from Action Counts Alone · Papers With Lean</title>
+<meta name="description" content="Two players can converge almost surely to a mixed equilibrium in their current strategies while guaranteeing $O(\sqrt T)$ regret against every opposing action sequence, even when each observes only the date and the opponent&#x27;s cumulative action count. This disproves a conjecture…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Last-Iterate Convergence with Optimal Regret from Action Counts Alone">
+<meta property="og:description" content="Two players can converge almost surely to a mixed equilibrium in their current strategies while guaranteeing $O(\sqrt T)$ regret against every opposing action sequence, even when each observes only the date and the opponent&#x27;s cumulative action count. This disproves a conjecture…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.22793.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.22793.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.22793v1" target="_blank" rel="noopener"><img src="../thumbs/2612.22793.jpg" alt="First page of Last-Iterate Convergence with Optimal Regret from Action Counts Alone"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Last-Iterate Convergence with Optimal Regret from Action Counts Alone</h1>
+        <p class="authors">Yilin Cheng, Jie Sun, Bichuan Feng</p>
+        <div class="row">
+          <span class="badge">cs.GT</span>
+          <span class="date">Dec 14, 2026 · v1</span>
+          <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-lime" href="../#tag=economics">economics</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.22793v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.22793" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.22793v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Ancillary Lean 4 and Mathlib sources verify the counterexample to the Muthukumar–Phade–Sahai conjecture, the matching upper and lower convergence rates, and the smoothness obstruction.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Two players can converge almost surely to a mixed equilibrium in their current strategies while guaranteeing $O(\sqrt T)$ regret against every opposing action sequence, even when each observes only the date and the opponent&#x27;s cumulative action count. This disproves a conjecture of Muthukumar, Phade and Sahai. For every fixed competitive two-action game, we determine the sharp almost-sure rate of convergence. A pair of jointly designed count tables attains $O(t^{-1/8}\sqrt{\log\log t})$, even with bounded count errors fixed before play. With exact counts, every pair of deterministic count tables with square-root regret incurs deviations of at least this order infinitely often almost surely. Each player sees an imbalance that only the other can correct. In matching pennies, four rounds of simultaneous play turn the sign of that imbalance into a drift in the count visible to the other player. A periodic response reads the signal at low regret cost. The converse shows how regret limits the variation of the responses across counts and hence the strength of this signal. Lean 4 proofs accompany the counterexample and both rate bounds.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Muthukumar, Phade and Sahai conjectured that two players who observe only the date and the opponent&#x27;s cumulative action count cannot both guarantee O(√T) regret and converge almost surely to a mixed equilibrium in their current strategies. They had proved this impossibility for responses monotone in the opponent&#x27;s count.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors build non-monotone deterministic count tables. In each four-round packet, the parities of the counts carry a sign signal: one player&#x27;s imbalance becomes a drift in the count visible to the other player. A later construction replaces parity signals with multiscale smooth waves, so it tolerates bounded count errors fixed before play. A converse argument shows how the regret constraint limits how much responses can vary across counts, which caps the strength of the signal. Proofs are machine-checked in Lean 4.34.0 against a pinned Mathlib revision.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The conjecture is disproved. For every fixed competitive two-action game, the sharp almost-sure rate is t^{-1/8}√(log log t), which is attained even with bounded count errors. With exact counts, every pair of tables with square-root regret deviates by at least this order infinitely often. Responses that change smoothly across counts fail to converge almost surely.</p><div class="sum-table"><table><thead><tr><th>Result</th><th>Observations</th><th>Response class</th><th>Self-play conclusion</th></tr></thead><tbody><tr><td>Muthukumar et al. (2025)</td><td>Exact counts</td><td>Monotone in count</td><td>P(d_t→0)&lt;1</td></tr><tr><td>Theorem 1</td><td>Exact counts</td><td>Deterministic count tables</td><td>d_t→0</td></tr><tr><td>Theorem 2 (upper)</td><td>Bounded offsets</td><td>Multiscale waves</td><td>d_t=O(t^{-1/8}√(log log t))</td></tr><tr><td>Theorem 2 (lower)</td><td>Exact counts</td><td>Every pair of count tables</td><td>limsup t^{1/8}d_t/√(log log t)&gt;0</td></tr><tr><td>Corollary 17</td><td>Exact counts</td><td>V_j does not tend to ∞</td><td>P(d_t→0)=0</td></tr></tbody></table><div class="tbl-cap">Summary of results under O(√T) regret</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

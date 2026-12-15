@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efficient Multi-modal Verification of Distributed Protocols · Papers With Lean</title>
+<meta name="description" content="Formally verifying distributed protocols has traditionally required months of expert effort. Large language models (LLMs) have accelerated this process, but existing protocol verifiers limit what they can do: on large protocols, these verifiers give slow and inconclusive…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Efficient Multi-modal Verification of Distributed Protocols">
+<meta property="og:description" content="Formally verifying distributed protocols has traditionally required months of expert effort. Large language models (LLMs) have accelerated this process, but existing protocol verifiers limit what they can do: on large protocols, these verifiers give slow and inconclusive…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.22330.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.22330.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.22330v1" target="_blank" rel="noopener"><img src="../thumbs/2612.22330.jpg" alt="First page of Efficient Multi-modal Verification of Distributed Protocols"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Efficient Multi-modal Verification of Distributed Protocols</h1>
+        <p class="authors">Yueyang Feng, Qiyuan Zhao, Dipesh Kafle, George Pîrlea, Vasilii Nesterov, Riyaz Ahuja, Linard Arquint, Ilya Sergey</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 14, 2026 · v1</span>
+          <span class="badge">cs.DC</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-cyan" href="../#tag=tactic-automation">tactic-automation</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.22330v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.22330" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/verse-lab/InVeil" target="_blank" rel="noopener" title="verse-lab/InVeil">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Extends Veil, a Lean 4 protocol verifier, with refinement tactics, SMT premise selection, Mathlib fallback, and an LTL proof mode for LLM-agent protocol verification.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Formally verifying distributed protocols has traditionally required months of expert effort. Large language models (LLMs) have accelerated this process, but existing protocol verifiers limit what they can do: on large protocols, these verifiers give slow and inconclusive feedback on candidate inductive invariants, and proofs that need mathematical reasoning are beyond the reach of their SMT solvers. We address these challenges with a multi-modal verifier, which combines dynamic validation and SMT-based automation with an interactive theorem prover. We build on Veil, a multi-modal verifier in Lean. To simplify invariant inference, we let the agent rewrite a protocol into more abstract versions, and develop Lean tactics that automate the refinement proofs carrying safety properties back to the original. To make SMT reasoning efficient, we shrink SMT queries by premise selection and goal framing, and encode protocols with type classes, so that an agent can apply the solver inside Lean and fall back to interactive proofs with mathematical libraries where the solver fails. To prove liveness, which prior agentic verifiers largely ignore, we add a temporal proof mode to Veil. We evaluate our system on safety and liveness properties of a diverse suite of distributed protocols, including consensus algorithms and Byzantine fault-tolerant protocols. It solves more verification tasks than the state of the art at lower cost, and uncovers three previously unknown property violations in TLAPS-Bench, a challenging verification benchmark.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Verifying distributed protocols requires inductive invariants and proofs that are costly even for LLM agents. Existing verifiers such as TLAPS give slow or inconclusive feedback on large protocols, cannot handle proofs that need mathematical reasoning, and largely ignore liveness.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The system builds on Veil, a multi-modal verifier embedded in Lean 4 that combines model checking, SMT automation and interactive proofs. Agents can rewrite protocols into more abstract versions, and Lean tactics automate the forward-simulation refinement proofs that carry safety properties back to the original. SMT queries are shrunk via premise selection and goal framing. A type-class encoding of protocols lets goals move between the solver and Mathlib proofs unchanged. Liveness proofs use a temporal proof mode built from Lentil, the authors&#x27; Lean LTL library.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On TLAPS-Bench (94 specifications, 264 proof targets), the pipeline solves more tasks than the state-of-the-art TLAPS agent harness at lower cost, e.g. $683 versus $1,054 in total on 92 specifications. It uncovers three previously unknown property violations. It also proves safety of nine ported BFT protocols for under $10 each and finds violations in the PBFT and Tenderbake models.</p><div class="sum-table"><table><thead><tr><th>Specification</th><th>TLAPS $</th><th>TLAPS time</th><th>Veil $</th><th>Veil time</th></tr></thead><tbody><tr><td>Regular (83 specs)</td><td>382.98</td><td>38h 18m</td><td>294.06</td><td>21h 26m</td></tr><tr><td>FLASH</td><td>45.91</td><td>5h 02m</td><td>14.66</td><td>2h 57m</td></tr><tr><td>etcd Raft (safety)</td><td>110.55</td><td>11h 10m</td><td>21.48</td><td>2h 10m</td></tr><tr><td>Total (92 specs)</td><td>1,053.69</td><td>114h 43m</td><td>683.39</td><td>51h 52m</td></tr></tbody></table><div class="tbl-cap">Cost comparison, TLAPS harness vs. Veil (selected rows)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
