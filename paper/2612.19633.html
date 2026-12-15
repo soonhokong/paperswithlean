@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Loop Escape: Recurrent Horizon Truncation and the Limits of Feature Hijacking in LLM Weight-Space Editing · Papers With Lean</title>
+<meta name="description" content="Language-model agents can now edit the weights of another network directly, without an optimizer. On a small reasoning model, such edits end or prevent many of the repetition loops that run its thinking to the token limit, and they raise its benchmark accuracy. A benchmark gain,…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beyond Loop Escape: Recurrent Horizon Truncation and the Limits of Feature Hijacking in LLM Weight-Space Editing">
+<meta property="og:description" content="Language-model agents can now edit the weights of another network directly, without an optimizer. On a small reasoning model, such edits end or prevent many of the repetition loops that run its thinking to the token limit, and they raise its benchmark accuracy. A benchmark gain,…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.19633.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.19633.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.19633v1" target="_blank" rel="noopener"><img src="../thumbs/2612.19633.jpg" alt="First page of Beyond Loop Escape: Recurrent Horizon Truncation and the Limits of Feature Hijacking in LLM Weight-Space Editing"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Beyond Loop Escape: Recurrent Horizon Truncation and the Limits of Feature Hijacking in LLM Weight-Space Editing</h1>
+        <p class="authors">Seungki Hong, Taekwang Jang</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 12, 2026 · v1</span>
+          <span class="badge">cs.AI</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.19633v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.19633" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/skethz/beyond-loop-escape" target="_blank" rel="noopener" title="skethz/beyond-loop-escape">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All mathematical statements about the decay edit and loop-gain bounds are proved in Rocq and independently machine-checked in Lean 4 (core library only).</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Language-model agents can now edit the weights of another network directly, without an optimizer. On a small reasoning model, such edits end or prevent many of the repetition loops that run its thinking to the token limit, and they raise its benchmark accuracy. A benchmark gain, however, does not show what an edit changed: forcing runs that reach the token limit to answer raises accuracy by itself, so an edit that merely ends loops can score well. We therefore ask what each edit changes, and whether its gain survives forced termination and transfers to other models. To answer, we run tests whose predictions we registered in advance: random and matched control edits, a verbatim-copying probe, forced termination of each edit and its base, and evaluation on held-out problems and other models. The edits fall into two classes. Escape edits hijack a late MLP neuron that detects repetition, and random writes to it also end loops. Because the neuron cannot tell a loop from legitimate copying, an escape edit halves verbatim copying; its benefit also did not transfer to the other models we tested. A prevention edit instead changes four scalars: it truncates the decay horizon of four recurrent Gated DeltaNet heads. A rule that selects such heads from the base model alone raises MATH-500 accuracy by about 14 points in 2B-, 4B- and 9B-parameter models of the same family, more than matched or random heads, and also gains on held-out OlympiadBench, without reducing copying. Under forced termination, however, this gain stays detectable in only one of the four settings we tested. A theoretical account bounds what any edit that acts only on loops can gain. Edits that fix the same symptom can thus differ in mechanism, cost and transfer; telling them apart requires interventions, not scores. Code, analysis outputs and proofs: <a href="https://github.com/skethz/beyond-loop-escape" target="_blank" rel="noopener">https://github.com/skethz/beyond-loop-escape</a></div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Agents that edit LLM weights directly, without an optimizer, raise reasoning-benchmark accuracy on small Qwen models by ending repetition loops. The paper asks what these edits mechanistically change. It also asks whether their gains survive forced termination and transfer to other models.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors run pre-registered intervention tests: random and matched control edits, a verbatim-copying probe, forced termination, and held-out evaluation on OlympiadBench and on models of other sizes. Edits are classified as escape edits (more looped runs finish) or prevention edits (fewer runs loop). A theoretical account characterises the Gated DeltaNet decay edit and bounds what loop-only edits can gain. These proofs are written in Rocq and checked again in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Escape edits hijack a late MLP repetition-detector neuron, halve verbatim copying and do not transfer. The prevention edit changes four A_log scalars, truncating the memory horizon of GDN heads. A base-only head-selection rule built on it gains about 14 points on MATH-500 at 2B, 4B and 9B, also gains on OlympiadBench and selectively removes short-period loops. Under forced termination the gain remains detectable in only one of four settings.</p><div class="sum-table"><table><thead><tr><th>heads</th><th>dose</th><th>L</th><th>ΔL</th><th>Δacc</th></tr></thead><tbody><tr><td>edited</td><td>÷32</td><td>0.214</td><td>-8.8 [-11.0, -6.7]</td><td>+12.1 [10.1, 14.4]</td></tr><tr><td>edited</td><td>÷256</td><td>0.157</td><td>-14.6 [-17.3, -12.0]</td><td>+15.6 [13.3, 18.2]</td></tr><tr><td>edited</td><td>÷4096</td><td>0.143</td><td>-16.0 [-18.8, -13.2]</td><td>+16.2 [13.6, 18.8]</td></tr><tr><td>control</td><td>×16</td><td>0.360</td><td>+5.8 [4.0, 7.8]</td><td>-7.1 [-8.9, -5.3]</td></tr><tr><td>control</td><td>÷4096</td><td>0.362</td><td>+6.0 [4.1, 8.0]</td><td>-3.4 [-5.4, -1.6]</td></tr></tbody></table><div class="tbl-cap">Dose series for the Horizon heads versus control heads (5 of 6 rows): loop share L, change in L, and change in accuracy (pp, 95% CI)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

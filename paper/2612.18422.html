@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block leverage score homogenizers for parallel, optimal-dimension subspace embeddings · Papers With Lean</title>
+<meta name="description" content="Oblivious subspace embeddings (OSEs) are matrices $Ω\in \mathbb{R}^{\ell \times m}$ used to compress high-dimensional data, matrices $A \in \mathbb{R}^{m \times n}, m \gg n$, while preserving essential geometric properties with high probability. We want the sketch $ΩA \in…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Block leverage score homogenizers for parallel, optimal-dimension subspace embeddings">
+<meta property="og:description" content="Oblivious subspace embeddings (OSEs) are matrices $Ω\in \mathbb{R}^{\ell \times m}$ used to compress high-dimensional data, matrices $A \in \mathbb{R}^{m \times n}, m \gg n$, while preserving essential geometric properties with high probability. We want the sketch $ΩA \in…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.18422.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.18422.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.18422v1" target="_blank" rel="noopener"><img src="../thumbs/2612.18422.jpg" alt="First page of Block leverage score homogenizers for parallel, optimal-dimension subspace embeddings"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Block leverage score homogenizers for parallel, optimal-dimension subspace embeddings</h1>
+        <p class="authors">Mariana Martínez Aguilar, Laura Grigori</p>
+        <div class="row">
+          <span class="badge">math.NA</span>
+          <span class="date">Dec 11, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.18422v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.18422" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Authors formally verified algebraic identities, counterexamples, constant/probability bookkeeping of main theorems, and a matrix Chernoff step in Lean 4 with Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Oblivious subspace embeddings (OSEs) are matrices $Ω\in \mathbb{R}^{\ell \times m}$ used to compress high-dimensional data, matrices $A \in \mathbb{R}^{m \times n}, m \gg n$, while preserving essential geometric properties with high probability. We want the sketch $ΩA \in \mathbb{R}^{\ell \times n}$ to be fast to compute and small (small $\ell$). Gaussian matrices achieve the optimal sketching dimension $\ell = \mathcal{O}\left(\varepsilon^{-2}(n + \log(1/δ))\right)$ and although sketching can be done in parallel, it involves dense matrix operations which are often slow. Randomized trigonometric transforms, such as the subsampled randomized Hadamard transform (SRHT), rely on a global FFT-like transform that is fast but hard to parallelize, and some of them do not achieve the optimal sketching dimension. In this work, we introduce leverage score homogenizers, a new class of random matrices that generalize the randomized Hadamard transform to block-structured settings. We prove that composing such matrices with sparse sketching ones yields OSEs that have optimal sketching dimension, can be applied with fast transforms and sparse products, and are naturally parallelizable. We give three such constructions, one of which is based on random Givens rotations and reflections and needs no fast Walsh–Hadamard transform package. Our analysis builds on recent Gaussian universality results, extending the approach of Chenakkod, Dereziński, Dong, and Rudelson to block structured matrices that are not necessarily orthogonal. Numerical experiments include the randomized SVD, injection and dilation estimations, and sketch and solve problem. Such experiments illustrate the performance of these block constructions and show how parameters, such as $\ell$, can be selected in practice.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Oblivious subspace embeddings should be small, fast to apply, and parallelizable. Gaussian sketches are optimal in dimension but dense and slow. Randomized Hadamard-type transforms are fast but hard to parallelize, and some do not reach the optimal sketching dimension.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors introduce leverage score homogenizers, a class of block-structured random matrices generalizing the randomized Hadamard transform. They prove that composing these with sparse sketches gives OSEs of optimal dimension, extending Gaussian universality results to non-orthogonal block-structured matrices. Three constructions are given: a block-diagonal HRHT, a 1D HRHT, and a 1D modified Kac walk built from random Givens rotations and reflections. Parts of the analysis (algebraic identities, counterexamples, bound bookkeeping, matrix Chernoff step) were machine-checked in Lean 4 with Mathlib and PaperLib; external probabilistic results such as Gaussian universality were not formalized.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.18422/examplesRots2.png" alt=""><figcaption>Figure 1 : Effect of applying the modified Kac’s walk with N=1,2,3,4,5 to the initial vector x_{0}=[0,0,-1] . For each N , we show 10{,}000 samples of K_{N}x_{0} . The first row shows the rotated vectors; the second shows them in a Mollweide (equal-area) projection of the sphere. The third row shows histograms of the inner products v^{\top}K_{N}x_{0} for fixed vectors v : e_{1},e_{2},e_{3} , and t</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On a 128-core node, the block-diagonal HRHT matched Gaussian sketch accuracy up to 32–64 blocks, at a cost between sparse and Gaussian sketches. The 1D constructions lost accuracy once the block size fell to about 8n. Sparse sketches were fastest but unreliable on matrices with non-uniform leverage scores at small sketch sizes.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.18422/injDil_histByP_m131072_n512_kfrac2_Merlin_p1-8-16-32.png" alt=""><figcaption>Figure 2 : Histograms of the injection parameter \sigma_{\min}(\Omega V) (left) and the dilation parameter \sigma_{\max}(\Omega V) (right) for 15 matrices V\in{\mathbb{R}}^{2^{17}\times 2^{9}} with orthonormal columns and \ell=2n . Each row of panels corresponds to a number of blocks p\in\{1,8,16,32\} , that is, to a block size r=m/p between 2^{17} and 2^{12}=8n ; the results for p=2 and p=4 are i</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.18422/sketchSolve_resRatio_vs_p_l1344_Merlin.png" alt=""><figcaption>Figure 11 : Residual ratio \|A\hat{x}-b\|_{2}/\|Ax_{*}-b\|_{2} obtained in sketch and solve with A\in{\mathbb{R}}^{2^{19}\times 2^{10}} and \ell=1344\approx 1.31n , as a function of the number of blocks p . The dashed line marks the optimal ratio 1 . For the 1D HMKW, N=r\log(r) .</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
