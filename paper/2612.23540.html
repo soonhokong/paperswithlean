@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Simple Unbiased Estimator for #CFG and #DNNF · Papers With Lean</title>
+<meta name="description" content="A context-free grammar can derive one word in many ways, so the number of words of length $n$ that it generates (#CFG) cannot be read off from its number of derivations. The same holds for the satisfying assignments of a circuit in decomposable negation normal form (#DNNF). Meel…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Simple Unbiased Estimator for #CFG and #DNNF">
+<meta property="og:description" content="A context-free grammar can derive one word in many ways, so the number of words of length $n$ that it generates (#CFG) cannot be read off from its number of derivations. The same holds for the satisfying assignments of a circuit in decomposable negation normal form (#DNNF). Meel…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.23540.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.23540.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.23540v1" target="_blank" rel="noopener"><img src="../thumbs/2612.23540.jpg" alt="First page of A Simple Unbiased Estimator for #CFG and #DNNF"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">A Simple Unbiased Estimator for #CFG and #DNNF</h1>
+        <p class="authors">Adarsh Vatsa, William Eiers</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 15, 2026 · v1</span>
+          <span class="badge">cs.FL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.23540v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.23540" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Unbiasedness, second-moment bound, median argument, and approximation guarantee of the estimator are formally proved in Lean 4 with Mathlib, provided as ancillary files.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A context-free grammar can derive one word in many ways, so the number of words of length $n$ that it generates (#CFG) cannot be read off from its number of derivations. The same holds for the satisfying assignments of a circuit in decomposable negation normal form (#DNNF). Meel and de Colnet (SODA 2026) gave the first fully polynomial-time randomized approximation scheme (FPRAS) for both problems. We present a simple unbiased estimator for both problems. For every part of the input it keeps a list of sampled words with weights. Where several parts are united, it draws $K$ words from each part and divides the weight of a drawn word by the number of parts that contain it, so a word that several parts share is counted once. The estimate is unbiased, and its second moment is bounded by writing it as an average of expected outputs of modified runs. No intermediate estimate has to be accurate. For a grammar in Chomsky normal form, the resulting FPRAS makes a number of arithmetic operations of degree 7 in $n$ and 2 in the number of rules, and a number of bit operations of degree 11 in $n$ and 4 in the number of rules. The running time of the earlier scheme has degree 15 in $n$ and 14 in the size of the representation of the input that it works on. For a smooth circuit, the number of operations is linear in the number of variables and quadratic in the size of the circuit. The two bounds on the estimator and the approximation guarantee are checked in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Counting the words of length n generated by an ambiguous context-free grammar (#CFG), or the satisfying assignments of a DNNF circuit (#DNNF), is #P-hard. The only known FPRAS, due to Meel and de Colnet, has running time of very high polynomial degree.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A list estimator keeps a weighted list of sampled words for each gate of a (∪,·) program. At each union it draws K words per piece and divides each mass by the word&#x27;s multiplicity, so a word shared by several parts is counted once. Unbiasedness is shown by a mass invariant. The second moment is bounded by writing it as an average of expected outputs of planted runs. The probabilistic statements are machine-checked in Lean 4 with Mathlib, using only the standard axioms; running times and bit lengths are not checked.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The resulting FPRAS for #CFG in Chomsky normal form uses O(n^7|R|^2 ε^-2 log(1/δ)) arithmetic operations, against degree 15 in n for the earlier scheme. For smooth circuits the operation count is linear in the number of variables and quadratic in circuit size. In C++ experiments the theoretical variance bound is at least 41 times the measured variance.</p><div class="sum-table"><table><thead><tr><th>Scheme</th><th>Bound</th></tr></thead><tbody><tr><td>Arenas et al.</td><td>Õ(n^17 m^17 ε^-14 log(1/δ))</td></tr><tr><td>Meel, Chakraborty, Mathur</td><td>Õ((n^10 m^2 + n^6 m^3) ε^-4 log^2(1/δ))</td></tr><tr><td>Meel, de Colnet</td><td>O(n^2 m^3 log(nm) ε^-2 log(1/δ))</td></tr><tr><td>Corollary 3.9 (this work)</td><td>O(n^2 m^3 \</td><td>Σ\</td><td>ε^-2 log(1/δ))</td></tr></tbody></table><div class="tbl-cap">Bounds of schemes for #NFA (m states, length n)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
