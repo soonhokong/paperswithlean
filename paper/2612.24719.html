@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean Mean Tracing Machines: Continuous Validation of the Confidential Consortium Framework · Papers With Lean</title>
+<meta name="description" content="Distributed systems are notoriously difficult to design and implement correctly because they require careful reasoning about concurrency, partial failures, and asynchronous communication. The Confidential Consortium Framework (CCF), an open-source platform for developing…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lean Mean Tracing Machines: Continuous Validation of the Confidential Consortium Framework">
+<meta property="og:description" content="Distributed systems are notoriously difficult to design and implement correctly because they require careful reasoning about concurrency, partial failures, and asynchronous communication. The Confidential Consortium Framework (CCF), an open-source platform for developing…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.24719.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.24719.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.24719v1" target="_blank" rel="noopener"><img src="../thumbs/2612.24719.jpg" alt="First page of Lean Mean Tracing Machines: Continuous Validation of the Confidential Consortium Framework"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Lean Mean Tracing Machines: Continuous Validation of the Confidential Consortium Framework</h1>
+        <p class="authors">Heidi Howard, Chris Jensen, Amaury Chamayou, Edward Ashton</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 15, 2026 · v1</span>
+          <span class="badge">cs.LO</span> <span class="badge">cs.SE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.24719v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.24719" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/microsoft/CCF" target="_blank" rel="noopener" title="microsoft/CCF">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Models CCF&#x27;s distributed protocols as state transition systems in Lean, uses AI agents to write machine-checked proofs, and validates implementation traces against them.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Distributed systems are notoriously difficult to design and implement correctly because they require careful reasoning about concurrency, partial failures, and asynchronous communication. The Confidential Consortium Framework (CCF), an open-source platform for developing trustworthy and reliable cloud applications, is no exception to these challenges. This paper reports our experience applying smart casual verification, which combines formal specification and mechanized proofs with automated testing, to build confidence in the correctness of CCF&#x27;s design and implementation. Our approach uses specifications in Lean, AI agents to construct machine-checked proofs of protocol properties, and trace validation connecting the specifications to the production code. Traditionally, formal methods have required substantial time and domain expertise, rendering them infeasible for many existing production distributed systems. In contrast, we have found that we can efficiently model CCF&#x27;s distributed protocols such that agents are able to prove their correctness with relative ease: proof generation takes just a couple of hours and proof repair takes minutes. We have integrated our approach into CCF&#x27;s continuous integration (CI) pipeline, where trace validation continuously enforces that the implementation remains aligned with specifications and that any substantive changes are accurately reflected in verified properties before they can be merged. This effort uncovered seven implementation bugs not found by our earlier verification efforts.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Confidential Consortium Framework (CCF) is a production distributed system whose protocols need continuous correctness checking as the code evolves. Earlier TLA+ model checking suffered from state-space explosion and only gave bounded guarantees.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors write CCF&#x27;s consensus, disaster recovery, consistency, and KV-store protocols in Lean as labeled state transition systems. Commercial AI coding agents construct machine-checked proofs of 69 safety and liveness-style properties. Deterministic trace validation, also written in Lean, checks traces recorded from the C++ production code against the same models. Both proof checking and trace validation run in CI.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The proofs total about 20.5k lines of Lean, are kernel-checked in about 325 s, and were rechecked by three external Lean kernels. Proof generation takes a couple of hours and proof repair takes minutes. 316 traces validate in 14.5 s, covering 84% of the relevant C++ lines, and the effort uncovered seven implementation bugs missed by earlier verification.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>Property proof LoC</th><th>Witness LoC</th><th>Time (s)</th></tr></thead><tbody><tr><td>Consensus</td><td>9,791</td><td>852</td><td>87.1</td></tr><tr><td>DR</td><td>5,011</td><td>1,048</td><td>73.9</td></tr><tr><td>Consistency</td><td>3,812</td><td>476</td><td>80.3</td></tr><tr><td>KV store</td><td>1,933</td><td>553</td><td>84.0</td></tr><tr><td>Total</td><td>20,547</td><td>2,929</td><td>325.3</td></tr></tbody></table><div class="tbl-cap">Scale of Lean proofs per model</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
