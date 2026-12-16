@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunable Unbound Clouds for Interatomic Potentials · Papers With Lean</title>
+<meta name="description" content="Molecular interactions arise from extended electron distributions, yet point-atom potentials typically model local bonding and long-range interactions separately. We introduce TUCIP (Tunable Unbound Clouds for Interatomic Potentials), a conservative $O(3)$-equivariant potential…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tunable Unbound Clouds for Interatomic Potentials">
+<meta property="og:description" content="Molecular interactions arise from extended electron distributions, yet point-atom potentials typically model local bonding and long-range interactions separately. We introduce TUCIP (Tunable Unbound Clouds for Interatomic Potentials), a conservative $O(3)$-equivariant potential…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.21153.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.21153.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.21153v1" target="_blank" rel="noopener"><img src="../thumbs/2612.21153.jpg" alt="First page of Tunable Unbound Clouds for Interatomic Potentials"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Tunable Unbound Clouds for Interatomic Potentials</h1>
+        <p class="authors">Can Polat, Mustafa Kurban, Erchin Serpedin, Hasan Kurban</p>
+        <div class="row">
+          <span class="badge">cond-mat.mtrl-sci</span>
+          <span class="date">Dec 13, 2026 · v1</span>
+          <span class="badge">cs.LG</span> <span class="badge">physics.comp-ph</span> <span class="badge">quant-ph</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-blue" href="../#tag=physics">physics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.21153v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.21153" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/KurbanIntelligenceLab/TUCIP" target="_blank" rel="noopener" title="KurbanIntelligenceLab/TUCIP">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 is used to check selected model identities: covariance and regularized Gaussian overlap identities, and that energy symmetry implies force equivariance and zero net force.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Molecular interactions arise from extended electron distributions, yet point-atom potentials typically model local bonding and long-range interactions separately. We introduce TUCIP (Tunable Unbound Clouds for Interatomic Potentials), a conservative $O(3)$-equivariant potential that learns both from energies and forces alone. Each atom anchors one anisotropic Gaussian cloud and carries $k$ mobile valence clouds whose shared geometry determines local overlap, electrostatic screening, and dispersion. With one mobile cloud per atom, TUCIP achieves state-of-the-art energy and force accuracy across molecular and protein benchmarks. A linear probe of the frozen model shows that retaining the learned cloud positions reduces dipole error on unseen molecules by 15.5% relative to placing the same charges on the nuclei. With only the anchored clouds, TUCIP evaluates energies and forces for a 2,002-atom solvated protein using less than 5 GiB of memory on a single consumer GPU.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Point-atom machine-learned interatomic potentials usually model local bonding and long-range interactions with separate modules. These modules often rely on fixed screening widths, dipole labels, or density supervision.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">TUCIP is a conservative O(3)-equivariant potential in which each atom carries an anchored anisotropic Gaussian cloud and k mobile valence clouds. The shared cloud geometry drives local overlap-based message passing as well as screened electrostatics and dispersion. Training uses only energies and forces. Selected covariance, overlap, and force-symmetry identities were checked in Lean 4.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.21153/fig_ablation_composite.png" alt=""><figcaption>Figure 2 : Learned Gaussian clouds and parameter-matched ablations. (a) PCA-aligned conformations from a local point-atom graph ( r_{\max}=5.5\;\mbox{\AA}{} ; dashed circle, blue local edges, crimson beyond-cutoff links) to TUCIP 0 , default TUCIP 1 (teal frame), and TUCIP 2 (blue nuclear, amber/violet valence clouds; covariances rescaled per panel). (b) Energy and force MAE on Ac-Ala3-NHMe, Chign</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">TUCIP_1 reaches state-of-the-art energy and force accuracy on MD22, Chignolin, QM7-X, and SPICE-MACE-OFF. Retaining learned cloud positions reduces dipole error on unseen molecules by 15.5% compared with placing the same charges on the nuclei. The anchored-only model evaluates a 2,002-atom solvated protein in under 5 GiB of GPU memory.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.21153/fig6_transfer_physics.png" alt=""><figcaption>Figure 4 : Frozen TUCIP 1 captures radial, angular, and non-additive intermolecular interactions. Top schematics illustrate each geometric operation; bottom panels compare frozen SPICE-trained checkpoints. Percentages summarize each full benchmark. TUCIP 1 beats both baselines on 52/66 curves by RMSE, 50/66 scans by centered MAE and 20/23 crystals by MAE. (a) S66x8 dissociation (median TUCIP 1 RMS</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Model</th><th>Known E</th><th>Known F</th><th>Unseen E</th><th>Unseen F</th></tr></thead><tbody><tr><td>PaiNN</td><td>15.69</td><td>20.30</td><td>17.59</td><td>24.16</td></tr><tr><td>SpookyNet</td><td>10.62</td><td>14.85</td><td>13.15</td><td>17.33</td></tr><tr><td>TUCIP 1 (100k)</td><td>10.86</td><td>10.81</td><td>16.13</td><td>13.50</td></tr><tr><td>TUCIP 1 (3.6M)</td><td>3.40</td><td>3.40</td><td>3.91</td><td>4.38</td></tr></tbody></table><div class="tbl-cap">QM7-X energy (E) and force (F) MAE, selected models</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Learning Rates and Convergence of Muon via Integral Quadratic Constraints · Papers With Lean</title>
+<meta name="description" content="How large a step can Muon take when training a neural network? We study two variants with Nesterov momentum ($0 &lt; β&lt; 1$) and five Newton-Schulz iterations per update. For losses bounded below with $L$-Lipschitz gradients, we bound the largest interval of constant learning rates…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="On Learning Rates and Convergence of Muon via Integral Quadratic Constraints">
+<meta property="og:description" content="How large a step can Muon take when training a neural network? We study two variants with Nesterov momentum ($0 &lt; β&lt; 1$) and five Newton-Schulz iterations per update. For losses bounded below with $L$-Lipschitz gradients, we bound the largest interval of constant learning rates…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.21726.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.21726.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.21726v1" target="_blank" rel="noopener"><img src="../thumbs/2612.21726.jpg" alt="First page of On Learning Rates and Convergence of Muon via Integral Quadratic Constraints"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">On Learning Rates and Convergence of Muon via Integral Quadratic Constraints</h1>
+        <p class="authors">Mohit Sinha</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 14, 2026 · v1</span>
+          <span class="badge">math.OC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.21726v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.21726" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Selected convergence results about Muon are formalized in Lean 4 with Mathlib, provided in a public repository with checking instructions.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">How large a step can Muon take when training a neural network? We study two variants with Nesterov momentum ($0 &lt; β&lt; 1$) and five Newton-Schulz iterations per update. For losses bounded below with $L$-Lipschitz gradients, we bound the largest interval of constant learning rates for which the gradient tends to zero from every starting point with zero initial momentum. Accounting for the normalization before the Newton-Schulz iterations strictly enlarges the interval guaranteed by a sector bound. Yet for $β$ close to one, the iterates can approach a regular polygonal orbit even at rates below the threshold for local exponential stability on a quadratic of curvature $L$. At that threshold, we use an integral quadratic constraint (IQC) on successive gradients to prove local convergence for convex losses in this class that attain their minimum and satisfy the Polyak-Lojasiewicz inequality. After $k$ Muon updates, the loss gap is $O(k^{-2})$, and a scalar example attains this order. In a transformer, rescaling the query and key matrices can rule out a global Lipschitz bound on the gradient. How then should we choose the learning rate? Our line search uses the loss and gradient at both ends of a trial step to enforce an IQC that tracks how the gradient change affects the error in the moving average. If the loss is bounded below and its gradient is locally Lipschitz, the smallest gradient norm seen so far tends to zero and every finite accumulation point is stationary, even if the iterates are unbounded. For one bilinear classifier, every sufficiently small constant rate admits initial weights from which the gradient stays away from zero. From the same weights, however, the line search drives the loss to its infimum when each step is tested separately. To assess the cost of the search, we count the extra gradient evaluations in full-batch training of a small transformer.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The paper asks how large a constant learning rate Muon (Nesterov momentum with Newton–Schulz polar approximation) can use while still guaranteeing that the gradient tends to zero. It also asks how to choose learning rates when no global Lipschitz gradient bound exists, as happens in transformers.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">For losses with L-Lipschitz gradients, the authors bound the interval of constant rates that guarantees convergence and compare a sector-bound guarantee with the local stability threshold. At that threshold, an off-by-one integral quadratic constraint (IQC) on successive gradients proves local convergence for convex PL losses. They then propose a line search that uses the loss and gradient at both ends of a trial step to enforce an IQC on the momentum error. Selected results are machine-checked in Lean 4.31.0 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Accounting for normalization strictly enlarges the guaranteed rate interval, although polygonal orbits can appear for momentum close to one. At the stability limit the loss gap is O(k^{-2}), and this order is attained. The line search drives the smallest gradient norm to zero under only local Lipschitz gradients, and it succeeds on a bilinear classifier where small constant rates fail. Its extra gradient-evaluation cost is measured on a small transformer.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

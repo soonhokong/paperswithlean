@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exact Threshold for EFX with Monotone Valuations · Papers With Lean</title>
+<meta name="description" content="An allocation is envy-free up to any good (EFX) if, for every pair of agents $i,j$ and every good $g$ in $j$&#x27;s bundle, $i$ values her own bundle at least as much as $j$&#x27;s bundle without $g$. This must hold even when removing $g$ leaves $i$&#x27;s value for $j$&#x27;s bundle unchanged. We…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Exact Threshold for EFX with Monotone Valuations">
+<meta property="og:description" content="An allocation is envy-free up to any good (EFX) if, for every pair of agents $i,j$ and every good $g$ in $j$&#x27;s bundle, $i$ values her own bundle at least as much as $j$&#x27;s bundle without $g$. This must hold even when removing $g$ leaves $i$&#x27;s value for $j$&#x27;s bundle unchanged. We…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.20620.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.20620.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.20620v1" target="_blank" rel="noopener"><img src="../thumbs/2612.20620.jpg" alt="First page of The Exact Threshold for EFX with Monotone Valuations"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Exact Threshold for EFX with Monotone Valuations</h1>
+        <p class="authors">Guanyu Cui, Zihe Wang, Zhewei Wei</p>
+        <div class="row">
+          <span class="badge">cs.GT</span>
+          <span class="date">Dec 13, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-lime" href="../#tag=economics">economics</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.20620v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.20620" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/ASI2Lab/MonoEFX" target="_blank" rel="noopener" title="ASI2Lab/MonoEFX">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The main EFX existence theorem (Theorem 1.1) and the seven-goods lemma (Lemma 2.1) are formalized in Lean 4.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">An allocation is envy-free up to any good (EFX) if, for every pair of agents $i,j$ and every good $g$ in $j$&#x27;s bundle, $i$ values her own bundle at least as much as $j$&#x27;s bundle without $g$. This must hold even when removing $g$ leaves $i$&#x27;s value for $j$&#x27;s bundle unchanged. We prove that a complete EFX allocation always exists for $n$ agents with arbitrary monotone valuations over at most $n+4$ indivisible goods. Together with the weighted-coverage counterexamples of Akrami, Mackenzie, Mayorov, Mehlhorn, Srinivas, Suzuki, and Weidenbach, this gives the exact threshold for every $n\ge 3$ under both monotone and monotone submodular valuations. Our polynomial-time algorithm uses $O(n^2)$ deterministic value queries. This bound is optimal up to constant factors for $n+1$ to $n+4$ goods, even for weighted coverage. All queries involving two or more goods use subsets of a single set of at most seven goods. In the key case, three agents hold two goods each, a seventh good is unassigned, and all other agents hold singletons. We seek a complete EFX allocation without reducing any singleton holder&#x27;s value. An auxiliary matching allows pairs to overlap, so we can exchange one pair at a time. If no such allocation existed, these exchanges would force the three agents to share a favorite among the seven goods. We derive a contradiction by studying which pairs of the other six goods can be assigned together.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Whether complete envy-free-up-to-any-good (EFX) allocations always exist for n agents with arbitrary monotone valuations over n+4 indivisible goods was open for n≥4. Known counterexamples already exclude n+5 or more goods.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Pad the instance to n+4 goods and let agents greedily pick singletons. Then adapt the priority (lexicographic-optimum) argument of Mahara and Bratby to a fixed leftover set S. The key case has three core agents holding pairs within a seven-good set. A matching-based feasibility test allows overlapping edges, so pairs can be exchanged one at a time. If no allocation existed, the analysis would force a common favorite good and a contradictory coloring structure. The main theorem and the seven-goods lemma were formalized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">A complete EFX allocation exists for any n agents with monotone valuations over at most n+4 goods. This gives the exact threshold for n≥3 under monotone, monotone submodular, and weighted-coverage valuations. A polynomial-time algorithm uses Θ(n²) deterministic value queries, which is optimal for n+1 to n+4 goods.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

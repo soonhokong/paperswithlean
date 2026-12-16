@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PACE: Resolving the Metadata-Layer Tradeoff in Object-Store-Backed Systems · Papers With Lean</title>
+<meta name="description" content="Modern data systems increasingly store data in cloud object stores and maintain a separate metadata layer that references the data objects. The metadata layer significantly influences the overall system&#x27;s cost, operational simplicity, latency, and guarantees, but existing…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PACE: Resolving the Metadata-Layer Tradeoff in Object-Store-Backed Systems">
+<meta property="og:description" content="Modern data systems increasingly store data in cloud object stores and maintain a separate metadata layer that references the data objects. The metadata layer significantly influences the overall system&#x27;s cost, operational simplicity, latency, and guarantees, but existing…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.23372.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.23372.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.23372v1" target="_blank" rel="noopener"><img src="../thumbs/2612.23372.jpg" alt="First page of PACE: Resolving the Metadata-Layer Tradeoff in Object-Store-Backed Systems"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">PACE: Resolving the Metadata-Layer Tradeoff in Object-Store-Backed Systems</h1>
+        <p class="authors">Emaan Atique, Michael Noguera, Aishwarya Ganesan, Ramnatthan Alagappan</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 14, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.23372v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.23372" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The SRef and Q-SRef reference-resolution protocols are proved in Lean 4 to satisfy the paper&#x27;s stability and correctness conditions C1 and C2.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Modern data systems increasingly store data in cloud object stores and maintain a separate metadata layer that references the data objects. The metadata layer significantly influences the overall system&#x27;s cost, operational simplicity, latency, and guarantees, but existing designs compromise on at least one of these. We propose PACE, a new approach to building object-store-backed systems that achieves all four. PACE runs the metadata layer as a write-ahead log atop cloud storage services for low cost and operational simplicity, but reduces latency by publishing metadata references optimistically, before their target data becomes durable. PACE systems safely handle the resulting dangling references via stable and reader-resolvable references (SREF): readers resolve dangling references to safe defaults, and newly introduced conditional-write primitives in object stores enable making this resolution stable. We also build a version of SREF that ensures stability in composed-quorum data planes. We build two PACE systems, streaming and version control, and demonstrate their latency and cost benefits.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Object-store-backed data systems keep a separate metadata layer that references data objects. Existing metadata-layer designs give up at least one of four properties: low cost, operational simplicity, low latency, or strong guarantees.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">PACE runs the metadata layer as a write-ahead log on cloud storage such as S3 or DynamoDB. It publishes metadata references optimistically, before the target data is durable. Readers resolve dangling references to safe defaults, and object-store conditional writes make that resolution stable (SRef). A quorum variant, Q-SRef, handles composed-quorum data planes such as three S3 Express zones. Lean proofs establish that SRef and Q-SRef satisfy the correctness conditions.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Two systems were built on PACE: a streaming engine and a Git-style version control system. With an S3 write-ahead log, PACE reduces average streaming append latency by 39% compared with pessimistic publishing, while keeping costs low and guarantees strong.</p><div class="sum-table"><table><thead><tr><th>Option</th><th>Cost</th><th>Latency</th><th>Ops. Burden</th><th>Strong Guarantees</th></tr></thead><tbody><tr><td>Self-operated database</td><td>High</td><td>Low</td><td>High</td><td>✓</td></tr><tr><td>Managed database</td><td>High</td><td>Low</td><td>Low</td><td>✓</td></tr><tr><td>WAL over cloud storage</td><td>Low</td><td>High</td><td>Low</td><td>✓</td></tr><tr><td>Async. Metadata</td><td>Low</td><td>Low</td><td>Low</td><td>×</td></tr><tr><td>Pace</td><td>Low</td><td>Low</td><td>Low</td><td>✓</td></tr></tbody></table><div class="tbl-cap">Metadata-layer design options</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

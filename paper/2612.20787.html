@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal Is Relative: Time-Series Anomaly Detection as In-Context Comparison · Papers With Lean</title>
+<meta name="description" content="Whether a stretch of a time series is anomalous depends on what is normal for the system that produced it. Detectors either fit to a system&#x27;s normal data, which must be repeated for every system, or are pretrained and score a series with nothing marked as normal. We pose…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Normal Is Relative: Time-Series Anomaly Detection as In-Context Comparison">
+<meta property="og:description" content="Whether a stretch of a time series is anomalous depends on what is normal for the system that produced it. Detectors either fit to a system&#x27;s normal data, which must be repeated for every system, or are pretrained and score a series with nothing marked as normal. We pose…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.20787.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.20787.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.20787v1" target="_blank" rel="noopener"><img src="../thumbs/2612.20787.jpg" alt="First page of Normal Is Relative: Time-Series Anomaly Detection as In-Context Comparison"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Normal Is Relative: Time-Series Anomaly Detection as In-Context Comparison</h1>
+        <p class="authors">Quy-Anh Dang, Chris Ngo</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 13, 2026 · v1</span>
+          <span class="badge">stat.ML</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.20787v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.20787" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/knoveleng/icad" target="_blank" rel="noopener" title="knoveleng/icad">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Appendix propositions justifying the inference pipeline (posterior minimiser, invariance, reference-minimum bounds) are formalised and machine-checked in Lean 4 with Mathlib, sorry-free.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Whether a stretch of a time series is anomalous depends on what is normal for the system that produced it. Detectors either fit to a system&#x27;s normal data, which must be repeated for every system, or are pretrained and score a series with nothing marked as normal. We pose detection as a comparison instead. ICAD (In-Context Anomaly Detector) is a 2.7M-parameter transformer that reads a window next to a reference window of normal data from the same series and returns, for each point, the probability that it would be labelled anomalous. It is trained once, in 0.37 GPU-hours, on synthetic series from a prior that models both anomalies and how benchmarks label them. With one configuration frozen before evaluation, ICAD has the highest mean VUS-PR on four of five tracks of three public benchmarks (0.718 against 0.571 on TAB-U, 0.508 against 0.423 on mTSBench). On the fifth, where the normal data come from a separate recording and the tests are short, detectors trained per series are ahead. We trace this to the pipeline&#x27;s assumption that the normal data and the test are one continuous recording, and derive two rules that need no retraining; on PATH, a dataset we had not used, they remove the same drop (0.463 to 0.632).</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Time-series anomaly detectors either must be fitted to each system&#x27;s normal data or are pretrained and score a series without knowing which part is normal. Pretrained models trail per-series methods on current benchmarks.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ICAD is a 2.7M-parameter transformer trained once, on synthetic series from a prior that models both anomalies and benchmark labelling. It compares a query window with reference windows of declared-normal data and outputs per-point anomaly probabilities. Fixed rules combine these probabilities into point scores across references, channels and resolutions. The supporting propositions, such as the loss minimiser being the posterior under the prior and affine invariance of the normalisation, are formalised in Lean 4 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">With one frozen configuration, ICAD has the highest mean VUS-PR on four of five tracks of three benchmarks (e.g., 0.718 vs 0.571 on TAB-U). Two join-aware rules, added without retraining, fix the remaining failure case and raise PATH from 0.463 to 0.632. The Lean development builds without sorry and uses only the standard axioms.</p><div class="sum-table"><table><thead><tr><th>Method</th><th>TSB-AD U</th><th>TSB-AD M</th><th>mTSBench</th><th>TAB U</th><th>TAB M</th></tr></thead><tbody><tr><td>Time-RCD</td><td>0.522</td><td>0.317</td><td>0.333</td><td>0.472</td><td>0.381</td></tr><tr><td>Syntropic</td><td>0.669</td><td>0.384</td><td>0.360</td><td>0.571</td><td>0.362</td></tr><tr><td>CHARM</td><td>0.678</td><td>0.539</td><td>–</td><td>–</td><td>–</td></tr><tr><td>ICAD</td><td>0.718</td><td>0.598</td><td>0.508</td><td>0.718</td><td>0.361</td></tr><tr><td>ICAD-J</td><td>0.722</td><td>0.602</td><td>0.522</td><td>0.719</td><td>0.506</td></tr></tbody></table><div class="tbl-cap">Mean VUS-PR on benchmark tracks (selected methods)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

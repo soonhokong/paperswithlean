@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A fast elementary series to compute power-law limb-darkened transiting exoplanet light curves · Papers With Lean</title>
+<meta name="description" content="Limb-darkened transit light curves are conventionally computed from complete elliptic integrals for the quadratic law or by numerical quadrature for general profiles, with neither approach providing a formal error bound. We aim to evaluate the transit flux rapidly and with a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A fast elementary series to compute power-law limb-darkened transiting exoplanet light curves">
+<meta property="og:description" content="Limb-darkened transit light curves are conventionally computed from complete elliptic integrals for the quadratic law or by numerical quadrature for general profiles, with neither approach providing a formal error bound. We aim to evaluate the transit flux rapidly and with a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.20264.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.20264.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.20264v1" target="_blank" rel="noopener"><img src="../thumbs/2612.20264.jpg" alt="First page of A fast elementary series to compute power-law limb-darkened transiting exoplanet light curves"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">A fast elementary series to compute power-law limb-darkened transiting exoplanet light curves</h1>
+        <p class="authors">Michael Hippke, Eric Agol, René Heller</p>
+        <div class="row">
+          <span class="badge">astro-ph.EP</span>
+          <span class="date">Dec 12, 2026 · v1</span>
+          <span class="badge">astro-ph.IM</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a> <a class="tag c-blue" href="../#tag=physics">physics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.20264v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.20264" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/hippke/pizzetti" target="_blank" rel="noopener" title="hippke/pizzetti">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Every theorem, closed form, derivative, and error bound (bar one remark) was formally verified in Lean 4 against Mathlib with no unproved gaps.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Limb-darkened transit light curves are conventionally computed from complete elliptic integrals for the quadratic law or by numerical quadrature for general profiles, with neither approach providing a formal error bound. We aim to evaluate the transit flux rapidly and with a proven error bound for any stellar intensity profile expressible as a linear combination of powers of $μ=\sqrt{1-r^2}$. When an occulter of radius ratio $p$ lies within the stellar disk, we expand the blocked flux in an elementary series whose leading terms recover the small-planet approximation and qpower2. A closed-form upper bound on the truncation error defines the separation cut-off beyond which the evaluation switches to a limb method. Near and across the stellar limb, a hyperbolic substitution related to Bartky&#x27;s transformation enables a fixed-node trapezoid rule that converges exponentially up to both contacts, while certified piecewise power series about first and second contact provide a rigorous error bound. We also derive exact closed-form partial derivatives of the flux. At a flux tolerance of $10^{-8}$ under the quadratic law, the interior series covers 96-98 % of the transit duration for an Earth-sized planet and 60-77 % for a Jupiter-sized planet, running twelve times faster than vectorised elliptic integrals. Across the limb, the fixed-node rule achieves $10^{-15}$ accuracy for $p&lt;0.3$, while the certified contact expansions guarantee a proven error bound across the entire light curve for $p\le0.2$. For the power-2 law, where batman&#x27;s integration errors reach $\sim10^{-6}$, our residuals remain below $3.3\times10^{-10}$. In MCMC fits, our code reproduces batman&#x27;s posteriors while accelerating light-curve evaluation by a factor of 2-3.5 for grazing transits and 4-7 for non-grazing transits. Open-source Python and Julia implementations are available at <a href="https://github.com/hippke/pizzetti" target="_blank" rel="noopener">https://github.com/hippke/pizzetti</a>.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Limb-darkened exoplanet transit light curves are usually computed with elliptic integrals or numerical quadrature, and neither approach comes with a formal error bound. The goal is fast flux evaluation with a proven error bound for any intensity law written as a sum of powers of mu.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">When the occulter lies inside the stellar disk, the blocked flux is expanded in an elementary binomial series, and a closed-form truncation bound sets the cut-off separation. Near the limb, a hyperbolic substitution related to Bartky&#x27;s transformation gives a fixed-node trapezoid rule, and certified piecewise power series about first and second contact provide rigorous bounds. Exact partial derivatives are also derived. The theorems, closed forms, derivatives, and error bounds were machine-checked in Lean 4 with Mathlib.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.20264/fig_anatomy.png" alt=""><figcaption>Figure 2: Method assignment across a transit light curve for the power-2 law I(\mu)=1-c(1-\mu^{\alpha}) with c=0.6 and default tolerance \tau=10^{-9} . Top: transit light curve for p=0.1 as a function of projected separation z , shown for \alpha=\tfrac{1}{2} (left) and \alpha=\tfrac{3}{2} (right) across the four geometric regimes of Fig. 1 . The interior series S_{M} (Sect. 5 ) evaluates the flux </figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The interior series covers 96-98% of the transit duration for Earth-sized planets at 1e-8 tolerance and runs 12x faster than vectorised elliptic integrals. Across the limb, the fixed-node rule reaches 1e-15 accuracy for p&lt;0.3. MCMC fits reproduce batman&#x27;s posteriors with a 2-7x speedup in light-curve evaluation.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
