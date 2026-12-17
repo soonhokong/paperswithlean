@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Lean Proof of the Brocard-Ramanujan Conjecture · Papers With Lean</title>
+<meta name="description" content="We give an unconditional, machine-checked proof in Lean 4 resolving the Brocard-Ramanujan problem (Erdős problem #398): for $n\in\mathbb{N}$, the integer $n!+1$ is a square if and only if $n\in\{4,5,7\}$. For any solution $n!+1=m^2$ with $n\ge 15$ and $m&gt;0$, the proof applies a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Lean Proof of the Brocard-Ramanujan Conjecture">
+<meta property="og:description" content="We give an unconditional, machine-checked proof in Lean 4 resolving the Brocard-Ramanujan problem (Erdős problem #398): for $n\in\mathbb{N}$, the integer $n!+1$ is a square if and only if $n\in\{4,5,7\}$. For any solution $n!+1=m^2$ with $n\ge 15$ and $m&gt;0$, the proof applies a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.26449.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.26449.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.26449v1" target="_blank" rel="noopener"><img src="../thumbs/2612.26449.jpg" alt="First page of A Lean Proof of the Brocard-Ramanujan Conjecture"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">A Lean Proof of the Brocard-Ramanujan Conjecture</h1>
+        <p class="authors">Florent Tariolle</p>
+        <div class="row">
+          <span class="badge">math.NT</span>
+          <span class="date">Dec 16, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.26449v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.26449" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Tariolle/brocard-ramanujan" target="_blank" rel="noopener" title="Tariolle/brocard-ramanujan">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Machine-checked Lean 4 proof of the Brocard-Ramanujan classification, combining a formalized spectral height inequality with a kernel-checked modular certificate for n&lt;10^6.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We give an unconditional, machine-checked proof in Lean 4 resolving the Brocard-Ramanujan problem (Erdős problem #398): for $n\in\mathbb{N}$, the integer $n!+1$ is a square if and only if $n\in\{4,5,7\}$. For any solution $n!+1=m^2$ with $n\ge 15$ and $m&gt;0$, the proof applies a recently formalized degree-six cyclic spectral height inequality twice, in opposite orientations, to the consecutive coprime factors $(m-1)/2$ and $(m+1)/2$ of $n!/4$. Summing both orientations removes any dependence on how prime powers distribute between the two factors and, without factoring $m$, forces $n&lt;10^6$ via elementary primorial and binomial bounds. A modular certificate checked inside the Lean kernel excludes every integer $n$ with $8\le n&lt;10^6$. The complete classification depends only on Lean&#x27;s three standard axioms, with no additional hypotheses.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Brocard-Ramanujan problem (Erdős #398) asks for all n with n!+1 a perfect square. The conjecture is that only n=4,5,7 work. Previously this was known only conditionally (via abc/Szpiro) or computationally for bounded ranges.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Write n!+1=m^2 and split n!/4 into the consecutive coprime factors (m-1)/2 and (m+1)/2. A degree-six cyclic spectral height inequality, already formalized in OpenAI&#x27;s Lean library, is applied in both orientations. Summing the two removes dependence on how prime powers split between the factors, and primorial and binomial bounds (including Mathlib&#x27;s primorial_le_four_pow) then force n&lt;10^6. A quadratic-residue certificate over 32 primes p≡3 mod 4, checked by kernel reduction (decide +kernel), excludes every 8≤n&lt;10^6.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Lean 4 proves that n!+1 is a square iff n∈{4,5,7}, with a statement matching the Formal Conjectures target signature. The proof depends only on Lean&#x27;s three standard axioms. The formalization was carried out by AI agents directed by the author.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
