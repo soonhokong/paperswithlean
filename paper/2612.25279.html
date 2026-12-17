@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Query Complexity of Minimum Weight Cycles · Papers With Lean</title>
+<meta name="description" content="We study the minimum weight cycle problem on undirected $n$-vertex graphs with integer edge weights in $\{1,\dots,M\}$, given by quantum queries to the adjacency matrix. Classical algorithms need $Θ(n^2)$ queries, already for unit weights, and the best lower bound is…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quantum Query Complexity of Minimum Weight Cycles">
+<meta property="og:description" content="We study the minimum weight cycle problem on undirected $n$-vertex graphs with integer edge weights in $\{1,\dots,M\}$, given by quantum queries to the adjacency matrix. Classical algorithms need $Θ(n^2)$ queries, already for unit weights, and the best lower bound is…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.25279.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.25279.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.25279v1" target="_blank" rel="noopener"><img src="../thumbs/2612.25279.jpg" alt="First page of Quantum Query Complexity of Minimum Weight Cycles"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Quantum Query Complexity of Minimum Weight Cycles</h1>
+        <p class="authors">Naman Goyal</p>
+        <div class="row">
+          <span class="badge">quant-ph</span>
+          <span class="date">Dec 15, 2026 · v1</span>
+          <span class="badge">cs.CC</span> <span class="badge">cs.DS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.25279v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.25279" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.25279v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 with Mathlib machine-checks the combinatorial core: the Moore bound, its strict form, the closed-walk lemma, and the heavy-edge count bound (ancillary files).</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We study the minimum weight cycle problem on undirected $n$-vertex graphs with integer edge weights in $\{1,\dots,M\}$, given by quantum queries to the adjacency matrix. Classical algorithms need $Θ(n^2)$ queries, already for unit weights, and the best lower bound is $Ω(n^{3/2})$, from the acyclicity bound of Childs and Kothari. Known tools give $\tilde O(n^{7/4})$ queries: learn the lightest edges, so that the Moore bound leaves at most three heavier edges on a lightest cycle, and search for them. We give a quantum algorithm that finds a minimum weight cycle with $n^{833/528}\,\mathrm{polylog}(nM)$ queries for every $M$, where $833/528\approx1.578$. Most of the gain comes from one idea, counting the heavier weight classes instead of learning them, which alone gives $n^{19/12}$. Minimum weight triangles cost $\tilde O(n^{9/7})$ queries by the learning graphs of Lee, Magniez and Santha, so the two problems are polynomially separated in this model, although they are equivalent for classical running time. For directed graphs, where the Moore bound fails, we extend the lower-bound method of Belovs and Rosmanis from triangles to cycles of a prescribed total weight.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The paper studies the quantum query complexity of finding a minimum weight cycle in an undirected n-vertex graph with integer edge weights in {1,...,M}, accessed through an adjacency-matrix oracle. The previous upper bound from known tools was Õ(n^{7/4}) and the lower bound was Ω(n^{3/2}).</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A light/heavy decomposition first learns the lightest edges, and the Moore bound then limits how many heavier edges a lightest cycle can contain. The heavier weight classes are counted rather than learned, and searches use the metric of the learned graph. Computer-assisted steps use exact rational arithmetic and z3 checks. The Moore bound, its strict form, the closed-walk lemma and the heavy-edge bound are machine-checked in Lean 4 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The algorithm finds a minimum weight cycle with n^{833/528} polylog(nM) queries; counting alone gives n^{19/12}. Since minimum weight triangles cost Õ(n^{9/7}) queries, the triangle and cycle problems are polynomially separated in this model. The Belovs–Rosmanis lower-bound method is extended to directed cycles of a prescribed total weight.</p><div class="sum-table"><table><thead><tr><th>Problem</th><th>Upper bound</th><th>Lower bound</th></tr></thead><tbody><tr><td>MWT</td><td>Õ(n^{9/7})</td><td>Ω(n^{13/12})</td></tr><tr><td>MWC, exact</td><td>Õ(n^{833/528})</td><td>Ω(n^{3/2})</td></tr><tr><td>MWC, exact, M=2</td><td>Õ(n^{31/20})</td><td>Ω(n^{3/2})</td></tr><tr><td>MWC, O(log n)-apx</td><td>O(n^{3/2})</td><td>Ω(n^{3/2})</td></tr><tr><td>Girth</td><td>O(n^{3/2+ε})</td><td>Ω(n^{3/2})</td></tr></tbody></table><div class="tbl-cap">Selected query complexity bounds</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

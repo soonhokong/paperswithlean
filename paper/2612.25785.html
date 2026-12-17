@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVERTONE: Decoupling Block-Diffusion Proposals from Evolving Autoregressive Backbones · Papers With Lean</title>
+<meta name="description" content="Full-weight block-diffusion conversion rewrites each new autoregressive (AR) backbone, entangling its target distribution, tokens per round, and cost per round. We introduce Overtone, a block-diffusion proposal stream adding under $0.3\%$ parameters to a frozen AR parent: a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OVERTONE: Decoupling Block-Diffusion Proposals from Evolving Autoregressive Backbones">
+<meta property="og:description" content="Full-weight block-diffusion conversion rewrites each new autoregressive (AR) backbone, entangling its target distribution, tokens per round, and cost per round. We introduce Overtone, a block-diffusion proposal stream adding under $0.3\%$ parameters to a frozen AR parent: a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.25785.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.25785.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.25785v1" target="_blank" rel="noopener"><img src="../thumbs/2612.25785.jpg" alt="First page of OVERTONE: Decoupling Block-Diffusion Proposals from Evolving Autoregressive Backbones"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">OVERTONE: Decoupling Block-Diffusion Proposals from Evolving Autoregressive Backbones</h1>
+        <p class="authors">Fanzhe Wei, Chenyu Wang, Li Liu</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 16, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.25785v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.25785" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">An appendix reports Lean 4 theorem-proving modules, alongside TLA+/TLC model checks, that machine-check exactness properties of the verified block-proposal decoding scheme.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Full-weight block-diffusion conversion rewrites each new autoregressive (AR) backbone, entangling its target distribution, tokens per round, and cost per round. We introduce Overtone, a block-diffusion proposal stream adding under $0.3\%$ parameters to a frozen AR parent: a full-depth bidirectional adapter reads committed state without writing to it, while a lightweight recurrent sampler couples tokens within each block. The parent verifies every drafted token – preserving its target distribution in exact arithmetic – and doubles as teacher, so training needs only prompts and takes hours. Holding each parent&#x27;s distribution fixed across consecutive 35B backbones isolates intra-block coupling from rejection-induced boundary shifts and reveals a simple rule: training buys tokens per round; the backbone sets their break-even price. On Qwen3.6 that price is high, and both Overtone and full retraining trail AR; on Qwen4 it falls, and Overtone reaches $2.0\times$ AR decode speed ($1.1\times$-$1.9\times$ end-to-end), transferring to vision and 4-bit quantization without retraining.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Converting autoregressive (AR) language models into block-diffusion models through full-weight post-training changes three things at once: the target distribution, the tokens committed per verification round, and the cost per round. That makes the source of any speedup or quality change unclear, and the conversion must be redone for every new backbone.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Overtone adds a block-diffusion proposal stream of about 96M parameters (under 0.3% of the model) to a frozen 35B hybrid MoE parent. The stream has a full-depth bidirectional adapter that reads committed state without writing to it, plus a lightweight recurrent sampler that couples tokens within each block. The parent verifies every drafted token and also serves as the teacher. A transactional rollback mechanism preserves the target distribution in exact arithmetic. The exactness and state-rollback properties are checked with PyTorch tests, Lean 4 theorem-proving modules, and TLA+/TLC model checks.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On Qwen3.6, both Overtone and full retraining are slower than AR decoding. On Qwen4, Overtone reaches 2.0x AR decode speed and 1.1x-1.9x end-to-end speed. It also transfers to vision and 4-bit quantization without retraining.</p><div class="sum-table"><table><thead><tr><th>Component</th><th>Trained Params</th><th>Resident HBM</th><th>Step Overhead</th></tr></thead><tbody><tr><td>40L Bidirectional Adapter</td><td>83.40M (0.238%)</td><td>1.35 GiB (FP8)</td><td>0.00 ms inline</td></tr><tr><td>Recurrent Block Sampler</td><td>12.63M (0.036%)</td><td>0.02 GiB (BF16)</td><td>0.95 ms graph</td></tr><tr><td>Draft KV / GDN Writes</td><td>0</td><td>0.00 GiB</td><td>0.00 ms</td></tr><tr><td>Total Proposal Stream</td><td>96.03M (0.274%)</td><td>1.37 GiB</td><td>0.95 ms + 1 pass</td></tr></tbody></table><div class="tbl-cap">Proposal stream anatomy on a 35B hybrid MoE backbone (B=16)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

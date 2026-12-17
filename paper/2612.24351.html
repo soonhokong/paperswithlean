@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Wasserstein Distances to Wasserstein Barycenters: Prediction-Space Ensembling in Set-Valued Knowledge Distillation · Papers With Lean</title>
+<meta name="description" content="Distilling a model that predicts entire cell populations requires a student to reproduce a set of gene expression profiles. A common strategy is to refine the loss, on the premise that it compares the two sets too coarsely. Yet the primary score on our perturbation benchmark…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="From Wasserstein Distances to Wasserstein Barycenters: Prediction-Space Ensembling in Set-Valued Knowledge Distillation">
+<meta property="og:description" content="Distilling a model that predicts entire cell populations requires a student to reproduce a set of gene expression profiles. A common strategy is to refine the loss, on the premise that it compares the two sets too coarsely. Yet the primary score on our perturbation benchmark…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.24351.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.24351.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.24351v1" target="_blank" rel="noopener"><img src="../thumbs/2612.24351.jpg" alt="First page of From Wasserstein Distances to Wasserstein Barycenters: Prediction-Space Ensembling in Set-Valued Knowledge Distillation"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">From Wasserstein Distances to Wasserstein Barycenters: Prediction-Space Ensembling in Set-Valued Knowledge Distillation</h1>
+        <p class="authors">Pengcheng Xu, Wenbo Zhang, Jing Zhang</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 15, 2026 · v1</span>
+          <span class="badge">cs.AI</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.24351v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.24351" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/explcre/wasserstein-ensemble-set-distillation" target="_blank" rel="noopener" title="explcre/wasserstein-ensemble-set-distillation">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The six propositions on correlation deficits, seed averaging and barycenter means are formalized in Lean 4 with Mathlib for finite prediction sets.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Distilling a model that predicts entire cell populations requires a student to reproduce a set of gene expression profiles. A common strategy is to refine the loss, on the premise that it compares the two sets too coarsely. Yet the primary score on our perturbation benchmark measures only the correlation of mean changes in expression. Variation across training runs accounts for an estimated quarter of the gap to perfect correlation. We therefore propose Distill, Then Average, which pools the predictions of students trained with the same moment matching loss and different random seeds. The pool shares its mean with the Wasserstein barycenter of the students&#x27; predictions, so both receive the same score. At matched cell count, pooling five students improves correlation by 0.0179 over one member, with gains on all 70 evaluation perturbations. Calibrating a shared offset improves the pool further, while none of ten loss changes gives a reliable gain on this cell line. On CIFAR-100, averaging improves accuracy by 2.42 percentage points, and the pool is also a better teacher for a new student than the original network. Code: <a href="https://github.com/explcre/wasserstein-ensemble-set-distillation" target="_blank" rel="noopener">https://github.com/explcre/wasserstein-ensemble-set-distillation</a></div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Set-valued knowledge distillation of a cell-population perturbation model usually tries to improve the student by refining the loss. The primary benchmark score only measures correlation of mean expression changes, and variation across training seeds accounts for about a quarter of the gap to perfect correlation.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Students are trained with the same moment-matching (WKD-F) loss under different random seeds. Their predicted cells are pooled into one set, and a shared offset is calibrated using withheld training measurements. Propositions show that the correlation deficit is locally a projected quadratic form and that averaging reduces seed variance. They also show that a Wasserstein barycenter shares its mean with the pooled mixture. The six results are formalized in Lean 4 with Mathlib for finite sets.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">At matched cell count, pooling five students improves pearsonΔ by 0.0179 over a single member, with gains on all 70 evaluation perturbations. None of ten loss changes gives a reliable gain. On CIFAR-100, pooling raises accuracy by 2.42 points and is a better distillation teacher than the original network.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>Top-1 (%)</th><th>ECE</th></tr></thead><tbody><tr><td>Original teacher</td><td>79.42</td><td>0.0845</td></tr><tr><td>WKD-F student</td><td>76.06 ± 0.15</td><td>0.0389</td></tr><tr><td>Pooled probabilities</td><td>78.48</td><td>0.0197</td></tr><tr><td>KD from teacher</td><td>73.43 ± 0.20</td><td></td></tr><tr><td>KD from pool</td><td>74.63 ± 0.22</td><td></td></tr></tbody></table><div class="tbl-cap">CIFAR-100 accuracy and calibration</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

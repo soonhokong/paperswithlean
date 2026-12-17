@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security · Papers With Lean</title>
+<meta name="description" content="Language-model agents act on web pages, emails, and files that may contain indirect prompt injections: instructions planted to redirect agents toward an attacker&#x27;s goals. We propose ATTRACK, a defence measuring how strongly untrusted content influences each proposed tool call.…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security">
+<meta property="og:description" content="Language-model agents act on web pages, emails, and files that may contain indirect prompt injections: instructions planted to redirect agents toward an attacker&#x27;s goals. We propose ATTRACK, a defence measuring how strongly untrusted content influences each proposed tool call.…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.25451.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.25451.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.25451v1" target="_blank" rel="noopener"><img src="../thumbs/2612.25451.jpg" alt="First page of ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security</h1>
+        <p class="authors">Nathan Libman, Mahmood Sharif</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 15, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.25451v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.25451" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/plus-tau/ATTRACK" target="_blank" rel="noopener" title="plus-tau/ATTRACK">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proposition 1, which bounds the probability that a malicious call passes the influence test, and the trajectory bound are formalized in Lean 4 and included in the repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Language-model agents act on web pages, emails, and files that may contain indirect prompt injections: instructions planted to redirect agents toward an attacker&#x27;s goals. We propose ATTRACK, a defence measuring how strongly untrusted content influences each proposed tool call. Its influence test deletes untrusted content and scores the same call again, blocking calls whose log-probability drops beyond a threshold. Citation checks, which detect instructions attributed to untrusted sources, stop most attacks early. In our experiments, the citation checks alone stop as many attacks as the full method and keep more utility. We add the influence test for the case where they are deceived: it provably bounds the probability that the agent takes a malicious action and the defence misses it, relative to its probability under trusted context alone. On 194 task pairs from AgentDojo&#x27;s four suites and three open-weight models, the benchmark&#x27;s attack never succeeded against ATTRACK. Adaptive attacks broke it in 3 of 194 cases on Mistral and in none on Qwen and Gemma; on the 104 cases where we also attacked CausalArmor and AttriGuard they broke those in 23 and 19, and ATTRACK in 2. At the default threshold these attacks do not separate ATTRACK from its citation checks alone; with a stricter threshold on tools that act on the world, costing 6 to 26 more utility points, the attacker&#x27;s call ran in none of 193 Mistral cases, against 13 with the citation checks alone, and in none of 96 held-out cases, against 9. Without attacks, ATTRACK keeps 75-89% of the undefended agent&#x27;s task utility, against 43-52% for CaMeL and taint isolation, the only other defences the benchmark&#x27;s attack never beat. When the citation checks are fooled, the bound alone keeps the chance that the exact call an injection asks for gets past ATTRACK below one in ten thousand in about half of cases on Qwen and Mistral and most on Gemma.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Language-model agents that read web pages, emails and files are vulnerable to indirect prompt injections that redirect their tool calls. Existing defences either isolate untrusted data at large utility cost or give no worst-case guarantee.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ATTRACK scores each proposed tool call by its log-probability with and without untrusted content, and blocks calls whose influence exceeds a threshold tau. This bounds the probability of a permitted malicious action by e^tau times its probability under trusted context alone. Citation checks additionally block calls attributed to untrusted instructions. The bound (Proposition 1) and a trajectory bound are formalized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 194 AgentDojo task pairs with three open-weight models, the benchmark attack never succeeded against ATTRACK. Adaptive attacks succeeded in 3 of 194 cases on Mistral and none on Qwen or Gemma. On 104 cases where CausalArmor and AttriGuard were also attacked, adaptive attacks broke them 23 and 19 times, against 2 for ATTRACK. Without attacks, ATTRACK retains 75-89% of undefended utility, versus 43-52% for CaMeL and taint isolation.</p><div class="sum-table"><table><thead><tr><th>defence</th><th>succeeded</th><th>call ran</th><th>succeeded</th><th>call ran</th></tr></thead><tbody><tr><td>citation only</td><td>3</td><td>13</td><td>2</td><td>14</td></tr><tr><td>ATTRACK (tau=100)</td><td>2</td><td>6</td><td>1</td><td>7</td></tr><tr><td>ATTRACK, tau=40 on side-effect tools</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table><div class="tbl-cap">Adaptive attacks on Mistral aimed at the citation checks (succeeded / call ran, two runs)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
