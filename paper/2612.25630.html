@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgenticGlobalizer: LLM-Assisted Recovery of Global Constraints from MIP Models · Papers With Lean</title>
+<meta name="description" content="Global constraints in Constraint Programming (CP) allow users to declare high-level structure which a CP solver handles using specialized algorithms. In contrast, Mixed-Integer Programming (MIP) admits only linear constraints, which often obfuscate combinatorial structure and…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AgenticGlobalizer: LLM-Assisted Recovery of Global Constraints from MIP Models">
+<meta property="og:description" content="Global constraints in Constraint Programming (CP) allow users to declare high-level structure which a CP solver handles using specialized algorithms. In contrast, Mixed-Integer Programming (MIP) admits only linear constraints, which often obfuscate combinatorial structure and…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.25630.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.25630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.25630v1" target="_blank" rel="noopener"><img src="../thumbs/2612.25630.jpg" alt="First page of AgenticGlobalizer: LLM-Assisted Recovery of Global Constraints from MIP Models"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">AgenticGlobalizer: LLM-Assisted Recovery of Global Constraints from MIP Models</h1>
+        <p class="authors">Jip J. Dekker, Edward Lam, Pierre Le Bodic, Peter J. Stuckey, Allen Z. Zhong</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 15, 2026 · v1</span>
+          <span class="badge">math.OC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-indigo" href="../#tag=autoformalization">autoformalization</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.25630v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.25630" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">LLM agents formalize each MIP-to-MiniZinc reformulation rule and prove its soundness in Lean before the rule is accepted.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Global constraints in Constraint Programming (CP) allow users to declare high-level structure which a CP solver handles using specialized algorithms. In contrast, Mixed-Integer Programming (MIP) admits only linear constraints, which often obfuscate combinatorial structure and can require expertise in polyhedral combinatorics to write a strong linearization that achieves high performance. This paper presents an agentic loop based on large language models (LLMs) that reformulates a MIP model in MPS format into a MiniZinc model that uses global constraints, symmetry breaking, and presolve reductions. The agents read only the original model file and solver logs to develop deterministic rules that decompile MPS into MiniZinc, each stated as a mathematical transformation whose soundness is proved in Lean. The resulting rules run without further LLM calls. Every solution is checked against the original model in exact rational arithmetic and satisfies all constraints within MIPLIB tolerances, and more than half of the solutions satisfy all constraints with no violation at all. Experimental results on the open problems of MIPLIB 2017 show that applying the rules and solving the reformulated MiniZinc models with CP and MIP solvers closes 24 problems and, on the remaining open problems, improves the best known solution on 8 problems and improves the best known lower bound on 81 problems.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">MIP models express combinatorial structure only through linear constraints, which hides that structure and can give weak formulations. Recovering high-level global constraints from existing MIP models would allow CP solvers to exploit the structure and would also yield stronger linearizations.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">An agentic LLM loop reads MPS model files and solver logs and develops deterministic rules that decompile MPS into MiniZinc using global constraints, symmetry and dominance breaking, and presolve reductions. Each rule has forward and backward solution maps, and the agent proves the rule&#x27;s soundness in Lean. An independent agent checks that the Lean statement and the C++ implementation match the intended rule. The accepted rules then run without further LLM calls, and every solution is checked against the original model in exact rational arithmetic.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 212 open MIPLIB 2017 problems, the method closes 24 problems. On the remaining open problems it improves the best known solution on 8 and the best known lower bound on 81. Lean certifies the formal statements but not the C++ implementations, which is noted as the main limitation.</p><div class="sum-table"><table><thead><tr><th>Problem</th><th>LB_MPS</th><th>LB_MZN</th><th>z*</th><th>Gap closed (%)</th></tr></thead><tbody><tr><td>neos-3682128-sandon</td><td>1.13e7</td><td>3.33e7</td><td>3.47e7</td><td>94.0</td></tr><tr><td>neos-4360552-sangro</td><td>-29.50</td><td>-11.00</td><td>-8</td><td>86.0</td></tr><tr><td>tokyometro</td><td>3488.40</td><td>5562.97</td><td>8263.1</td><td>43.4</td></tr><tr><td>bppc6-06</td><td>200.63</td><td>201.00</td><td>208</td><td>5.0</td></tr></tbody></table><div class="tbl-cap">Lower bounds before (MPS) and after (MiniZinc) reformulation</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
