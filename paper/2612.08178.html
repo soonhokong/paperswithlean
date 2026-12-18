@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governing Model Weight Files: Identity, Declared Edits, Revision Records and a Runtime Watch · Papers With Lean</title>
+<meta name="description" content="Selvedge is a Rust toolkit for governing GGUF and safetensors model files. Its eight crates cover file identity, weight statistics, reversible edits, approval history, experiment policies and runtime monitoring. A manifest accounts for every byte. A reviewer can reconstruct a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Governing Model Weight Files: Identity, Declared Edits, Revision Records and a Runtime Watch">
+<meta property="og:description" content="Selvedge is a Rust toolkit for governing GGUF and safetensors model files. Its eight crates cover file identity, weight statistics, reversible edits, approval history, experiment policies and runtime monitoring. A manifest accounts for every byte. A reviewer can reconstruct a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.08178.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.08178.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.08178v2" target="_blank" rel="noopener"><img src="../thumbs/2612.08178.jpg" alt="First page of Governing Model Weight Files: Identity, Declared Edits, Revision Records and a Runtime Watch"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Governing Model Weight Files: Identity, Declared Edits, Revision Records and a Runtime Watch</h1>
+        <p class="authors">John J. O&#x27;Hare</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 4, 2026 · v2</span>
+          <span class="badge">cs.CR</span> <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.08178v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.08178" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/DreamLab-AI/selvedge" target="_blank" rel="noopener" title="DreamLab-AI/selvedge">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proves in Lean a set-theoretic criterion for when a saved evaluation verdict can be reused after panel changes; the Lean source is in the ancillary files.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Selvedge is a Rust toolkit for governing GGUF and safetensors model files. Its eight crates cover file identity, weight statistics, reversible edits, approval history, experiment policies and runtime monitoring. A manifest accounts for every byte. A reviewer can reconstruct a patch from its declared request, check the candidate file and record the approval in an unsigned ledger. A runtime watch records the controller&#x27;s response to alarms on a simulated engine. We trace an undeclared change from a file mismatch through rollback, then ask when an earlier evaluation still justifies approval. Across 7680 synthetic decisions, a separate record of case-level violations reproduced every fresh decision. Reusing the original verdict under a stricter rule would have approved 671 proposals that failed a fresh check. We prove the reuse criterion in Lean and test the released ledger separately. Selvedge makes no claim to detect malicious weights.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Auditors of served model files need records showing which bytes were approved, whether changes were declared, and whether rollback restores approved files. They also need to know when an earlier evaluation still justifies approval after test cases are added or withdrawn, or the policy changes.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Selvedge is a Rust toolkit of eight crates for GGUF and safetensors files. It provides byte-complete manifests for file identity, reversible declared patches that a receiver can re-derive from a request, a revision ledger with receipts, typed experiment policies, and a runtime watch controller. A reuse criterion relates a policy holding on a panel to a record of case-level violations. That criterion is proved in Lean for arbitrary predicates, covering both additions and withdrawals of cases. The released ledger is tested separately in Rust.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Across 7680 synthetic decisions, the case-level violation record reproduced every fresh decision. Reusing the saved verdict under the exact-agreement rule would have approved 671 proposals that failed a fresh check. A 2.38 GB checkpoint was manifested in 11.1 s and patched in 28.6 s, and applying the inverse patch restored the original digest.</p><div class="sum-table"><table><thead><tr><th>Policy</th><th>Fresh passes</th><th>Old receipt false rejects</th><th>Saved verdict false passes</th><th>Saved verdict false rejects</th><th>Case-level errors</th></tr></thead><tbody><tr><td>No regression</td><td>2145</td><td>930</td><td>0</td><td>930</td><td>0</td></tr><tr><td>Exact agreement</td><td>1040</td><td>800</td><td>671</td><td>496</td><td>0</td></tr></tbody></table><div class="tbl-cap">False rejects and false passes of reuse methods against fresh decisions (7680 synthetic decisions)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
