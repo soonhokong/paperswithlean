@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let It Go: Reliable Online Evolution of System Policies with Humans Out of the Loop · Papers With Lean</title>
+<meta name="description" content="Large language models (LLMs) can synthesize system policies that outperform expert designs, and shifting production workloads require evolving these policies continuously online. Yet LLM-generated code is unreliable and still requires human review before deployment, making…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Let It Go: Reliable Online Evolution of System Policies with Humans Out of the Loop">
+<meta property="og:description" content="Large language models (LLMs) can synthesize system policies that outperform expert designs, and shifting production workloads require evolving these policies continuously online. Yet LLM-generated code is unreliable and still requires human review before deployment, making…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.28558.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.28558.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.28558v1" target="_blank" rel="noopener"><img src="../thumbs/2612.28558.jpg" alt="First page of Let It Go: Reliable Online Evolution of System Policies with Humans Out of the Loop"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Let It Go: Reliable Online Evolution of System Policies with Humans Out of the Loop</h1>
+        <p class="authors">Jiahao Zhou, Chengliang Lin, Mingkai Dong, Haibo Chen</p>
+        <div class="row">
+          <span class="badge">cs.OS</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.28558v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.28558" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Models CacheLib and Megatron-LM CP mechanisms in Lean 4, proves decision checkers sufficient and necessary, and compiles the verified checkers to C.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Large language models (LLMs) can synthesize system policies that outperform expert designs, and shifting production workloads require evolving these policies continuously online. Yet LLM-generated code is unreliable and still requires human review before deployment, making humans the bottleneck. Under policy-mechanism separation, an isolated policy affects the system only through its returned decisions, reducing correctness to checking each decision against rules of the fixed mechanism rather than verifying ever-changing policy code. We present ELSA, a runtime for online LLM policy evolution with no human in the loop. ELSA checks every decision with a per-mechanism checker proved sufficient and necessary in Lean 4, isolates unrestricted policy code in a policy-tailored WebAssembly sandbox, and falls back to a default policy on any rejection or fault. Off the critical path, ELSA evolves policies on sampled traffic and switches online via LLM-generated state migration. Across CacheLib and Megatron-LM context parallelism, ELSA cuts cache misses by up to 15.8% and raises hit ratio by up to 3.78 percentage points on fixed workloads and 1.03-1.76 percentage points under multi-week drift, while speeding up attention by 1.20-1.92$\times$ and end-to-end training by 1.27-1.94$\times$. Its sandbox keeps isolation overhead within 3-6% over native C versus 13-141% under general WebAssembly, while state migration raises post-switch hit ratio by up to 3.95 percentage points over unmigrated state with sub-millisecond pauses.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLM-generated system policies can outperform expert designs, but the generated code is unreliable. It needs human review before deployment, which blocks continuous online evolution as workloads shift. Verifying each generated policy formally is slow and brittle and limits search to simple code.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ELSA relies on policy-mechanism separation. Instead of verifying policy code, it checks each concrete decision with a per-mechanism checker. For each mechanism, developers write about 1.2K lines of Lean 4 covering a mechanism model, a specification, and checker rules. Lean proves the checker sufficient (accepted decisions and the default fallback satisfy the spec) and necessary (every rejected decision violates the spec in some reachable state), using step induction for stateful CacheLib. The checker is then compiled to C. Policies run in a tailored WebAssembly sandbox with fallback to a default policy, and they evolve off the critical path, with LLM-generated state migration when switching.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On CacheLib, ELSA cuts cache misses by up to 15.8% and raises hit ratio by up to 3.78 points; under multi-week drift the gain is 1.03–1.76 points. On Megatron-LM context parallelism, attention speeds up 1.20–1.92× and end-to-end training 1.27–1.94×. Sandbox overhead is 3–6% over native C, and the total Lean development is 9.2K lines.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

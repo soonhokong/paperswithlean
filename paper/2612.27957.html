@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Deep Should We Retest? A Precision Phase Transition in Learning from Repeated Feedback · Papers With Lean</title>
+<meta name="description" content="After $n$ trials on a new task, should we try again or take a fallback with known success probability $p$? Each task has a success rate drawn independently from an unknown population and produces conditionally independent Bernoulli trials at that rate. The law of $n+1$ outcomes…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Deep Should We Retest? A Precision Phase Transition in Learning from Repeated Feedback">
+<meta property="og:description" content="After $n$ trials on a new task, should we try again or take a fallback with known success probability $p$? Each task has a success rate drawn independently from an unknown population and produces conditionally independent Bernoulli trials at that rate. The law of $n+1$ outcomes…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.27957.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.27957.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.27957v1" target="_blank" rel="noopener"><img src="../thumbs/2612.27957.jpg" alt="First page of How Deep Should We Retest? A Precision Phase Transition in Learning from Repeated Feedback"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">How Deep Should We Retest? A Precision Phase Transition in Learning from Repeated Feedback</h1>
+        <p class="authors">Zehao Lin, Erenkai Zhu, Xixuan Hao, Chenxu Du, Qishuai Wen, Yihang Sun, Linyun Liu, Tianxiao Xu, Chunyu Li, Helan Hu, Juncheng Zhang, Zhenkai Ding, Bo Tang, Zhiyu Li, Shaobo Cui, Feiyu Xiong</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          <span class="badge">math.ST</span> <span class="badge">stat.ML</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.27957v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.27957" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.27957v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All sixteen numbered theorems, propositions and lemmas, plus an equal-budget comparison, are formalized in Lean 4 with Mathlib and kernel-checked.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">After $n$ trials on a new task, should we try again or take a fallback with known success probability $p$? Each task has a success rate drawn independently from an unknown population and produces conditionally independent Bernoulli trials at that rate. The law of $n+1$ outcomes identifies the optimal decision after $n$ trials, yet efficient learning can require order $n$ extra trials per task. Splitting length-$n$ records achieves regret $\varepsilon=a/\sqrt n$ relative to the population oracle at cost $O_a(\varepsilon^{-2})$ for every fixed $a&gt;0$. When $\varepsilon\sqrt n\to0$, minimax cost over populations and public fallbacks is $Θ(\varepsilon^{-2})$ exactly when the extra depth allowance is $Ω(n)$, even with adaptive sampling. In this regime, two unknown arms raise the cost to $Θ(\sqrt n/\varepsilon^2)$, one of sixteen numbered results we verify in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">After n Bernoulli trials on a new task drawn from an unknown population, a learner must decide whether to keep trying or take a fallback with known success probability p. The question is how many extra trials per training task (record depth) are needed to learn a near-oracle decision rule at a given regret.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Regret is defined relative to an oracle that knows the population law and sees the same history. A Robbins-style binomial identity shows the optimal rule is determined by the law at depth n+1. The paper proves upper bounds for split-record learners and minimax lower bounds over populations and fallbacks, including adaptive sampling and a two-unknown-arm setting. All sixteen numbered results are formalized in Lean 4 with Mathlib, working with finite experiments.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The empirical rule K/n&gt;p attains regret at most 1/(4√n) with no training, and splitting records attains regret a/√n at cost O_a(ε^-2). Below the sampling-noise scale, cost Θ(ε^-2) is achievable exactly when Ω(n) extra trials per task are allowed; two unknown arms raise the cost to Θ(√n/ε^2). Simulations and a MATH500 replay illustrate the gap.</p><div class="sum-table"><table><thead><tr><th>Target regret</th><th>Training design</th><th>Training cost</th><th>Result</th></tr></thead><tbody><tr><td>ε ≥ 1/(4√n)</td><td>Use K/n&gt;p on new task</td><td>Zero</td><td>Prop. 3.1</td></tr><tr><td>ε = a/√n</td><td>Split each n-trial record, no retests</td><td>O_a(ε^-2)</td><td>Thm. 3.3</td></tr><tr><td>ε√n → 0</td><td>At least cn extra trials per task</td><td>Θ_c(ε^-2)</td><td>Thm. 3.4</td></tr><tr><td>ε√n → 0</td><td>Only o(n) extra trials per task</td><td>ω(ε^-2)</td><td>Thm. 3.4</td></tr></tbody></table><div class="tbl-cap">When longer records are needed (worst case over populations and fallbacks)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
