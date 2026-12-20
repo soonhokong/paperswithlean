@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity · Papers With Lean</title>
+<meta name="description" content="What should an agent keep when its context resets? We propose substrate before synthesis, a design principle that preserves observations verbatim and links each conclusion to its evidence. Proxiima implements this principle in a typed memory model (FAP+G) that distinguishes…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity">
+<meta property="og:description" content="What should an agent keep when its context resets? We propose substrate before synthesis, a design principle that preserves observations verbatim and links each conclusion to its evidence. Proxiima implements this principle in a typed memory model (FAP+G) that distinguishes…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.28614.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.28614.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.28614v1" target="_blank" rel="noopener"><img src="../thumbs/2612.28614.jpg" alt="First page of Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Substrate Before Synthesis: Facts, Abstractions, Perspectives, and Goals as a Provenance-Typed Memory for Agent Continuity</h1>
+        <p class="authors">Heinrich von Helmolt</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          <span class="badge">cs.CL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.28614v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.28614" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Aquilo-Solution-S/proxiima-bench" target="_blank" rel="noopener" title="Aquilo-Solution-S/proxiima-bench">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The five write-enforced storage invariants of the FAP+G memory model are formalized in a machine-checked Lean 4 specification in the open-source Proxiima repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">What should an agent keep when its context resets? We propose substrate before synthesis, a design principle that preserves observations verbatim and links each conclusion to its evidence. Proxiima implements this principle in a typed memory model (FAP+G) that distinguishes recorded Facts, derived Abstractions, attributed Perspectives, and Goals. We test how well agents retrieve Facts, whether Abstractions help locate them, and what agents still disclose after related records are removed. Across 15 pre-specified question-answering runs on LongMemEval-S and LoCoMo, changing the judge alone shifted accuracy by 2.0-8.4 percentage points. On LoCoMo, our primary judge (Codex) scored Haiku 5.5 at 83.57% with 20 retrieved turns and 75.06% with the full captioned transcript. Retrieval reduced the mean prompt length from 40,620 to 2,274 tokens. The two pipelines used different prompts, and lexical overlap metrics favored the full transcript. Switching to Sonnet 5.5 over the same stored Facts improved accuracy on both benchmarks without re-ingestion. At a limit of 26 retrieved items, using session summaries only to locate source turns yielded no reliable advantage over searching the Facts directly. On BEMULA lite, Proxiima retracted all 165 listed descendants of the targeted Facts. Among 69 eligible responses, the Haiku judge flagged 28 disclosures of forgotten information and the Sonnet judge flagged 23. These results support verbatim retrieval as a baseline for evaluating synthesis. Whether preserving Perspectives and Goals improves decisions across context resets remains an open question.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Agents whose context resets need persistent memory that keeps observations, derived conclusions, stances, and commitments with traceable provenance. Such memory should support answering questions with lineage and forgetting information along with every record derived from it.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The FAP+G model separates recorded Facts, derived Abstractions, attributed Perspectives, and Goals, linked by write-enforced typed provenance relations. Five storage invariants (e.g., append-only revision, typed origins grounded in Facts) are formalized in a Lean 4 principle model. The same invariants are enforced by a Rust/PostgreSQL storage layer, which is checked by a stateful invariant oracle. The system, Proxiima, is evaluated through pre-specified within-harness ablations on LongMemEval-S, LoCoMo, and a BEMULA lite forgetting test.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Swapping only the LLM judge shifted accuracy by 2.0-8.4 points. On LoCoMo with Haiku 5.5, retrieving 20 verbatim turns scored 83.57%, against 75.06% for the full captioned transcript, using about 18x fewer prompt tokens. Using session summaries as an index gave no reliable gain over flat Fact search. Proxiima retracted all 165 listed descendants of forgotten Facts, yet the LLM judges still flagged 23-28 of 69 eligible responses as disclosing forgotten information.</p><div class="sum-table"><table><thead><tr><th>Arm</th><th>Mean prompt tokens</th><th>Codex micro (%)</th></tr></thead><tbody><tr><td>fullctx-text</td><td>37,853</td><td>72.21</td></tr><tr><td>fullctx-captions</td><td>40,620</td><td>75.06</td></tr><tr><td>proxiima-raw (k=20)</td><td>~2,274</td><td>83.57</td></tr><tr><td>proxiima-raw (k=26)</td><td>—</td><td>84.55</td></tr></tbody></table><div class="tbl-cap">LoCoMo accuracy under the Codex judge, Haiku 5.5 reader (micro %)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

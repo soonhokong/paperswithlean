@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention Regulates Resolution, Not Sharpness: A Diffraction Limit for the Softmax Scale · Papers With Lean</title>
+<meta name="description" content="Scaled dot-product attention divides its logits by $\sqrt{D}$, chosen to preserve variance at initialization. With gain-free normalized queries and keys, the logits factor exactly into a cosine similarity and an explicit scale $s$, and the canonical choice becomes $s=\sqrt{D}$.…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Attention Regulates Resolution, Not Sharpness: A Diffraction Limit for the Softmax Scale">
+<meta property="og:description" content="Scaled dot-product attention divides its logits by $\sqrt{D}$, chosen to preserve variance at initialization. With gain-free normalized queries and keys, the logits factor exactly into a cosine similarity and an explicit scale $s$, and the canonical choice becomes $s=\sqrt{D}$.…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.29209.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.29209.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.29209v1" target="_blank" rel="noopener"><img src="../thumbs/2612.29209.jpg" alt="First page of Attention Regulates Resolution, Not Sharpness: A Diffraction Limit for the Softmax Scale"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Attention Regulates Resolution, Not Sharpness: A Diffraction Limit for the Softmax Scale</h1>
+        <p class="authors">Meiying Xue, Yu Wang, Bing Zhou</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          <span class="badge">cs.CL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.29209v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.29209" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/cellopus/acuity-attention" target="_blank" rel="noopener" title="cellopus/acuity-attention">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Theoretical results on softmax attention (half-mass threshold, entropy derivative, scale identities) are machine-checked in Lean 4 with Mathlib, sorry-free, with code released.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Scaled dot-product attention divides its logits by $\sqrt{D}$, chosen to preserve variance at initialization. With gain-free normalized queries and keys, the logits factor exactly into a cosine similarity and an explicit scale $s$, and the canonical choice becomes $s=\sqrt{D}$. Sweeping $s$ with all else fixed, we find that the loss-optimal scale does not follow the head dimension. It sits at $s=16$ for 64- and 128-dimensional heads, from 25M to 393M block parameters, across model shapes, contexts of 512 to 8K tokens and vocabularies of 6 to 32K tokens, on text and RNA, with one slight exception, and moves one step sharper by 32K tokens. The canonical scale therefore pays a penalty set by the head dimension: a fifth of a percent of the loss at $D=128$ and one percent at $D=64$, still paid at 864M block parameters, and four to five times larger at 32K tokens. Under $\sqrt{D}$, a wide network with large heads beats a deep one with small heads by 2.2 times the gap between them at the optimal scale, so comparisons across head sizes mix a scale artifact into architectural capacity. Learned global, per-layer or per-head scales do not beat the fixed value; learnable per-channel gains absorb the scale and remove the penalty, so we recommend gain-free normalization. To read where a model sits, we divide the top-key logit margin by $\ln N$, the threshold at which one key takes half the attention against $N$ equal competitors, known from normalized-softmax classification; we call it the diffraction limit. This ratio, the resolution, reads 1.00 to 1.08 at 24 text optima. Where the scale itself moves, with context or under learned gains, the margin stays near the threshold: the optimum is fixed more nearly in resolution than in sharpness, a regularity we measure and do not derive. Setting $s=16$ removes a sweep and makes the head dimension a nearly free choice between 64 and 128 at 2K tokens.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Scaled dot-product attention divides logits by sqrt(D) for unit variance at initialization. With gain-free normalized queries and keys, the softmax scale is an explicit number s, and it is unclear whether s=sqrt(D) is loss-optimal across head dimensions.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Attention is implemented with l2-normalized queries and keys and an explicit scale s. The authors sweep s on a sqrt(2) grid across head dimensions, model sizes, shapes, contexts, vocabularies, and text and RNA data. They define a normalized margin (resolution): the top-key logit margin divided by the half-mass threshold ln(T-1). The supporting theoretical results are formalized and proved in Lean 4 against Mathlib v4.30.0, with each result also checked numerically.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The loss-optimal scale is s=16 for 64- and 128-dimensional heads from 25M to 393M block parameters and up to 8K tokens, moving one step sharper at 32K tokens. The canonical scale costs about 0.2% of the loss at D=128 and 1% at D=64. Learned scales do not beat the fixed value, while learnable per-channel gains remove the penalty. The normalized margin reads 1.00–1.08 at 24 text optima.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

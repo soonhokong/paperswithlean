@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the Collector Learns from Compressed Randomized Response · Papers With Lean</title>
+<meta name="description" content="A client can reproduce a randomized report by sending a row index into a shared random table. What does the transcript (public state and index) reveal beyond the report? The input marks a nonempty set of positions. Conditional on the input, report bits are independent, with a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What the Collector Learns from Compressed Randomized Response">
+<meta property="og:description" content="A client can reproduce a randomized report by sending a row index into a shared random table. What does the transcript (public state and index) reveal beyond the report? The input marks a nonempty set of positions. Conditional on the input, report bits are independent, with a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.26805.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.26805.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.26805v1" target="_blank" rel="noopener"><img src="../thumbs/2612.26805.jpg" alt="First page of What the Collector Learns from Compressed Randomized Response"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">What the Collector Learns from Compressed Randomized Response</h1>
+        <p class="authors">Jiseok Bang, Seungkwang Lee</p>
+        <div class="row">
+          <span class="badge">cs.IT</span>
+          <span class="date">Dec 16, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.26805v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.26805" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/dku-kevin/compressed-rr-artifact" target="_blank" rel="noopener" title="dku-kevin/compressed-rr-artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 checks selected finite numerical comparisons in the supplementary proofs, including 140 rectangle cases and a weighted-sum lower bound.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A client can reproduce a randomized report by sending a row index into a shared random table. What does the transcript (public state and index) reveal beyond the report? The input marks a nonempty set of positions. Conditional on the input, report bits are independent, with a higher probability of a one at marked positions. Fix the two probabilities strictly between zero and one, and fix the maximum number of marks at two or more. With free shared randomness, exact simulation requires only a constant number of bits as the report length grows. Preserving the original local differential privacy bound requires doubly logarithmic communication. If the report alone must suffice to simulate the transcript, the cost grows logarithmically. We measure excess information by the conditional mutual information between input and transcript given the report. Among exact protocols preserving the privacy bound, the minimum excess under the worst prior scales inversely with table size, from a sufficiently large multiple of the logarithm of the report length to a fixed fraction of the binary Rao bound. For two marks and sublinear table sizes in this range, we obtain the leading constant. We also analyze growing numbers of marks at fixed bit probabilities or a fixed privacy budget. For a 128-bit telemetry channel with one or two marks, exact simulation under the original privacy bound requires three bits. With five bits the minimax excess lies between 7.99388 and 9.43075 millionths of a bit per report.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">A client can reproduce a randomized-response report by sending a row index into a shared random table. The question is what the transcript (public state plus index) reveals about the input beyond the report itself, and how much communication each privacy guarantee requires.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Three costs are defined: exact simulation of the report distribution, preservation of the original local differential privacy bound, and full equivalence of the transcript to the report. Each cost is bounded asymptotically using likelihood-ratio and flow arguments. Excess information is measured as the conditional mutual information between input and transcript given the report, and minimax excess is analyzed against table size. A 128-bit RAPPOR case study uses optimized tables, and Lean 4 checks selected finite comparisons in the numerical bounds.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For fixed bit probabilities and k≥2 marks, exact output costs Θ(1) bits, preserving the privacy bound costs log2 log2 n + O(1) bits, and equivalence costs Θ(log n) bits. Minimax excess scales inversely with table size. For the 128-bit channel with one or two marks, the privacy bound needs 3 bits, and at 5 bits the minimax excess lies between 7.99388 and 9.43075 microbits per report.</p><div class="sum-table"><table><thead><tr><th>Guarantee</th><th>Growth</th><th>Shared</th><th>Unshared</th></tr></thead><tbody><tr><td>Exact report distribution</td><td>Θ(1)</td><td>1</td><td>14</td></tr><tr><td>Exact report and LDP</td><td>log2 log2 n + O(1)</td><td>3</td><td>[124,128]</td></tr><tr><td>Equivalence</td><td>Θ(log n)</td><td>[8,12]</td><td>128</td></tr></tbody></table><div class="tbl-cap">Communication in bits for one report (128-bit report, all singletons and pairs)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

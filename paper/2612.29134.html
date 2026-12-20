@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Budget Denoising for Optimizing Differentially Private Synthetic Data Generation · Papers With Lean</title>
+<meta name="description" content="Private Evolution (PE) is an API-only framework for differentially private (DP) synthetic text (Lin et al., 2024). Each PE iteration spends privacy budget on a noisy nearest-neighbor vote histogram used to select synthetic candidates. We show that this histogram is…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zero-Budget Denoising for Optimizing Differentially Private Synthetic Data Generation">
+<meta property="og:description" content="Private Evolution (PE) is an API-only framework for differentially private (DP) synthetic text (Lin et al., 2024). Each PE iteration spends privacy budget on a noisy nearest-neighbor vote histogram used to select synthetic candidates. We show that this histogram is…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.29134.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.29134.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.29134v1" target="_blank" rel="noopener"><img src="../thumbs/2612.29134.jpg" alt="First page of Zero-Budget Denoising for Optimizing Differentially Private Synthetic Data Generation"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Zero-Budget Denoising for Optimizing Differentially Private Synthetic Data Generation</h1>
+        <p class="authors">Weizhao Jin, Tancrede Lepoint</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.29134v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.29134" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4/Mathlib project machine-checks the risk-derivative identity R&#x27;(0) = -2σ² tr(L) and algebraic parts of shrinkage propositions for the graph-smoothing denoiser.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Private Evolution (PE) is an API-only framework for differentially private (DP) synthetic text (Lin et al., 2024). Each PE iteration spends privacy budget on a noisy nearest-neighbor vote histogram used to select synthetic candidates. We show that this histogram is under-utilized and can be denoised without additional privacy loss under the PE framework: the denoiser is DP post-processing of the noisy histogram, the synthetic candidate graph, and the public vote sum constraints. Our estimator, GRE, solves one convex program that combines the sum-to-N simplex constraint with Laplacian smoothness on the candidate kNN graph. These are complementary: the simplex constraint preserves the known total but ignores geometry, while the graph penalty uses geometry but does not enforce the histogram constraints. Empirically, histogram error minimization, one-shot ranking accuracy maximization, and closed-loop PE generation quality are not strictly connected. We therefore set the smoothing strength by a degrees-of-freedom rule aimed at closed-loop generation quality. In end-to-end runs with top-$N$ selection, GRE improves MAUVE over AugPE on AG News at all four privacy budgets and lowers it on DBpedia; the benefit is dataset-dependent and we report both outcomes.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Private Evolution (PE) spends its differential-privacy budget on a noisy nearest-neighbor vote histogram, which it then uses nearly raw. This ignores the public vote total and the geometry of the synthetic candidates, both of which could improve candidate selection at no extra privacy cost.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">GRE is a DP post-processing estimator. It solves one convex program that projects onto the sum-to-N simplex while adding a normalized-Laplacian smoothness penalty over the candidates&#x27; kNN graph. The smoothing strength is set by a degrees-of-freedom rule aimed at closed-loop generation quality. Supporting theory, including the risk-derivative identity R&#x27;(0) = -2σ² tr(L), is machine-checked in Lean 4 with Mathlib; the Lean proofs contain no sorry, admit or axiom.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.29134/gre.png" alt=""><figcaption>Figure 1: GRE selection pipeline. (1) The differentially private nearest-neighbor vote histogram h is released under the Gaussian mechanism as \tilde{h}=h+\mathcal{N}(0,\sigma^{2}I) (where some counts can be negative due to DP noises); (2) On the candidate k -NN similarity graph, GRE smooths counts over its graph neighbors and apply constraints; (3) The denoised estimate \hat{h} recovers the true </figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On a synthetic benchmark, GRE recovers histograms better than clipping and simplex projection at tight privacy budgets. End-to-end, it improves MAUVE over AugPE on AG News at all four budgets but lowers it on DBpedia. Histogram error, one-shot ranking accuracy and closed-loop generation quality turn out to have different optimal smoothing strengths.</p><div class="sum-table"><table><thead><tr><th>Method</th><th>ρ=0.004</th><th>ρ=0.04</th><th>ρ=0.6</th></tr></thead><tbody><tr><td>AugPE (w/ clip)</td><td>6.368</td><td>0.708</td><td>0.056</td></tr><tr><td>SimplexMLE</td><td>1.591</td><td>0.404</td><td>0.048</td></tr><tr><td>GraphDenoise</td><td>0.723</td><td>0.314</td><td>0.098</td></tr><tr><td>GRE</td><td>0.634</td><td>0.291</td><td>0.095</td></tr></tbody></table><div class="tbl-cap">Histogram recovery nMSE (lower is better) at selected zCDP budgets ρ</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

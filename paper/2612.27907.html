@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don&#x27;t Worry About the Future, Live in the Present: FNO Is Already a Strong Baseline for Learning SPDEs · Papers With Lean</title>
+<meta name="description" content="In learning stochastic partial differential equations (SPDEs), the Fourier neural operator (FNO) usually underperforms SPDE-specific models such as the neural operator with regularity structure (NORS). We find that the weak performance of FNO stems mainly from previous studies…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Don&#x27;t Worry About the Future, Live in the Present: FNO Is Already a Strong Baseline for Learning SPDEs">
+<meta property="og:description" content="In learning stochastic partial differential equations (SPDEs), the Fourier neural operator (FNO) usually underperforms SPDE-specific models such as the neural operator with regularity structure (NORS). We find that the weak performance of FNO stems mainly from previous studies…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.27907.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.27907.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.27907v1" target="_blank" rel="noopener"><img src="../thumbs/2612.27907.jpg" alt="First page of Don&#x27;t Worry About the Future, Live in the Present: FNO Is Already a Strong Baseline for Learning SPDEs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Don&#x27;t Worry About the Future, Live in the Present: FNO Is Already a Strong Baseline for Learning SPDEs</h1>
+        <p class="authors">Dai Shi, Luke Thompson, Zhiyong Wang, Junbin Gao, José Miguel Hernández-Lobato</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.27907v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.27907" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes the error lower bound (Proposition 3.2) and the compression bound (Theorem 3.3) for FNO&#x27;s lifting layer in Lean 4 using Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In learning stochastic partial differential equations (SPDEs), the Fourier neural operator (FNO) usually underperforms SPDE-specific models such as the neural operator with regularity structure (NORS). We find that the weak performance of FNO stems mainly from previous studies supplying the entire Brownian trajectory at every space-time point, which creates an information bottleneck in the lifting layer. We prove that this bottleneck imposes a strictly positive lower bound on the error of FNO. To avoid this information loss, we propose FNO with causal features (FNO-CF), which takes the instantaneous Brownian increment as input. FNO-CF requires no prior knowledge of the SPDE while improving on FNO by up to an order of magnitude and even surpassing NORS on the singular dynamical $\boldsymbolΦ^4_2$ model. Although FNO-CF already challenges NORS, we show that the weak performance of NORS across noise resolutions also arises because previous studies renormalise only the solution data and fail to renormalise the input model feature vectors (MFVs). NORS is thus forced to predict a convergent solution from a divergent input. We develop BPHZ-Renorm, the first package for BPHZ renormalisation of MFVs, which reduces the error of NORS by up to another order of magnitude. Our results show that FNO is already a strong baseline for many SPDE benchmarks and that theoretically informed adjustments to existing SPDE-specific models unlock substantial further performance. Our code and BPHZ-Renorm can be found at <a href="https://github.com/EEthanShi/FNO-is-already-clean" target="_blank" rel="noopener">https://github.com/EEthanShi/FNO-is-already-clean</a></div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Fourier neural operators (FNO) underperform SPDE-specific models such as NORS when learning stochastic PDEs. NORS in turn performs inconsistently across noise resolutions.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors identify an information bottleneck: the lifting layer must compress the full Brownian trajectory into fewer channels. They prove a positive lower bound on FNO error when the width is below the number of time steps, and both results are formally verified in Lean 4 with Mathlib. They propose FNO-CF, which takes the instantaneous Brownian increment as input. They also develop BPHZ-Renorm, a package that renormalizes the model feature vectors (MFVs) used by NORS.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">FNO-CF improves on FNO by up to an order of magnitude across five SPDE benchmarks and surpasses NORS on the dynamic Φ^4_2 model. BPHZ renormalization of MFVs reduces NORS error by up to another order of magnitude when tested at larger noise truncations.</p><div class="sum-table"><table><thead><tr><th>SPDE</th><th>FNO</th><th>FNO-CF</th><th>NORS</th></tr></thead><tbody><tr><td>Φ^4_1</td><td>0.0194</td><td>0.000752</td><td>0.000135</td></tr><tr><td>Navier–Stokes</td><td>0.0361</td><td>0.0287</td><td>0.0193</td></tr><tr><td>KPZ</td><td>0.0146</td><td>0.00759</td><td>0.00198</td></tr><tr><td>Φ^4_2</td><td>0.0473</td><td>0.0335</td><td>0.0409</td></tr><tr><td>Φ^4_3</td><td>0.235</td><td>0.113</td><td>0.0727</td></tr></tbody></table><div class="tbl-cap">Relative L2 test error at width 32 (excerpt)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

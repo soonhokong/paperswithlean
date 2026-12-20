@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better Than a Perfect Match? When Soft-DTW Divergences Reward Distortion · Papers With Lean</title>
+<meta name="description" content="Soft-DTW divergences were introduced to tolerate temporal misalignment while ensuring that exact matches receive the lowest loss. Here, we show that both the ordinary and sharp divergences can instead reward distorted predictions under the standard squared Euclidean cost. Using…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Better Than a Perfect Match? When Soft-DTW Divergences Reward Distortion">
+<meta property="og:description" content="Soft-DTW divergences were introduced to tolerate temporal misalignment while ensuring that exact matches receive the lowest loss. Here, we show that both the ordinary and sharp divergences can instead reward distorted predictions under the standard squared Euclidean cost. Using…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.28056.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.28056.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.28056v1" target="_blank" rel="noopener"><img src="../thumbs/2612.28056.jpg" alt="First page of Better Than a Perfect Match? When Soft-DTW Divergences Reward Distortion"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Better Than a Perfect Match? When Soft-DTW Divergences Reward Distortion</h1>
+        <p class="authors">Yechan Cho, Jaeson Jang</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          <span class="badge">cs.LG</span> <span class="badge">stat.ML</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.28056v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.28056" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Provides a standalone Lean 4 formalization of the paper&#x27;s proofs that soft-DTW divergences can reward distorted predictions, alongside verification scripts.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Soft-DTW divergences were introduced to tolerate temporal misalignment while ensuring that exact matches receive the lowest loss. Here, we show that both the ordinary and sharp divergences can instead reward distorted predictions under the standard squared Euclidean cost. Using simple, strictly increasing signals with only ten time points each, we demonstrate two distinct failures: an exact match can be a strict local minimum yet be outperformed by a different signal, or it can be a saddle point where arbitrarily small distortions reduce both losses. We further generalize these constructions to longer sequences. Among finite, symmetric, nonnegative ground costs vanishing at equality, we show that no nonzero temperature-independent smooth cost on the real line guarantees ordinary divergence nonnegativity across all temperatures, whereas a temperature-matched logarithmic correction restores this guarantee. For the sharp divergence, even at a fixed temperature, every nonzero length-independent cost in this class fails on sufficiently long signals. In model classes admitting certain shared linear readout updates from an exact fit, minimizing expected alignment loss prevents vanishing reconstruction error even with noiseless labels. Exploratory neural network experiments show that reconstruction accuracy can deteriorate as training loss continues to decrease.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Soft-DTW divergences were designed to tolerate temporal misalignment while assigning the lowest loss to exact matches. Their nonnegativity under squared Euclidean cost had only been conjectured, and some later work treated it as established.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Explicit ten-point, strictly increasing signals are built and certified with exact integer inequalities and interval arithmetic. These show that exact matches can be strict local minima that other signals beat, or shared saddle points. The constructions are extended to longer sequences and other ground costs, and the analysis covers shared-parameter model classes. The proofs come with verification scripts and a standalone Lean 4 formalization.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.28056/geometry.png" alt=""><figcaption>Figure 1: Both ordinary and sharp soft-DTW divergences can favor an imperfect prediction over an exact match, even with just ten time points. A Standardized signals x , y and their standardized midpoint m=\mathrm{z}(x+y) . Both losses are zero for a perfect prediction ( x ) but negative for an imperfect one ( y ). B Along \mathrm{z}(x+u(y-x)) , both losses initially rise (inset) before falling bel</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Both the ordinary and sharp divergences can be negative, refuting both nonnegativity conjectures. No nonzero temperature-independent smooth cost ensures ordinary-divergence nonnegativity at all temperatures, while a temperature-matched logarithmic correction does. Experiments find shared saddles on many noise, random-walk, UCR and real-world signals, and reconstruction error can grow while training loss keeps falling.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.28056/figure2.png" alt=""><figcaption>Figure 2: At n=128 and \gamma=8 , all 32 white-noise signals and all 32 walks met the shared saddle criterion, but no smooth curves did. Cells reuse 32 standardized signals per family. Longer noise and walk prefixes extend the observation period. Smooth and UCR signals vary in resolution. Both curvatures must be below -10^{-6} on one tangent and above 10^{-6} on another.</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

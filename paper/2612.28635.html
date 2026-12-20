@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Compiler for Position-independent KV Cache Reuse · Papers With Lean</title>
+<meta name="description" content="We provide a programming languages foundation for writing and mechanically optimizing programs that call Language Models (LMs) capable of position-independent caching. The conventional mechanism to improve efficiency in programs that call LMs is the prefix KV cache. This was…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Compiler for Position-independent KV Cache Reuse">
+<meta property="og:description" content="We provide a programming languages foundation for writing and mechanically optimizing programs that call Language Models (LMs) capable of position-independent caching. The conventional mechanism to improve efficiency in programs that call LMs is the prefix KV cache. This was…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.28635.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.28635.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.28635v1" target="_blank" rel="noopener"><img src="../thumbs/2612.28635.jpg" alt="First page of A Compiler for Position-independent KV Cache Reuse"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">A Compiler for Position-independent KV Cache Reuse</h1>
+        <p class="authors">Leonardo Hernandez Cano, Jacob LoRocco, Hendrik Strobelt, Armando Solar-Lezama, Nathan Fulton</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=type-theory">type-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.28635v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.28635" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All theorems, lemmas and corollaries of the SpanIR metatheory (semantic and pipeline preservation) are mechanized in Lean 4 without extra axioms.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We provide a programming languages foundation for writing and mechanically optimizing programs that call Language Models (LMs) capable of position-independent caching. The conventional mechanism to improve efficiency in programs that call LMs is the prefix KV cache. This was particularly effective and easy to exploit in early programs that use LMs, because they often followed the &#x27;chatbot&#x27; pattern, where a user and a LM take turns extending a growing prefix. However, prefix KV caching is fundamentally limited in modern LM workloads, which exhibit more complex data dependencies. As a response, there is increasing research into generalizing prefix KV caching, building towards LMs that allow position-independent caching. This calls for a programming model expressive enough to capture the program optimization opportunities enabled by this incoming generation of models. To this end, we present a formal language for writing programs that call models of that kind, a theory for symbolically reasoning about the executions of these programs, and an analysis to symbolically derive bounds on the computational resources incurred in executing them. We leverage these foundations and develop a just-in-time optimizing compiler, SpanCompiler, for programs that call LMs capable of position-independent caching. We measure the execution costs of compiled programs on one hundred eleven programs ported from existing suites and libraries, running the compiled programs with existing models that approximate position-independent caching as the substrate. We show that, compared to running the programs as written, without optimizing rewrites, on the same models, the compiler lowers peak device memory by 27% (geometric mean across the corpus) when optimizing for memory, at 1.25 times the latency. When optimizing for latency, its effect is neutral, at 0.96 times the latency of the programs as written.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Prefix KV caching limits efficiency for LM-calling programs with complex data dependencies. Emerging position-independent caching models need a programming model able to express and exploit cache reuse at any prompt position.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors define SpanLM, an abstraction of position-independent caching, and SpanIR, a typed imperative language with a reference semantics. A symbolic execution produces execution summaries, from which symbolic upper bounds on peak KV memory, work and latency are derived. A graph-search optimizer then rewrites programs under refinement guarantees, packaged as the just-in-time compiler SpanCompiler for a Python subset. The metatheory, including semantic preservation and pipeline preservation, is mechanized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Across 111 ported programs run on EPIC, Block-Attention and KVLink, memory-optimized compilation lowers peak device memory by 27% (geometric mean) at 1.25x latency. Latency-optimized compilation is roughly neutral at 0.96x latency. All stated theorems are proved in Lean 4 with only Lean&#x27;s standard axioms.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

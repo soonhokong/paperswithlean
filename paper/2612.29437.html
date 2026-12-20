@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint Discrete Diffusion · Papers With Lean</title>
+<meta name="description" content="Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution. We introduce joint discrete…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Joint Discrete Diffusion">
+<meta property="og:description" content="Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution. We introduce joint discrete…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.29437.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.29437.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.29437v1" target="_blank" rel="noopener"><img src="../thumbs/2612.29437.jpg" alt="First page of Joint Discrete Diffusion"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Joint Discrete Diffusion</h1>
+        <p class="authors">Andreas Bjerregaard, Ole Winther</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.CL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.29437v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.29437" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/yhsure/joint-discrete-diffusion" target="_blank" rel="noopener" title="yhsure/joint-discrete-diffusion">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Core theoretical results (reveal-order ELBO, exact low-rank CRF inference and sampling, r^2 attenuation bound) are formalized in Lean 4 in the repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution. We introduce joint discrete diffusion (JoDD), which adds a small linear-chain conditional random field (CRF) head to a frozen diffusion backbone to model the joint distribution over missing tokens with exact full-vocabulary normalization, marginalization, and sampling. Two ideas make this work in practice: a low-rank contextual parameterization of the pairwise transitions that adds little overhead, and a reveal-all objective that scores all missing tokens at once. Standard small-reveal ELBO training rarely reveals neighboring tokens together and therefore weakly supervises token dependence; reveal-all training removes this bottleneck and lets a single head work on any denoising budget. Across four frozen backbones (iLLaDA, Dream, MDLM, and Duo), a single $\sim$100k-parameter head outperforms native decoding in half the steps ($1.9\times$ throughput) and matched token entropy. From human text-arena evaluations on iLLaDA, reviewers strongly prefer JoDD over both a $1.7\times$ slower finetuned model and other joint approaches. Finally, a single cross-domain shared head extends these gains to math and code, matching finetuned accuracy roughly $1.2\times$ faster — tasks where sampling multiple tokens per step is inherently difficult.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Discrete diffusion language models sample tokens independently within each step, so quality degrades sharply at low step counts. Modeling the joint distribution over missing tokens tractably could allow faster generation.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A small linear-chain CRF head with low-rank contextual pairwise factors is attached to a frozen diffusion backbone, giving exact normalization, marginalization, and sampling over the full vocabulary. The head is trained with a reveal-all objective that scores all missing tokens jointly, rather than the standard small-reveal ELBO that weakly supervises token dependence. Theoretical results, including the reveal-order ELBO, exact CRF inference and sampling, and the r^2 attenuation bound with its sharpness construction, are proved in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Across four backbones (iLLaDA, Dream, MDLM, Duo), a head of about 100k parameters beats native decoding with half the steps, about 1.9x throughput. Human reviewers prefer JoDD over a slower finetuned model and other joint approaches. A shared cross-domain head matches finetuned accuracy on math and code about 1.2x faster.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.29437/human_preference.png" alt=""><figcaption>Figure 7: Human preference for text continuations. A: Preference averaged equally over opponents, with generation time below. B: Preference for the row model over the column model. C: Preference for JoDD over each baseline, using all reviewers (orange) or omitting one at a time (gray). Ties count as half a win. Error bars in A are 95% confidence intervals over comparisons. Native denotes finetuned</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Backbone</th><th>Steps (Native/Joint)</th><th>Native NLL</th><th>Joint NLL</th><th>Speedup</th></tr></thead><tbody><tr><td>iLLaDA</td><td>32/16</td><td>5.088</td><td>4.692</td><td>1.91x</td></tr><tr><td>Dream</td><td>32/16</td><td>5.396</td><td>5.094</td><td>1.91x</td></tr><tr><td>SDLLM-MDLM</td><td>32/16</td><td>5.297</td><td>4.919</td><td>1.84x</td></tr><tr><td>SDLLM-Duo</td><td>128/64</td><td>4.516</td><td>4.156</td><td>1.86x</td></tr></tbody></table><div class="tbl-cap">Better scores with half the steps (GPT-2 NLL per token, lower is better)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

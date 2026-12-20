@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-Checked Triple Correctness of Scientific Simulations · Papers With Lean</title>
+<meta name="description" content="We introduce machine-checked triple correctness: mathematical and software correctness are proved, with the proofs checked by machine; physical correctness, which no proof can establish, is tested against observation under protocols and data frozen in advance, and the comparison…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Checked Triple Correctness of Scientific Simulations">
+<meta property="og:description" content="We introduce machine-checked triple correctness: mathematical and software correctness are proved, with the proofs checked by machine; physical correctness, which no proof can establish, is tested against observation under protocols and data frozen in advance, and the comparison…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.27284.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.27284.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.27284v1" target="_blank" rel="noopener"><img src="../thumbs/2612.27284.jpg" alt="First page of Machine-Checked Triple Correctness of Scientific Simulations"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Machine-Checked Triple Correctness of Scientific Simulations</h1>
+        <p class="authors">Xinrun Wang, Chang Yang</p>
+        <div class="row">
+          <span class="badge">cs.CE</span>
+          <span class="date">Oct 28, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-blue" href="../#tag=physics">physics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.27284v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.27284" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">About 219k lines of Lean 4 and Mathlib prove the mathematics and the soundness of compiled certificate checkers that re-check simulation solver output in exact arithmetic.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We introduce machine-checked triple correctness: mathematical and software correctness are proved, with the proofs checked by machine; physical correctness, which no proof can establish, is tested against observation under protocols and data frozen in advance, and the comparison is recomputed by machine. The method, verify the checker, not the solver, comes from certifying algorithms and proof checking: untrusted solvers emit certificates that Lean programs, proved sound, re-check in exact arithmetic; what is new is its reach to nonlinear self-consistent problems of materials science at near-production settings. In our realisation, Formal-in-Silico, 659 of 836 recorded claims are machine-proved, 303 of them down to the executed code. For silicon, the band gap of a discretised Kohn-Sham LDA model at pre-registered settings is bounded over the whole Brillouin zone to [0.4146, 0.4856] eV, 0.741–0.847 eV below experiment, so that the deviation contains no algebraic, rounding or software error. Given certified discrete problems under protocols frozen in advance, ABINIT, Quantum ESPRESSO and DFTK at default or tutorial settings fell outside the certified intervals in all 33 runs that gave numbers, 29 of them silently; on a shifted grid Quantum ESPRESSO solves a different discrete problem, with a gap about 20 meV above the certified one. Of 47 comparable binary CALPHAD database files, 21 define a model that does not reproduce, beyond the printed digits, at least one invariant reaction of the table printed in their own paper; where the certified temperature interval is closed, most such disagreements are below 1 K and the largest is 7.5 K; in 21 of 63, pycalphad at its default settings returns an equilibrium proven not to be the global equilibrium of the defined model.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Results from scientific simulations such as DFT, FEM, MD and CALPHAD are usually trusted only on the basis of comparisons with analytic solutions, experiment or other codes. When a result disagrees with experiment, these comparisons cannot say which link in the chain from physical model to floating-point execution failed.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors define &#x27;triple correctness&#x27;: physical correctness, tested against observation under pre-registered protocols, plus mathematical and software correctness, both machine-checked. Large untrusted solvers emit certificates that compiled Lean 4 checkers re-check in exact rational or interval arithmetic. Each checker carries a soundness theorem, built on Mathlib, about the very function that is compiled. Small C kernels are verified with Frama-C, parallel protocols are model-checked in TLA+, and every claim is recorded in a public ledger with trust levels T0–T4 and validation grades V0–V3.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The realisation comprises about 219k lines of Lean (some 9.1k theorems); 659 of 836 recorded claims are machine-proved, 303 of them down to the executed code. The KS-LDA silicon band gap is certified to [0.4146, 0.4856] eV, 0.741–0.847 eV below experiment. ABINIT, Quantum ESPRESSO and DFTK fell outside the certified intervals in all 33 runs that gave numbers, and pycalphad returned non-global equilibria in 21 of 63 cases.</p><div class="sum-table"><table><thead><tr><th>Domain</th><th>Claims</th><th>T4</th><th>T3</th><th>T0</th></tr></thead><tbody><tr><td>mini-DFT</td><td>635</td><td>234</td><td>261</td><td>119</td></tr><tr><td>mini-FEM</td><td>56</td><td>14</td><td>37</td><td>5</td></tr><tr><td>mini-MD</td><td>60</td><td>26</td><td>31</td><td>3</td></tr><tr><td>mini-CALPHAD</td><td>74</td><td>26</td><td>22</td><td>14</td></tr><tr><td>Total</td><td>836</td><td>303</td><td>356</td><td>144</td></tr></tbody></table><div class="tbl-cap">Claims by domain and trust level</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
