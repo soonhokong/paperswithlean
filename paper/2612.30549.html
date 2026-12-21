@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Survives the Proof? How Lean Proof Packaging Changes Premise Retrieval Scores · Papers With Lean</title>
+<meta name="description" content="When a Lean proof uses one direction of an equivalence, a dependency extractor may credit the equivalence itself, both directions, or the lemmas behind the chosen direction. How much does that choice matter to a retrieval score? We replace projections with their original…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Survives the Proof? How Lean Proof Packaging Changes Premise Retrieval Scores">
+<meta property="og:description" content="When a Lean proof uses one direction of an equivalence, a dependency extractor may credit the equivalence itself, both directions, or the lemmas behind the chosen direction. How much does that choice matter to a retrieval score? We replace projections with their original…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.30549.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.30549.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.30549v1" target="_blank" rel="noopener"><img src="../thumbs/2612.30549.jpg" alt="First page of What Survives the Proof? How Lean Proof Packaging Changes Premise Retrieval Scores"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">What Survives the Proof? How Lean Proof Packaging Changes Premise Retrieval Scores</h1>
+        <p class="authors">Zehao Lin</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Dec 18, 2026 · v1</span>
+          <span class="badge">cs.IR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-orange" href="../#tag=benchmark">benchmark</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-slate" href="../#tag=meta-study">meta-study</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.30549v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.30549" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/glin93/ramanujan-pi-lean" target="_blank" rel="noopener" title="glin93/ramanujan-pi-lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Rewrites Mathlib and project proofs by inlining projections, kernel-checks them in Lean 4, and measures how premise-retrieval labels and Recall@5 change.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">When a Lean proof uses one direction of an equivalence, a dependency extractor may credit the equivalence itself, both directions, or the lemmas behind the chosen direction. How much does that choice matter to a retrieval score? We replace projections with their original component proofs and submit each rewrite to Lean&#x27;s kernel. In a fixed sample of 1,834 mathlib modules, 2,090 of 2,573 rewritten consumers gain direct theorem references, while 927 lose transitive theorem references beyond the disappearing bundles. Holding rankings fixed, mean Recall@5 falls from 22.64% to 15.06% for a statement-based BM25 retriever on 2,093 paired queries. A frozen ReProver reranker on a smaller sample scores 21.56% and 12.04% on the same two label conventions. Much of the asymmetry is visible before reranking. We then vary the argument and the final reduction in two separate developments. In a logged proof of Ramanujan&#x27;s series, six of 25 stage labels change while all other reachable declarations remain fixed. These results motivate reporting sensitivity to accepted proofs alongside retrieval scores and recording search decisions at the time they occur.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Premise-retrieval benchmarks for Lean derive ground-truth labels from dependencies of accepted proofs. When a proof uses one direction of a bundled equivalence or conjunction, the extractor&#x27;s labeling choice can change retrieval scores even though the goal and the ranked list are unchanged.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Projections of equivalences and conjunctions are replaced by their original component proofs, and each rewrite is checked by Lean&#x27;s kernel. Direct and transitive dependency labels are compared across 1,834 Mathlib modules and two project libraries. Fixed BM25 and frozen ReProver rankings are then scored under both label conventions. Two further case studies vary a mathematical argument (a minimax regret upper bound) and the final reduction of a logged proof of Ramanujan&#x27;s 1/π series.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Of 2,573 rewritten Mathlib consumers, 2,090 gain direct theorem references and 927 lose transitive ones. With rankings held fixed, BM25 Recall@5 falls from 22.64% to 15.06%, and ReProver&#x27;s falls from 21.56% to 12.04%. In the Ramanujan proof, alternative endings change six of 25 stage labels while all other reachable declarations stay the same.</p><div class="sum-table"><table><thead><tr><th>Ranker</th><th>Depth</th><th>Pairs</th><th>Original</th><th>Inline</th><th>Change</th></tr></thead><tbody><tr><td>BM25, full</td><td>Direct</td><td>2,093</td><td>22.64</td><td>15.06</td><td>-7.58</td></tr><tr><td>BM25, subset</td><td>Direct</td><td>122</td><td>22.87</td><td>14.51</td><td>-8.36</td></tr><tr><td>ReProver</td><td>Direct</td><td>122</td><td>21.56</td><td>12.04</td><td>-9.52</td></tr><tr><td>ReProver</td><td>Closure</td><td>125</td><td>2.26</td><td>1.87</td><td>-0.39</td></tr></tbody></table><div class="tbl-cap">Recall@5 under original vs. inlined labels</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
