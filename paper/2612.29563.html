@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNARKUNSAT: Verifiable UNSAT at Scale · Papers With Lean</title>
+<meta name="description" content="As AI-generated code enters production and safety-critical software grows increasingly complex, formal verification is becoming essential for establishing software correctness and security. A broad class of verification tasks reduces to Boolean unsatisfiability (UNSAT), for…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SNARKUNSAT: Verifiable UNSAT at Scale">
+<meta property="og:description" content="As AI-generated code enters production and safety-critical software grows increasingly complex, formal verification is becoming essential for establishing software correctness and security. A broad class of verification tasks reduces to Boolean unsatisfiability (UNSAT), for…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.29563.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.29563.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.29563v1" target="_blank" rel="noopener"><img src="../thumbs/2612.29563.jpg" alt="First page of SNARKUNSAT: Verifiable UNSAT at Scale"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">SNARKUNSAT: Verifiable UNSAT at Scale</h1>
+        <p class="authors">Ashwin Karthikeyan, Kuldeep S. Meel, Anwar Hithnawi</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-amber" href="../#tag=cryptography">cryptography</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.29563v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.29563" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/pps-lab/snarkunsat" target="_blank" rel="noopener" title="pps-lab/snarkunsat">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Implements the verifier for sharded SNARK certificates of UNSAT in Lean 4 and proves its adaptive soundness end-to-end, from DIMACS parsing to UNSAT.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">As AI-generated code enters production and safety-critical software grows increasingly complex, formal verification is becoming essential for establishing software correctness and security. A broad class of verification tasks reduces to Boolean unsatisfiability (UNSAT), for which solver-generated witnesses enable independent validation of solver verdicts. However, these witnesses can grow to tens of gigabytes within an hour of solving, and disclosing either the formula or the witness may expose sensitive implementation details of proprietary software. zk-SNARKs offer a promising approach to addressing both challenges simultaneously. However, existing approaches incur prohibitive computational and memory overhead due to their witness representations and shift the trust burden from the solver to an unverified implementation of a cryptographic proof system. We present SnarkUnsat, a SNARK for UNSAT, and its zero-knowledge counterpart, zk-SnarkUnsat. Our constraint system efficiently checks solver-produced witnesses by eliminating two major sources of overhead in prior approaches: padding every clause to the maximum clause width and materializing intermediate inference steps in the witness. As a result, the execution trace scales with the number of literal occurrences in the witness, rather than its padded and unfolded representation. To handle large witnesses within bounded memory, we partition the execution trace into shards, each provable within a configurable memory budget. The resulting shard certificates can either be recursively aggregated into a single succinct argument or verified directly by a Lean-implemented verifier with end-to-end machine-checked soundness, from parsing the formula to establishing UNSAT. On the SAT Competition 2025 benchmarks, SnarkUnsat and recursively aggregated zk-SnarkUnsat each certify all 148 solver-produced witnesses, whereas prior work certifies only 19.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">UNSAT witnesses from SAT solvers can reach tens of gigabytes, and disclosing them or the formula can leak proprietary details. Existing zk-SNARK approaches for UNSAT have prohibitive overhead and rely on unverified implementations of the cryptographic proof system.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">SnarkUnsat is a STARK-based constraint system, built in Rust on Plonky3, that checks LRUP witnesses without padding clauses to the maximum width or materializing intermediate inference steps. Its trace therefore scales with the number of literal occurrences. The trace is split into shards, each provable within a configurable memory budget, and the shard certificates are either aggregated recursively or checked by a verifier written in Lean. Adaptive soundness of the Lean verifier is proved in Lean using only the standard axioms, and the executable verifier is compiled from the same definitions the theorem is stated about.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On the SAT Competition 2025 benchmarks, SnarkUnsat and recursively aggregated zk-SnarkUnsat each certify all 148 solver-produced witnesses within 10,000 s, whereas prior work (ZK-ProVer) certifies 19. The trusted base reduces to the theorem statement plus the Lean compiler and runtime.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refuto: Testing Formalized Mathematics by Interpretation · Papers With Lean</title>
+<meta name="description" content="A mechanized proof can establish the wrong theorem: the kernel checks that a formal statement follows from its assumptions, not that it matches the public claim. We call that unchecked link the formalization&#x27;s reading. Even hundreds of proved theorems can leave a definition…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Refuto: Testing Formalized Mathematics by Interpretation">
+<meta property="og:description" content="A mechanized proof can establish the wrong theorem: the kernel checks that a formal statement follows from its assumptions, not that it matches the public claim. We call that unchecked link the formalization&#x27;s reading. Even hundreds of proved theorems can leave a definition…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.29792.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.29792.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.29792v1" target="_blank" rel="noopener"><img src="../thumbs/2612.29792.jpg" alt="First page of Refuto: Testing Formalized Mathematics by Interpretation"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Refuto: Testing Formalized Mathematics by Interpretation</h1>
+        <p class="authors">Yifeng He, Xiaoyun Gong, Yinzhe Zhao, Jicheng Wang, Wenbo Chen, Hao Chen</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-orange" href="../#tag=benchmark">benchmark</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.29792v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.29792" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds Refuto, a Lean 4 auditor that checks formalizations&#x27; readings via interpretations, LLM-agent proof search, and fresh-kernel replay of certificates.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A mechanized proof can establish the wrong theorem: the kernel checks that a formal statement follows from its assumptions, not that it matches the public claim. We call that unchecked link the formalization&#x27;s reading. Even hundreds of proved theorems can leave a definition unconstrained. When we altered a Lean definition of graph $r$-degeneracy to accept every graph at $r=0$, all 812 theorems in the module still checked unchanged. Checking equivalence with a manuscript transcription (a reference) misses this gap, because equivalence with a proved theorem reduces to proving the reference. We instead test readings by interpretation, reinterpreting symbols inside the prover to test what proved theorems guarantee about a definition. A protection proof shows that every model of the retained theorems satisfies the reference, whereas a Padoa separation exhibits an admissible replacement violating it. For hereditary predicates under monotone constraints, one canonical candidate suffices. We build Refuto, a Lean 4 auditor that fixes each proof obligation by rule, delegates search to an isolated language-model agent, and replays each proof in a fresh kernel over three standard axioms while reviewers judge reference fidelity and external facts. Without references, Refuto detects 74 of 144 real misformalizations in Corrigenda across two agents (50 automatically, 24 as confirmed leads) and refutes all 60 false ProofNet statements. With body-blind manuscript references, Refuto catches 37 of 51 instance-falsifying edits in Errata with zero false alarms, whereas an agent choosing its own goals raises kernel-checked false alarms on faithful code. Across five public Lean repositories, we obtained kernel-checked evidence for 21 defects: 11 prose-reported discrepancies turned into Lean counterexamples and 10 defects reported upstream (6 confirmed, 1 acknowledged).</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Proof kernels check that a formal statement follows from its assumptions, not that definitions and statements match the intended mathematical claim. Misformalizations such as vacuous hypotheses, trivialized definitions, and weakened statements are common in Lean libraries and benchmarks. Checking equivalence with a manuscript reference fails for proved theorems, because that equivalence reduces to proving the reference.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors develop a prover-independent theory of interpretations, mechanized in Lean 4. Protection proofs show that every model of the retained theorems satisfies a reference, and Padoa-style separations exhibit admissible replacements that violate it. Refuto runs a three-step audit: it checks hypotheses for contradictions and trivial predicates, tests definitions against references, and tests open and proved statements under definition edits. Goals are fixed by rule, proof search is delegated to an isolated LLM agent, and every proof is replayed in a fresh kernel over three standard axioms. Two benchmarks are introduced: Corrigenda, built from real formal-conjectures misformalization fixes, and Errata, built from planted definition edits.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Without references, Refuto detects 74 of 144 real misformalizations in Corrigenda and refutes all 60 false ProofNet statements. With body-blind references, it catches 37 of 51 instance-falsifying Errata edits with zero false alarms. Across five public Lean repositories it found kernel-checked evidence for 21 defects; of the 10 reported upstream, maintainers confirmed 6 and acknowledged 1.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.29792/rq2-errors.png" alt=""><figcaption>Figure 6: Reference-free recall and 95\text{\,}\mathrm{\%} Wilson intervals across Corrigenda categories ( N=144 ).</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.29792/rq4-ablation.png" alt=""><figcaption>Figure 9: Set overlap of Corrigenda detections ( N=144 ) across Codex, Claude Code, and mechanical search.</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Benchmark</th><th>N</th><th>Codex</th><th>Claude</th><th>Union</th><th>FA</th></tr></thead><tbody><tr><td>Corrigenda total</td><td>144</td><td>65</td><td>65</td><td>74</td><td>0</td></tr><tr><td>ProofNet</td><td>60</td><td>60</td><td>–</td><td>–</td><td>0</td></tr><tr><td>Errata</td><td>69</td><td>39</td><td>39</td><td>39</td><td>0</td></tr><tr><td>Errata inst.-falsifying</td><td>51</td><td>37</td><td>37</td><td>37</td><td>–</td></tr></tbody></table><div class="tbl-cap">Detections by benchmark (FA = false alarms)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

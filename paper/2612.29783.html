@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut Generation with Large Language Models and Formal Verification · Papers With Lean</title>
+<meta name="description" content="Cutting planes are an important component of modern mixed integer programming solvers. However, developing a new cut family traditionally requires substantial effort from optimisation experts to prove its validity and design an effective separation algorithm. In this paper, we…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cut Generation with Large Language Models and Formal Verification">
+<meta property="og:description" content="Cutting planes are an important component of modern mixed integer programming solvers. However, developing a new cut family traditionally requires substantial effort from optimisation experts to prove its validity and design an effective separation algorithm. In this paper, we…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.29783.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.29783.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.29783v1" target="_blank" rel="noopener"><img src="../thumbs/2612.29783.jpg" alt="First page of Cut Generation with Large Language Models and Formal Verification"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Cut Generation with Large Language Models and Formal Verification</h1>
+        <p class="authors">Yuan Sun, Andreas T. Ernst, Xiaodong Li, Angus Kenny, Simon Bowly</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 17, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.29783v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.29783" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">An LLM generates cutting-plane families, separators, and their validity proofs in Lean 4. Lean checks the proofs and compiles accepted separators to C for use in Gurobi callbacks.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Cutting planes are an important component of modern mixed integer programming solvers. However, developing a new cut family traditionally requires substantial effort from optimisation experts to prove its validity and design an effective separation algorithm. In this paper, we develop a Neuro-Symbolic Cut Generation (NSCG) framework to automate this process. We use a large language model (LLM) to propose cut families and their separation algorithms, while Lean 4 checks their mathematical properties required. For each generated family, the LLM needs to prove that every cut is valid for the integer-feasible solutions of all problem instances. For each separator, it needs to prove that every returned cut belongs to the family and is violated by a fractional solution supplied at run time. An invalid cut cannot pass formal verification and thus cannot reach the solver. We apply NSCG to the capacitated vehicle routing problem (CVRP) and the maximum edge-disjoint paths problem. The experimental results show that NSCG can generate certified cut families with little manual effort, and that adding these cuts helps Gurobi solve both problems more efficiently than the default solver. Furthermore, after refinement with solver feedback, NSCG generates a cut family that is competitive with well-established separators for the CVRP.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Developing new cutting-plane families for mixed integer programming takes expert effort to prove validity and to design separators. LLM-generated inequalities checked only by testing carry no general correctness guarantee.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The Neuro-Symbolic Cut Generation (NSCG) framework starts from a human-reviewed, frozen Lean encoding of the MIP formulation. An LLM proposes a cut family with a Lean proof that it is valid for all integer-feasible solutions. Once the family is accepted and frozen, the LLM writes a separator and proves that every returned cut belongs to the family and is violated by the run-time LP solution; acceptance requires type-checking plus a dependency audit. Accepted separators are compiled from Lean to C and connected to Gurobi via callbacks.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On CVRP, the generated family R001 helped Gurobi solve 8 of 22 training instances, versus 3 for the default solver. A feedback-refined family, R006, outperformed the CVRPSEP separators on 35 larger test instances. On the maximum edge-disjoint paths problem, the level-parity family helped Gurobi solve all 10 instances, versus 7 for the default solver.</p><div class="sum-table"><table><thead><tr><th>Method</th><th>Score</th><th>Solved</th><th>Gap</th></tr></thead><tbody><tr><td>Default</td><td>0.840</td><td>3</td><td>3.18%</td></tr><tr><td>CAP</td><td>1.434</td><td>13</td><td>0.82%</td></tr><tr><td>MSTAR</td><td>1.478</td><td>14</td><td>0.74%</td></tr><tr><td>CVRPSEP</td><td>1.446</td><td>14</td><td>0.66%</td></tr><tr><td>R006</td><td>1.539</td><td>15</td><td>0.62%</td></tr></tbody></table><div class="tbl-cap">CVRP training instances: solver-feedback family R006 vs. established separators</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
