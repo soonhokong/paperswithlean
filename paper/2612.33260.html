@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fewest Edge Counters for Exact Block Profiles: Settling the 1994 Conjecture of Ball and Larus · Papers With Lean</title>
+<meta name="description" content="A profiler often needs only one number per basic block: how many times it ran. It can get these numbers by counting control transfers on a few edges and solving for the rest. Fewer counters mean less instrumentation, so which edges should it count? In 1994 Ball and Larus asked…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fewest Edge Counters for Exact Block Profiles: Settling the 1994 Conjecture of Ball and Larus">
+<meta property="og:description" content="A profiler often needs only one number per basic block: how many times it ran. It can get these numbers by counting control transfers on a few edges and solving for the rest. Fewer counters mean less instrumentation, so which edges should it count? In 1994 Ball and Larus asked…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.33260.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.33260.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.33260v1" target="_blank" rel="noopener"><img src="../thumbs/2612.33260.jpg" alt="First page of Fewest Edge Counters for Exact Block Profiles: Settling the 1994 Conjecture of Ball and Larus"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Fewest Edge Counters for Exact Block Profiles: Settling the 1994 Conjecture of Ball and Larus</h1>
+        <p class="authors">S M Abdulla Al Mamun, Mohd. Ruhul Ameen, Akif Islam</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 20, 2026 · v1</span>
+          <span class="badge">cs.PL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.33260v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.33260" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Main NP-hardness/APX results, a certificate-checker soundness proof, and kernel-evaluated optima for 12 compiler graphs are formalized in Lean 4 (187 modules), alongside Coq.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A profiler often needs only one number per basic block: how many times it ran. It can get these numbers by counting control transfers on a few edges and solving for the rest. Fewer counters mean less instrumentation, so which edges should it count? In 1994 Ball and Larus asked this question, gave a heuristic, and conjectured that finding the fewest counters is NP-complete. The question has stayed open since then. We prove their conjecture. Choosing the fewest edge counters, or the cheapest ones, is NP-complete and APX-hard, even on simple acyclic control-flow graphs in which every block has at most two predecessors and two successors. The result holds whether or not the profiler knows the number of calls, and for a single execution as well as for many. The key is to view what unmeasured edges can hide as cycles in a graph of block ports, and to study how these cycles interact through shared blocks. The same view gives an exact algorithm whose cost grows only with a small structural parameter, and a simple priority rule that never makes a spanning-tree plan worse. The main hardness results are machine-checked in Coq and Lean. On 2,751 compiler graphs from ten open-source C projects, the rule left only 14 counters above the optimum. In executable builds, however, almost all of an apparent saving in counter updates came from choosing a different spanning tree, not from counting fewer edges.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Ball and Larus conjectured in 1994 that choosing the fewest edge counters needed to recover exact basic-block execution counts is NP-complete. The question had remained open for three decades.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Control-flow edges are viewed as edges of a port graph that splits each block into departure and arrival ports. Unmeasured edges can hide only cycles in this graph, and interactions between port cycles (&#x27;rings&#x27;) are captured by a ring interaction graph whose minimum feedback vertex set gives the exact savings. Hardness follows from reductions, and an FPT algorithm and a cyclic-priority rule are derived. The main results are machine-checked in Coq and Lean 4, including a Lean-verified sound certificate checker that is run on every compiler graph.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The problem is NP-complete and APX-hard even on binary DAGs, in known-total, unknown-total and one-walk settings, with an exact 2^{3q}(n+m)^{O(1)} algorithm. On 2,751 held-out GCC graphs, cyclic priority was only 14 counters above the certified optimum. Most of the apparent update savings in executable builds came from the choice of spanning tree.</p><div class="sum-table"><table><thead><tr><th>Plan</th><th>All</th><th>Excess</th></tr></thead><tbody><tr><td>Tree complement</td><td>58,010</td><td>1,738</td></tr><tr><td>Marked, original order (Ball–Larus)</td><td>57,450</td><td>1,178</td></tr><tr><td>Unmarked, cyclic first</td><td>56,286</td><td>14</td></tr><tr><td>Minimum (certified)</td><td>56,272</td><td>0</td></tr></tbody></table><div class="tbl-cap">Total counters by plan on compiler graphs (excerpt)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

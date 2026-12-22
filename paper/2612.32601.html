@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem Reuse and the Language of a Formalization · Papers With Lean</title>
+<meta name="description" content="Can the way a theorem is stated and proved reveal its general value beyond the problem that motivated it? For a theorem in a Lean project, one sign of that wider value is its later inclusion in Mathlib, Lean&#x27;s shared mathematics library. We ask whether that later decision could…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Theorem Reuse and the Language of a Formalization">
+<meta property="og:description" content="Can the way a theorem is stated and proved reveal its general value beyond the problem that motivated it? For a theorem in a Lean project, one sign of that wider value is its later inclusion in Mathlib, Lean&#x27;s shared mathematics library. We ask whether that later decision could…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.32601.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.32601.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.32601v1" target="_blank" rel="noopener"><img src="../thumbs/2612.32601.jpg" alt="First page of Theorem Reuse and the Language of a Formalization"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Theorem Reuse and the Language of a Formalization</h1>
+        <p class="authors">Michael Alexander, Philipp Petersen</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 19, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-slate" href="../#tag=meta-study">meta-study</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.32601v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.32601" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/leanmine-project/leanmine" target="_blank" rel="noopener" title="leanmine-project/leanmine">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds LeanMine, a tool that reads compiled Lean 4 .olean files and ranks project theorems likely to be upstreamed into Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Can the way a theorem is stated and proved reveal its general value beyond the problem that motivated it? For a theorem in a Lean project, one sign of that wider value is its later inclusion in Mathlib, Lean&#x27;s shared mathematics library. We ask whether that later decision could have been anticipated from an earlier version of the project. To study this question, we use LeanMine to trace the project declarations mentioned in each theorem&#x27;s statement and proof and to search for related results in Mathlib. LeanMine uses these relationships to rank candidates for transfer. It gives lower priority to theorems whose statements it can derive by applying an existing Mathlib result in the project. Our comparison rule also uses this proof search and gives priority to theorems in files that import no other file from their project. Across the full lists, LeanMine did better in 17 of 19 projects at placing theorems that later entered Mathlib ahead of those with no recorded transfer. With a budget of up to 100 suggestions per project, LeanMine&#x27;s lists contained more later transfers in each of the three test groups, but the size of that advantage remains uncertain. In each group the 95% interval for the number of additional transfers included zero. The main failure mode we identified was judging lemmas individually when they moved as a family. In the polynomial Freiman–Ruzsa project, the original ranking penalized lemmas because they used a definition introduced by the project. Mathlib later adopted that very definition together with 59 of those lemmas.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Theorems proved in Lean projects sometimes move into Mathlib later. The question is whether such transfers can be predicted from an earlier version of the project, using only the structure of the formalization.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">LeanMine reads statements, proofs and module information from compiled .olean files. It counts the project declarations used in each theorem&#x27;s statement and proof, and retrieves Mathlib lemmas with matching conclusion heads and rare shared symbols. It groups similar statements and tries one-step proofs using Mathlib lemmas, demoting theorems that are already covered, with proofs checked by Lean&#x27;s kernel. Rankings are compared against import-based and folder-based baselines on 19 projects, using later transfers recorded over the following year.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">LeanMine ranked later transfers above non-transferred theorems better than the import baseline in 17 of 19 projects. Within a budget of 100 suggestions per project it found more transfers in all three test groups, but every 95% interval for the number of additional transfers included zero. The main failure was penalizing lemma families that moved together with a project definition, as in PFR, where Mathlib adopted the definition along with 59 lemmas.</p><div class="sum-table"><table><thead><tr><th>Ranking</th><th>@50</th><th>@100</th><th>AUC</th></tr></thead><tbody><tr><td>LeanMine</td><td>9</td><td>20</td><td>.922</td></tr><tr><td>Directory</td><td>11</td><td>23</td><td>.783</td></tr><tr><td>Imports</td><td>10</td><td>23</td><td>.827</td></tr><tr><td>Comments</td><td>5</td><td>6</td><td>.573</td></tr></tbody></table><div class="tbl-cap">Carleson project: documented transfers (52) found by each ranking</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

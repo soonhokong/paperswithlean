@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed but Never Verified: Securing OAuth Delegation against Prompt-Injected LLM Assistants · Papers With Lean</title>
+<meta name="description" content="When an AI agent operates as an OAuth client, the IETF Transaction Tokens draft permits issuers to incorporate request values into signed claims without verifying their provenance. An adversary who steers the agent&#x27;s inputs can obtain valid signatures over adversarial claims and…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Signed but Never Verified: Securing OAuth Delegation against Prompt-Injected LLM Assistants">
+<meta property="og:description" content="When an AI agent operates as an OAuth client, the IETF Transaction Tokens draft permits issuers to incorporate request values into signed claims without verifying their provenance. An adversary who steers the agent&#x27;s inputs can obtain valid signatures over adversarial claims and…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.33442.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.33442.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.33442v1" target="_blank" rel="noopener"><img src="../thumbs/2612.33442.jpg" alt="First page of Signed but Never Verified: Securing OAuth Delegation against Prompt-Injected LLM Assistants"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Signed but Never Verified: Securing OAuth Delegation against Prompt-Injected LLM Assistants</h1>
+        <p class="authors">Rabimba Karanjai, Yang Lu, Wujie Xiong, David Yu, Lei Xu, Weidong Shi</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 20, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-amber" href="../#tag=cryptography">cryptography</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.33442v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.33442" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 mechanizes the unbounded results, 37 theorems in an abstract model, including the joint sufficiency of the origin-mark repair over arbitrary issuer chains.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">When an AI agent operates as an OAuth client, the IETF Transaction Tokens draft permits issuers to incorporate request values into signed claims without verifying their provenance. An adversary who steers the agent&#x27;s inputs can obtain valid signatures over adversarial claims and gain unauthorized access even in fully compliant deployments, a vulnerability we term claim laundering. We formalize a steerable agent that retains uncompromised keys and faithfully executes the protocol while its request values are influenced by an adversary. We prove that claim copying is sound if and only if the requester faithfully conveys the user&#x27;s statement. Across 88 Tamarin variants of Transaction Tokens and token exchange, including 19 independently verified in ProVerif, we demonstrate violations of context provenance and robust authorization without compromising any participant, while scope attenuation and actor chain integrity remain intact. Conventional security guarantees conditioned on the absence of corruption fail to capture these attacks, revealing a certification gap that we reproduce in an independent public model. Validation without consulting authoritative sources also fails to prevent claim laundering. We propose origin marks to distinguish verified claims from requester assertions, restrict authorization to verified claims, permit assertions only to narrow privileges, and prohibit trust elevation without authoritative validation. We establish the necessity of each condition and prove their joint sufficiency in Lean 4 over arbitrary issuer chains, provided agents cannot modify authoritative records. Preventing lateral steering within existing user privileges additionally requires a mandate specific to each task. Empirically, both examined open source implementations sign request values without verification, and steering attacks succeed against five of seven evaluated LLMs.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">When an LLM agent acts as an OAuth client, the IETF Transaction Tokens draft lets issuers copy request values into signed claims without checking where they came from. An adversary who steers the agent&#x27;s inputs can therefore obtain validly signed adversarial claims, which the authors call claim laundering. No party needs to be corrupted for this to work.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors define a &#x27;steerable agent&#x27; party type: it keeps its keys and follows the protocol, but an attacker chooses the values it writes. They analyze 88 bounded Tamarin model variants of Transaction Tokens and token exchange, cross-checking 19 of them in ProVerif. They propose origin marks that separate verified claims from requester assertions. Lean 4 proves, over arbitrary issuer chains, that each repair condition is necessary and that together they suffice.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Context provenance and robust authorization fail without any corrupted party, while scope attenuation and actor-chain integrity hold. The repair is machine-checked in 37 Lean theorems. Both tested open-source implementations sign request values unverified, and steering attacks succeed against five of seven evaluated LLMs.</p><div class="sum-table"><table><thead><tr><th>Tool</th><th>Establishes</th><th>Result</th></tr></thead><tbody><tr><td>Tamarin 1.12.0</td><td>Two protocol models, up to three hops</td><td>88 variants</td></tr><tr><td>ProVerif 2.05</td><td>Second engine, separate encoding</td><td>19 of 19 rows as predicted</td></tr><tr><td>Lean 4.33</td><td>General theorems in abstract model, any chain length</td><td>37 theorems in 4 files</td></tr><tr><td>Explicit-state checker</td><td>2 users, 2 agents, at most 2 tasks</td><td>11 of 11 configurations agree</td></tr></tbody></table><div class="tbl-cap">Verification tools and what each establishes</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
