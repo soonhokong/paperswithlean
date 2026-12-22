@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Human Mathematics Learnable Because It Is Compressible? · Papers With Lean</title>
+<meta name="description" content="Human mathematics uses definitions and lemmas to state long formal deductions concisely. We ask whether this compressibility helps neural networks learn mathematics, training about 12,000 networks, mostly small transformers, on synthetic tasks. (1) At fixed entropy, excess loss…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is Human Mathematics Learnable Because It Is Compressible?">
+<meta property="og:description" content="Human mathematics uses definitions and lemmas to state long formal deductions concisely. We ask whether this compressibility helps neural networks learn mathematics, training about 12,000 networks, mostly small transformers, on synthetic tasks. (1) At fixed entropy, excess loss…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.31380.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.31380.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.31380v1" target="_blank" rel="noopener"><img src="../thumbs/2612.31380.jpg" alt="First page of Is Human Mathematics Learnable Because It Is Compressible?"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Is Human Mathematics Learnable Because It Is Compressible?</h1>
+        <p class="authors">Masahito Yamazaki</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 18, 2026 · v1</span>
+          <span class="badge">cs.AI</span> <span class="badge">math.GR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-slate" href="../#tag=meta-study">meta-study</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.31380v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.31380" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/masahitoyamazaki/compressibility-learnability" target="_blank" rel="noopener" title="masahitoyamazaki/compressibility-learnability">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Measures Mathlib&#x27;s declaration dependency graph (depth, wrapped and unwrapped lengths) and uses it to calibrate a synthetic lemma-hierarchy training corpus.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Human mathematics uses definitions and lemmas to state long formal deductions concisely. We ask whether this compressibility helps neural networks learn mathematics, training about 12,000 networks, mostly small transformers, on synthetic tasks. (1) At fixed entropy, excess loss on flat controls is up to 34 times that on hierarchical corpora for small training sets. (2) In group word problems, growth degree and the number of possible answers predict sample complexity poorly; among nilpotent groups, higher nilpotency class generally requires more data in models with 0.8M to 85M parameters. (3) In UT_4, a model trained to predict the lower-weight coordinates learns the highest-weight coordinate more reliably, even when it predicts that coordinate first; given them as input instead, it needs eight times as many examples at L=8. (4) In a synthetic corpus calibrated on Mathlib&#x27;s dependency graph, training on intermediate statements lowers the negative log-likelihood of novel compositions by up to 36%; at 25M parameters the gain is less consistent. Stating reusable intermediate results in training data may therefore help models learn mathematics.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Human mathematics is compressible: definitions and lemmas abbreviate long primitive deductions. It is unclear whether this compressibility, along with growth rate and algebraic complexity, affects how much data neural networks need to learn mathematics.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">About 12,000 mostly small transformers were trained on synthetic tasks. These were hierarchical macro corpora versus entropy-matched flat controls, word problems in ten groups (abelian, nilpotent, free, Baumslag–Solitar, lamplighter), and variants that supervise intermediate coordinates. A further synthetic chain source is calibrated on statistics of Mathlib&#x27;s declaration dependency graph and tests whether including intermediate lemmas in training helps.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.31380/fig_mathlib.png" alt=""><figcaption>Figure 10: Mathlib declaration graph. Left: \log_{2} unwrapped length versus depth. Middle: wrapped length versus depth. Right: \log_{2} unwrapped length versus wrapped length.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">At fixed entropy, excess loss on flat corpora is up to 34 times that on hierarchical ones at small training sets. Among nilpotent groups, sample complexity rises with nilpotency class, while growth degree and answer count predict it poorly. Supervising lower-weight coordinates in UT_4 helps learn the top coordinate. In the Mathlib-calibrated corpus, training on intermediate statements lowers NLL of novel compositions by up to 36%, though less consistently at 25M parameters.</p><div class="sum-table"><table><thead><tr><th>(D,K_top)</th><th>N=2^8</th><th>N=2^10</th><th>N=2^12</th><th>N_2</th></tr></thead><tbody><tr><td>(2,16)</td><td>51.0 / 51.9</td><td>23.4 / 25.0</td><td>0.2 / 0.2</td><td>1.8k / 1.8k</td></tr><tr><td>(2,256)</td><td>67.7 / 123</td><td>30.3 / 35.9</td><td>1.4 / 1.4</td><td>3.6k / 3.6k</td></tr><tr><td>(3,256)</td><td>68.6 / 342</td><td>27.5 / 44.4</td><td>1.3 / 2.6</td><td>3.3k / 5.2k</td></tr><tr><td>(3,1024)</td><td>85.8 / 648</td><td>40.7 / 215</td><td>3.0 / 12.2</td><td>6.0k / 11.5k</td></tr></tbody></table><div class="tbl-cap">E1: hierarchical / flat excess loss (bits per sample) at training size N, K=16, m=3, k=8, Zipf exponent 1</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
