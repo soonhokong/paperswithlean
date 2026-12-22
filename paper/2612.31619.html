@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Up While Scaling Down: Enabling Coordination for Teams of Smaller Open-Weight Agents · Papers With Lean</title>
+<meta name="description" content="Increasing the number of agents in a multi-agent team is a promising new axis for scaling, but most prior attempts have scaled only proprietary models, making teams costly to run and hard to analyze due to hidden reasoning. We instead ask how we can scale teams of smaller…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Scaling Up While Scaling Down: Enabling Coordination for Teams of Smaller Open-Weight Agents">
+<meta property="og:description" content="Increasing the number of agents in a multi-agent team is a promising new axis for scaling, but most prior attempts have scaled only proprietary models, making teams costly to run and hard to analyze due to hidden reasoning. We instead ask how we can scale teams of smaller…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.31619.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.31619.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.31619v1" target="_blank" rel="noopener"><img src="../thumbs/2612.31619.jpg" alt="First page of Scaling Up While Scaling Down: Enabling Coordination for Teams of Smaller Open-Weight Agents"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Scaling Up While Scaling Down: Enabling Coordination for Teams of Smaller Open-Weight Agents</h1>
+        <p class="authors">Liaoyaqi Wang, Yang Shen, Lihe Li, Joydeep Biswas, Peter Stone, Elias Stengel-Eskin</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Dec 18, 2026 · v1</span>
+          <span class="badge">cs.MA</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.31619v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.31619" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Melodramass/OpenTeam" target="_blank" rel="noopener" title="Melodramass/OpenTeam">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">One of eight evaluation tasks has agent teams re-prove 1,010 stripped theorems of the Lean 4/Mathlib Testing Lower Bounds project, checked by Lean.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Increasing the number of agents in a multi-agent team is a promising new axis for scaling, but most prior attempts have scaled only proprietary models, making teams costly to run and hard to analyze due to hidden reasoning. We instead ask how we can scale teams of smaller open-weight agents, and what kinds of problems can be tackled by such teams. To study these questions, we build OPENTEAM, a harness for decentralized agent teams that works across model sizes and families. It first introduces two dimensions to scaling, running agents in parallel and sequentially replacing those that quit with fresh agents. It also manages each agent&#x27;s context, and lets agents coordinate through messages and artifacts left in the shared repository. These three contributions are critical: we evaluate on 8 tasks across 6 domains, finding that baseline harnesses stagnate while OPENTEAM improves on 6 tasks as we scale up the number of Qwen3.8-27B agents. On ProgramBench pandoc tasks, teams of 8 agents surpass Claude Opus 5.5 on its own, and a team of 128 agents passes 53% of pandoc&#x27;s hidden tests, compared with 35% for a single Claude Opus 5.5 in the Claude Code harness. Moreover, OPENTEAM works for more capable models such as DeepSeek-V4.1-Flash. By analyzing agent logs, we find that small agents can organize themselves, setting their own coordination rules and taking on specialized roles.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Prior multi-agent scaling work relies on costly proprietary models whose reasoning is hidden. It is unclear how far teams of smaller open-weight agents can go on long-horizon tasks, such as rebuilding software or re-proving an entire Lean library.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">OpenTeam is a decentralized team harness. It scales agents in two dimensions: parallel threads, plus sequential replacement of agents that quit. It manages each agent&#x27;s context by trimming and compacting history, and lets agents coordinate through messages, a shared claim board and artifacts in a shared git repository, with skills that teach team conventions. It is evaluated on 8 tasks across 6 domains, including re-proving the stripped theorems of the Lean 4 Testing Lower Bounds (TLB) project built on Mathlib.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.31619/main_fig.png" alt=""><figcaption>Figure 2 : Top: Three key issues that limit teams of small open-weight agents. (1) Early quitting: an agent calls finish() too early and stops while most of the budget remains. (2) Context overflow: an agent’s window fills with reasoning and tool output, and the agent stops early. (3) Coordination tax: without a coordinator, agents compete and overwrite each other’s work. Bottom: OpenTeam is desig</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Scaling the number of Qwen3.8-27B agents improves performance on 6 of 8 tasks. On Lean, the proof rate rises from 16.8% with 1 agent to 73.2% with 32 agents, while Claude Opus 5.5 alone proves all 1,010 theorems. On pandoc, 128 agents pass 53% of hidden tests, versus 35% for a single Opus 5.5 agent in Claude Code.</p><div class="sum-table"><table><thead><tr><th>Task</th><th>1 agent</th><th>8 agents</th><th>32 agents</th><th>Opus 5.5</th></tr></thead><tbody><tr><td>pandoc</td><td>21.7</td><td>37.0</td><td>43.2</td><td>35.2</td></tr><tr><td>rumdl</td><td>65.9</td><td>78.1</td><td>87.1</td><td>76.9</td></tr><tr><td>TLB (Lean)</td><td>16.8</td><td>59.5</td><td>73.2</td><td>100.0</td></tr><tr><td>Diligence</td><td>34.9</td><td>44.7</td><td>56.4</td><td>43.4</td></tr></tbody></table><div class="tbl-cap">Final scores of Qwen3.8-27B teams vs. single Claude Opus 5.5 (selected tasks)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

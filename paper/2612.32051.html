@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rigorous State Evolution for General-Core Asymmetric Multilinear AMP · Papers With Lean</title>
+<meta name="description" content="State evolution (SE) provides an asymptotically exact finite-dimensional characterization of approximate message passing (AMP) dynamics in many high-dimensional inference problems. For asymmetric multilinear AMP, however, reusing the same Gaussian tensor across mode contractions…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rigorous State Evolution for General-Core Asymmetric Multilinear AMP">
+<meta property="og:description" content="State evolution (SE) provides an asymptotically exact finite-dimensional characterization of approximate message passing (AMP) dynamics in many high-dimensional inference problems. For asymmetric multilinear AMP, however, reusing the same Gaussian tensor across mode contractions…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.32051.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.32051.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.32051v1" target="_blank" rel="noopener"><img src="../thumbs/2612.32051.jpg" alt="First page of Rigorous State Evolution for General-Core Asymmetric Multilinear AMP"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Rigorous State Evolution for General-Core Asymmetric Multilinear AMP</h1>
+        <p class="authors">Bingyang Cheng, Zhongtao Chen, Wei Zuo, Lei Cheng, Edmund Y. Lam, Yik-Chung WU</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 19, 2026 · v1</span>
+          <span class="badge">cs.IT</span> <span class="badge">math.ST</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.32051v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.32051" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The main state-evolution theorem (Theorem 4.3), including its joint row law and empirical coefficient limits, is formalized and checked in Lean 4 with a public repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">State evolution (SE) provides an asymptotically exact finite-dimensional characterization of approximate message passing (AMP) dynamics in many high-dimensional inference problems. For asymmetric multilinear AMP, however, reusing the same Gaussian tensor across mode contractions and iterations creates dependencies that complicate both the Onsager correction and rigorous SE analysis. Existing tensor-AMP results do not directly cover general-core rectangular models with empirical covariance inputs and Onsager reaction matrices. We derive matrix-valued maps from the core to describe the signal contribution and Gaussian covariance. Their derivatives factorize the Onsager reaction exactly at finite system size. We study fully observed Gaussian models of order at least three with a fixed known core and fixed channel dimensions that may differ across modes. For any fixed number of iterations, we prove SE for the joint empirical law of the planted rows and the histories of factor iterates and effective fields within each mode. The theorem allows initialization correlated with the planted factors but independent of the Gaussian disorder. The closed SE recursion tracks signal and iterate overlaps separately and does not require Bayes matching. The proof combines a symmetric multi-species embedding and scalar-query serialization with Gaussian conditioning supported by quantitative bounds on the stacked-response covariance in an auxiliary regularized model. The joint law yields limits for representation statistics and simultaneous convergence of order-two pseudo-Lipschitz losses over fixed finite families of admissible recursions and independently fitted, frozen terminal readouts. Numerical experiments assess SE predictions for non-diagonal cores and covariance-dependent updates with unequal channel dimensions, and illustrate estimation gains from SE-calibrated terminal history readouts.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Asymmetric multilinear approximate message passing (AMP) reuses the same Gaussian tensor across mode contractions and iterations. This creates dependencies that complicate the Onsager correction and rigorous state evolution (SE) analysis. Existing results do not cover general-core rectangular models with empirical covariance inputs and Onsager reaction matrices.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors derive matrix-valued core-induced maps that describe the signal contribution and Gaussian covariance; their derivatives factorize the Onsager reaction exactly at finite size. The proof combines a symmetric multi-species embedding, scalar-query serialization, and Gaussian conditioning with quantitative covariance bounds in an auxiliary regularized model. The main theorem is formalized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For order-at-least-three Gaussian Tucker models with a fixed known core, SE is proved for the joint empirical law of planted rows and iterate histories at any fixed horizon, without Bayes matching. The joint law yields limits for representation statistics and pseudo-Lipschitz losses. Numerical experiments validate SE for non-diagonal cores and unequal channel dimensions.</p><div class="sum-table"><table><thead><tr><th>Property</th><th>Huang and Sellke (2024)</th><th>Kadmon and Ganguli (2018)</th><th>This work</th></tr></thead><tbody><tr><td>Rectangular factorization in original mode coordinates</td><td>✗</td><td>✓</td><td>✓</td></tr><tr><td>Mode-dependent latent-channel dimensions</td><td>✗</td><td>✗</td><td>✓</td></tr><tr><td>General multilinear core</td><td>✗</td><td>✗</td><td>✓</td></tr><tr><td>Rigorous fixed-horizon joint row law</td><td>✓</td><td>✗</td><td>✓</td></tr></tbody></table><div class="tbl-cap">Properties directly supported compared with prior tensor-AMP work</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Miss Is All You Need: High Speed Continuous Key Agreement · Papers With Lean</title>
+<meta name="description" content="Modern end-to-end encryption relies almost exclusively on public-key cryptography for key establishment, creating a single class of security assumptions threatened by quantum computing, cryptanalysis, and compromised trust. To hedge against these threats, we advocate…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Miss Is All You Need: High Speed Continuous Key Agreement">
+<meta property="og:description" content="Modern end-to-end encryption relies almost exclusively on public-key cryptography for key establishment, creating a single class of security assumptions threatened by quantum computing, cryptanalysis, and compromised trust. To hedge against these threats, we advocate…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.31627.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.31627.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.31627v1" target="_blank" rel="noopener"><img src="../thumbs/2612.31627.jpg" alt="First page of One Miss Is All You Need: High Speed Continuous Key Agreement"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">One Miss Is All You Need: High Speed Continuous Key Agreement</h1>
+        <p class="authors">Yi-Min Lin, Felix Linker, Seungju Lee, François Wirz, Long-Hin Fung, Hsu-Chun Hsiao, Prateek Mittal, Adrian Perrig</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 18, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-amber" href="../#tag=cryptography">cryptography</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.31627v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.31627" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The OMIA key agreement protocol is implemented in Lean 4, with machine-checked correctness proofs (key availability, continuous evolution) under message loss and reordering.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Modern end-to-end encryption relies almost exclusively on public-key cryptography for key establishment, creating a single class of security assumptions threatened by quantum computing, cryptanalysis, and compromised trust. To hedge against these threats, we advocate complementary key establishment under diverse security assumptions by combining multipath transmission with high-speed continuous key agreement. Rather than assuming a permanently unobserved path, this approach expands an adversary&#x27;s interception burden across space (path diversity) and time, exploiting the difficulty of losslessly capturing high-volume traffic. We present OMIA, an asynchronous, symmetric-only continuous key agreement protocol resilient to arbitrary packet loss and reordering. Incorporating a single key update missed by the adversary guarantees secrecy and authenticity for all subsequent keys. Because OMIA uses only symmetric encryption and hash functions, it avoids public-key hardness assumptions and sustains 1,000 key updates per second using $0.5\%$ of an Apple M4 core across both endpoints and $0.94~$Mbit/s per direction (at a $50~$ms round-trip time). Integrated alongside existing protocols, OMIA increases the cost of compromising long-lived sessions, because an adversary must both break public-key establishment and maintain continuous, lossless observation across all paths.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">End-to-end encryption relies almost entirely on public-key key establishment, which is exposed to quantum attacks, cryptanalysis, and harvest-now-decrypt-later strategies. A complementary key agreement is needed that rests on different assumptions and still works under arbitrary packet loss and reordering.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">OMIA is an asynchronous continuous key agreement protocol that uses only symmetric primitives, combined with multipath transmission. Once a single key update is missed by the adversary, all later keys are secure. Correctness (every sent message is decryptable by the peer, and keys keep evolving) is formalized and proved in Lean 4 over a generic cipher suite and randomness function. Security (key secrecy and non-injective agreement) is analyzed in Tamarin.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The Lean proofs establish key availability and precise bounds on key derivation under loss, reordering, and replay. A Go prototype of about 650 lines sustains 1,000 key updates per second using 0.5% of an Apple M4 core and 0.94 Mbit/s per direction at 50 ms RTT.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

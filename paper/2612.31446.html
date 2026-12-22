@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Translation Validation for Real-World Systems · Papers With Lean</title>
+<meta name="description" content="Critical systems face a performance-trust dilemma: aggressive optimizations like -O3 risk miscompilation bugs, while verified compilers lag in performance. Our long-term goal is verified -O3 for all critical systems through translation validation (TV). As a first step, we…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Interactive Translation Validation for Real-World Systems">
+<meta property="og:description" content="Critical systems face a performance-trust dilemma: aggressive optimizations like -O3 risk miscompilation bugs, while verified compilers lag in performance. Our long-term goal is verified -O3 for all critical systems through translation validation (TV). As a first step, we…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.31446.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.31446.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.31446v1" target="_blank" rel="noopener"><img src="../thumbs/2612.31446.jpg" alt="First page of Interactive Translation Validation for Real-World Systems"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Interactive Translation Validation for Real-World Systems</h1>
+        <p class="authors">Cong Li, Yunbo Ni, Shaohua Li, Zhendong Su</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 18, 2026 · v1</span>
+          <span class="badge">cs.PL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.31446v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.31446" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/connglli/alive-next" target="_blank" rel="noopener" title="connglli/alive-next">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Its @@rewrite tactic applies 26 LLVM IR rewrite rules from the VeIR project, which are proved correct in Lean 4 and included in the trusted base.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Critical systems face a performance-trust dilemma: aggressive optimizations like -O3 risk miscompilation bugs, while verified compilers lag in performance. Our long-term goal is verified -O3 for all critical systems through translation validation (TV). As a first step, we address a central challenge in state-of-the-art SMT-based TV: monolithic SMT solving does not scale in practice. Our key contribution reformulates TV from one-shot SMT solving into checked proof search. We introduce interactive translation validation (ITV), which reduces whole-function validation to small, SMT-tractable checks via verifiable rewriting and decomposition, including loop induction. Built on ITV, our automated prover revive verifies the intraprocedural middle-end optimizations of LLVM&#x27;s -O3 using the pipeline&#x27;s transformations and analyses as untrusted hints for backtracking search. On -O3-optimized loop-free functions across 10 real-world C projects, revive verifies 503.2% more cases than alive2 (1.7x faster on shared cases) and 52.8% more than destiva, without trusting compiler analyses. It also proves 4.1% of loop-containing functions for arbitrary iteration counts, which neither baseline supports. On Linux and QEMU, revive validates 28.4% (74.1% in scope) and 64.2% (78.3% in scope) of -O3-optimized functions are correct, respectively. revive also finds two bugs (where one fixed) in alive2 due to incorrect memory modeling. Together, these results show that ITV and revive take a promising step toward verified -O3 and provide a practical foundation for it.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Aggressive compiler optimizations such as LLVM -O3 risk miscompilation, while verified compilers lag in performance. State-of-the-art SMT-based translation validation does not scale because monolithic SMT solving on whole optimized functions times out.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Interactive translation validation (ITV) recasts validation as checked proof search. Tactics for rewriting, interposition, cuts, case splits, loop unfolding and induction reduce whole-function refinement goals to small SMT-tractable checks. Pre-verified rewrites come from VeIR&#x27;s Lean 4-proved LLVM dialect rules. An automated prover, revive, uses the -O3 pipeline&#x27;s transformations and analyses as untrusted hints for backtracking search and emits certificates checked by a small kernel.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 10 real-world C projects, revive verifies 941 of 3,040 loop-free pairs (6.0x alive2, 1.5x destiva) and 118 looping pairs for unbounded iterations. It verifies 28.4% of Linux and 64.2% of QEMU -O3 functions, and it found two memory-modeling bugs in alive2.</p><div class="sum-table"><table><thead><tr><th>Setting</th><th>Total</th><th>alive2</th><th>destiva</th><th>revive</th></tr></thead><tbody><tr><td>Loop-free pairs</td><td>3,040</td><td>156</td><td>616</td><td>941</td></tr><tr><td>Pairs with loops</td><td>2,858</td><td>–</td><td>–</td><td>118</td></tr></tbody></table><div class="tbl-cap">Verified loop-free and looping pairs across 10 C projects (totals)</div></div><div class="sum-table"><table><thead><tr><th>System</th><th>Total</th><th>Verified</th><th>% in scope</th><th>% total</th></tr></thead><tbody><tr><td>Linux</td><td>202,509</td><td>57,485</td><td>74.1</td><td>28.4</td></tr><tr><td>QEMU</td><td>86,905</td><td>55,819</td><td>78.3</td><td>64.2</td></tr></tbody></table><div class="tbl-cap">revive on Linux and QEMU -O3 functions</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
