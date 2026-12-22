@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formal Theorem Proving with Lean World Models · Papers With Lean</title>
+<meta name="description" content="Most recent neural provers write a whole formal proof before Lean checks it, so they run open-loop: without intermediate observations, a wrong assumption about the proof state can derail the attempt. Many also use informal reasoning distilled from larger, more expensive models…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Formal Theorem Proving with Lean World Models">
+<meta property="og:description" content="Most recent neural provers write a whole formal proof before Lean checks it, so they run open-loop: without intermediate observations, a wrong assumption about the proof state can derail the attempt. Many also use informal reasoning distilled from larger, more expensive models…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.34760.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.34760.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.34760v1" target="_blank" rel="noopener"><img src="../thumbs/2612.34760.jpg" alt="First page of Formal Theorem Proving with Lean World Models"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Formal Theorem Proving with Lean World Models</h1>
+        <p class="authors">Lazar Milikic, Etienne Bamas, Vladyslav Shashkov, Rares-Darius Buhai, Radu Vintan, Ola Svensson, Emmanuel Abbe, Viktor Kunčak</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 21, 2026 · v1</span>
+          <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-lime" href="../#tag=dataset">dataset</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.34760v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.34760" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/epfl-lara/lean-world-model" target="_blank" rel="noopener" title="epfl-lara/lean-world-model">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Trains LLM provers to predict Lean goal states and error messages alongside tactics, with proofs verified by Lean on miniF2F and ProofNet.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Most recent neural provers write a whole formal proof before Lean checks it, so they run open-loop: without intermediate observations, a wrong assumption about the proof state can derail the attempt. Many also use informal reasoning distilled from larger, more expensive models before writing Lean proofs. We propose to train a Lean world model, where the prover predicts Lean&#x27;s goal states and error messages alongside its proof steps, learning explicit Lean-level reasoning from Lean&#x27;s feedback rather than from a large LLM teacher. Because it predicts errors, it can repair a proof within the same response, using the failed attempt and its predicted diagnosis. We train 4B and 8B Qwen3 models by supervised fine-tuning on feedback-annotated proofs followed by reinforcement learning (GRPO), and compare them with a standard prover trained through the same stages on targets without Lean annotations. After GRPO, the 8B world-model prover reaches $75.54\%$ mean pass@32 on miniF2F and $16.35\%$ on ProofNet, against $70.36\%$ and $13.93\%$ for the standard prover. Without informal reasoning, the world-model prover nearly matches the standard prover with distilled reasoning on miniF2F and leads it on ProofNet. As a bonus, the world-model prover can spot many of its own mistakes before Lean checks its proofs. It flags $70.6\%$ of attempts that Lean rejects on miniF2F ($98.5\%$ precision) and $58.7\%$ on ProofNet ($100\%$ precision). We release the data and models on Hugging Face and the code on GitHub.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Whole-proof neural provers write complete Lean proofs before any checking, so they run open-loop and can be derailed by wrong assumptions about the proof state. Many also rely on informal reasoning distilled from larger teacher models.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A Lean world model is trained in which the prover interleaves tactic blocks with predicted Lean feedback (goal states and diagnostics), learned from Lean&#x27;s actual outputs on about 2.76M annotated proofs and repair histories. When it predicts an error, the model can repair the proof within the same response. Qwen3 4B and 8B models undergo continued pretraining on Mathlib sources, SFT, verified self-distillation, and GRPO. They are compared with a standard prover trained through the same stages on feedback-free targets.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">After GRPO, the 8B world-model prover reaches 75.54% mean pass@32 on miniF2F and 16.35% on ProofNet, versus 70.36% and 13.93% for the standard prover. It flags 70.6% of Lean-rejected attempts on miniF2F with 98.5% precision. Data, models, and code are released.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>miniF2F</th><th>ProofNet</th></tr></thead><tbody><tr><td>WM8 (world model)</td><td>75.54</td><td>16.35</td></tr><tr><td>WM8-NR (no repair)</td><td>73.91</td><td>16.17</td></tr><tr><td>WM4 (world model, 4B)</td><td>74.66</td><td>16.26</td></tr><tr><td>S8 (standard)</td><td>70.36</td><td>13.93</td></tr></tbody></table><div class="tbl-cap">Mean pass@32 (%) after GRPO</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
