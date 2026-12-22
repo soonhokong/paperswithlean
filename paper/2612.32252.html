@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data · Papers With Lean</title>
+<meta name="description" content="In November 2026, Levent Alpöge released a proof of the Riemann hypothesis developed with Claude, ending a 167-year search. The accompanying library spans more than 17 million lines of Lean. Replaying a proof in this library up to a chosen step recovers both the goal and the…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data">
+<meta property="og:description" content="In November 2026, Levent Alpöge released a proof of the Riemann hypothesis developed with Claude, ending a 167-year search. The accompanying library spans more than 17 million lines of Lean. Replaying a proof in this library up to a chosen step recovers both the goal and the…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.32252.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.32252.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.32252v1" target="_blank" rel="noopener"><img src="../thumbs/2612.32252.jpg" alt="First page of Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Riemann-8K: Mining a Riemann Hypothesis Formalization for High-Quality Verified Training Data</h1>
+        <p class="authors">Lai Wei, Xiangyu Zou, Linghe Kong, Weiran Huang</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 19, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-lime" href="../#tag=dataset">dataset</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.32252v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.32252" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Mines a Lean formalization library by replaying proofs to build exercises, verifies teacher-model solutions in Lean, and fine-tunes Lean provers.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In November 2026, Levent Alpöge released a proof of the Riemann hypothesis developed with Claude, ending a 167-year search. The accompanying library spans more than 17 million lines of Lean. Replaying a proof in this library up to a chosen step recovers both the goal and the facts available to prove it. We use this context to turn intermediate theorems and unfinished proofs into training problems. Four teacher models propose solutions, which we verify in Lean against the original statement. The resulting dataset, Riemann-8K, pairs reasoning with verified formal answers in 8,058 demonstrations drawn from 4,139 theorems. We fine-tune three open-weight models and evaluate them on four public benchmarks. In all twelve comparisons, one attempt after training succeeds more often than four attempts before training. For each model, theorems missed in all four original attempts contribute over three quarters of the gain in mean pass@1. For Qwen3.8-27B, pass@4 rises from 39.34% to 70.49% on miniF2F and from 8.60% to 22.04% on ProofNet. Our project page is at <a href="https://github.com/waltonfuture/Riemann-8K" target="_blank" rel="noopener">https://github.com/waltonfuture/Riemann-8K</a>.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Common prover training data comes either from competition problems translated into Lean or from tactic-level extraction. Neither captures research-level decisions, such as choosing and using intermediate lemmas, found in a large formalization like the reported 17-million-line Lean proof of the Riemann hypothesis.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Proofs in the library are replayed in their original Lean environment up to a chosen step, recovering the goal and the facts available at that point; Lean&#x27;s parser withholds the proof and later declarations. Intermediate theorems and unfinished proofs become whole-proof and process-level exercises. Four teacher models propose solutions, and each is checked in Lean against the original statement after reconstructing the complete proof. Three open-weight models are then fine-tuned on the resulting 8,058 demonstrations drawn from 4,139 theorems.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Across all twelve model-benchmark comparisons, pass@1 after fine-tuning exceeds pass@4 before it. For Qwen3.8-27B, pass@4 rises from 39.34% to 70.49% on miniF2F and from 8.60% to 22.04% on ProofNet. Riemann-8K also outperforms the larger Agentic-Prover and Nemotron corpora as training data.</p><div class="sum-table"><table><thead><tr><th>Checkpoint</th><th>miniF2F</th><th>ProofNet</th><th>ProverBench</th><th>FATE-M</th><th>Avg. (4)</th></tr></thead><tbody><tr><td>Original</td><td>29.20 / 39.34</td><td>5.38 / 8.60</td><td>17.79 / 25.64</td><td>9.29 / 16.22</td><td>15.41 / 22.45</td></tr><tr><td>Fine-tuned</td><td>53.89 / 70.49</td><td>15.05 / 22.04</td><td>34.78 / 42.31</td><td>34.29 / 50.68</td><td>34.50 / 46.38</td></tr></tbody></table><div class="tbl-cap">Qwen3.8-27B pass@1 / pass@4 (%) before and after fine-tuning on Riemann-8K</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

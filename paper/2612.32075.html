@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Does a Paused Writer Cost? Exact Space Bounds for Direct CAS Publication · Papers With Lean</title>
+<meta name="description" content="A writer paused immediately before a compare-and-swap (CAS) can both tie up a prepared buffer and block reuse of the comparison identity it expects. We determine whether an adaptive allocator can always collapse these two losses onto the same buffer in fixed pools with $R$…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Does a Paused Writer Cost? Exact Space Bounds for Direct CAS Publication">
+<meta property="og:description" content="A writer paused immediately before a compare-and-swap (CAS) can both tie up a prepared buffer and block reuse of the comparison identity it expects. We determine whether an adaptive allocator can always collapse these two losses onto the same buffer in fixed pools with $R$…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.32075.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.32075.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.32075v1" target="_blank" rel="noopener"><img src="../thumbs/2612.32075.jpg" alt="First page of What Does a Paused Writer Cost? Exact Space Bounds for Direct CAS Publication"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">What Does a Paused Writer Cost? Exact Space Bounds for Direct CAS Publication</h1>
+        <p class="authors">Iliya Jafarizadeh</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 19, 2026 · v1</span>
+          <span class="badge">cs.DS</span> <span class="badge">cs.PL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.32075v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.32075" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/IliyaJz/B2" target="_blank" rel="noopener" title="IliyaJz/B2">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Partially mechanizes the space-bound and protocol-correctness proofs in Lean 4.15.0, covering the lower-bound argument, a guarded transition system, scan models and weak-memory graph lemmas.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A writer paused immediately before a compare-and-swap (CAS) can both tie up a prepared buffer and block reuse of the comparison identity it expects. We determine whether an adaptive allocator can always collapse these two losses onto the same buffer in fixed pools with $R$ roots, at most $f$ stopped calls, $T$ comparison identities per slot per root, and $d$ clients entitled to retain their targets. When validated reads complete irrevocably, only the issuer publishes, and successful CAS requires an uninterrupted source history, the exact minimum pool size under sequential consistency and system-wide progress is $R+f+1+\lfloor\min(d,f)/T\rfloor$ payload slots. Our lower bound uses temporary reader pins to force reserved targets and exhausted identities onto disjoint slot sets, while a matching issuer-only protocol recovers unpublishable targets without helper-executed root CAS or livelock-inducing cancellation. We also analyze contract relaxations and randomization, partially mechanize the proofs in Lean 4, and check bounded weak-memory executions with GenMC. Paired CPU and GPU benchmarks measure the throughput cost of early release. In our layout, its memory savings depend on the number of slots saved and the metadata cost per client.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">A writer paused just before a compare-and-swap can both hold a prepared buffer and block reuse of its expected comparison identity. The question is the exact minimum fixed-pool size needed for direct-CAS publication with R roots, f stopped calls, T tags per slot, and d designated clients.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">An adaptive two-phase lower-bound schedule uses temporary reader pins to force reserved targets and exhausted identities onto disjoint slots. A matching issuer-only directory protocol recovers unpublishable targets without helper CAS or livelock-inducing cancellation, and is proved correct under sequential consistency, with a conditional mapping to C++20. Proofs are partially mechanized in Lean 4, bounded weak-memory executions are checked with GenMC under RC11, and exhaustive scripts explore small abstract schedules.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The exact minimum is R+f+1+floor(min(d,f)/T) payload slots, with capacity bounds also derived for contract relaxations and randomized tag or slot choices. Lean audits of 54 selected results show they rely only on standard kernel axioms. A full refinement proof from the concrete pseudocode remains open.</p><div class="sum-table"><table><thead><tr><th>Variant</th><th>Change</th><th>Slot capacity</th></tr></thead><tbody><tr><td>Base</td><td>None</td><td>R+f+1+⌊min(d,f)/T⌋</td></tr><tr><td>Optional helping</td><td>No designated cuts</td><td>R+f+1</td></tr><tr><td>Wider CAS</td><td>TW identities per slot</td><td>R+f+1+⌊min(d,f)/(TW)⌋</td></tr><tr><td>Revocable reads</td><td>Reader cut optional</td><td>R+a+1 ≤ M ≤ R+f+1+⌊a/T⌋</td></tr></tbody></table><div class="tbl-cap">Capacity under contract variants</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

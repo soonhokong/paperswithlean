@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$π_0$ Does Not Lie: Caustic and Kernel-Checked Hallucination Certificates from the Topology of Answer Collapse · Papers With Lean</title>
+<meta name="description" content="When a language model fails to retrieve a fact, different entities often collapse onto the same answer. We show that this collapse proves a lower bound on the number of wrong answers without any ground truth. Pull the discrete topology on answers back along the model&#x27;s answer…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="$π_0$ Does Not Lie: Caustic and Kernel-Checked Hallucination Certificates from the Topology of Answer Collapse">
+<meta property="og:description" content="When a language model fails to retrieve a fact, different entities often collapse onto the same answer. We show that this collapse proves a lower bound on the number of wrong answers without any ground truth. Pull the discrete topology on answers back along the model&#x27;s answer…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.32432.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.32432.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.32432v1" target="_blank" rel="noopener"><img src="../thumbs/2612.32432.jpg" alt="First page of $π_0$ Does Not Lie: Caustic and Kernel-Checked Hallucination Certificates from the Topology of Answer Collapse"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">$π_0$ Does Not Lie: Caustic and Kernel-Checked Hallucination Certificates from the Topology of Answer Collapse</h1>
+        <p class="authors">Teerth Sharma</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 19, 2026 · v1</span>
+          <span class="badge">cs.CL</span> <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-cyan" href="../#tag=topology">topology</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.32432v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.32432" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/teerthsharma/caustic" target="_blank" rel="noopener" title="teerthsharma/caustic">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All 51 statements, including 16 kernel-checked certificates on measured LLM outputs, are formalized in Lean 4 with Mathlib and checked by lake comparator.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">When a language model fails to retrieve a fact, different entities often collapse onto the same answer. We show that this collapse proves a lower bound on the number of wrong answers without any ground truth. Pull the discrete topology on answers back along the model&#x27;s answer map $f\colon E\to A$. The connected components $π_0$ of the resulting space are the groups of entities that share an answer, and every reader that sees only the answer is a continuous map that cannot separate them. If distinct entities have distinct correct answers, at least $n-|π_0|$ of the $n$ answers are wrong. Given the correct answers as an unordered set, the bound improves to $n-m^\ast$. We prove that this bound is exact if and only if the model never gives one entity the correct answer of another entity that it gets wrong, and that no sound bound computed from the same information is larger. We also prove precision and recall floors for the flagged answers and three limits on what any method can certify. Every result is formalized in Lean 4 over Mathlib. The 51 trusted statements, 16 of which are certificates about the first-token answers of DistilGPT-2, SmolLM2-135M and Qwen2.5-0.5B, are accepted by lake comparator –paranoid under the Lean kernel and four independent re-implementations. The certified bounds hold on all 16 runs.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Hallucination detectors score uncertainty but cannot prove that a given number of a language model&#x27;s answers are wrong. The question is what can be certified from model outputs alone, without ground truth.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The discrete topology on answers is pulled back along the model&#x27;s answer map. Its connected components (π0) are groups of entities sharing an answer. Assuming the true relation is injective, this yields lower bounds on errors: n−|π0|, and n−m* when the set of correct answers is known. Exactness, optimality, precision/recall floors, limits on certification, and collapse mechanisms are proved, all in Lean 4 over Mathlib. First-token outputs of DistilGPT-2, SmolLM2-135M and Qwen2.5-0.5B are exported as literal Lean maps and certified via decide +kernel.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">All 51 statements are accepted by lake comparator –paranoid under the Lean kernel and four independent re-implementations, without sorry or native_decide. The certified bounds hold on all 16 runs, and n−m* equals the actual error count in every run. With a repeated-token prefix, the orbit bound alone certifies at least 83% error.</p><div class="sum-table"><table><thead><tr><th>model</th><th>relation</th><th>context</th><th>n</th><th>m</th><th>n-m</th><th>n-m*</th><th>err</th></tr></thead><tbody><tr><td>DistilGPT-2</td><td>language</td><td>none</td><td>16</td><td>8</td><td>8</td><td>9</td><td>9</td></tr><tr><td>SmolLM2-135M</td><td>capital</td><td>none</td><td>20</td><td>6</td><td>14</td><td>16</td><td>16</td></tr><tr><td>Qwen2.5-0.5B</td><td>capital</td><td>none</td><td>20</td><td>15</td><td>5</td><td>9</td><td>9</td></tr><tr><td>Qwen2.5-0.5B</td><td>capital</td><td>&quot;the&quot;×128</td><td>20</td><td>1</td><td>19</td><td>20</td><td>20</td></tr><tr><td>Qwen2.5-0.5B</td><td>currency</td><td>none</td><td>12</td><td>12</td><td>0</td><td>6</td><td>6</td></tr></tbody></table><div class="tbl-cap">Selected certified runs (n entities, m distinct answers, bounds vs actual errors)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

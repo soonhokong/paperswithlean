@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compositional RTL Verification with Theorem Proving and Model Checking · Papers With Lean</title>
+<meta name="description" content="LLMs now write SystemVerilog Assertions (SVAs) quickly and in large numbers, which makes an old sign-off question harder: are the assertions complete? Teams answer it only indirectly, with formal coverage, mutation scores and bug hunts. We present AssertALL, a flow in which an…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Compositional RTL Verification with Theorem Proving and Model Checking">
+<meta property="og:description" content="LLMs now write SystemVerilog Assertions (SVAs) quickly and in large numbers, which makes an old sign-off question harder: are the assertions complete? Teams answer it only indirectly, with formal coverage, mutation scores and bug hunts. We present AssertALL, a flow in which an…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.32439.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.32439.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.32439v1" target="_blank" rel="noopener"><img src="../thumbs/2612.32439.jpg" alt="First page of Compositional RTL Verification with Theorem Proving and Model Checking"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Compositional RTL Verification with Theorem Proving and Model Checking</h1>
+        <p class="authors">Yu Zeng, Todd Swanson</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Dec 19, 2026 · v1</span>
+          <span class="badge">cs.AR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.32439v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.32439" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">An LLM agent writes Lean specifications, design-faithful RTL models and refinement proofs; a Lean-proved bridge theorem composes generated SVA model-checking results into a block-level guarantee.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">LLMs now write SystemVerilog Assertions (SVAs) quickly and in large numbers, which makes an old sign-off question harder: are the assertions complete? Teams answer it only indirectly, with formal coverage, mutation scores and bug hunts. We present AssertALL, a flow in which an LLM agent does the heavy work and a theorem prover keeps it honest, so that completeness is proved rather than argued. The agent writes, in Lean, a functional specification of the block, a design-faithful model that follows the RTL, and a proof that the model meets the specification. A design-independent generator turns the proved model into per-clock SVAs, which a commercial model checker proves on the RTL. A machine-checked bridge theorem states that if every generated SVA holds, the RTL&#x27;s port behaviour is allowed by the specification, so the many small model-checking results compose into one block-level guarantee. We applied the flow to a 14-module data-routing block of a production tensor engine, using Claude Code with Claude Opus 5.5; one engineer reviewed only the specification and the signal map. Measured with standard sign-off metrics against the block&#x27;s mature hand-written suite (482 assertions), the generated suite (182 assertions) puts 65% of the functional registers into its formal core (hand-written: 53%). It detects 92% of functional mutation faults (89%). It catches every historical RTL bug in our experiments except one. The work also uncovered new specification, testbench and RTL issues.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLMs can generate many SystemVerilog Assertions quickly, but whether an assertion suite is complete is only judged indirectly, through formal coverage, mutation scores and bug hunts.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">In the AssertALL flow, an LLM agent (Claude Code) writes a functional specification in Lean, a design-faithful model that follows the RTL, and a Lean proof that the model refines the specification. A design-independent generator turns the model into per-clock SVAs, which a commercial model checker (VC Formal) proves on the RTL. A bridge theorem, proved once in Lean for any model and signal map, states that if every generated SVA holds, the RTL port behaviour satisfies the specification.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The flow was applied to a 14-module data-routing block of a production tensor engine. The 182 generated assertions put 65% of functional registers in the formal core (hand-written suite of 482 assertions: 53%) and detect 92% of functional mutation faults (89%). They caught all but one historical RTL bug and uncovered new specification, testbench and RTL issues.</p><div class="sum-table"><table><thead><tr><th>Metric</th><th>Generated</th><th>Hand-written</th></tr></thead><tbody><tr><td>Assertions</td><td>182</td><td>482</td></tr><tr><td>Functional registers in formal core</td><td>65%</td><td>53%</td></tr><tr><td>Functional mutation faults detected</td><td>92%</td><td>89%</td></tr></tbody></table><div class="tbl-cap">Generated vs. hand-written assertion suites</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
