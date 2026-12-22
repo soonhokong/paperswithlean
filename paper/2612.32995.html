@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The One and the Many: Polynomial-Time Shadow Tomography · Papers With Lean</title>
+<meta name="description" content="Shadow tomography asks us to estimate the means of $M$ given observables on an unknown $n$-qubit state. Our polynomial-time algorithms estimate all $M$ observable means to additive error $\varepsilon$ with probability at least $2/3$. For arbitrary Pauli lists we use…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The One and the Many: Polynomial-Time Shadow Tomography">
+<meta property="og:description" content="Shadow tomography asks us to estimate the means of $M$ given observables on an unknown $n$-qubit state. Our polynomial-time algorithms estimate all $M$ observable means to additive error $\varepsilon$ with probability at least $2/3$. For arbitrary Pauli lists we use…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.32995.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.32995.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.32995v1" target="_blank" rel="noopener"><img src="../thumbs/2612.32995.jpg" alt="First page of The One and the Many: Polynomial-Time Shadow Tomography"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The One and the Many: Polynomial-Time Shadow Tomography</h1>
+        <p class="authors">Dantong Li</p>
+        <div class="row">
+          <span class="badge">quant-ph</span>
+          <span class="date">Dec 20, 2026 · v1</span>
+          <span class="badge">cs.IT</span> <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.32995v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.32995" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/dtlics/shadow-tomography" target="_blank" rel="noopener" title="dtlics/shadow-tomography">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The paper&#x27;s shadow tomography sample-complexity results are machine-checked in Lean 4, with proofs released in a public GitHub repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Shadow tomography asks us to estimate the means of $M$ given observables on an unknown $n$-qubit state. Our polynomial-time algorithms estimate all $M$ observable means to additive error $\varepsilon$ with probability at least $2/3$. For arbitrary Pauli lists we use $O(\varepsilon^{-4}\log^2 M)$ samples, at most two copies at a time, and $2n$ qubits including workspace. For general observables given by circuits we improve the polynomial-time sample bound from $O(\varepsilon^{-2}\sqrt M)$ to $O(\varepsilon^{-2}\log^5 M)$ in batches of $O(\varepsilon^{-2}\log^4 M)$. At fixed accuracy and polylogarithmic sample complexity, our worst-case batch sizes are optimal for Paulis and optimal up to logarithmic factors in general. Both algorithms exploit the uncertainty principle. The incompatibility that obstructs simultaneous measurement also constrains how the observable means can move. Our measurement is gentle in one direction. As we weakly measure the list, we protect the expectation of a single squared loss chosen by online learning from earlier readings. This limits the average squared drift across the list. To catch individual errors the average can still hide, we use Bell comparisons for Paulis and threshold tests for general observables. We apply both algorithms to gradient estimation in ADAPT-VQE.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Shadow tomography asks for estimates of the means of M observables on an unknown n-qubit state, all to additive error ε. The goal is algorithms that are polynomial-time and still have low sample complexity and small batch sizes.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The algorithms use weak measurement with probe qubits and a steering field chosen by online learning. The field protects the expectation of a single squared loss, which bounds the average squared drift of the observable means. Bell comparisons (for Paulis) and threshold tests (for general observables) then catch individual errors that the average can hide. The results are verified in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For Pauli lists the method uses O(ε^-4 log^2 M) samples, at most two copies at a time and 2n qubits. For general circuit observables it uses O(ε^-2 log^5 M) samples in batches of O(ε^-2 log^4 M). The batch sizes are optimal for Paulis and optimal up to logarithmic factors in general. Both algorithms are applied to gradient estimation in ADAPT-VQE.</p><div class="sum-table"><table><thead><tr><th>Method</th><th>Total samples N</th><th>Batch size B</th><th>Implementation</th></tr></thead><tbody><tr><td>Local shadows</td><td>O(3^w ε^-2 log M)</td><td>1</td><td>Polynomial per copy</td></tr><tr><td>Gentle tests</td><td>O(ε^-4 log M)</td><td>O(ε^-2 log M)</td><td>Polynomial</td></tr><tr><td>State search</td><td>O(ε^-4 log M)</td><td>2</td><td>4^n entries per state</td></tr><tr><td>This work</td><td>O(ε^-4 log^2 M)</td><td>2</td><td>Polynomial</td></tr></tbody></table><div class="tbl-cap">Pauli shadow tomography comparison</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

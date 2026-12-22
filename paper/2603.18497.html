@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Partial Recordings Identify a Neural Circuit? Coverage Conditions and a Pooled-Covariance Estimator · Papers With Lean</title>
+<meta name="description" content="Imaging rarely captures a whole circuit at once, so the connectivity matrix $W$ must be inferred from many partial recordings. We study the linear recurrent model $x_{t+1} = W x_t + \varepsilon_t$ with independent noise in each neuron, using the same-time and one-step…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which Partial Recordings Identify a Neural Circuit? Coverage Conditions and a Pooled-Covariance Estimator">
+<meta property="og:description" content="Imaging rarely captures a whole circuit at once, so the connectivity matrix $W$ must be inferred from many partial recordings. We study the linear recurrent model $x_{t+1} = W x_t + \varepsilon_t$ with independent noise in each neuron, using the same-time and one-step…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2603.18497.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2603.18497.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2603.18497v2" target="_blank" rel="noopener"><img src="../thumbs/2603.18497.jpg" alt="First page of Which Partial Recordings Identify a Neural Circuit? Coverage Conditions and a Pooled-Covariance Estimator"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Which Partial Recordings Identify a Neural Circuit? Coverage Conditions and a Pooled-Covariance Estimator</h1>
+        <p class="authors">Quilee Simeon</p>
+        <div class="row">
+          <span class="badge">q-bio.QM</span>
+          <span class="date">Mar 19, 2026 · v2</span>
+          <span class="badge">cs.NE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2603.18497v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2603.18497" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/qsimeon/circuits-from-partial-recordings" target="_blank" rel="noopener" title="qsimeon/circuits-from-partial-recordings">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Seven core lemmas (exact recovery, oracle identity, sign flip, time reversal, contraction, fixed-point uniqueness) are checked in Lean 4 with Mathlib, sources released.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Imaging rarely captures a whole circuit at once, so the connectivity matrix $W$ must be inferred from many partial recordings. We study the linear recurrent model $x_{t+1} = W x_t + \varepsilon_t$ with independent noise in each neuron, using the same-time and one-step covariances recorded across sessions. Pooling these covariances recovers $W$ whenever every pair of neurons is recorded together in some session, but full pair coverage is not necessary. A coverage pattern lists the pairs never recorded together. We give two conditions that every pattern must meet for generic local identification: at most $n(n+1)/6$ of the $n(n-1)/2$ pairs may be missing (40 of 105 for 15 neurons), and missing pairs that involve a small set of neurons must be correspondingly few. Exact computation over every coverage pattern on three to ten neurons (12,005,168 patterns at ten) shows that these conditions are also sufficient there, with the two-neuron circuit the one exception in the zero-diagonal model. For every size we prove three sufficient conditions, including that any $\lfloor n/3 \rfloor$ missing pairs are harmless, and conjecture that the two necessary conditions suffice in general. For the nonlinear model $x_{t+1} = Wφ(x_t) + b_{t+1}$ we state what the pooled estimator converges to and prove contraction for non-negative weights in a Perron-weighted norm; the core algebraic steps are checked in Lean 4. Synthetic experiments on 15- to 300-neuron circuits, in designs that record nearly every pair together, measure the estimator, a lag-covariance screen, and the effects of stimulation, recording fraction, noise and mislabeled cells. An oracle given the inputs and nonlinearity is two to five times more accurate than the estimator.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Neural imaging records only subsets of a circuit per session, so the connectivity matrix W of a linear recurrent model must be inferred from pooled partial covariances. The open question is which coverage patterns, meaning which sets of neuron pairs are never recorded together, still identify W.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Two necessary conditions for generic local identification are proved: a count bound of at most n(n+1)/6 missing pairs, and a cover condition on missing pairs concentrated on small neuron sets. Exact Jacobian-based computation is run over all coverage patterns for 3 to 10 neurons, and three sufficient conditions are proved for every size. For the nonlinear model, the paper characterizes what the pooled estimator converges to and proves contraction in a Perron-weighted norm. Seven key lemmas are checked in Lean 4 with Mathlib, with no unproved steps; the Perron vector is taken as a hypothesis because Mathlib lacks Perron–Frobenius. Synthetic experiments on 15- to 300-neuron circuits evaluate the estimator.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Up to ten neurons, the two necessary conditions are also sufficient, except for the two-neuron zero-diagonal case. For every n, any floor(n/3) missing pairs are harmless. In experiments the pooled and refined estimators reach errors around 0.08 at N=15, and an oracle given the inputs and nonlinearity is two to five times more accurate.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2603.18497/fig3_granger_compact.png" alt=""><figcaption>Figure 4 : E2: estimators and refinement ( N=15 , 10 of 15 recorded, \sigma=1 , 10 circuits). (A–C) True W , the pooled estimate after the zero-diagonal and non-negativity priors, and the refined estimate, for a representative circuit. (D) Median error of each estimator: Chance, Adj, Spec, VAR, GLM, Pooled (0.086) and Refined (0.083). Adj and Spec are given the true support. (E) Spread of the erro</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>N</th><th>T=100</th><th>T=350</th><th>T=1000</th></tr></thead><tbody><tr><td>15</td><td>0.086</td><td>0.082</td><td>0.083</td></tr><tr><td>159</td><td>0.167</td><td>0.022</td><td>0.019</td></tr><tr><td>300</td><td>0.130</td><td>0.018</td><td>0.014</td></tr></tbody></table><div class="tbl-cap">Median RMS weight error by circuit size N and session length T</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

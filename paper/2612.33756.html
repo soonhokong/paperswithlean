@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ePass: Verifier-Cooperative Rewriting and Runtime Enforcement for eBPF Programs · Papers With Lean</title>
+<meta name="description" content="eBPF has emerged as the de facto solution for kernel extensibility by combining dynamically loaded programs with a static verifier that proves each program safe before it runs. Yet the verifier&#x27;s analysis is imprecise, and it rejects many valid programs. Its decision also…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ePass: Verifier-Cooperative Rewriting and Runtime Enforcement for eBPF Programs">
+<meta property="og:description" content="eBPF has emerged as the de facto solution for kernel extensibility by combining dynamically loaded programs with a static verifier that proves each program safe before it runs. Yet the verifier&#x27;s analysis is imprecise, and it rejects many valid programs. Its decision also…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.33756.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.33756.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.33756v1" target="_blank" rel="noopener"><img src="../thumbs/2612.33756.jpg" alt="First page of ePass: Verifier-Cooperative Rewriting and Runtime Enforcement for eBPF Programs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">ePass: Verifier-Cooperative Rewriting and Runtime Enforcement for eBPF Programs</h1>
+        <p class="authors">Yiming Xiang, Wanning He, Mehbubul Hasan Al-Quvi, Emmett Witchel, Peng Huang</p>
+        <div class="row">
+          <span class="badge">cs.OS</span>
+          <span class="date">Dec 20, 2026 · v1</span>
+          <span class="badge">cs.CR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.33756v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.33756" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/OrderLab/ePass" target="_blank" rel="noopener" title="OrderLab/ePass">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes the semantics of ePass&#x27;s SSA IR in Lean 4 and proves that a model of every compiler pass meets its contract specification.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">eBPF has emerged as the de facto solution for kernel extensibility by combining dynamically loaded programs with a static verifier that proves each program safe before it runs. Yet the verifier&#x27;s analysis is imprecise, and it rejects many valid programs. Its decision also depends on the compiler and the kernel version, so a working program can fail to load after a benign change to either. Static verification also leaves safety gaps: some properties are inherently dynamic, and a verifier bug lets an unsafe program run with kernel privilege. We propose verifier-cooperative transformation, which keeps the verifier as the gatekeeper, rewrites a program&#x27;s bytecode so that the verifier accepts it without a source change, and adds run-time enforcement where static reasoning is insufficient. We realize this approach in ePass, a compiler library that lifts eBPF bytecode to a lightweight SSA-based IR, applies modular passes that we model and prove correct in Lean 4, and uses the verifier&#x27;s existing outputs as feedback. By default, the loader links ePass and the kernel is unmodified. ePass can also be built into the kernel, where an administrator forces passes on every program that any loader submits. On Linux 6.12, ePass repairs 182 of 317 falsely rejected programs without inserting checks, repairs every complexity breakage of the tracexec tool that we reproduce, and runs programs that use the BPF arena, a program-managed heap, on kernels without it. Without inserting checks, ePass loads none of 191 buggy programs. ePass mitigates 28 known eBPF vulnerabilities, and its enforcement passes add 0.5% on average to system-call and file-system benchmarks with Falco&#x27;s probe attached. ePass is available at <a href="https://github.com/OrderLab/ePass" target="_blank" rel="noopener">https://github.com/OrderLab/ePass</a>.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The eBPF static verifier is imprecise, so it rejects many safe programs. Its decisions also vary with the compiler and kernel version. Static verification further leaves dynamic safety properties and verifier bugs unaddressed.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ePass is a Rust compiler library that lifts eBPF bytecode to an SSA IR, applies modular passes, and generates new bytecode for the unmodified verifier to check. It uses the verifier&#x27;s existing outputs (logs, instruction counts) as feedback for repair and search loops. It can also add runtime enforcement checks. The IR semantics and every pass are modeled in Lean 4, with machine-checked proofs that each pass meets its contract.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.33756/ebpf-workflow.png" alt=""><figcaption>Figure 1 : eBPF workflow.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On Linux 6.12, ePass repairs 182 of 317 falsely rejected programs without inserting checks and loads none of 191 buggy programs. It runs arena programs on kernels without the arena and mitigates 28 known eBPF vulnerabilities. Its enforcement passes add 0.5% average overhead.</p><div class="sum-table"><table><thead><tr><th>Programs (kernel)</th><th>Rejected</th><th>P</th><th>+G</th><th>+checks from log</th></tr></thead><tbody><tr><td>Compiler-induced (6.12)</td><td>317</td><td>182</td><td>188</td><td>205</td></tr><tr><td>Version-induced (6.12)</td><td>55</td><td>5</td><td>–</td><td>53</td></tr><tr><td>Version-induced (6.6)</td><td>71</td><td>16</td><td>–</td><td>67</td></tr><tr><td>Buggy source, BPFix (6.12)</td><td>191</td><td>0</td><td>–</td><td>19 (4 N)</td></tr></tbody></table><div class="tbl-cap">Repair of verifier rejections (P = semantics-preserving, +G = with guards)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

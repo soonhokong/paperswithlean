@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converting Neural Architectures to Clustering Algorithms · Papers With Lean</title>
+<meta name="description" content="Neural networks trained by gradient descent and classical clustering algorithms such as K-Means are usually treated as separate worlds: one updates weights by iterative backpropagation, while the other alternates explicit statistical updates. Yet during training, many…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Converting Neural Architectures to Clustering Algorithms">
+<meta property="og:description" content="Neural networks trained by gradient descent and classical clustering algorithms such as K-Means are usually treated as separate worlds: one updates weights by iterative backpropagation, while the other alternates explicit statistical updates. Yet during training, many…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.33843.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.33843.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.33843v1" target="_blank" rel="noopener"><img src="../thumbs/2612.33843.jpg" alt="First page of Converting Neural Architectures to Clustering Algorithms"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Converting Neural Architectures to Clustering Algorithms</h1>
+        <p class="authors">Alan Oursland</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 21, 2026 · v1</span>
+          <span class="badge">stat.ML</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.33843v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.33843" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.33843v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes the neural-to-EM conversion rules, solvability boundaries, and derived clustering algorithms in a dependency-free Lean 4 package (NeuralEMFamily,  3,800 lines).</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Neural networks trained by gradient descent and classical clustering algorithms such as K-Means are usually treated as separate worlds: one updates weights by iterative backpropagation, while the other alternates explicit statistical updates. Yet during training, many single-layer neural networks that score inputs by distance or similarity under a soft competition loss are silently performing Expectation-Maximization (EM) via gradient descent. Calling such architectures Neural EM, we present a symbolic conversion procedure that solves their stationarity equations directly to extract the explicit clustering algorithm each network optimizes, and we characterize when a direct update exists. This conversion serves three purposes. First, it explains what familiar layers learn during training: converting unit-norm dot-product attention recovers spherical clustering for keys and kernel regression for values, which we dub K-Attention. Second, it replaces hundreds or thousands of learning-rate-sensitive gradient steps with tuning-free updates that reach the same solutions in far fewer iterations. Third, varying layer geometry, $L_2$ versus $L_1$ loss norms, and weight normalization or InfoMax regularization organizes Soft K-Means and Soft K-Medians alongside new explicit clustering algorithms for lines, subspaces, and hyperplanes: Soft K-Lines, Soft Offset K-Lines, Soft K-Subspaces, Soft K-Planes, and K-Factors. Every conversion rule, solvability boundary, and derived algorithm is verified in Lean 4 and confirmed to machine precision against gradient descent.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Single-layer neural networks that score inputs by distance or similarity under a Log-Sum-Exp loss implicitly perform Expectation-Maximization through gradient descent. The explicit clustering algorithms they optimize, and the conditions under which a direct M-step exists, have not been characterized.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A six-step symbolic procedure solves the stationarity equations of these &#x27;Neural EM&#x27; layers to extract explicit EM updates. The authors prove fixed-point equivalence between gradient descent, stationarity, and EM, and identify obstructions such as ReLU and post-activation InfoMax. Varying manifold dimension, residual norm, and volume control yields a taxonomy of algorithms. All theorems are mechanized in a Lean 4 package that uses an axiomatic differentiation operator and abstract field classes, and the algorithms are checked numerically in float64.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The procedure recovers Soft K-Means, Soft K-Medians, and spherical clustering for unit-norm attention (called K-Attention). It derives new algorithms, including Soft K-Lines, Soft K-Subspaces, Soft K-Planes, and K-Factors, which reach the gradient-descent solutions in far fewer iterations. The Lean suite has 9 modules and about 50 theorems with no sorry, and compiles in about 4 seconds.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

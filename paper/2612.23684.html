@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sharp Order-Selection Prophet Inequality · Papers With Lean</title>
+<meta name="description" content="In the order-selection prophet inequality, a gambler knows the distributions of $n$ independent nonnegative variables $X_1,\ldots,X_n$, picks an inspection order $π$ in advance, and irrevocably accepts at most one value. We prove that the optimal competitive ratio against…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Sharp Order-Selection Prophet Inequality">
+<meta property="og:description" content="In the order-selection prophet inequality, a gambler knows the distributions of $n$ independent nonnegative variables $X_1,\ldots,X_n$, picks an inspection order $π$ in advance, and irrevocably accepts at most one value. We prove that the optimal competitive ratio against…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.23684.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.23684.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.23684v2" target="_blank" rel="noopener"><img src="../thumbs/2612.23684.jpg" alt="First page of The Sharp Order-Selection Prophet Inequality"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Sharp Order-Selection Prophet Inequality</h1>
+        <p class="authors">Dongchen Li</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 15, 2026 · v2</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.23684v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.23684" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.23684v2/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Supplementary Lean 4 project (Lean 4.19.0, pinned dependencies) machine-checks the proof for offline maximum selection probabilities, replaying declarations in the Lean kernel.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In the order-selection prophet inequality, a gambler knows the distributions of $n$ independent nonnegative variables $X_1,\ldots,X_n$, picks an inspection order $π$ in advance, and irrevocably accepts at most one value. We prove that the optimal competitive ratio against $\mathbb{E}[\max_i X_i]$ is the i.i.d. constant $Γ^\star\approx 0.74544033$, with finite-$n$ bound $Γ^\star+1/(800n)$. More generally, any offline single-item rule $τ^{\mathrm{off}}$ admits an online strategy $(π,τ^{\mathrm{on}})$ (accepting $π(τ^{\mathrm{on}})$) with $\mathbb{P}(π(τ^{\mathrm{on}})=i\mid X_i)=(Γ^\star+1/(800n)) \mathbb{P}(τ^{\mathrm{off}}=i\mid X_i)$ a.s. for all $i$. Derandomization gives a deterministic polynomial-time algorithm for rational inputs; given a scale estimate, $3200n^2+1$ nonadaptive queries per item attain $Γ^\star+Ω(1/n)$ in general. The general and i.i.d. ratios $R_n,R_n^{\mathrm{iid}}$ satisfy $Γ^\star+1/(800n)\le R_n\le R_n^{\mathrm{iid}}&lt;Γ^\star+3/n$, yet differ at $n=2$ ($R_2=4/5$, $R_2^{\mathrm{iid}}=(2+\sqrt{2})/4$). Within the arrival-time framework, two independent, concurrent 2026 preprints also attain $Γ^\star$: Peng and Tang (v2) construct a local allocation kernel via a Green-function correction, while Singhal balances item speeds via Brouwer&#x27;s fixed-point theorem. By contrast, we use a weight-adjustment method with an explicit rational priority rule. Linearizing each item&#x27;s load (total arrival probability across thresholds) via a supporting tangent yields a rational priority key. Greedily raising the weight of any item with load above $1$ shifts its thresholds earlier while weakly raising other loads; a weighted load inequality proves termination in $O(n^3\log(n+1))$ updates, giving our algorithm, $1/(800n)$ margin, and transfer theorem.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">In the order-selection prophet inequality, a gambler chooses an inspection order in advance for independent nonnegative variables and accepts at most one value. The open question is whether the optimal competitive ratio against E[max X_i] equals the i.i.d. constant Γ*≈0.74544.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A weight-adjustment method assigns rational priority keys to threshold blocks. The keys come from linearizing each item&#x27;s load with a supporting tangent. Items with load above 1 get greedily raised weights, and a weighted load inequality bounds the number of updates by O(n^3 log n). An analytic certificate is checked by integer computations, a separate Lean 4 project checks the argument for the offline maximum rule, and derandomization by conditional expectations yields a deterministic algorithm.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The optimal ratio is exactly Γ*, with a finite-n guarantee of Γ*+1/(800n) and a transfer theorem for arbitrary offline single-item rules. Further results are a deterministic polynomial-time algorithm for rational inputs, a nonadaptive finite-query algorithm, a Θ(1/n) convergence rate, and the exact two-item ratios R_2=4/5 and R_2^iid=(2+√2)/4.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
