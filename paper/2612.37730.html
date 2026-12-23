@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prize-Collecting TSP below $3/2$ · Papers With Lean</title>
+<meta name="description" content="In the metric prize-collecting traveling salesman problem (PCTSP), we minimize the length of a closed walk from a given depot plus the penalties of the vertices it misses. With large penalties this is metric TSP, for which the Christofides–Serdyukov algorithm achieves $3/2$…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prize-Collecting TSP below $3/2$">
+<meta property="og:description" content="In the metric prize-collecting traveling salesman problem (PCTSP), we minimize the length of a closed walk from a given depot plus the penalties of the vertices it misses. With large penalties this is metric TSP, for which the Christofides–Serdyukov algorithm achieves $3/2$…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.37730.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.37730.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.37730v1" target="_blank" rel="noopener"><img src="../thumbs/2612.37730.jpg" alt="First page of Prize-Collecting TSP below $3/2$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Prize-Collecting TSP below $3/2$</h1>
+        <p class="authors">Morteza Alimi</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.37730v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.37730" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/kchromatic/pctsp-three-halves-lean" target="_blank" rel="noopener" title="kchromatic/pctsp-three-halves-lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The 3/2-approximation algorithm for prize-collecting TSP and its reduction from metric TSP are formally verified in Lean 4 using Mathlib and CSLib, including polynomial running-time bounds.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In the metric prize-collecting traveling salesman problem (PCTSP), we minimize the length of a closed walk from a given depot plus the penalties of the vertices it misses. With large penalties this is metric TSP, for which the Christofides–Serdyukov algorithm achieves $3/2$ relative to the subtour relaxation. For PCTSP, Blauth, Klein and Nägele obtained an LP-relative approximation ratio of $1.599$. Li improved this to $1.55576$ through a sharper analysis of a simplified version of their algorithm. Both papers raised the question of whether $3/2$ is attainable. We give a deterministic polynomial-time algorithm returning a solution of cost at most $3/2$ times the optimum of the natural cut relaxation. It admits a combinatorial implementation and does not require solving the PCTSP relaxation. We build a tree by primal–dual growth with budgets proportional to penalties. We correct parity with a join that can take detours to save penalties. A second growth assigns discounts to a laminar family of sets outside the tree. The join earns each discount on its first passage through the set. We then attach a doubled forest to the tree and the join. An integrality theorem for discounted joins lets us compare the chosen join with a fractional one. In the analysis, copies of tree edges supplement half the LP vector on deficient odd cuts. We bound their cost together with that of the tree. Combined with threshold rounding, the analysis turns every $(3/2-\varepsilon)$-approximation for metric TSP relative to the subtour relaxation into a $(3/2-\varepsilon^3/16)$-approximation for PCTSP relative to the cut relaxation. We have verified the $3/2$-approximation and this reduction in Lean 4. By the theorem of Karlin, Klein and Oveis Gharan, both PCTSP and the prize-collecting rural postman problem thus have approximation ratios and integrality gaps strictly below $3/2$.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Metric prize-collecting TSP had LP-relative approximation ratios of 1.599 and later 1.55576. Whether 3/2 relative to the cut relaxation is attainable was an open question.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A tree is built by primal–dual growth with budgets proportional to penalties. Parity is corrected by a discounted join that may take detours to save penalties, with discounts assigned through a second growth. An integrality theorem for discounted joins compares the chosen join with a fractional one. The algorithm and the reduction were formalized in Lean 4 with Mathlib and CSLib&#x27;s machine model, with the Lean kernel replaying the proofs.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">A deterministic polynomial-time 3/2-approximation relative to the cut relaxation. Any (3/2−ε) TSP approximation relative to the subtour relaxation yields a (3/2−ε³/16) PCTSP approximation, which combined with Karlin–Klein–Oveis Gharan gives a ratio strictly below 3/2. Both results are machine-checked in Lean 4.</p><div class="sum-table"><table><thead><tr><th>Result</th><th>Factor</th><th>TSP hypothesis</th><th>Lean declaration</th></tr></thead><tbody><tr><td>Theorem 1.1</td><td>3/2</td><td>None</td><td>three_halves</td></tr><tr><td>Theorem 1.2</td><td>3/2−ε³/16</td><td>TSP(ε)</td><td>transfer</td></tr><tr><td>Corollary 1.3</td><td>3/2−10^-108/16</td><td>TSP(10^-36)</td><td>at_kko</td></tr></tbody></table><div class="tbl-cap">Verified results and their Lean declarations</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
