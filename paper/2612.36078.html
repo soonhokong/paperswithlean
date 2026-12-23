@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-Checked Type I Error Control: Bounding Decision Uncertainty in Adaptive Clinical Trial Designs · Papers With Lean</title>
+<meta name="description" content="Confirmatory adaptive clinical trials must keep the type I error rate, the probability that chance alone produces a false claim of efficacy, at most a prespecified level $α$; this bound is the trial&#x27;s guarantee on the uncertainty of its conclusion. Adaptive designs put the bound…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Checked Type I Error Control: Bounding Decision Uncertainty in Adaptive Clinical Trial Designs">
+<meta property="og:description" content="Confirmatory adaptive clinical trials must keep the type I error rate, the probability that chance alone produces a false claim of efficacy, at most a prespecified level $α$; this bound is the trial&#x27;s guarantee on the uncertainty of its conclusion. Adaptive designs put the bound…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.36078.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.36078.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.36078v1" target="_blank" rel="noopener"><img src="../thumbs/2612.36078.jpg" alt="First page of Machine-Checked Type I Error Control: Bounding Decision Uncertainty in Adaptive Clinical Trial Designs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Machine-Checked Type I Error Control: Bounding Decision Uncertainty in Adaptive Clinical Trial Designs</h1>
+        <p class="authors">Lei Yang, Fei Jiang, Yi Wang, Tianyu Ding</p>
+        <div class="row">
+          <span class="badge">stat.ME</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          <span class="badge">cs.LO</span> <span class="badge">stat.AP</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.36078v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.36078" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes adaptive clinical trial type I error and FWER control theorems in Lean 4 with Mathlib, plus a verified protocol checker.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Confirmatory adaptive clinical trials must keep the type I error rate, the probability that chance alone produces a false claim of efficacy, at most a prespecified level $α$; this bound is the trial&#x27;s guarantee on the uncertainty of its conclusion. Adaptive designs put the bound at risk, because interim decisions react to the same data the bound describes, and the conditions that preserve it are checked by hand. We present AdaptCert, a Lean 4 formalization of adaptive clinical trial theory that uses only Lean&#x27;s standard axioms. It proves the Müller-Schäfer conditional error principle, inverse-normal and Bauer-Köhne Fisher combination tests, two-stage group-sequential stopping, and strong family-wise error rate (FWER) control for adaptive closed testing (weighted Bonferroni, graphical, co-primary, Simes under PRDS, and equicorrelated Dunnett). Machine-checked counterexamples show that data-dependent weights, reuse of stage-1 patients, design-dependent stage-1 cut-offs and omitted intersection tests can each inflate the error. On these proofs we build adaptcert-check, which tests a structured protocol description against the theorems&#x27; conditions; each certificate names the theorems it rests on and lists the remaining modeling assumptions, and each rejection names the failed condition. We encoded two of three trials from the literature and 14 of 41 adaptive trials found by screening 3,143 protocols and statistical analysis plans posted on ClinicalTrials.gov. Of these 16, 12 had a certified encoding: five directly and seven under additional assumptions or restricted scope. Rejections named gaps such as data-dependent weights (IMPACT), a design-dependent follow-up cut-off (MACiTEPH secondaries) and a redacted intersection test (NAVIGATE). A certificate makes this bound on decision uncertainty a machine-checked theorem and states the conditions under which it holds.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Confirmatory adaptive clinical trials must keep type I error (or strong FWER) at most α. Interim adaptations react to the same data the bound describes, and the conditions that preserve the bound are currently checked by hand in prose protocols.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">AdaptCert is a Lean 4 formalization built on Mathlib&#x27;s Markov kernels and uses only the standard axioms, with no sorry. It proves the Müller–Schäfer conditional error principle, inverse-normal and Bauer–Köhne Fisher combination tests, two-stage group-sequential stopping, and strong FWER control for adaptive closed testing (weighted Bonferroni, graphical, co-primary, Simes under PRDS, equicorrelated Dunnett). It also proves machine-checked counterexamples where error control fails. On top of these proofs, a DSL and the checker adaptcert-check test structured protocol descriptions: each certificate names the theorems it rests on and its remaining assumptions, and each rejection names the failed condition.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The authors encoded 16 real trials: 2 of 3 from the literature and 14 of 41 adaptive trials found by screening 3,143 ClinicalTrials.gov protocols and analysis plans. Twelve were certified, five directly and seven under extra assumptions or restricted scope. Rejections exposed gaps such as data-dependent weights (IMPACT), a design-dependent follow-up cut-off (MACiTEPH secondaries), and a redacted intersection test (NAVIGATE).</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

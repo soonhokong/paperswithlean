@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borrow Calculus: a Sound Type System for Fine-grained Borrow Checking · Papers With Lean</title>
+<meta name="description" content="Spearheaded by the success of Rust, borrow checking is nowadays considered a practical approach to guarantee the memory safety of industrial-grade software. However, while the core ideas behind borrow checking are well understood, their application to real-world, feature-rich…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Borrow Calculus: a Sound Type System for Fine-grained Borrow Checking">
+<meta property="og:description" content="Spearheaded by the success of Rust, borrow checking is nowadays considered a practical approach to guarantee the memory safety of industrial-grade software. However, while the core ideas behind borrow checking are well understood, their application to real-world, feature-rich…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.35978.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.35978.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.35978v1" target="_blank" rel="noopener"><img src="../thumbs/2612.35978.jpg" alt="First page of Borrow Calculus: a Sound Type System for Fine-grained Borrow Checking"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Borrow Calculus: a Sound Type System for Fine-grained Borrow Checking</h1>
+        <p class="authors">Son Ho, Guillaume Boisseau, Aymeric Fromherz</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 21, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-pink" href="../#tag=type-theory">type-theory</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.35978v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.35978" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Mechanizes in Lean the soundness proof of a Rust-like borrow-checking type system against a heap-based semantics, with AI agents assisting proof porting.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Spearheaded by the success of Rust, borrow checking is nowadays considered a practical approach to guarantee the memory safety of industrial-grade software. However, while the core ideas behind borrow checking are well understood, their application to real-world, feature-rich languages is tricky. Despite significant effort to improve the precision and correctness of existing borrow checkers, some borrowing patterns remain out of reach, forcing users to resort to unsafe code that defeats the purpose of borrow checking. Worse, the interaction between advanced language features can lead to subtle unsoundnesses. To address these issues, this paper investigates foundations for fine-grained borrow checking of a realistic language. We propose a novel ownership-based type system to extend the expressiveness of Rust-like borrow checking, which generalizes mutable borrows by separating between a current and a promised type, and additionally supports concepts such as loans as first-class types. Our work applies to a Rust-inspired language which includes features like type polymorphism, function pointers, recursive datatypes, and self-referential types; we prove in Lean its soundness with respect to a low-level, heap-based semantics. Based on this approach, we finally implement a prototype borrow checker for Rust, and empirically show that it supports the majority of the rustc borrow-checking test suite, furthermore providing foundations for future extensions of the language.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Rust-style borrow checkers are incomplete, which pushes users toward unsafe code, and interactions between language features can make them unsound. Existing formal calculi either miss subtle borrow patterns or omit features of realistic languages.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Borrow Calculus (BC) is an ownership-based type system that generalizes mutable borrows by separating a current type from a promised type, and treats loans as first-class types. It covers type polymorphism, function pointers, recursive ADTs, self-referential types and two-phase borrows. Soundness with respect to a low-level heap-based semantics is mechanized in Lean, with AI agents helping port rules and mechanize proofs. A prototype borrow checker, Charon-BC (6k lines of Rust), is built on the Charon MIR extraction framework.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The Lean development totals about 964k lines, including 6k lines for the type system rules and 780 lines for the low-level semantics. Charon-BC handles the majority of the rustc borrow-checking test suite. For several tests the prototype rejects, successful BC derivations were exhibited in Lean, pointing to possible algorithmic improvements.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

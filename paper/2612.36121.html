@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT: Exact Symmetry Reduction for Distributed Training Simulation · Papers With Lean</title>
+<meta name="description" content="Message-level simulators of distributed training replay one trace per rank, so their cost grows with the simulated cluster. Most ranks perform the same operations, but a rank can be omitted only if its messages still arrive at the right times, which depends on the placement of…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ORBIT: Exact Symmetry Reduction for Distributed Training Simulation">
+<meta property="og:description" content="Message-level simulators of distributed training replay one trace per rank, so their cost grows with the simulated cluster. Most ranks perform the same operations, but a rank can be omitted only if its messages still arrive at the right times, which depends on the placement of…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.36121.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.36121.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.36121v1" target="_blank" rel="noopener"><img src="../thumbs/2612.36121.jpg" alt="First page of ORBIT: Exact Symmetry Reduction for Distributed Training Simulation"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">ORBIT: Exact Symmetry Reduction for Distributed Training Simulation</h1>
+        <p class="authors">Zhan Song, Bahar Asgari, Cunxi Yu</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          <span class="badge">cs.AR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.36121v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.36121" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The exactness theorem for symmetry-reduced distributed training simulation is mechanized in Lean 4 for a formal model of the simulator.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Message-level simulators of distributed training replay one trace per rank, so their cost grows with the simulated cluster. Most ranks perform the same operations, but a rank can be omitted only if its messages still arrive at the right times, which depends on the placement of the ranks. Before the simulation, ORBIT finds symmetries, permutations of the ranks that preserve every program and every message delay. Ranks that a symmetry maps onto each other act at the same times, so ORBIT retains one of them and computes when the others&#x27; messages arrive. A theorem, mechanized in Lean 4 for a formal model of the simulator, states that every retained rank then sees the same timed events as in the full run, provided that message delays do not depend on traffic and the simulator treats all ranks alike. In ASTRA-sim 2.0, extended to break ties within each rank, ORBIT reproduces the full run&#x27;s finish times in all 664 comparisons, including 187 in which simulating one rank per pipeline stage is wrong. Over 468 designs of 4,096 ranks under its default rule, trace generation and simulation take 92 times less time in total, and the reduced runs need a median of 72.8 times less memory.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Message-level simulators of distributed training replay one trace per rank, so their cost grows with cluster size. Omitting ranks is only correct if retained ranks still receive messages at the right times, and that depends on rank placement in the network.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Before simulation, ORBIT computes global rank symmetries: permutations of ranks that preserve programs, phase graphs and message delays. It retains one rank per symmetry orbit, always keeps both ends of every pipeline message, and synthesizes the receives that would come from omitted senders. A theorem, mechanized in Lean 4 for a formal simulator model, states that under traffic-independent delays and equivariant scheduling every retained rank sees the same timed events as in the full run. ORBIT is implemented in ASTRA-sim 2.0, extended with rank-local tie-breaking, with traces generated by STAGE.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">ORBIT reproduced the full-run finish times in all 664 comparisons. In 187 of these, naive one-rank-per-stage reduction was wrong, by up to 6,722%. Over 468 designs of 4,096 ranks under the default rule, total trace generation and simulation time fell 92x, and median memory use fell 72.8x.</p><div class="sum-table"><table><thead><tr><th>Setting</th><th>Ranks</th><th>Retained</th><th>Full run time (s)</th><th>ORBIT time (s)</th><th>Speedup</th><th>Full mem (MB)</th><th>ORBIT mem (MB)</th></tr></thead><tbody><tr><td>Default rule, check on templates</td><td>8,192</td><td>2</td><td>379.55</td><td>4.59</td><td>83x</td><td>1,286</td><td>137</td></tr><tr><td>Sum-of-hops, check on all traces</td><td>4,096</td><td>256</td><td>109.78</td><td>32.31</td><td>3.40x</td><td>4,078</td><td>1,007</td></tr><tr><td>Sum-of-hops, check on all traces</td><td>1,024</td><td>1,024</td><td>15.41</td><td>17.29</td><td>0.89x</td><td>385</td><td>385</td></tr></tbody></table><div class="tbl-cap">Time and memory of full vs. ORBIT runs</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

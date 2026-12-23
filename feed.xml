@@ -8,6 +8,149 @@
     <language>en</language>
     <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>ORBIT: Exact Symmetry Reduction for Distributed Training Simulation</title>
+      <link>https://paperswithlean.com/paper/2612.36121.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.36121.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zhan Song, Bahar Asgari, Cunxi Yu</dc:creator>
+      <category>verification</category>
+      <description>The exactness theorem for symmetry-reduced distributed training simulation is mechanized in Lean 4 for a formal model of the simulator.
+
+Message-level simulators of distributed training replay one trace per rank, so their cost grows with the simulated cluster. Most ranks perform the same operations, but a rank can be omitted only if its messages still arrive at the right times, which depends on the placement of the ranks. Before the simulation, ORBIT finds symmetries, permutations of the ranks that preserve every program and every message delay. Ranks that a symmetry maps onto each other act at the same times, so ORBIT retains one of them and computes when the others&#x27; messages arrive. A theorem, mechanized in Lean 4 for a formal model of the simulator, states that every retained rank then sees the same timed events as in the full run, provided that message delays do not depend on traffic and the simulator treats all ranks alike. In ASTRA-sim 2.0, extended to break ties within each rank, ORBIT reproduces the full run&#x27;s finish times in all 664 comparisons, including 187 in which simulating one rank per pipeline stage is wrong. Over 468 designs of 4,096 ranks under its default rule, trace generation and simulation take 92 times less time in total, and the reduced runs need a median of 72.8 times less memory.</description>
+    </item>
+    <item>
+      <title>Machine-Checked Type I Error Control: Bounding Decision Uncertainty in Adaptive Clinical Trial Designs</title>
+      <link>https://paperswithlean.com/paper/2612.36078.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.36078.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Lei Yang, Fei Jiang, Yi Wang, Tianyu Ding</dc:creator>
+      <category>formalization</category><category>verification</category><category>mathlib</category><category>probability</category>
+      <description>Formalizes adaptive clinical trial type I error and FWER control theorems in Lean 4 with Mathlib, plus a verified protocol checker.
+
+Confirmatory adaptive clinical trials must keep the type I error rate, the probability that chance alone produces a false claim of efficacy, at most a prespecified level $α$; this bound is the trial&#x27;s guarantee on the uncertainty of its conclusion. Adaptive designs put the bound at risk, because interim decisions react to the same data the bound describes, and the conditions that preserve it are checked by hand. We present AdaptCert, a Lean 4 formalization of adaptive clinical trial theory that uses only Lean&#x27;s standard axioms. It proves the Müller-Schäfer conditional error principle, inverse-normal and Bauer-Köhne Fisher combination tests, two-stage group-sequential stopping, and strong family-wise error rate (FWER) control for adaptive closed testing (weighted Bonferroni, graphical, co-primary, Simes under PRDS, and equicorrelated Dunnett). Machine-checked counterexamples show that data-dependent weights, reuse of stage-1 patients, design-dependent stage-1 cut-offs and omitted intersection tests can each inflate the error. On these proofs we build adaptcert-check, which tests a structured protocol description against the theorems&#x27; conditions; each certificate names the theorems it rests on and lists the remaining modeling assumptions, and each rejection names the failed condition. We encoded two of three trials from the literature and 14 of 41 adaptive trials found by screening 3,143 protocols and statistical analysis plans posted on ClinicalTrials.gov. Of these 16, 12 had a certified encoding: five directly and seven under additional assumptions or restricted scope. Rejections named gaps such as data-dependent weights (IMPACT), a design-dependent follow-up cut-off (MACiTEPH secondaries) and a redacted intersection test (NAVIGATE). A certificate makes this bound on decision uncertainty a machine-checked theorem and states the conditions under which it holds.</description>
+    </item>
+    <item>
+      <title>The Geometry of Exact Recovery in Belief Propagation</title>
+      <link>https://paperswithlean.com/paper/2612.35983.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35983.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Yusuke Watanabe</dc:creator>
+      <category>formalization</category><category>combinatorics</category><category>algebra</category>
+      <description>A Lean 4 project verifies Theorems 2 and 3 (finite recovery and field-derivative recovery); the general forms of Theorems 1 and 4 are formalized conditionally.
+
+Which data from belief propagation determine the exact partition function? Consider a $q$-state pair model on a finite connected loopless multigraph $H$ with generic complex weights. Let $A_m$ be the mean partition function of a labelled $m$-sheeted cover, with $A_1=Z_H$. We prove that finitely many ratios $A_m/Z_H$ at fixed weights recover $Z_H$ and all $A_m$ rationally. The smallest sufficient cutoff remains open in general. For a graph with one cycle it is $q+2$ sheets. The two-sheet ratio and its vertex-field derivatives through order three (four with parallel edges) recover every configuration weight. The ratios arise when a generic extra edge degenerates to rank one. At every positive integer exponent the resonance image of the vanishing classes is exactly the kernel of the linear form that reads cover averages. The ratios determine the unordered Bethe values at all admissible complex fixed points. These values in turn determine all $A_m$ if deleting any vertex of degree at least five from the $2$-core leaves at most one tree component. This includes all graphs of cycle rank two. For real Ising models, inserting endpoint indicators into the same quotient lines gives a decomposition of the Bethe error.</description>
+    </item>
+    <item>
+      <title>Borrow Calculus: a Sound Type System for Fine-grained Borrow Checking</title>
+      <link>https://paperswithlean.com/paper/2612.35978.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35978.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Son Ho, Guillaume Boisseau, Aymeric Fromherz</dc:creator>
+      <category>verification</category><category>type-theory</category><category>ai-agents</category>
+      <description>Mechanizes in Lean the soundness proof of a Rust-like borrow-checking type system against a heap-based semantics, with AI agents assisting proof porting.
+
+Spearheaded by the success of Rust, borrow checking is nowadays considered a practical approach to guarantee the memory safety of industrial-grade software. However, while the core ideas behind borrow checking are well understood, their application to real-world, feature-rich languages is tricky. Despite significant effort to improve the precision and correctness of existing borrow checkers, some borrowing patterns remain out of reach, forcing users to resort to unsafe code that defeats the purpose of borrow checking. Worse, the interaction between advanced language features can lead to subtle unsoundnesses. To address these issues, this paper investigates foundations for fine-grained borrow checking of a realistic language. We propose a novel ownership-based type system to extend the expressiveness of Rust-like borrow checking, which generalizes mutable borrows by separating between a current and a promised type, and additionally supports concepts such as loans as first-class types. Our work applies to a Rust-inspired language which includes features like type polymorphism, function pointers, recursive datatypes, and self-referential types; we prove in Lean its soundness with respect to a low-level, heap-based semantics. Based on this approach, we finally implement a prototype borrow checker for Rust, and empirically show that it supports the majority of the rustc borrow-checking test suite, furthermore providing foundations for future extensions of the language.</description>
+    </item>
+    <item>
+      <title>General Solution and Numerical Optimization for Shortest Expected Paths in Bellman&#x27;s Lost-in-a-forest Problem</title>
+      <link>https://paperswithlean.com/paper/2612.35913.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35913.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Zhipeng Deng</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>geometry</category>
+      <description>An appendix gives Lean 4 formalized proofs of the paper&#x27;s results, using Mathlib, as a single-file companion to a modular BellmanAverage project.
+
+Bellman&#x27;s lost-in-a-forest problem has two distinct performance criteria historically: the worst case escape and the expected mean length traveled before escape under specified probability law. In this paper, we extend the developed general solution and translation rotation boundary framework to the second criterion while preserving the boundary intersection constraints. For finitely many scenarios, the objective is a weighted first arrival sum, equivalently a sum of segment lengths charged by the probability mass still awaiting escape. We prove its exact correspondence with boundary contact optimization over all visit orders. A survival-probability representation yields explicit prefix support formulas for strips and triangles, with analytic integration over starting positions and segment progress. For general closed forest boundaries, we establish bounded-horizon existence and discretization convergence, and provide lower and upper certificates that distinguish feasible path evaluation from global optimality. Numerical calculations cover various configurations: line, circle, point target, paired lines, unit strip, and isosceles triangles. The comparisons illustrate the trade-off between early escape and complete path length.</description>
+    </item>
+    <item>
+      <title>First-Fit Uses Fewer Than $(3+2\sqrt{2})ω$ Colors on Nonempty Interval Graphs</title>
+      <link>https://paperswithlean.com/paper/2612.35875.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35875.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Sajad Faghfoor Maghrebi</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>combinatorics</category>
+      <description>The main First-Fit bound on interval graphs, the run-rule certificate, and the optimality limits are formalized in Lean 4 with Mathlib, with a public repository.
+
+First-Fit gives each arriving vertex the smallest positive integer unused by its earlier neighbors. On a nonempty interval graph of clique number $ω$, an optimal coloring uses $ω$ colors. We prove that First-Fit uses at most $1+(3+2\sqrt{2})(ω-1)$ colors in every arrival order. This improves the classical upper bound of $8$ on the worst-case ratio, and a recent bound of $4+2\sqrt{2}$, to $3+2\sqrt{2}&lt;5.83$. Kierstead, Smith and Trotter proved a lower bound of $5$. To prove the bound, we find a point on the line covered by intervals of many distinct colors. Using the column construction of Pemmaraju, Raman and Varadarajan, we track a shrinking set of candidate points through the colors in increasing order. Starting with color $2$, we charge a point when the current color covers neither the point nor any of its current neighbors. Charging less at the ends of each run of such points and more toward the middle lets us bound the number of missing colors with a single potential. We also prove that $3+2\sqrt{2}$ is optimal for the class of per-height certificates defined here. The proofs are formalized and checked in Lean.</description>
+    </item>
+    <item>
+      <title>Formalizing the Babylonian Talmud: Two-Layer Kernel Verification and Multi-Pass Consensus Across an Entire Legal Corpus</title>
+      <link>https://paperswithlean.com/paper/2612.35870.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35870.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Bernardo Aceituno</dc:creator>
+      <category>autoformalization</category><category>verification</category><category>ai-agents</category><category>logic</category>
+      <description>Formalizes the Babylonian Talmud&#x27;s corpus structure and legal doctrines in Lean 4 kernels, using LLM autoformalization gated by Lean compilation and consensus.
+
+Verifying normative reasoning across large, contested legal corpora requires formal guarantees that unconstrained language models cannot provide on their own, yet manual formalization rarely scales beyond isolated statutes or individual cases. Can we formalize an entire historical legal corpus inside a proof-checker kernel without introducing ungrounded axioms or collapsing genuine interpretive disputes into a single reading? This paper studies whole-corpus legal formalization through a two-layer architecture implemented in Lean 4 over the complete Babylonian Talmud. At the structural layer, we construct decidable canonical coordinate trees that verify pagination completeness, cross-reference integrity, and dialectical markers directly in the kernel. At the semantic layer, we encode legal doctrines inside closed, string-free decidable kernels whose opinion parameters explicitly represent competing rabbinic authorities, so that consistency, separation, and bilateral refutation are proved without custom axioms. To scale formalization from individual arguments to an entire canon while suppressing hallucinated mappings, we combine domain routing with three-pass provenance-checked consensus and extend the resulting kernels into a two-tier live verifier for natural-language legal queries. We validate this approach across all thirty-seven tractates of the Babylonian Talmud, revealing structural anomalies in the open link graph, compiling over three thousand consensus theorems across fourteen closed kernels, and confirming live bilateral verification across all four divisions of classical Jewish law.</description>
+    </item>
+    <item>
+      <title>Tensor tomography from two local theorems</title>
+      <link>https://paperswithlean.com/paper/2612.35865.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35865.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Gabriel P. Paternain</dc:creator>
+      <category>formalization</category><category>ai-agents</category><category>analysis</category><category>geometry</category>
+      <description>The two key local theorems (A and B) on the unit sphere bundle are formalized in Lean 4 in local Riemannian coordinates, with AI-generated (Codex) proof code.
+
+We reduce solenoidal injectivity of the geodesic X-ray transform on simple manifolds to two local results on the unit sphere bundle. The argument works in every tensor rank and dimension $n\ge2$. If the transport solution for a tensor in the kernel fails to have a local tensor representation, we find an orbit of the geodesic flow such that this failure happens at exactly one point. The two local results exclude such a point. We also prove solenoidal injectivity on compact nontrapping surfaces with strictly convex boundary, even in the presence of conjugate points, and local injectivity modulo potentials near a strictly convex boundary point in every dimension $n\ge2$. I expect Theorems A and B (which come with Lean certificates) will have several other applications.</description>
+    </item>
+    <item>
+      <title>Selection for slow dispersal in multispecies competition: A computer-assisted proof</title>
+      <link>https://paperswithlean.com/paper/2612.35788.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35788.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>An Yan, King-Yeung Lam</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>analysis</category>
+      <description>Main selection theorems and two computational lemmas are formalized in Lean 4 with Mathlib, using verified interval and Bernstein checkers via proof by reflection.
+
+We study the Dockery conjecture for finitely many populations that share a resource \(m(x)\) and differ only in their diffusion rates \(d_1&lt;\cdots&lt;d_N\). Two entropy-based Lyapunov functionals exploit the ordering of the rates to control the variation of population composition. One is built from nested groups of species, and the other from an exponential mixture of the rates. Both reduce the convergence problem to a density inequality, for which we use a Hamilton–Jacobi equation. Let \(θ\) be the positive equilibrium of the slowest species alone and set \(Θ=\log(\maxθ/\minθ)\). We prove exclusion of all faster species if \(Θ\le0.56\) and \((\max(m/θ)-1)Θ&lt;1.128\), allowing \(m\) to change sign. On an interval with \(m\ge0\), the bound on \(Θ\) suffices. For positive resources of contrast at most \(7/4\) the conclusion holds for all rates, and for contrast at most \(2\) it holds when \(d_N/d_1\le20.9\). Both computational lemmas, proved using exact interval arithmetic and exact rational arithmetic, and the selection statements of Theorems A, B and C have been verified in Lean 4.</description>
+    </item>
+    <item>
+      <title>Anchor: Automated Generation of Specification and Proof for System Verification</title>
+      <link>https://paperswithlean.com/paper/2612.35716.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35716.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Haoran Ding, Zhaoguo Wang, Martin Rinard</dc:creator>
+      <category>verification</category><category>ai-agents</category><category>tooling</category>
+      <description>Verifies the C++ kernel of the Lean theorem prover with VeriFast, finding kernel bugs that Lean developers confirmed.
+
+We present Anchor, a system that uses an LLM to generate specifications and correctness proofs for software systems. Starting with specifications for top level functions, Anchor automatically generates and proves specifications of invoked internal functions. Large software systems also invoke external functions such as system calls and third party APIs. Verified systems come with specifications for these external functions but these specifications are typically trusted because the code is unavailable. For these external function specifications Anchor implements a feasibility check that identifies specifications that must be incorrect because no function exists that implements the specification. We evaluate Anchor on seven benchmarks: 1) five verified systems published in top operating system conferences, 2) a verified DHCP server from a private repository, and 3) the previously unverified kernel of the Lean theorem prover. Our results show that all verified systems rely on external functions with infeasible specifications, that these infeasible specifications hide implementation bugs and system-level specification issues, and that the negative effects of these bugs and issues include resource leaks, system crashes, and memory safety violations. Anchor also identifies seven bugs and two top level specification issues as confirmed by the Lean developers. Fixing these bugs and issues produces the first verification of the Lean kernel.</description>
+    </item>
+    <item>
+      <title>Unimodality of Domination Polynomials of Trees with Small Domination Gaps</title>
+      <link>https://paperswithlean.com/paper/2612.35698.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35698.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Matthew Schaller</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>combinatorics</category>
+      <description>Parts of the domination-polynomial argument are formalised in Lean 4 with Mathlib: deletion counts, critical-set monotonicity, bounds via two-colourings, and arithmetic deductions.
+
+Let $g=Γ(T)-γ(T)$ be the difference between the largest and smallest sizes of minimal dominating sets of a tree $T$ of order $n$. We prove that the domination polynomial of $T$ is unimodal for $g\le8$. Any counterexample must satisfy $n\le g^2-4$, or $n\le g^2-6$ when $3\nmid g$. The order bounds follow by counting deletions from dominating sets and using a forest of critical pairs. For gaps five through eight, we exclude all 822 remaining parameter triples by integer certificates. These combine counts of dominating sets at adjacent sizes with restrictions from unmatched leaves and disjoint closed neighbourhoods. A separate enumeration through order 28 shows that the smallest tree with a non-log-concave domination polynomial has order 27 and is unique up to isomorphism.</description>
+    </item>
+    <item>
+      <title>Tiling the Plane by a Single Disconnected Polyomino is Undecidable</title>
+      <link>https://paperswithlean.com/paper/2612.35666.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35666.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Erik D. Demaine, Stefan Langerman</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>combinatorics</category><category>logic</category>
+      <description>The undecidability proof for monotiling with one disconnected polyomino is fully formalized in Lean 4 with Mathlib, including an audit file checking axioms and the absence of sorry.
+
+We prove co-RE-completeness, and thus undecidability, of the following problem: given a single finite (possibly disconnected) polyomino, decide whether it tiles the Euclidean plane $\mathbb{R}^2$ by translations and rotations, with or without reflections. More generally, co-RE-hardness holds for any set of Euclidean motions of $\mathbb{R}^2$ containing all translations and quarter-turns, as well as for tiling the integer grid $\mathbb{Z}^2$ by lattice translations and quarter-turns (optionally with lattice reflections). The prototile can be taken to be centrally symmetric. The same construction yields a single centrally symmetric disconnected polyomino that tiles $\mathbb{R}^2$ by translations and quarter-turns, yet admits no periodic tiling even under arbitrary Euclidean motions (including reflections). Our results contrast sharply with translational monotiling in $\mathbb{Z}^2$ or $\mathbb{R}^2$, which is decidable and always admits a periodic tiling whenever a tiling exists.</description>
+    </item>
+    <item>
+      <title>From GF(27) to a tight 2-design in the Cayley plane</title>
+      <link>https://paperswithlean.com/paper/2612.35542.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35542.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Benjamin Nasmith</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>combinatorics</category><category>algebra</category>
+      <description>The paper&#x27;s lemmas, propositions and theorems were certified by an AI-written Lean proof using the Mathlib library.
+
+The Cayley plane contains tight 2-designs that are also maximal simplices: sets of 27 points with all pairwise inner products equal to 4/13. Cohn, Kumar and Minton proved this with computer assistance, but their proof does not give exact coordinates for any example. We construct an example by hand from the finite field GF(27). The elements of this field are the points of the affine space AG(3,3), whose 117 lines are the sets of three distinct elements that add to zero. The arithmetic of the field colours these lines with the three cube roots of unity. From this colouring we construct a symmetric trilinear form on a vector space with basis vectors indexed by GF(27). The corresponding cubic form is the determinant of the Albert algebra. In this basis, the points of the Cayley plane are the solutions of one quadratic equation for each element of the field, and a highly symmetric solution gives a tight 2-design.</description>
+    </item>
+    <item>
       <title>Predicting the Power-Law Tail of Tunneling Decay from the Resonance Width</title>
       <link>https://paperswithlean.com/paper/2612.35487.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2612.35487.html</guid>
@@ -437,6 +580,17 @@ We give a conditional mass-gap theorem for the local gauge-invariant fields of f
 We evaluate whole-book prediction and exact recall in Omega-1B, which retains 2 KiB of history per stream. Between 2 billion and 10 billion continuation targets, pooled loss fell from 2.71052 to 2.33277 bits per byte (BPB) on 100 PG-19 test books and from 2.72016 to 2.33394 on 24 screened books. Every book improved. On 1,283 reserved LAMBADA examples, exact completions rose from zero to one. The last 32 tokens sufficed for that answer. Changing a digit 4,096 tokens before a query altered the output distribution in all 144 synthetic pairs. The later model answered both versions correctly in zero pairs on its own and 112 pairs with explicit records. In a separate comparison, six models with about 2.55 million parameters each saw the same 524,288 training targets. On 192 new documents, Omega and RWKV-7 had the two lowest pooled BPB values (2.6121 and 2.6532).</description>
     </item>
     <item>
+      <title>Homotopy four-spheres, projective planes and circle surgery</title>
+      <link>https://paperswithlean.com/paper/2612.08655.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.08655.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Anar Akhmedov, B. Doug Park</dc:creator>
+      <category>formalization</category><category>topology</category>
+      <description>Relies on a key inequality for a homotopy four-sphere&#x27;s skein lasagna module that was proved in OpenAI&#x27;s Lean formalization, which the paper cites.
+
+For the capped homotopy four-sphere $Σ$ in OpenAI&#x27;s Lean formalization, $CP^2\#(-Σ)$ is an exotic smoothing of $CP^2$. Let $C_0=S^4$ and $C_k=\#^kCP^2$ for $k\ge1$. Let $(X_i)$ be OpenAI&#x27;s infinite sequence of homotopy four-spheres from pairs of satellite knots. The announced gluing, profile and separation results imply that for each fixed $k\ge1$ the manifolds $C_k\#(-X_i)$ are pairwise nondiffeomorphic exotic smoothings of $C_k$. More generally, $C_k\#(-X)$ and $C_k\#(-Y)$ are nondiffeomorphic when $X,Y$ are sums of the $X_i$ with disjoint index sets and at least one sum is nonempty. Repetitions are allowed. A covering argument gives infinitely many exotic smoothings of $(S^1\times L(p,q))\#CP^2$ for coprime $p,q$ with $p\ge2$. The announced ordinary skein lasagna calculation for $X_i$ alone implies that any sum of $k\ge1$ manifolds $CP^2\#(-X_i)$ remains exotic after connected sum with any oriented smoothing of $C_\ell$, $\ell\ge0$. The resulting manifold admits no symplectic form in either orientation and cannot be obtained from $C_{k+\ell}$ by Gluck twists. Assuming the separation theorem for the spheres, surgery distinguishes marked fibers in both $S^2$-bundles over $S^2$ summed with $-X_i$. A single smoothing of $S^2\times S^2$ contains infinitely many topologically isotopic spheres with pairwise nondiffeomorphic compact exteriors. The same assumption gives infinitely many exotic smoothings of $H_g=\#^g(S^1\times S^3)$ and $S^1\times L(p,q)$ for $g\ge1$, $p\ge2$. The announced monopole results give infinitely many smoothings with negative Yamabe invariant on $H_g$ and $B_n\#H_g$, where $B_n$ is the spin of $L(n,1)$ for odd $n\ge3$. The two circle surgeries on the real Cartwright–Steger quotient give manifolds homeomorphic to $CP^2$ related by an orientation-preserving diffeomorphism equal to the identity on the parametrized surgery caps.</description>
+    </item>
+    <item>
       <title>Schur polynomials twisted by roots of unity and reciprocal pairs: exactly three factors, and where they vanish</title>
       <link>https://paperswithlean.com/paper/2608.09619.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2608.09619.html</guid>
@@ -512,160 +666,6 @@ This work rigorously verifies the phase transition in 5-point energy minimizatio
       <description>Generates Lean 4/Mathlib certificates, checked by kernel decide, proving each of 22 bilinear multiplication algorithms correct in every characteristic-2 ring.
 
 The truncated product $c = ab \bmod x^n$ of two binary polynomials of degree less than $n$ is a basic primitive of polynomial arithmetic. Its bilinear complexity over $\mathbb{F}_2$, the least number of multiplications in a bilinear algorithm, is known exactly only for small $n$. We first correct the baseline. Two published results combine to give 35, 39 and 44 multiplications for $n=11$, $12$ and $13$, one fewer than the values listed in recent tables, and interpolation on algebraic curves, also published, lowers the bound for $n=13$ to 43 and for several larger sizes. We then go below this baseline. A search restricted to symmetric algorithms gives 38 for $n=12$. It also reaches 25, 30 and 34 for $n=9$, $10$ and $11$, values that other authors posted in December 2026. For larger $n$ we insert into the interpolation a small bilinear map that computes the lowest coefficients and the cross term of a split product together, an idea recently used over $\mathbb{F}_3$. We find versions of this map with 16, 20 and 28 multiplications, where the old rule needs 17 and 22 and its extension to five terms 31, and the combination improves the baseline for $n=14$, $15$, $18$ and every $n$ from 21 to 30. Each of our 22 algorithms is checked by two separately written programs and by a Lean 4 certificate, which proves the identity in every ring of characteristic 2, commutative or not.</description>
-    </item>
-    <item>
-      <title>Quasi-periodic response solutions for the cubic Klein-Gordon equation on the disk</title>
-      <link>https://paperswithlean.com/paper/2612.34163.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.34163.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Yingdu Dong</dc:creator>
-      <category>formalization</category><category>analysis</category><category>ai-agents</category>
-      <description>Formal proofs supporting parts of the argument, written with AI-tool assistance, were machine-checked in Lean.
-
-We study the transverse vibrations of a circular membrane on a nonlinear elastic foundation. The displacement satisfies the cubic Klein–Gordon equation on the unit disk with Dirichlet boundary conditions and a quasi-periodic force with two basic frequencies. For a sufficiently smooth force of small amplitude, we construct small quasi-periodic solutions with the prescribed frequencies. The set of admissible frequency vectors has asymptotically full measure as the amplitude tends to zero. The solution profiles depend Lipschitz continuously on the frequency vector. We allow nonradial forcing, so both the order of the Bessel function and the index of its zero may grow along a chain of nearly resonant modes. We bound the length of such chains and use this bound in a multiscale analysis of the linearized equation.</description>
-    </item>
-    <item>
-      <title>The Exact Welfare Guarantee of Buyer-Offering with a Reserve in Bilateral Trade</title>
-      <link>https://paperswithlean.com/paper/2612.34161.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.34161.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Saurav Bellam, Kensei Nara</dc:creator>
-      <category>formalization</category><category>verification</category><category>mathlib</category><category>economics</category>
-      <description>Lean 4 kernel checks the computer-assisted integer-arithmetic certificates; the three-cost guarantee is fully formalized with Mathlib, and the main theorem is stated in Lean.
-
-In bilateral trade, the best fixed price guarantees about $0.738$ of the optimal social welfare. Dobzinski and Shaulker (2026) showed that a simple mechanism does better: the buyer makes a take-it-or-leave-it offer, but may not offer less than a reserve price chosen by the designer. We determine its guarantee exactly. For every pair of independent distributions of the seller&#x27;s cost and the buyer&#x27;s value, some reserve obtains at least a $ρ^\ast=0.80150\ldots$ fraction of the optimal welfare, and no larger constant has this property. The constant has a closed form in terms of the exponential integral; the best previous lower bound was $0.784$. In the worst case the seller&#x27;s costs follow an equal-revenue law, so that a high buyer type offers exactly the reserve, whatever it is, and lower buyer types are distributed so that every reserve loses the same welfare. To prove that nothing is worse, we show that every seller has a best randomized reserve, which uses the seller&#x27;s distribution alone and is the fixed point of a contraction; that a worst pair of distributions exists, with a single buyer value above all costs; and that a worst seller makes this buyer offer the reserve. The last step is computer-assisted: three finite families of inequalities are certified in exact integer arithmetic. A reserve is also the best restriction of the buyer&#x27;s offers: no set of allowed prices guarantees more than $ρ^\ast$. By a characterization of Dobzinski and Shaulker, $ρ^\ast$ is therefore the best welfare guarantee among deterministic, Bayesian incentive compatible, ex post individually rational, budget-balanced mechanisms in which the seller has a dominant strategy. Against sellers with at most three costs the guarantee is $0.8496\ldots$, the value of the three-point version of the worst instance; this equality is formalized in Lean 4. With four costs that version is no longer worst.</description>
-    </item>
-    <item>
-      <title>The Gell-Mann-Brueckner formula through constant order for Coulomb jellium in the thermodynamic limit</title>
-      <link>https://paperswithlean.com/paper/2612.34140.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.34140.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Yixiong Chen, Yue Ma, Zehong Zhao</dc:creator>
-      <category>formalization</category><category>physics</category><category>mathlib</category><category>ai-agents</category>
-      <description>The main high-density correlation-energy theorem for Coulomb jellium is formalized in Lean 4 with Mathlib; the proof was generated autonomously by an AI agent and kernel-checked.
-
-The Gell-Mann-Brueckner formula (1957) gives the correlation energy of the high-density electron gas, the reference system of electronic-structure theory. Through the local density approximation, the uniform-gas correlation energy is the input of Kohn-Sham density functional theory, and its high-density limit is an exact constraint built into standard density functionals. A proof in the physical setting (bare Coulomb interaction, thermodynamic limit first) has remained open; earlier rigorous derivations used mean-field scaling on a fixed torus or regular interactions. We determine the high-density correlation energy per electron of spin-balanced three-dimensional Coulomb jellium through its constant term. The reference energy is the bulk energy per electron $e_{\mathrm{FS}}(r_s)$ of the homogeneous unpolarized Fermi sea. We first take the thermodynamic limit of neutral Dirichlet cubes at fixed density and charge. As the density then tends to infinity, the difference between the correlation energy and the direct ring (random phase approximation) energy converges to the second-order exchange constant $X=\log 2/6-3ζ(3)/(4π^2)=0.024179\ldots$ Ha per electron; equivalently, $e_c(r_s)=A\log r_s+C+o(1)$ with $A=(1-\log 2)/π^2$ and $C\approx-0.04692$ Ha. The proof combines a lower bound valid for every admissible state, controlling long-wavelength screening uniformly in the volume, with an upper bound obtained from a correlated fermionic trial state. The resulting high-density threshold $r_0(\varepsilon)$ is non-effective: exchange cutoffs are removed by dominated convergence without a rate, the direct-matching and quadrature remainders are asymptotically $O(1/|\log r_s|)$ but some quadrature terms fall below this only for $|\log r_s|\gtrsim10^{17}$, and the operator remainders decay only at astronomically high densities. A Lean 4 formalization of the theorem accompanies the paper.</description>
-    </item>
-    <item>
-      <title>KiroLean: Lean-Checked Contracts for Context, Memory, and Tool Use in Agent Harnesses</title>
-      <link>https://paperswithlean.com/paper/2612.33911.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33911.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Yaroslav Kharkov, Ferhat Erata, Behrooz Omidvar-Tehrani, Rajdeep Mukherjee</dc:creator>
-      <category>verification</category><category>ai-agents</category>
-      <description>Coding agents build executable Lean 4 models of an agent harness, prove contracts about them, and replay counterexamples against the Python implementation via differential testing.
-
-Agentic harnesses can be modeled as interacting extended state machines that assemble context, maintain persistent memory, and coordinate tools and concurrent tasks. Coupled through events and shared state, these components determine what a model observes and which actions take effect. Checking their correctness contracts requires reasoning about subtle edge cases that can elude unit tests. We present KiroLean, a workflow in which coding agents construct executable Lean models, attempt proofs, and connect model results to implementations through differential testing and counterexample replay. Applied to open-source KiroCrew, the workflow exposes correctness failures in context management, concurrent execution, and tool-use enforcement. Proofs establish scoped guarantees for ownership, tool permissions, persistence, and cancellation, while counterexamples flag potential implementation bugs. The analysis resulted in merged harness fixes, demonstrating a practical path from formal Lean contracts to harness repair in production. Our work suggests that model proofs and reproduced counterexamples can provide checkable evidence about harness properties and guide verification-driven harness improvement.</description>
-    </item>
-    <item>
-      <title>Non-oscillation of gradient trajectories for definable potentials</title>
-      <link>https://paperswithlean.com/paper/2612.33902.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33902.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Thang Do, Arnulf Jentzen, Benno Kuckuck</dc:creator>
-      <category>formalization</category><category>analysis</category><category>logic</category>
-      <description>All results on non-oscillation of gradient trajectories for o-minimal definable potentials are formalized in Lean 4, with an accompanying formalization.
-
-In this work we prove that for every o-minimal structure $\mathcal S$, every $n\in\mathbb N$, every open $U\subseteq\mathbb R^n$, every $\mathcal S$-definable $F\in C^1(U,\mathbb R)$, every $\mathcal S$-definable $A\subseteq U$, every convex $I\subseteq\mathbb R$ with nonempty interior, and every $θ\in C^1(I,U)$ with $θ&#x27;=(\nabla F)\circθ$ it holds that $θ^{-1}(A)$ is a finite union of convex sets. In other words, in every o-minimal structure we have that every gradient trajectory of a definable $C^1$-potential enters and leaves a definable set at most finitely many times. We note that the gradient trajectory need neither be convergent nor bounded but may escape to infinity. Moreover, the solutions of the gradient flow differential equation are not assumed to be unique. We thereby establish affirmative answers to the definable generalization of the non-oscillation conjecture (also referred to as strong Thom gradient conjecture) as well as to the non-oscillation conjecture at infinity for definable potentials. We also extend our findings from the standard Euclidean metric to a general class of ambient metrics. All results are formalized in Lean 4.</description>
-    </item>
-    <item>
-      <title>Undecidability of binary avoidability for triples of distinct variables</title>
-      <link>https://paperswithlean.com/paper/2612.33867.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33867.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Pascal Ochem</dc:creator>
-      <category>formalization</category><category>combinatorics</category><category>logic</category>
-      <description>Formalizes the two-counter-machine reduction, the avoidability index dichotomy, and both counterexamples in Lean 4.19.0, with sources in an accompanying repository.
-
-We prove that deciding whether a formula is $2$-avoidable is $Π^0_1$-complete, even when every fragment consists of three distinct variables. Given a deterministic two-counter machine, we construct a formula of index two if the machine runs forever and of index three if it halts. The ternary Thue–Morse word avoids all the resulting formulas. A fixed subformula of fifteen triples suffices to prove this upper bound. For a one-instruction loop the construction yields a $2$-avoidable formula with no morphic binary avoider. Joining its fragments gives a single pattern with the same property, disproving Cassaigne&#x27;s conjecture. The proof uses a quadratic lower bound on the distance between repeated factors of recurrent binary avoiders. We formalize the reduction, the index dichotomy and both counterexamples in Lean.</description>
-    </item>
-    <item>
-      <title>Converting Neural Architectures to Clustering Algorithms</title>
-      <link>https://paperswithlean.com/paper/2612.33843.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33843.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Alan Oursland</dc:creator>
-      <category>formalization</category><category>verification</category><category>ml-theory</category>
-      <description>Formalizes the neural-to-EM conversion rules, solvability boundaries, and derived clustering algorithms in a dependency-free Lean 4 package (NeuralEMFamily,  3,800 lines).
-
-Neural networks trained by gradient descent and classical clustering algorithms such as K-Means are usually treated as separate worlds: one updates weights by iterative backpropagation, while the other alternates explicit statistical updates. Yet during training, many single-layer neural networks that score inputs by distance or similarity under a soft competition loss are silently performing Expectation-Maximization (EM) via gradient descent. Calling such architectures Neural EM, we present a symbolic conversion procedure that solves their stationarity equations directly to extract the explicit clustering algorithm each network optimizes, and we characterize when a direct update exists. This conversion serves three purposes. First, it explains what familiar layers learn during training: converting unit-norm dot-product attention recovers spherical clustering for keys and kernel regression for values, which we dub K-Attention. Second, it replaces hundreds or thousands of learning-rate-sensitive gradient steps with tuning-free updates that reach the same solutions in far fewer iterations. Third, varying layer geometry, $L_2$ versus $L_1$ loss norms, and weight normalization or InfoMax regularization organizes Soft K-Means and Soft K-Medians alongside new explicit clustering algorithms for lines, subspaces, and hyperplanes: Soft K-Lines, Soft Offset K-Lines, Soft K-Subspaces, Soft K-Planes, and K-Factors. Every conversion rule, solvability boundary, and derived algorithm is verified in Lean 4 and confirmed to machine precision against gradient descent.</description>
-    </item>
-    <item>
-      <title>Adjoint Leibniz Cohomology, Pirashvili Splitting, and Graded Deformations of Dani-Mainkar Graph Lie Algebras</title>
-      <link>https://paperswithlean.com/paper/2612.33761.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33761.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Julien Menet</dc:creator>
-      <category>formalization</category><category>algebra</category><category>combinatorics</category>
-      <description>Cochain-level characterizations, lifts, decompositions and vanishing theorems are machine-checked in a zero-dependency Lean 4 library (GraphLeibniz, no Mathlib).
-
-For a finite simple graph $G=(V,E)$, the Dani-Mainkar graph Lie algebra $\mathfrak{n}_G = V_k \oplus E_k$ is $2$-step nilpotent over a field $k$. We determine the degree-$2$ Leibniz cohomology $HL^2(\mathfrak{n}_G,\mathfrak{n}_G)$ and graded adjoint Lie cohomology $H_{\mathrm{CE}}^2(\mathfrak{n}_G,\mathfrak{n}_G)_w$ via triangles $t(G)$, nontrivial components $c_{\ge 2}(G)$, and the vicinal preorder $\preceq_G$ with its disjunctive extension $\preceq^\cup_G$. Over any field $k$, invariant symmetric bilinear forms have dimension $\binom{|V|+1}{2}+t(G)$ and the Cartan-Koszul map vanishes iff $G$ is triangle-free. For $\mathrm{char}(k)\neq 2$, an explicit triangle lift splits Pirashvili&#x27;s sequence universally for adjoint and trivial coefficients (yielding the closed form $\dim_k HL^2(\mathfrak{n}_G,k)=|V|^2+|E|+\sum_{v\in V}\binom{\mathrm{deg}\,v}{2}$), while $\mathrm{Hom}_{\mathfrak{n}_G}(S^2\mathfrak{n}_G,\mathfrak{n}_G)=H_{\mathrm{rel}}^0(\mathfrak{n}_G,\mathfrak{n}_G)\oplus\mathcal{K}(G)$ isolates $|V|\,c_{\ge 2}(G)$. Over any field $k$, we classify $H_{\mathrm{CE}}^2(\mathfrak{n}_G,\mathfrak{n}_G)_w$ in weights $0,-1,-3$ and prove weight-$-2$ vanishing for antichains. Cochain-level characterizations, lifts, decompositions, and vanishing theorems are machine-checked in zero-dependency Lean 4, with quotient dimensions and finite sweeps verified computationally.</description>
-    </item>
-    <item>
-      <title>ePass: Verifier-Cooperative Rewriting and Runtime Enforcement for eBPF Programs</title>
-      <link>https://paperswithlean.com/paper/2612.33756.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33756.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Yiming Xiang, Wanning He, Mehbubul Hasan Al-Quvi, Emmett Witchel, Peng Huang</dc:creator>
-      <category>verification</category>
-      <description>Formalizes the semantics of ePass&#x27;s SSA IR in Lean 4 and proves that a model of every compiler pass meets its contract specification.
-
-eBPF has emerged as the de facto solution for kernel extensibility by combining dynamically loaded programs with a static verifier that proves each program safe before it runs. Yet the verifier&#x27;s analysis is imprecise, and it rejects many valid programs. Its decision also depends on the compiler and the kernel version, so a working program can fail to load after a benign change to either. Static verification also leaves safety gaps: some properties are inherently dynamic, and a verifier bug lets an unsafe program run with kernel privilege. We propose verifier-cooperative transformation, which keeps the verifier as the gatekeeper, rewrites a program&#x27;s bytecode so that the verifier accepts it without a source change, and adds run-time enforcement where static reasoning is insufficient. We realize this approach in ePass, a compiler library that lifts eBPF bytecode to a lightweight SSA-based IR, applies modular passes that we model and prove correct in Lean 4, and uses the verifier&#x27;s existing outputs as feedback. By default, the loader links ePass and the kernel is unmodified. ePass can also be built into the kernel, where an administrator forces passes on every program that any loader submits. On Linux 6.12, ePass repairs 182 of 317 falsely rejected programs without inserting checks, repairs every complexity breakage of the tracexec tool that we reproduce, and runs programs that use the BPF arena, a program-managed heap, on kernels without it. Without inserting checks, ePass loads none of 191 buggy programs. ePass mitigates 28 known eBPF vulnerabilities, and its enforcement passes add 0.5% on average to system-call and file-system benchmarks with Falco&#x27;s probe attached. ePass is available at https://github.com/OrderLab/ePass.</description>
-    </item>
-    <item>
-      <title>Two non-P-recursive counts of standard Young tableaux with restricted runs</title>
-      <link>https://paperswithlean.com/paper/2612.33707.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33707.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Vincent Zhu</dc:creator>
-      <category>formalization</category><category>combinatorics</category><category>ai-agents</category>
-      <description>Theorem 1 (non-P-recursiveness of both tableau counts) is formalized in Lean 4, including the corner estimates, with pinned builds documented in a verification guide.
-
-We prove two conjectures of Kauers and Zeilberger on standard Young tableaux of shape $(n,n,n)$. Forbidding runs of length one, or requiring all runs to have odd length, gives a counting sequence that satisfies no eventual linear recurrence with polynomial coefficients. In both cases the first term of logarithmic degree $m$ in the expansion of the generating function occurs at order $3m$, for every $m\ge1$. We obtain these terms by reflecting plane waves at the two sides of a quadrant and computing the contribution of the corner.</description>
-    </item>
-    <item>
-      <title>Uniform mixing of continuous-time quantum walks on cycles and Schanuel&#x27;s conjecture</title>
-      <link>https://paperswithlean.com/paper/2612.33602.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33602.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Rohan Balani</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>combinatorics</category><category>quantum</category>
-      <description>Both main theorems on uniform mixing of quantum walks on cycles are formalized in Lean 4 with Mathlib ( 3,000 lines), with Schanuel&#x27;s conjecture as a hypothesis.
-
-A continuous-time quantum walk on a graph admits uniform mixing if, at some time, the walk started at a vertex is equally likely to be found at every vertex. Ahmadi, Belk, Tamon and Wendler conjectured that $C_3$ and $C_4$ are the only cycles with this property. We prove two results. First, for every even $n\ge 6$ and every time $t$, some vertex of $C_n$ has probability differing from $1/n$ by at least $1/n^2$. Hence no even cycle other than $C_4$ admits uniform or $\varepsilon$-uniform mixing; this settles the cycles $C_{4a^2}$ with $a\ge 2$, the only even cycles other than $C_4$ for which $\varepsilon$-uniform mixing had not been ruled out. The same bound holds for every bipartite circulant Hamiltonian with real weights. Second, assuming Schanuel&#x27;s conjecture, no cycle $C_n$ with $n\ge 5$ admits uniform mixing, so the conjecture of Ahmadi et al. follows from Schanuel&#x27;s conjecture. For $n\ge 26$ the proof combines Schanuel&#x27;s conjecture with a norm estimate in cyclotomic fields; the odd cycles with $5\le n\le 25$ are handled by explicit certificates that track extreme monomials of the polynomials involved. Both theorems are formalized in Lean 4 with Mathlib, with Schanuel&#x27;s conjecture as an explicit hypothesis.</description>
-    </item>
-    <item>
-      <title>A Graph Minor Characterization of Coding Advantage in Undirected Multiple-Unicast Networks</title>
-      <link>https://paperswithlean.com/paper/2612.33547.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33547.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Sirui Liu, Zongpeng Li, Baochun Li</dc:creator>
-      <category>formalization</category><category>combinatorics</category>
-      <description>The proofs of Theorems 1–3 on minor characterization of coding advantage are formalized in Lean 4, with five external results assumed, including the graph minor theorem.
-
-Network coding allows intermediate nodes to combine independent messages from different unicast sessions, whereas fractional routing can only split and forward them. The multiple-unicast conjecture held that fractional routing could achieve every rate vector attainable by coding in any undirected network. Recent counterexamples show that coding can strictly outperform routing even on planar graphs. We characterize the finite simple undirected graphs that admit such a coding advantage in terms of graph minors. First, every such graph contains a $K_{3,3}-e$ minor. Our proof combines a decomposition of graphs excluding this minor, an analysis of shortest paths, and a known transcript inequality. Second, if a minor admits a coding advantage, so does the original graph. Thus finitely many forbidden minors characterize the graphs on which fractional routing is always optimal. Combining this characterization with a recent planar counterexample, we prove the existence of a deterministic $O(n)$-time algorithm to decide whether an $n$-vertex simple undirected graph admits a coding advantage. We also used Lean 4 for formal verification.</description>
-    </item>
-    <item>
-      <title>Two Matching Queries for the Shannon Capacity of the Seven-Cycle Graph $C_7$</title>
-      <link>https://paperswithlean.com/paper/2612.33533.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33533.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Rethna Pulikkoonattu</dc:creator>
-      <category>formalization</category><category>combinatorics</category>
-      <description>A Lean 4 supplement proves Θ(C7) ≥ 367^{1/5}, checks the finite separation and arithmetic certificates, and proves a conditional reduction to the new bound.
-
-We study how the choice of partners in a recursive code affects a lower bound on the zero-error Shannon capacity of the seven-cycle graph $C_7$. We change two of the 46 coupled requests in an existing matching construction, preserving the local widths and the library of component codes. After reoptimizing the ordinary policies and restoring exact balance, we obtain a certificate at $t=3.25885212577686563$, an increase of $1.1601573 \times 10^{-10}$ over our preceding target. An exact comparison reveals that every local relative gain in the revised certificate is smaller than every such gain in the preceding one. Both certificates satisfy the required margin. We explain this distinction, give a finite reduction from separated partial codes to Shannon capacity, and specify the counting estimate on which the proposed strict bound depends. We also present a partial formalization in Lean 4 that verifies the finite separation and arithmetic certificates and establishes a conditional reduction to the claimed capacity bound.</description>
-    </item>
-    <item>
-      <title>Lean Proofs of Two Generalizations of the Brocard-Ramanujan Conjecture</title>
-      <link>https://paperswithlean.com/paper/2612.33466.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.33466.html</guid>
-      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Florent Tariolle</dc:creator>
-      <category>formalization</category><category>number-theory</category><category>mathlib</category>
-      <description>Formalizes in Lean 4 with Mathlib two classifications of factorial-type equations n!/Q+1=y^2 and G(n,d)+1=y^2, with finite cases discharged by kernel-checked certificates.
-
-We give unconditional, machine-checked proofs in Lean 4 of two classifications that generalize the Brocard-Ramanujan conjecture and resolve equations (9) and (10) of Kihel and Luca (2008) as well as the odd double-factorial equation $(2m-1)!!+1=y^2$. First, setting $T(n)=\prod_{d\mid n}d$, we show that for all positive integers $n,Q$ with $Q\mid T(n)$ and all $y\in\mathbb{N}$, the equation $n!/Q+1=y^2$ holds if and only if $(n,Q,y)$ is one of nine explicit triples. Second, for Gauss factorials $G(n,d)=\prod_{1\le k\le n,\,\gcd(k,d)=1}k$, we show that for all positive integers $n,d$ with $d\mid n$ and all $y\in\mathbb{N}$, the equation $G(n,d)+1=y^2$ holds if and only if $(n,d,y)$ is one of seven explicit triples. Analytically, we combine weighted spectral height inequalities at gaps $1$ and $2$ with self-contained Chebyshev and least-common-multiple estimates to reduce both families to explicit finite ranges. The remaining cases are discharged inside the Lean kernel via exact Farey-interval certificates over squarefree divisor cores and modular non-residue sieves. Both classifications depend solely on Lean&#x27;s three standard axioms, with no additional hypotheses.</description>
     </item>
   </channel>
 </rss>
