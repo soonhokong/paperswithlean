@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConCón – Concolic Consistency Analysis under Uncertainty · Papers With Lean</title>
+<meta name="description" content="Engineers of cyber-physical systems describe one system with models of several disciplines and design it in the presence of uncertainty, such as a manufacturing tolerance or an open design decision. They need to know for which assignments of values to the uncertain attributes…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ConCón – Concolic Consistency Analysis under Uncertainty">
+<meta property="og:description" content="Engineers of cyber-physical systems describe one system with models of several disciplines and design it in the presence of uncertainty, such as a manufacturing tolerance or an open design decision. They need to know for which assignments of values to the uncertain attributes…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.33683.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.33683.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.33683v1" target="_blank" rel="noopener"><img src="../thumbs/2612.33683.jpg" alt="First page of ConCón – Concolic Consistency Analysis under Uncertainty"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">ConCón – Concolic Consistency Analysis under Uncertainty</h1>
+        <p class="authors">Nathan Hagel, Bowen Jiang, Johannes Mäkelburg, Thomas Weber, Weixing Zhang, Arne Lange, Ralf Reussner, Maribel Acosta, Anne Koziolek</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 20, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.33683v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.33683" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/AnneKoziolek/uncertaintree-mode2" target="_blank" rel="noopener" title="AnneKoziolek/uncertaintree-mode2">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 proofs of parts (ii) and (iii) of the region-correctness proposition are included in the replication package, alongside an Isabelle/HOL check.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Engineers of cyber-physical systems describe one system with models of several disciplines and design it in the presence of uncertainty, such as a manufacturing tolerance or an open design decision. They need to know for which assignments of values to the uncertain attributes (i.e., realizations) each consistency constraint between the models holds. Existing approaches enumerate or sample the realizations or require engineers to restate the relations between the models in an analyzable form. In environments that propagate changes between the models automatically, however, these relations already exist as executable Consistency Preservation Rules (CPRs) and as constraints that an evaluator checks. In this paper, we present ConCón, which executes the unmodified CPRs and the evaluator concolically, with the uncertain attributes as symbolic inputs. Because CPRs react only to changes and do not establish the constraints, ConCón applies each realization as a change and also records the branch decisions of the evaluator. It reports regions of realizations, each with one verdict (holds or fails) per constraint and the condition that delimits the region. On two brake systems in the Vitruvius framework, the regions reproduced the verdicts of exhaustive enumeration on a grid and of 1791 further concrete executions between the grid points. Where many realizations share a path, ConCón needed few executions (3 executions and 0.8 s in a warm JVM for 4141 realizations, which enumeration covered in 373 s). On the second system, ConCón took longer than the enumeration of the grid, but derived where between the grid points the verdicts change.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Engineers of cyber-physical systems need to know for which realizations of uncertain attributes (e.g., tolerances, open design decisions) each consistency constraint between multidisciplinary models holds. Existing approaches enumerate or sample realizations, or require the inter-model relations to be restated in an analyzable form.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ConCón concolically executes the unmodified Consistency Preservation Rules (CPRs) of the Vitruvius framework and the constraint evaluator, treating the uncertain attributes as symbolic inputs. Each realization is applied as a change, branch decisions of both the CPRs and the evaluator are recorded, and Z3 derives new realizations by negating path decisions. Path conditions partition the uncertainty domain into regions, each with one verdict per constraint. A formalization of the correctness proposition is partly proved in Lean 4 and partly checked in Isabelle/HOL for the Jinja language.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.33683/fig-setting-serif-trace.png" alt=""><figcaption>Figure 1: Setting and analysis modes of UncertainTree for the running example. Engineers attach an uncertainty annotation to the diameter d of the brake disc in a VSUM whose models are kept consistent by CPRs (left, adapted from Hagel, Mäkelburg, Armbruster et al. (2026) ). Mode 1 propagates each of the 13 realizations and evaluates the constraints on every resulting state. ConCón (Mode 2) treats </figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On two brake-system case studies, the regions matched exhaustive enumeration on every enumerated realization and on 1791 further concrete executions. For 4141 realizations, ConCón needed 3 executions and 0.8 s, against 373 s for enumeration. On the second system it was slower than grid enumeration but located where verdicts change between grid points.</p><div class="sum-table"><table><thead><tr><th>Scenario</th><th>Realizations</th><th>Mode 1 (s)</th><th>ConCón executions</th><th>ConCón (s)</th></tr></thead><tbody><tr><td>W1</td><td>41</td><td>3.8</td><td>3</td><td>0.72</td></tr><tr><td>W4</td><td>401</td><td>36.3</td><td>5</td><td>1.02</td></tr><tr><td>W6</td><td>861</td><td>78.1</td><td>3</td><td>0.77</td></tr><tr><td>W7</td><td>4141</td><td>372.5</td><td>3</td><td>0.77</td></tr></tbody></table><div class="tbl-cap">Enumeration (Mode 1) vs. ConCón on widened domains (subset of W1–W7)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

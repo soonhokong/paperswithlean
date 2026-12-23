@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Refutation of #ETH via Ring CSPs, and Its Algorithmic Consequences · Papers With Lean</title>
+<meta name="description" content="We generalize recent subexponential-time algorithms for #$k$-SAT to Ring CSPs. We start with a short proof that refutes #ETH, then recover the running times of the original algorithms, and analyse the consequences for simplicity and generality. A Ring CSP gives every constraint…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Refutation of #ETH via Ring CSPs, and Its Algorithmic Consequences">
+<meta property="og:description" content="We generalize recent subexponential-time algorithms for #$k$-SAT to Ring CSPs. We start with a short proof that refutes #ETH, then recover the running times of the original algorithms, and analyse the consequences for simplicity and generality. A Ring CSP gives every constraint…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.34699.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.34699.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.34699v1" target="_blank" rel="noopener"><img src="../thumbs/2612.34699.jpg" alt="First page of A Refutation of #ETH via Ring CSPs, and Its Algorithmic Consequences"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">A Refutation of #ETH via Ring CSPs, and Its Algorithmic Consequences</h1>
+        <p class="authors">Serge Gaspers</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 21, 2026 · v1</span>
+          <span class="badge">cs.CC</span> <span class="badge">quant-ph</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-purple" href="../#tag=algebra">algebra</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.34699v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.34699" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.25393241" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Lean 4 development over Mathlib, Cslib and Algolean proves every formal statement of the paper, including the cited sparsification and container lemmas.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We generalize recent subexponential-time algorithms for #$k$-SAT to Ring CSPs. We start with a short proof that refutes #ETH, then recover the running times of the original algorithms, and analyse the consequences for simplicity and generality. A Ring CSP gives every constraint a function into a commutative ring, and its partition function sums their product over all assignments. Our fastest algorithm computes the partition function of an instance whose constraint widths (logarithms of their numbers of assignments) are at most $B$ and sum to $L$ using $2^{O(L/\sqrt{\log(2+L/B)})}$ operations in polynomial space, with a division-free decomposition of the crossing test. This decomposition also writes the product of two sums of $N$ squares as a sum of $N^{\sqrt2+o(1)}$ products of two bilinear forms with integer coefficients, an identity that holds over every commutative ring. A toolkit of reductions to Ring CSPs, often simpler than to CNF formulas, computes the chromatic number in time subexponential in the number of edges. For integer weights, we give deterministic algorithms whose running times are polynomial in the largest weight: for Weighted $k$-Set Cover, in the running time previously known without weights; for TSP on digraphs of any density, in time subexponential in the number of vertices; and for Maximum-Weight $d$-Set Packing, in time subexponential in the solution size and in polynomial space, partially answering an open question of Kundu, Panolan, Saurabh and Zehavi. Finally, we compute the amplitudes of quantum circuits with $m$ gates, each acting on a bounded number of qubits, exactly for gate entries in a fixed number field, and within any additive error $\varepsilon$ for gates of operator norm at most 1 with efficiently approximable entries, in time $2^{O(m/\sqrt{\log m})}$ times a polynomial in the input size and $\log(1/\varepsilon)$.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The paper generalizes recent subexponential-time algorithms for #k-SAT, which refute the (counting) Exponential Time Hypothesis, to Ring CSPs. In a Ring CSP every constraint takes values in a commutative ring, and the task is to compute the partition function, the sum over all assignments of the product of the constraint values.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Instances are converted to read-twice normal form, and constraints are arranged in a grid and merged by rows or columns. A division-free decomposition of the crossing test, built from symmetric functions and the commutation relations of their modes, reduces the label width. Sparsification and container lemmas turn bounds in total width into bounds in the number of variables. All formal statements, together with the cited results the proofs rely on, are proved in Lean 4 over Mathlib, Cslib and the Algolean query-complexity library, using only Mathlib&#x27;s standard axioms.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The partition function is computed with 2^{O(L/sqrt(log(2+L/B)))} operations in polynomial space, which refutes #ETH. As an algebraic consequence, the product of two sums of N squares is written as a sum of N^{sqrt2+o(1)} products of integer bilinear forms. Applications include subexponential algorithms for chromatic number, weighted k-Set Cover, TSP on digraphs of any density, Maximum-Weight d-Set Packing, and exact or approximate computation of quantum circuit amplitudes.</p><div class="sum-table"><table><thead><tr><th>Statement</th><th>Input</th><th>Ring</th><th>Bound</th></tr></thead><tbody><tr><td>Thm 27</td><td>Ring CSP</td><td>any</td><td>2^{O(L/sqrt(log(2+L/B)))} operations</td></tr><tr><td>Cor 46</td><td>Z_C(F), k-CNF</td><td>any</td><td>O_{δ,k}(2^{δ(n+L)}) operations</td></tr><tr><td>Cor 42 (b)</td><td>costs in {0..W,∞}</td><td>Z</td><td>2^{O(L/sqrt(log(2+L/B)))} poly(W) time</td></tr></tbody></table><div class="tbl-cap">Selected bounds from the toolkit (L: total width, B: largest constraint width, n: variables)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

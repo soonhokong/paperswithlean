@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Heavy Tail Behavior of Adam: Sharp Rates and a Phase Transition at $p=6/5$ · Papers With Lean</title>
+<meta name="description" content="Gradient noise in deep learning produces more extremes than light-tailed models predict; finite $p$-moment models permit infinite variance for $1&lt;p&lt;2$. We characterize the expected average squared gradient norm of unmodified coordinatewise Adam under a classical finite-horizon…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Heavy Tail Behavior of Adam: Sharp Rates and a Phase Transition at $p=6/5$">
+<meta property="og:description" content="Gradient noise in deep learning produces more extremes than light-tailed models predict; finite $p$-moment models permit infinite variance for $1&lt;p&lt;2$. We characterize the expected average squared gradient norm of unmodified coordinatewise Adam under a classical finite-horizon…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.33258.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.33258.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.33258v1" target="_blank" rel="noopener"><img src="../thumbs/2612.33258.jpg" alt="First page of The Heavy Tail Behavior of Adam: Sharp Rates and a Phase Transition at $p=6/5$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Heavy Tail Behavior of Adam: Sharp Rates and a Phase Transition at $p=6/5$</h1>
+        <p class="authors">Ruinan Jin, Hao Zhou, Xuefeng Bai, Zhiyong Wang</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 20, 2026 · v1</span>
+          <span class="badge">math.OC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.33258v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.33258" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Lean 4 and Mathlib formalization in the supplementary material checks selected algebraic identities, noise-centering relations, exponent comparisons, and logarithmic bounds.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Gradient noise in deep learning produces more extremes than light-tailed models predict; finite $p$-moment models permit infinite variance for $1&lt;p&lt;2$. We characterize the expected average squared gradient norm of unmodified coordinatewise Adam under a classical finite-horizon parameter setting. For smooth objectives bounded below and adapted, conditionally centered noise with a bounded conditional full-vector $p$-moment, chord cancellation controls normalization bias through realized second-moment increments. An exact auxiliary-iterate identity and conditional control of stepsize variation handle arbitrary fixed momentum. For unit smoothness, unit initial gap, and a fixed positive noise budget, we obtain matching upper and lower bounds over all constant base stepsizes: the minimax rate is $Θ(1)$ for $1&lt;p\le 6/5$, $Θ(T^{3/p-5/2})$ for $6/5&lt;p&lt;4/3$, $Θ(\sqrt{\log(eT)}\,T^{1/p-1})$ for $4/3\le p&lt;2$, and $Θ(T^{-1/2})$ at $p=2$. These orders hold in every fixed dimension, including one, with all model parameters fixed. Scalar hard instances combine persistent normalization memory with uphill motion; a smooth staircase proves that the square-root logarithm is necessary. Thus $p=6/5$ exactly separates uniform stationarity decay from nonvanishing minimax risk for this parameter family.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Gradient noise in deep learning is often heavy-tailed: noise with a finite p-moment for 1&lt;p&lt;2 can have infinite variance. The convergence of unmodified coordinatewise Adam in this regime was open. A key obstacle is that the same stochastic sample enters both Adam&#x27;s numerator and its denominator, which biases the normalized direction.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors introduce chord cancellation: each conditional coordinate law is decomposed into two-point laws, and normalization bias is controlled through the p-moment and realized second-moment increments. An exact auxiliary-iterate identity handles arbitrary fixed momentum, and stopping-time martingale arguments yield the upper bounds. Scalar hard instances and a smooth staircase construction give matching lower bounds. Selected algebraic and analytic lemmas are formalized in Lean 4 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Matching minimax bounds over all constant base stepsizes are obtained in every fixed dimension:
+- Θ(1) for 1&lt;p≤6/5;
+- Θ(T^{3/p-5/2}) for 6/5&lt;p&lt;4/3;
+- Θ(√log(eT)·T^{1/p-1}) for 4/3≤p&lt;2;
+- Θ(T^{-1/2}) at p=2.
+
+The threshold p=6/5 therefore separates decaying stationarity from nonvanishing minimax risk. Adam is strictly suboptimal compared with clipped SGD throughout 1&lt;p&lt;2.</p><div class="sum-table"><table><thead><tr><th>Moment p</th><th>Rate</th></tr></thead><tbody><tr><td>1&lt;p≤6/5</td><td>Θ(1)</td></tr><tr><td>6/5&lt;p&lt;4/3</td><td>Θ(T^{3/p-5/2})</td></tr><tr><td>4/3≤p&lt;2</td><td>Θ(√log(eT) T^{1/p-1})</td></tr><tr><td>p=2</td><td>Θ(T^{-1/2})</td></tr></tbody></table><div class="tbl-cap">Minimax rate of the average squared gradient norm for Adam under the classical parameter setting</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

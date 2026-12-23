@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Does a Fitted Temperature Measure? · Papers With Lean</title>
+<meta name="description" content="Temperature scaling calibrates a classifier with a single scalar $T$ that minimizes the negative log-likelihood on a validation set. Under an additive Gaussian noise model in logit space, $T$ is often read as the noise level. We show that this interpretation fails, and we…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Does a Fitted Temperature Measure?">
+<meta property="og:description" content="Temperature scaling calibrates a classifier with a single scalar $T$ that minimizes the negative log-likelihood on a validation set. Under an additive Gaussian noise model in logit space, $T$ is often read as the noise level. We show that this interpretation fails, and we…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.36237.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.36237.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.36237v1" target="_blank" rel="noopener"><img src="../thumbs/2612.36237.jpg" alt="First page of What Does a Fitted Temperature Measure?"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">What Does a Fitted Temperature Measure?</h1>
+        <p class="authors">Noriaki Abe, Gendo Kumoi</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          <span class="badge">stat.ME</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.36237v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.36237" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/TMLlaboratory/fitted-temperature" target="_blank" rel="noopener" title="TMLlaboratory/fitted-temperature">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The algebraic and analytic parts of Proposition 1, Corollary 3 and Proposition 5 are machine-checked in Lean 4 with Mathlib, in a public repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Temperature scaling calibrates a classifier with a single scalar $T$ that minimizes the negative log-likelihood on a validation set. Under an additive Gaussian noise model in logit space, $T$ is often read as the noise level. We show that this interpretation fails, and we characterize what the fitted temperature $T_{\mathrm{eff}}$, the reciprocal of the Platt scaling slope, measures. First, when the true logit has a finite variance, $T_{\mathrm{eff}}$ measures the product of smoothing by the noise and shrinkage toward the prior. Second, if the classifier logit has the same scale as the true logit, the observable logit variance separates the two factors, and the logit-error variance can be estimated without knowing the true logit. Third, once a scale mismatch is allowed, the logit-error variance is not point identified. Under Gaussianity and the probit approximation, the identified set, given in closed form, implies only an upper bound $α\le T_{\mathrm{eff}}$ on the scale coefficient $α$ of the classifier logit and a lower bound on the logit-error variance; $α=1$ can be refuted but not confirmed. The routes to point identification either require unrealistically large samples or break down under assumption violations of the size observed in our semi-synthetic setting. In a semi-synthetic setting where the true logit is known (CIFAR-10/100, 52,200 column-epoch observations), the upper bound holds in 99.9% of the observations, and the estimator underestimates the logit-error variance in every observation with $α\le0.95$. Our contribution is the interpretation of the fitted temperature, not calibration performance.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Temperature scaling fits a scalar T, and under an additive Gaussian logit-noise model T is often read as the noise level. The question is what the fitted temperature actually measures when the true logit has finite variance or a scale mismatch.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Under a Gaussian prior on the true logit, the fitted temperature (the reciprocal of the Platt slope) is derived as the product of noise smoothing and prior shrinkage. Combining it with the observable logit variance gives an estimator of the logit-error variance. Allowing a scale coefficient α yields a closed-form partial identification result. Algebraic parts of the key propositions are verified in Lean 4 with Mathlib, and the claims are tested on synthetic data and semi-synthetic CIFAR-10/100 setups where the true logit is known.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The estimator beats the flat-prior formula by 1–4 orders of magnitude when the prior-to-noise ratio is at most about 10. On semi-synthetic CIFAR-100 its median relative error is 0.125, versus 1.273 for the flat-prior formula. Under scale mismatch only α ≤ T_eff is identified, and this bound held in 99.9% of 52,200 observations.</p><div class="sum-table"><table><thead><tr><th>s²/τ²</th><th>0.5</th><th>2.0</th><th>8.2</th><th>32.7</th><th>130.6</th></tr></thead><tbody><tr><td>Flat-prior formula</td><td>42.8</td><td>6.98</td><td>1.43</td><td>0.205</td><td>0.101</td></tr><tr><td>Our estimator</td><td>0.002</td><td>0.010</td><td>0.016</td><td>0.107</td><td>0.172</td></tr></tbody></table><div class="tbl-cap">Relative error of τ² vs prior-to-noise ratio (population limit, mean over 5 seeds)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

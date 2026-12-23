@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An efficient splitting method for Gross–Pitaevskii and Kohn–Sham energies with manifold constraints · Papers With Lean</title>
+<meta name="description" content="We propose and analyze a scheme based on the Davis–Yin splitting (DYS) for the discretized coupled Gross–Pitaevskii (GP) model and Kohn–Sham (KS) model. The scheme is simple, with each iteration consisting of a discrete $L^2$ projection onto the manifold, an explicit gradient…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An efficient splitting method for Gross–Pitaevskii and Kohn–Sham energies with manifold constraints">
+<meta property="og:description" content="We propose and analyze a scheme based on the Davis–Yin splitting (DYS) for the discretized coupled Gross–Pitaevskii (GP) model and Kohn–Sham (KS) model. The scheme is simple, with each iteration consisting of a discrete $L^2$ projection onto the manifold, an explicit gradient…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.32633.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.32633.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.32633v1" target="_blank" rel="noopener"><img src="../thumbs/2612.32633.jpg" alt="First page of An efficient splitting method for Gross–Pitaevskii and Kohn–Sham energies with manifold constraints"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">An efficient splitting method for Gross–Pitaevskii and Kohn–Sham energies with manifold constraints</h1>
+        <p class="authors">Jiaxing Li, Xiangxiong Zhang</p>
+        <div class="row">
+          <span class="badge">math.NA</span>
+          <span class="date">Dec 19, 2026 · v1</span>
+          <span class="badge">math.OC</span> <span class="badge">physics.comp-ph</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.32633v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.32633" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Convergence proofs for the Davis–Yin splitting scheme come with Lean 4 proofs, to be released alongside the numerical code on GitHub.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We propose and analyze a scheme based on the Davis–Yin splitting (DYS) for the discretized coupled Gross–Pitaevskii (GP) model and Kohn–Sham (KS) model. The scheme is simple, with each iteration consisting of a discrete $L^2$ projection onto the manifold, an explicit gradient evaluation, and an inversion of a shifted Laplacian, easily implemented by fast GPU solvers. For the discrete coupled GP problem with a positive definite interaction matrix and a monotone discrete Laplacian, we prove global convergence to the unique positive ground state for every nonnegative feasible initial guess. For the discrete KS problem in the local density approximation, we prove that the whole sequence of orbitals converges to a critical point for every orthonormal initial guess. Both results hold for any constant step size below a threshold. In numerical tests for KS, Anderson-accelerated DYS is as fast as Riemannian Newton on a pentacene problem. On one node with eight H200 GPUs, it reaches a stationarity residual below $10^{-8}$ for the water box of $4096$ orbitals with 5 billion unknowns and 134 billion grid values, in 618 seconds, about $1.7$ times faster than Riemannian CG.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Computing ground states of discretized coupled Gross–Pitaevskii and Kohn–Sham energies requires minimization under manifold constraints: the generalized oblique manifold for GP and the Stiefel manifold for KS. Simple, globally convergent and GPU-friendly solvers are needed.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors derive a Davis–Yin splitting scheme in which each iteration does a discrete L2 projection onto the manifold, an explicit gradient evaluation, and an inversion of a shifted Laplacian. A Lyapunov function gives one-step descent and convergence for any constant step size below a threshold. The analysis uses a unified discrete formulation covering finite element, spectral element and plane-wave discretizations. Lean 4 proofs accompany the numerical code.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For coupled GP with a positive definite interaction matrix and a monotone Laplacian, iterates converge to the unique positive ground state from any nonnegative feasible start. For LDA Kohn–Sham, the whole orbital sequence converges to a critical point from any orthonormal start. Anderson-accelerated DYS matches Riemannian Newton on pentacene and is about 1.7 times faster than Riemannian CG on a 4096-orbital water box on eight H200 GPUs.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.32633/ks_pentacene_dys_fields.png" alt=""><figcaption>Figure 3. Electronic structure of isolated pentacene from the converged DYS solution. Panels (a) and (c) show top views of the HOMO and LUMO at the orbital probability density |\psi|^{2}=5\times 10^{-4}\,\text{\AA}^{-3} , for comparison with the constant- |\psi|^{2} contours in [ 44 , Figure 3] . Color gives the height of the upper isosurface above the molecular plane in Å. Panel (b) shows the val</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
