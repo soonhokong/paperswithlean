@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conway&#x27;s thrackle conjecture: an upper bound of $6n/5$ · Papers With Lean</title>
+<meta name="description" content="A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable graph has at most as many edges as vertices. We prove with computer assistance that two even…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Conway&#x27;s thrackle conjecture: an upper bound of $6n/5$">
+<meta property="og:description" content="A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable graph has at most as many edges as vertices. We prove with computer assistance that two even…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.39642.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.39642.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.39642v1" target="_blank" rel="noopener"><img src="../thumbs/2612.39642.jpg" alt="First page of Conway&#x27;s thrackle conjecture: an upper bound of $6n/5$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Conway&#x27;s thrackle conjecture: an upper bound of $6n/5$</h1>
+        <p class="authors">Ivan Filković</p>
+        <div class="row">
+          <span class="badge">math.CO</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.39642v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.39642" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.25576738" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 formalizes the soundness of a SAT encoder and a streaming LRAT checker, which runs as compiled code to verify refutations excluding small figure-eight thrackles.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A thrackle is a drawing of a graph in the plane in which every two edges meet exactly once, either at a common endpoint or at a proper crossing. Conway conjectured that a thrackleable graph has at most as many edges as vertices. We prove with computer assistance that two even cycles sharing a single vertex cannot be thrackled if the sum of their lengths is at most $22$. Beyond the earlier verification of Conway&#x27;s conjecture through $16$ vertices, this requires excluding eight figure-eights on $17$, $19$ and $21$ vertices. We encode necessary conditions on their crossing patterns as Boolean formulae and check LRAT refutations with a streaming checker whose soundness, together with that of the encoder, is formalized in Lean 4; the checks themselves run as compiled code. Woodall&#x27;s path doubling then restricts how short faces of the parity embedding can meet and how closely they can lie. A face-only discharging argument yields $m\le\lfloor 6(n-1)/5\rfloor$ for every thrackleable graph with $n\ge6$ vertices and $m$ edges, and $m\le\lfloor 6(n-2)/5\rfloor$ for bipartite thrackleable graphs with $n\ge12$. The leading coefficient $6/5$ improves on the recently reported $29/24$ and is best possible for the face inequalities used in the proof.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Conway&#x27;s thrackle conjecture states that a thrackleable graph has at most as many edges as vertices. Prior work established upper bounds with leading coefficients down to 29/24. Improving the bound requires excluding figure-eights C_p∨C_q with even lobes and p+q≤22.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Necessary conditions on crossing patterns (a triangle parity condition and a signed-crossing cut identity) are encoded as Boolean formulae. LRAT refutations from CaDiCaL are checked by a compiled Lean 4 streaming checker that regenerates each formula internally. Lean 4 also proves that any valid pattern yields a satisfying assignment of the encoding, which establishes encoder soundness. Woodall&#x27;s path doubling and a face-only discharging argument on the parity embedding then give the edge bound.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">No two even cycles sharing a vertex with total length ≤22 can be thrackled. Every thrackleable graph with n≥6 vertices satisfies m ≤ ⌊6(n−1)/5⌋, and bipartite thrackleable graphs with n≥12 satisfy m ≤ ⌊6(n−2)/5⌋. The coefficient 6/5 is best possible for the face inequalities used.</p><div class="sum-table"><table><thead><tr><th>n</th><th>(s,t)</th><th>Variables</th><th>Clauses</th><th>LRAT bytes</th></tr></thead><tbody><tr><td>17</td><td>(6,12)</td><td>522,553</td><td>1,826,959</td><td>566,777,274</td></tr><tr><td>19</td><td>(10,10)</td><td>791,282</td><td>2,779,505</td><td>4,032,183,841</td></tr><tr><td>21</td><td>(10,12)</td><td>1,145,960</td><td>4,043,473</td><td>30,339,472,460</td></tr></tbody></table><div class="tbl-cap">SAT instances for the eight figure-eights (selected rows)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

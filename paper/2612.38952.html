@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs · Papers With Lean</title>
+<meta name="description" content="We propose an explicit family of Boolean functions for which every semantic (weakly) read-once nondeterministic branching program requires $2^{Ω(N)}$ states, addressing Jukna&#x27;s Research Problem 16.12. The argument bounds the fraction of positive inputs that a small program can…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs">
+<meta property="og:description" content="We propose an explicit family of Boolean functions for which every semantic (weakly) read-once nondeterministic branching program requires $2^{Ω(N)}$ states, addressing Jukna&#x27;s Research Problem 16.12. The argument bounds the fraction of positive inputs that a small program can…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.38952.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.38952.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.38952v1" target="_blank" rel="noopener"><img src="../thumbs/2612.38952.jpg" alt="First page of An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">An Explicit Exponential Lower Bound for Boolean Semantic Read-Once Nondeterministic Branching Programs</h1>
+        <p class="authors">Chengyao Xiao, Leyu Huang</p>
+        <div class="row">
+          <span class="badge">cs.CC</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.38952v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.38952" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Science-Frontier-Organization/scpmath" target="_blank" rel="noopener" title="Science-Frontier-Organization/scpmath">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The finite combinatorial coverage bound and the all-input-length lower-bound theorem are formalized in Lean 4.19.0 using only Std, with no Mathlib and no sorry.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We propose an explicit family of Boolean functions for which every semantic (weakly) read-once nondeterministic branching program requires $2^{Ω(N)}$ states, addressing Jukna&#x27;s Research Problem 16.12. The argument bounds the fraction of positive inputs that a small program can accept along even one walk that reads each data bit at most once. The program may contain cycles and free edges, read auxiliary bits arbitrarily often, and follow unrestricted alternative walks, provided it rejects every negative input. The construction combines binary shift interpolation with a parity check. We divide accepting walks into eight segments and use a counting argument to bound the number of inputs sharing the same intermediate states. The finite coverage bound and its conversion to all sufficiently large input lengths are formalized in Lean 4.19.0. The correspondence with the textbook model, the deterministic logspace and logspace-uniform $\mathrm{AC}^0[2]$ upper bounds, and the extension to a small linear fraction of reread data bits are argued on paper.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Jukna&#x27;s Research Problem 16.12 asks for an explicit exponential lower bound on the size of Boolean semantic (weakly) read-once nondeterministic branching programs. Earlier rectangle-based techniques need large domains and become trivial in the binary case.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">An explicit Boolean function family is built from binary shift interpolation over F_2 combined with a parity check. Accepting read-once walks are split into eight segments, and a counting argument with a private-certificate tail bound limits how many inputs can share the same intermediate states. The finite coverage bound and its conversion to all sufficiently large input lengths are mechanized in Lean 4.19.0. The textbook-model correspondence, the L and AC^0[2] upper bounds, and the linear-reread extension are argued on paper only.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Every sound semantic read-once NBP for f_N requires more than 2^{floor(N/M)} states, i.e. 2^{Ω(N)}, for all N ≥ 2M+1. Lean theorems Phase6B.Boolean.exponential and Phase6B.Ports.all_lengths certify the quantitative bound. A paper-only corollary extends the bound to walks that reread a small linear fraction of the data bits.</p><div class="sum-table"><table><thead><tr><th>Claim</th><th>Lean module</th><th>Status</th></tr></thead><tbody><tr><td>Lemmas 5–7 (F2 interpolation)</td><td>Shift.lean, Seeds.lean</td><td>H</td></tr><tr><td>Lemma 15 (eight-segment bound)</td><td>Signature.lean, Eight.lean</td><td>H</td></tr><tr><td>Theorem 3 (all N)</td><td>Ports.lean</td><td>H</td></tr><tr><td>Proposition 4 (L, AC0[2] upper bounds)</td><td>—</td><td>C</td></tr><tr><td>Corollary 17 (linear rereads)</td><td>—</td><td>C</td></tr></tbody></table><div class="tbl-cap">Correspondence between claims and verification status (excerpt)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

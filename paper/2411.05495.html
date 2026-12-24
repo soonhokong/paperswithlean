@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured Tie-Breaking for Fast Vietoris-Rips Persistence · Papers With Lean</title>
+<meta name="description" content="Persistent homology of a Vietoris-Rips filtration is computed by processing its simplices in a total order that refines the filtration. We break ties between edges of equal length by a fixed total order of the edges, a symbolic perturbation of the lengths, and compare simplices…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Structured Tie-Breaking for Fast Vietoris-Rips Persistence">
+<meta property="og:description" content="Persistent homology of a Vietoris-Rips filtration is computed by processing its simplices in a total order that refines the filtration. We break ties between edges of equal length by a fixed total order of the edges, a symbolic perturbation of the lengths, and compare simplices…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2411.05495.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2411.05495.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2411.05495v3" target="_blank" rel="noopener"><img src="../thumbs/2411.05495.jpg" alt="First page of Structured Tie-Breaking for Fast Vietoris-Rips Persistence"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Structured Tie-Breaking for Fast Vietoris-Rips Persistence</h1>
+        <p class="authors">Ulrich Bauer, Jordan Matuszewski, Mikael Vejdemo-Johansson</p>
+        <div class="row">
+          <span class="badge">cs.CG</span>
+          <span class="date">Nov 8, 2024 · v3</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-indigo" href="../#tag=autoformalization">autoformalization</a> <a class="tag c-cyan" href="../#tag=topology">topology</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2411.05495v3" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2411.05495" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Ripser/ripser-forest" target="_blank" rel="noopener" title="Ripser/ripser-forest">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All results of Sections 2–5 on edge-ordered Vietoris–Rips filtrations were autoformalized in Lean by AI models and included as ancillary files.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Persistent homology of a Vietoris-Rips filtration is computed by processing its simplices in a total order that refines the filtration. We break ties between edges of equal length by a fixed total order of the edges, a symbolic perturbation of the lengths, and compare simplices by their maximal edge and then lexicographically or colexicographically: the edge-lexicographic and edge-colexicographic orders. In these orders, the simplices with a common maximal edge form contiguous steps, whose structure and homology are governed by a graph on the vertices. The apparent pairs are exactly the pairs of a simplex and its minimal child in the forest in which each simplex has its maximal facet as parent, and the cofacets of a simplex can be enumerated in filtration order. In the edge-colexicographic order, a single depth-first traversal of this forest lists all simplices in filtration order. The simplices that are critical with respect to the apparent pairs, the only columns that a matrix reduction needs, are thus generated directly by the forest. The strength of this approach is its simplicity: the tie-breaking reveals a structure that the algorithms use directly. Added to existing implementations, the results speed them up on all our inputs, by up to two orders of magnitude, and together with further optimizations, they yield the fastest program in most of our benchmarks.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Persistent homology of a Vietoris–Rips filtration is computed by processing simplices in a total order that refines the filtration. How ties are broken does not change the barcode, but it does determine the apparent pairs and whether simplices and cofacets can be enumerated in filtration order without sorting.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Edges of equal length are ordered by a fixed total order, which acts as a symbolic perturbation. Simplices are then compared by their maximal edge, followed by lexicographic or colexicographic order. Simplices sharing a maximal edge form steps governed by the lune graph. Apparent pairs are characterized via a maximal-facet forest, and a depth-first traversal of this forest enumerates simplices in filtration order. The results were added to Ripser, RedZeD and tda4j and built into a new program, Ripser-forest, and the theoretical results were autoformalized in Lean.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The optimizations speed up the existing implementations on all inputs tested, by up to two orders of magnitude. The fully optimized programs are the fastest in most benchmarks.</p><div class="sum-table"><table><thead><tr><th>Program</th><th>64x64 time</th><th>sphere1500 time</th><th>O3-1024 time</th><th>semimetric160 time</th></tr></thead><tbody><tr><td>Ripser, diam-lex.</td><td>110</td><td>173</td><td>122</td><td>82.5</td></tr><tr><td>Ripser-forest, fully optimized</td><td>0.327</td><td>0.747</td><td>1.64</td><td>0.377</td></tr><tr><td>RedZeD, diam-colex.</td><td>91.4</td><td>59.8</td><td>1.75</td><td>0.289</td></tr><tr><td>RedZeD, fully optimized</td><td>1.04</td><td>0.735</td><td>1.11</td><td>0.255</td></tr></tbody></table><div class="tbl-cap">Selected rows of the optimization ladder (time in s, memory in MiB)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
