@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online portfolio selection with regret $O(d \log T)$ in memory and time per round independent of $T$ · Papers With Lean</title>
+<meta name="description" content="In online portfolio selection with $d$ assets and $T$ rounds, Cover&#x27;s universal portfolio attains the regret $O(d \log T)$ against the best constantly rebalanced portfolio, for arbitrary returns, and this order is optimal. In the algorithms known to attain it for arbitrary…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Online portfolio selection with regret $O(d \log T)$ in memory and time per round independent of $T$">
+<meta property="og:description" content="In online portfolio selection with $d$ assets and $T$ rounds, Cover&#x27;s universal portfolio attains the regret $O(d \log T)$ against the best constantly rebalanced portfolio, for arbitrary returns, and this order is optimal. In the algorithms known to attain it for arbitrary…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.38058.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.38058.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.38058v1" target="_blank" rel="noopener"><img src="../thumbs/2612.38058.jpg" alt="First page of Online portfolio selection with regret $O(d \log T)$ in memory and time per round independent of $T$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Online portfolio selection with regret $O(d \log T)$ in memory and time per round independent of $T$</h1>
+        <p class="authors">Vincent Jouanne, Maria Laura Santoni, Matthew L. Scullin</p>
+        <div class="row">
+          <span class="badge">q-fin.ST</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.38058v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.38058" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.38058v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The main regret theorem, memory bounds and operation counts on a defined real-register machine model are formally verified in Lean 4 with Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In online portfolio selection with $d$ assets and $T$ rounds, Cover&#x27;s universal portfolio attains the regret $O(d \log T)$ against the best constantly rebalanced portfolio, for arbitrary returns, and this order is optimal. In the algorithms known to attain it for arbitrary returns, the memory and the cost of a round grow with the number of rounds. We describe an algorithm whose regret is at most $(200 d + 9(d-1)) \log T$ plus a term that does not depend on $T$, for every sequence of returns and every $T \geq 2$, which does not need to know $T$, and whose memory and number of arithmetic operations per round are bounded by polynomials in $d$, whatever $T$. The algorithm replaces the loss of each past round by a convex function that is quadratic below a threshold and logarithmic above it, merges the rounds of small leverage into a matrix, keeps a bounded number of the other rounds individually, discounts the merged part by soft restarts, and moves by twelve steps of a scaled gradient iteration instead of solving a minimization problem. The main theorem has been checked with the proof assistant Lean 4, the memory and the operations being counted on a machine with real registers that runs one program and never divides by zero: at most $10^{20} (d-1)^{14}$ instructions and comparisons in a round, at most $2.5 \cdot 10^{14} (d-1)^{10}$ on average, and at most $7 \cdot 10^{6} (d-1)^{5}$ registers. These constants are very large; the statement is about orders of growth. Two variants keep this regret bound, checked in Lean with their numbers of rounds kept: one keeps at most $57\,000\,(d-1)^2$ rounds, the other a round only if an asset beat the portfolio played by more than $25\,\%$ in it. The first takes $O(d^5)$ operations per round. A simpler algorithm, with $d^2 + 2d$ numbers in memory and $O(d^3)$ operations per round, has regret $O(d^2 \log T)$. The Lean development accompanies the paper.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">In online portfolio selection with d assets and T rounds, known algorithms that reach the optimal O(d log T) regret need memory and per-round cost that grow with T. The question is whether optimal regret is achievable with memory and per-round time independent of T.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Each past loss is replaced by a convex surrogate that is quadratic below a threshold and logarithmic above it. Low-leverage rounds are merged into a matrix and a bounded number of other rounds are stored individually. The merged part is discounted by soft restarts, and the exact minimization is replaced by twelve steps of a scaled gradient iteration. The main theorem, including operation and memory counts on a real-register machine model that never divides by zero, is checked in Lean 4 with Mathlib. The Lean export is also rechecked with leanchecker and with the independent checker nanoda.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The algorithm has regret at most (200d + 9(d-1)) log T plus a T-independent term, with memory and per-round operations polynomial in d (at most 10^20 (d-1)^14 instructions per round). Two variants keep this regret bound, with the bound and their numbers of stored rounds checked in Lean. A simpler algorithm with d^2+2d numbers of memory and O(d^3) operations per round achieves O(d^2 log T) regret.</p><div class="sum-table"><table><thead><tr><th>Algorithm</th><th>Regret</th><th>Memory</th><th>Ops per round</th></tr></thead><tbody><tr><td>Universal portfolio</td><td>O(d log T)</td><td>grows with T</td><td>poly(d,T)</td></tr><tr><td>BISONS</td><td>O(d^2 log^2 T)</td><td>Õ(poly(d))</td><td>Õ(poly(d))</td></tr><tr><td>VB-FTRL</td><td>O(d log(T+d))</td><td>O(dT+d^2)</td><td>Õ(d^2 T + d^3)</td></tr><tr><td>Algorithm Q</td><td>O(d^2 log T)</td><td>d^2+2d</td><td>O(d^3)</td></tr><tr><td>Algorithm R̂</td><td>O(d log T)</td><td>O(d^5)</td><td>O(d^14)</td></tr></tbody></table><div class="tbl-cap">Comparison of online portfolio algorithms (excerpt)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

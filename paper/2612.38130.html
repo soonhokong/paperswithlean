@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Gradient Descent Breaks the Silver Rate · Papers With Lean</title>
+<meta name="description" content="Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate $Θ(T^{-s})$ among deterministic schedules fixed in…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Adaptive Gradient Descent Breaks the Silver Rate">
+<meta property="og:description" content="Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate $Θ(T^{-s})$ among deterministic schedules fixed in…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.38130.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.38130.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.38130v1" target="_blank" rel="noopener"><img src="../thumbs/2612.38130.jpg" alt="First page of Adaptive Gradient Descent Breaks the Silver Rate"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Adaptive Gradient Descent Breaks the Silver Rate</h1>
+        <p class="authors">Maxim Divilkovskiy</p>
+        <div class="row">
+          <span class="badge">math.OC</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.38130v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.38130" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/sizzziy/adaptive-gd-break-silver" target="_blank" rel="noopener" title="sizzziy/adaptive-gd-break-silver">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The main convergence results for the adaptive stepsize policy are formalized in Lean, with the formalization released in a public GitHub repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate $Θ(T^{-s})$ among deterministic schedules fixed in advance, where $s=\log_2(1+\sqrt{2})\approx 1.2716$. We construct a deterministic adaptive stepsize policy that achieves a last-iterate objective error of $O(T^{-51/40})$ uniformly over all dimensions and horizons, using one first-order oracle evaluation per iteration. Since $51/40=1.275&gt;s$, this establishes a polynomial separation in worst-case oracle complexity between adaptive and predetermined deterministic gradient descent. Our recursive composition framework also yields a randomized schedule that is sampled before optimization begins and attains the same exponent in expectation for every fixed objective. We further improve the dependence on the condition number for strongly convex minimization and quantify the acceleration achievable with a limited number of function-value evaluations.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">For smooth convex minimization, the Silver Stepsize Schedule achieves the optimal rate O(T^{-s}), s≈1.2716, among deterministic predetermined schedules. It was open whether adaptive scalar stepsizes in gradient descent can beat this exponent.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A recursive composition framework splits stepsize blocks into ordinary and anchored children. Signed quantities computed from observed function values and gradient norms decide adaptively how each block continues. A randomized predetermined variant replaces the adaptive choice with random selection and rejection sampling. Results are extended to an unknown initial distance, strongly convex objectives, and a limited number of function-value evaluations. The main results are formalized in Lean.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">A deterministic adaptive policy achieves f(x_T)-f* ≤ 2LR²/(9T^{51/40}). This is a polynomial separation from predetermined schedules, since 51/40 &gt; s. A randomized schedule attains the same exponent in expectation, and the condition-number dependence for strong convexity improves to O(κ^{40/51}).</p><div class="sum-table"><table><thead><tr><th>Stepsize policy</th><th>Convex</th><th>Strongly convex</th></tr></thead><tbody><tr><td>Unit steps</td><td>O(ε^-1)</td><td>O(κ)</td></tr><tr><td>Deterministic, predetermined</td><td>Θ(ε^{-1/s})</td><td>Θ(κ^{1/s})</td></tr><tr><td>Deterministic, adaptive</td><td>O(ε^{-40/51})</td><td>O(κ^{40/51})</td></tr><tr><td>Randomized, predetermined</td><td>O(ε^{-40/51})</td><td>O(κ^{40/51})</td></tr></tbody></table><div class="tbl-cap">Oracle complexity by stepsize policy</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

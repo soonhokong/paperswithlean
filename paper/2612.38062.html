@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMASH: Structured Memory from Agent Session Hypergraphs · Papers With Lean</title>
+<meta name="description" content="Large language model (LLM) agents increasingly rely on past experience to guide present decisions, yet critical prior observations can be hard to retrieve and subsequent changes may invalidate earlier conditions. Agent interaction logs offer a natural structure for both…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SMASH: Structured Memory from Agent Session Hypergraphs">
+<meta property="og:description" content="Large language model (LLM) agents increasingly rely on past experience to guide present decisions, yet critical prior observations can be hard to retrieve and subsequent changes may invalidate earlier conditions. Agent interaction logs offer a natural structure for both…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.38062.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.38062.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.38062v1" target="_blank" rel="noopener"><img src="../thumbs/2612.38062.jpg" alt="First page of SMASH: Structured Memory from Agent Session Hypergraphs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">SMASH: Structured Memory from Agent Session Hypergraphs</h1>
+        <p class="authors">Yi Lin, Guanye Li, Hanyuan Zhu, Kuai Fang</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.38062v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.38062" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/buildsense-ai/SMASH" target="_blank" rel="noopener" title="buildsense-ai/SMASH">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 mechanizes the hypergraph, dependency-closure, visibility-gate, and write-guard semantics; Go/Python kernels are differentially tested for parity against Lean.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Large language model (LLM) agents increasingly rely on past experience to guide present decisions, yet critical prior observations can be hard to retrieve and subsequent changes may invalidate earlier conditions. Agent interaction logs offer a natural structure for both challenges. We introduce SMASH (Structured Memory from Agent Session Hypergraphs), layering intra-session execution hyperedges and cross-session dependency links directly above unmodified session logs without external embeddings. Within sessions, SMASH traces invocation hyperedges backward across compaction checkpoints to recover decision-relevant observations while distinguishing prior observations from concurrently issued tool calls. Across sessions, SMASH separates read-time disclosure from task-scoped write authorization, withholding unsupported conclusions and blocking writes linked to invalidated procedures regardless of tool-call order – a guarantee mechanized in Lean 4 under fixed dependencies and call attribution. We evaluate both mechanisms separately across benchmarks and jointly in controlled simulations, as existing benchmarks rarely combine context compaction during tool execution with cross-session state changes. On simulated compacted code-localization sessions (Repo-Compacted-SWE), execution-hyperedge traversal raises localization F1 by 12.56 percentage points over a checkpointed dataflow graph (47.39% vs. 34.83%). In dependency enforcement, closure withholding raises MEME v1.1 accuracy from 50.73% with row-level storage to 88.45%, task-scoped guarding cuts unsafe writes from 25/48 under call-scoped guarding to 0/48 in controlled replanning with gold dependencies (11-14/48 under frozen automated extraction), and the coupled system reaches 91.7% conformance (88/96) with zero unsafe writes on simulated Diary-Compacted-Guard.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLM agents that reuse past experience may fail to retrieve the observations behind earlier decisions. Later changes can also invalidate the conditions those decisions relied on, which leads to unsupported conclusions and unsafe writes.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">SMASH layers intra-session execution hyperedges and compaction checkpoints, plus cross-session dependency links, over unmodified session logs without using embeddings. Backward traversal over the hyperedges recovers observations that informed a decision. Dependency closures and a task-scoped guard withhold conclusions and block writes tied to invalidated procedures. The closure, visibility-gate, and guard semantics, including order-independent write protection, are mechanized in Lean 4 as a functional specification, and the production Go/Python kernels are checked against it by differential parity testing.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On simulated Repo-Compacted-SWE, hyperedge traversal raises localization F1 from 34.83% to 47.39%. Closure withholding raises MEME v1.1 accuracy from 50.73% to 88.45%, and task-scoped guarding cuts unsafe writes from 25/48 to 0/48 with gold dependencies. Three-way set-exact parity among Lean, Python and Go held on 520/520 tests.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
