@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science · Papers With Lean</title>
+<meta name="description" content="Autonomous research agents in the US, Japan, and China now write complete papers, codebases, run logs, and biological hypotheses faster than peer reviewers can inspect them. Fake references are mostly gone, yet checking a manuscript alone still misses contradictions against…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science">
+<meta property="og:description" content="Autonomous research agents in the US, Japan, and China now write complete papers, codebases, run logs, and biological hypotheses faster than peer reviewers can inspect them. Fake references are mostly gone, yet checking a manuscript alone still misses contradictions against…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.38572.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.38572.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.38572v1" target="_blank" rel="noopener"><img src="../thumbs/2612.38572.jpg" alt="First page of QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science</h1>
+        <p class="authors">Yifeng Qin</p>
+        <div class="row">
+          <span class="badge">physics.optics</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.38572v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.38572" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/qedcheck/qedcheck" target="_blank" rel="noopener" title="qedcheck/qedcheck">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Writes Lean 4 certificates (sorry-free, no custom axioms, no Mathlib) that machine-check contradictions between AI-generated papers and their code/logs, plus 10 reusable invariant theorems.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Autonomous research agents in the US, Japan, and China now write complete papers, codebases, run logs, and biological hypotheses faster than peer reviewers can inspect them. Fake references are mostly gone, yet checking a manuscript alone still misses contradictions against companion code, logs, manifests, and external databases. Neither citation resolvers nor standalone theorem provers look across those boundaries. In this paper we introduce QEDCheck, a verification pipeline that separates untrusted search from deterministic checking. Stage 1 runs static checks, Python AST scans, live registry lookups, and offline sandbox runs across a corpus. Stage 2 turns focal claims into typed contracts verified by Two-Phase Z3 SAT-to-UNSAT scripts and Lean 4.37.1 proofs (10 invariant theorems in QEDCheckCore.lean plus 23 per-dossier certificates with zero sorry and zero custom axioms, including universal code-invariance theorems), all sealed under one Ed25519 root key. We audited 1,233 public AI Scientist bundles from nine systems (39 lab labels) and 270 biological catalog entries (15,638 live queries). Almost all bibliographic citations resolved (99.99% arXiv, 100% PDB). At the same time, 77.6% of bundles shipped no verify hook, only 5.1% (14/276) of eligible bundles ran cleanly offline, and 27.0% of cited UniProtKB entries were inactive. Checking all 26 static math alerts (19 AgentAlphaXiv, 7 Analemma FARS) found 0 true positives; fixing six parser bugs in qedcheck v0.1.2 cut false alerts from 26 to 0 across 118 regression tests. In 124 deeply audited papers, AlphaEvolve held up end-to-end, Analemma FARS had 0 sealed fabrications despite a 3.20/6 human review mean, and 31 Ed25519 dossiers were sealed (23 paper dossiers, 65.2% from 2025-2026 US/China releases, plus 8 bio dossiers). Both qedcheck and all 31 dossiers replay offline without LLM judges.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Autonomous AI research agents produce papers, code, and logs faster than reviewers can check them. Checking a manuscript on its own misses contradictions with its companion code, logs, manifests, and external databases.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">QEDCheck splits untrusted search from deterministic checking. Stage 1 runs static checks, Python AST scans, live registry lookups, and offline sandbox runs. Stage 2 turns focal claims into typed contracts and verifies them with two-phase Z3 SAT-to-UNSAT scripts and Lean 4 proofs. These include 10 invariant theorems in QEDCheckCore.lean and 23 per-dossier certificates, all sealed under an Ed25519 root key for offline replay.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The audit covered 1,233 AI Scientist bundles from nine systems and 270 biological entries. Citations almost always resolved, but 77.6% of bundles shipped no verify hook and only 5.1% of eligible bundles ran cleanly offline. The authors sealed 31 dossiers, 23 of them with paired Z3 and Lean proofs documenting cross-artifact contradictions.</p><div class="sum-table"><table><thead><tr><th>Namespace</th><th>Cached</th><th>Verified</th></tr></thead><tbody><tr><td>arXiv ID</td><td>7,243</td><td>7,242 (99.99%)</td></tr><tr><td>DOI</td><td>5,319</td><td>5,243 (98.57%)</td></tr><tr><td>RCSB PDB</td><td>237</td><td>237 (100%)</td></tr><tr><td>UniProtKB</td><td>196</td><td>143 (72.96%)</td></tr><tr><td>Total</td><td>15,638</td><td>15,413 (98.56%)</td></tr></tbody></table><div class="tbl-cap">Live registry resolution (selected rows)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

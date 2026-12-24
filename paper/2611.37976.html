@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A mechanized counterexample to Lemma 64 of the Kahrs and Smith proof that non-$ω$-overlapping term rewriting systems have unique normal forms, and its implications for automated provers · Papers With Lean</title>
+<meta name="description" content="Lemma 64 of Kahrs and Smith has a three-term counterexample in which a complete targeted proof graph misses the root equation $d(c)\Downarrow_A c$. On $A=\{c,d(c),d(d(c))\}$, the rule $d(x)\to x$ takes $d(c)$ to $c$ in one step. Both $d$-terms have $d(d(c))$ as their target. The…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A mechanized counterexample to Lemma 64 of the Kahrs and Smith proof that non-$ω$-overlapping term rewriting systems have unique normal forms, and its implications for automated provers">
+<meta property="og:description" content="Lemma 64 of Kahrs and Smith has a three-term counterexample in which a complete targeted proof graph misses the root equation $d(c)\Downarrow_A c$. On $A=\{c,d(c),d(d(c))\}$, the rule $d(x)\to x$ takes $d(c)$ to $c$ in one step. Both $d$-terms have $d(d(c))$ as their target. The…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2611.37976.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2611.37976.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2611.37976v2" target="_blank" rel="noopener"><img src="../thumbs/2611.37976.jpg" alt="First page of A mechanized counterexample to Lemma 64 of the Kahrs and Smith proof that non-$ω$-overlapping term rewriting systems have unique normal forms, and its implications for automated provers"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">A mechanized counterexample to Lemma 64 of the Kahrs and Smith proof that non-$ω$-overlapping term rewriting systems have unique normal forms, and its implications for automated provers</h1>
+        <p class="authors">Moses Rahnama</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Oct 10, 2026 · v2</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2611.37976v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2611.37976" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/MosesRahnama/RTA-79-Proof-Counterexample" target="_blank" rel="noopener" title="MosesRahnama/RTA-79-Proof-Counterexample">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes in Lean 4 (core library, plus a second Mathlib version) a counterexample refuting Lemma 64 of Kahrs and Smith&#x27;s term rewriting proof.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Lemma 64 of Kahrs and Smith has a three-term counterexample in which a complete targeted proof graph misses the root equation $d(c)\Downarrow_A c$. On $A=\{c,d(c),d(d(c))\}$, the rule $d(x)\to x$ takes $d(c)$ to $c$ in one step. Both $d$-terms have $d(d(c))$ as their target. The graph has one parent edge, $d(c)\mapsto d(d(c))$, so $c$ is alone in its class. In &quot;Non-$ω$-Overlapping TRSs are UN&quot; (FSCD 2016), the lemma says that every complete targeted proof graph represents all of $\Downarrow_A$ if $\Downarrow_A$ is a consistency invariant. Here $\Downarrow_A$ is a consistency invariant and contains all nine ordered pairs. The graph represents five. With $d(c)$ as target, the chain $d(d(c))\mapsto d(c)\mapsto c$ represents all nine. The induction in the published proof needs the missing pair itself, in reverse order. One Lean theorem checks every hypothesis of the lemma and the failure of its conclusion using only the core library. This invalidates the published proof of Problem 79 on the Rewriting Techniques and Applications (RTA) list. The example does not decide whether every non-$ω$-overlapping term rewriting system has unique normal forms. CSI and ACP use that assertion as a test. In ACP 0.74 the test is on by default. A YES based on this test still depends on the assertion.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Lemma 64 of Kahrs and Smith (FSCD 2016) is used in their proof that non-ω-overlapping term rewriting systems have unique normal forms (RTA Problem 79). The confluence tools CSI and ACP use this result as a test that can answer YES.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A three-term counterexample is built from the rule d(x)→x on the carrier {c, d(c), d(d(c))}, with a complete targeted proof graph that has one parent edge, d(c)↦d(d(c)). The missing root equation is shown to break the induction in the published proof. A single Lean 4 file using only the core library checks every hypothesis of the lemma and the failure of its conclusion. A second formalization with Mathlib states the relevant definitions over general finite term-coalgebras.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Lemma 64 is false as stated, so the published proof of RTA Problem 79 is invalidated, although the problem itself remains open. A YES answer from the non-ω-overlapping test in CSI or ACP 0.74 therefore still depends on the unproven assertion. The Lean proofs use only the axioms propext and Quot.sound (plus Classical.choice in the Mathlib version).</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
