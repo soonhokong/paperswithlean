@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal Oracle Complexity across All Dimensions with Quadratic Work per Iteration · Papers With Lean</title>
+<meta name="description" content="How many queries does convex minimization require when dimension and accuracy vary together? For an $L$-smooth convex function with a minimizer within distance $D$ of the start, let $K=D\sqrt{L/δ}$ for target error $δ$. We obtain matching bounds of order $1+n\log(1+K/n)$ for one…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Optimal Oracle Complexity across All Dimensions with Quadratic Work per Iteration">
+<meta property="og:description" content="How many queries does convex minimization require when dimension and accuracy vary together? For an $L$-smooth convex function with a minimizer within distance $D$ of the start, let $K=D\sqrt{L/δ}$ for target error $δ$. We obtain matching bounds of order $1+n\log(1+K/n)$ for one…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.37288.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.37288.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.37288v1" target="_blank" rel="noopener"><img src="../thumbs/2612.37288.jpg" alt="First page of Optimal Oracle Complexity across All Dimensions with Quadratic Work per Iteration"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Optimal Oracle Complexity across All Dimensions with Quadratic Work per Iteration</h1>
+        <p class="authors">Mark Obozov, Alexander Gasnikov</p>
+        <div class="row">
+          <span class="badge">math.OC</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-blue" href="../#tag=analysis">analysis</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.37288v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.37288" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/krammnic/oracle-complexity-lean" target="_blank" rel="noopener" title="krammnic/oracle-complexity-lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes all five matching query lower and upper bounds for convex optimization oracle complexity in Lean 4, with partial coverage of the arithmetic lower bounds.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">How many queries does convex minimization require when dimension and accuracy vary together? For an $L$-smooth convex function with a minimizer within distance $D$ of the start, let $K=D\sqrt{L/δ}$ for target error $δ$. We obtain matching bounds of order $1+n\log(1+K/n)$ for one plus the minimax query count. Under $μ$-strong convexity with $L/μ\ge2$, the dimension becomes $\min\{n,\sqrt{L/μ}\}$. A distribution on nested cubes gives the lower bounds for randomized algorithms receiving exact values and gradients. A deterministic cutting-plane method attains these rates with $O(n^2)$ arithmetic operations per internal iteration. We give corresponding results for separation and Lipschitz minimization, and analyze certificates, noisy cuts and exact value queries. For feasibility in $[-R,R]^n$ with target inradius $\varepsilon$, let $\ell=\log(R/\varepsilon)$. For $\ell\ge C_0\log n$, we propose a deterministic lower bound of $Ω(n^2\ell\min\{n,\ell\})$ on scalar work plus $n$ times the query count against a fixed separation oracle. With free preprocessing this online bound is tight. For $\ell\ge n$, the lower bound gives a partial resolution of the Jiang-Lee-Song-Wong conjecture in our scalar model.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The paper asks how many oracle queries convex minimization and separation problems require when dimension and accuracy vary together, and how much arithmetic work per separating plane is needed. The classical bounds from acceleration and cutting planes do not match in intermediate regimes.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A single profile C_b(v)=b log(1+v/b) captures matching bounds for five oracle problems. Lower bounds come from a distribution on nested cubes that hides signs at each scale, combined with an accounting argument for what exact gradients reveal. Upper bounds use a deterministic cutting-plane method with a regularized log-determinant potential and O(n^2) work per iteration. Lean 4 checks the query bounds, strategy legality, and the potential-update steps, with an axiom check showing only standard axioms.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Matching bounds of order 1+n log(1+K/n) hold for smooth convex minimization, with dimension replaced by min{n, sqrt(L/μ)} under strong convexity, and analogous bounds hold for separation and Lipschitz problems. A proposed deterministic arithmetic lower bound Ω(n^2 ℓ min{n,ℓ}) partially resolves the Jiang–Lee–Song–Wong conjecture for ℓ≥n. Only parts of the arithmetic lower-bound arguments are formalized.</p><div class="sum-table"><table><thead><tr><th>Problem</th><th>b</th><th>v</th></tr></thead><tbody><tr><td>Separation</td><td>n</td><td>D^2/r^2</td></tr><tr><td>Lipschitz</td><td>n</td><td>(GD/δ)^2</td></tr><tr><td>Lipschitz, 0&lt;μD≤G/2</td><td>n</td><td>min{(GD/δ)^2, G^2/(μδ)}</td></tr><tr><td>Smooth</td><td>n</td><td>K</td></tr><tr><td>Smooth, μ&gt;0, L/μ≥2</td><td>min{n, sqrt(L/μ)}</td><td>K</td></tr></tbody></table><div class="tbl-cap">Uniform query bounds; complexity is 1+C_b(v)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

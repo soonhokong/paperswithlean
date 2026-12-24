@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Size-accuracy tradeoffs for constant-depth multi-controlled Toffolis with fanouts · Papers With Lean</title>
+<meta name="description" content="Reducing the depth of quantum circuits is of both fundamental and practical interest: shallow circuits probe the limits of parallel quantum computation while minimizing execution time. Recent work has shown that, with unbounded quantum fanout, any quantum unitary can be…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Size-accuracy tradeoffs for constant-depth multi-controlled Toffolis with fanouts">
+<meta property="og:description" content="Reducing the depth of quantum circuits is of both fundamental and practical interest: shallow circuits probe the limits of parallel quantum computation while minimizing execution time. Recent work has shown that, with unbounded quantum fanout, any quantum unitary can be…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.38288.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.38288.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.38288v1" target="_blank" rel="noopener"><img src="../thumbs/2612.38288.jpg" alt="First page of Size-accuracy tradeoffs for constant-depth multi-controlled Toffolis with fanouts"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Size-accuracy tradeoffs for constant-depth multi-controlled Toffolis with fanouts</h1>
+        <p class="authors">Hengyun Zhou</p>
+        <div class="row">
+          <span class="badge">quant-ph</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.38288v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.38288" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/zphy/wide-or-lean" target="_blank" rel="noopener" title="zphy/wide-or-lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 formalizations machine-check the exact lower bound (Theorem 1) and the operator-level error guarantees and resource budgets for the approximate OR constructions.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Reducing the depth of quantum circuits is of both fundamental and practical interest: shallow circuits probe the limits of parallel quantum computation while minimizing execution time. Recent work has shown that, with unbounded quantum fanout, any quantum unitary can be implemented in constant depth; however, the spacetime efficiency of such constructions, captured by total circuit size, remains poorly understood. Here, we establish size-accuracy tradeoffs for implementing $n$-qubit multi-controlled Toffoli gates (equivalently, quantum OR gates), a key algorithmic subroutine and foundational building block, in the $\mathrm{QNC}_f^0$ model of constant-depth quantum circuits with unbounded fanout. For exact implementations and approximations with exponentially small error, we prove a superlinear lower bound on total gate arity, even with unrestricted clean ancillas. Our proof generalizes the light-cone argument by expanding large fanouts into branch histories, isolating many disjoint light cones with few history dependencies, and constructing a witness that separates the circuit from the target gate. Conversely, for superpolynomially small coherent error, we construct constant-depth circuits with linear total gate arity via a linear-size compression to a sublinear-size exact OR based on quantum analogs of locally computable small-bias generators. These results resolve open questions of Hoyer and Spalek and of Takahashi and Tani, revealing tradeoffs between circuit size and accuracy in constant-depth quantum computation.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">How many total gates are needed to implement n-qubit multi-controlled Toffoli (quantum OR) gates in constant depth with unbounded fanout (QNC_f^0), and how does this depend on accuracy? This addresses open questions of Hoyer–Spalek and Takahashi–Tani.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The lower bound generalizes the light-cone argument. Large fanouts are expanded into branch histories, many disjoint light cones are isolated, and a product witness is built that separates the circuit from the target gate. The upper bound compresses the input onto a sublinear seed register using sparse parity checks and block-weight phase tests, then applies an existing exact OR to the seed. Theorem 1 and the error and resource bounds for Theorems 2 and 4 are formalized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Exact implementations, and approximations with exponentially small error, require superlinear total gate arity at every fixed depth, even with unrestricted ancillas. Superpolynomially small coherent error is achievable in constant depth with 14n+o(n) total arity and o(n) ancillas.</p><div class="sum-table"><table><thead><tr><th>Result</th><th>Depth</th><th>Total arity</th><th>Error</th></tr></thead><tbody><tr><td>Høyer–Špalek</td><td>O(log* n)</td><td>O(n)</td><td>Exact</td></tr><tr><td>Takahashi–Tani</td><td>O_s(1)</td><td>O(n log^(s) n)</td><td>Exact</td></tr><tr><td>Thm. 1 (lower)</td><td>Fixed D</td><td>≤ Cn forces</td><td>≥ 2^{-αn} (coherent)</td></tr><tr><td>Thm. 2</td><td>O_s(1)</td><td>14n+o(n)</td><td>superpolynomially small</td></tr></tbody></table><div class="tbl-cap">Selected constant-depth OR constructions and bounds</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

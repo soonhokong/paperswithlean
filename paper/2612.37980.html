@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unbiased Direct Transmittance Estimation for Gaussian Process Implicit Surfaces · Papers With Lean</title>
+<meta name="description" content="Gaussian process implicit surfaces (GPISes) model uncertain geometry and can represent anything from hard surfaces to participating media. Rendering them requires transmittance, the probability that a ray passes through without hitting the surface, which is an expectation over…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Unbiased Direct Transmittance Estimation for Gaussian Process Implicit Surfaces">
+<meta property="og:description" content="Gaussian process implicit surfaces (GPISes) model uncertain geometry and can represent anything from hard surfaces to participating media. Rendering them requires transmittance, the probability that a ray passes through without hitting the surface, which is an expectation over…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.37980.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.37980.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.37980v1" target="_blank" rel="noopener"><img src="../thumbs/2612.37980.jpg" alt="First page of Unbiased Direct Transmittance Estimation for Gaussian Process Implicit Surfaces"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Unbiased Direct Transmittance Estimation for Gaussian Process Implicit Surfaces</h1>
+        <p class="authors">Dario Seyb</p>
+        <div class="row">
+          <span class="badge">stat.ME</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          <span class="badge">cs.CG</span> <span class="badge">cs.GR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.37980v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.37980" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Several appendix results on GPIS transmittance, such as non-existence of differential equations for certain kernels, are machine-checked in Lean 4 with Mathlib, with sources provided.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Gaussian process implicit surfaces (GPISes) model uncertain geometry and can represent anything from hard surfaces to participating media. Rendering them requires transmittance, the probability that a ray passes through without hitting the surface, which is an expectation over all realizations of the field. Most existing methods evaluate this expectation at finitely many points along the ray. They either sample realizations at these points, which amounts to a track-length estimator, or compute the probability that the field is positive at all of them. Both are biased, because the field can cross zero and return between two consecutive points. Recent work instead derives an extinction coefficient so that classical unbiased transmittance estimators apply, but this coefficient is itself an approximation and again introduces bias. We present an estimator whose expectation is the transmittance of the continuous ray, for zero-mean fields with a finite expected number of zero crossings. We use the closed-form probability that a ray is clear at its endpoints and midpoint as a control variate, and remove its bias with a single-term randomized debiasing estimator whose terms we choose using the expected number of zero crossings. On short segments, this estimator has far lower variance than a binary test, although each sample can cost several times more. On long segments, the binary test has lower variance. For shadow rays that leave a GPIS hit, we integrate a single Gaussian variable in closed form, which is unbiased for a prescribed launch distribution. We demonstrate our estimators on layered plumes, colored filters and shadows.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Rendering Gaussian process implicit surfaces requires transmittance, the probability that a ray avoids the zero set of a random field over a continuous segment. Existing methods test finitely many points or use approximate extinction coefficients, and both are biased.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The closed-form probability that a ray is clear at its endpoints and midpoint serves as a control variate. Its bias is removed with a single-term randomized &#x27;forced-crossing&#x27; estimator, whose cells are chosen using the expected number of zero crossings. For shadow rays leaving a surface hit, a scalar Gaussian component is integrated in closed form, and grid bias is removed by random refinement. Supporting theoretical results are machine-checked in Lean 4 with Mathlib, including that transmittance for some kernels satisfies no differential equation and an error order for Matérn 5/2.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.37980/teaser.png" alt=""><figcaption>Figure 1. We estimate the transmittance of Gaussian process implicit surfaces directly, instead of sampling a free flight to the first surface. In Counterflow , a blue fold passes in front of an amber plume, and both plumes fill 24 depth layers whose sheets are the zero sets of independent Gaussian fields. A ray that hits a sheet returns its prescribed radiance, while a ray that clears a layer see</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The estimators are unbiased for zero-mean fields with finite expected crossings. On short segments they have far lower variance than binary marchers, and forced crossing roughly halves RGB RMSE relative to the midpoint control at equal time. Binary tests remain better on long segments (L &gt;  12).</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.37980/matched-time-scenes.png" alt=""><figcaption>Figure 5. We compare the four estimators at about 5.5 CPU seconds per frame. A stationary field shadows the knot ( Atelier , top), and colored sheets tint the view through three vessels ( Filters , bottom). Both direct estimators outperform the marchers ( Seyb et al., 2024 ; Zhou et al., 2026 ) , and forced crossing roughly halves the full-image RGB RMSE of the midpoint control. Labels give RMSE a</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.37980/dragon-shadow-comparison.png" alt=""><figcaption>Figure 23. We perturb the Asian Dragon scan with a spatially varying field, whose larger displacements near the feet soften the shadow on the matte screen. The continuous shadow estimator integrates the shared Gaussian offset and removes grid bias by random refinement ( Sec. 6 ), not by forced crossing. In the forefoot crop, a binary march ( Seyb et al., 2024 ) has 5.0\times the variance of this e</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchedAgent: Towards Closing Long-Standing Open Instances in Job Shop Scheduling with LLM Agents · Papers With Lean</title>
+<meta name="description" content="Job shop and flexible job shop scheduling underlie production planning in discrete manufacturing, yet even extensively studied benchmarks retain long-standing gaps between the best known schedules and proven lower bounds. These gaps limit how precisely industrial scheduling…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SchedAgent: Towards Closing Long-Standing Open Instances in Job Shop Scheduling with LLM Agents">
+<meta property="og:description" content="Job shop and flexible job shop scheduling underlie production planning in discrete manufacturing, yet even extensively studied benchmarks retain long-standing gaps between the best known schedules and proven lower bounds. These gaps limit how precisely industrial scheduling…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.38480.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.38480.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.38480v1" target="_blank" rel="noopener"><img src="../thumbs/2612.38480.jpg" alt="First page of SchedAgent: Towards Closing Long-Standing Open Instances in Job Shop Scheduling with LLM Agents"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">SchedAgent: Towards Closing Long-Standing Open Instances in Job Shop Scheduling with LLM Agents</h1>
+        <p class="authors">Kuan Xu, Ni Zhang, Zhiguang Cao</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.38480v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.38480" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/xkuan/scheduling_result" target="_blank" rel="noopener" title="xkuan/scheduling_result">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The lower-bound agent states each SDST bound as a Lean 4 theorem proving model equivalence and rule soundness, used as a supplementary check.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Job shop and flexible job shop scheduling underlie production planning in discrete manufacturing, yet even extensively studied benchmarks retain long-standing gaps between the best known schedules and proven lower bounds. These gaps limit how precisely industrial scheduling software can be assessed. Large language model agents can write and run programs to narrow them, but many runs fail, and the failures differ in what they rule out. This article presents SchedAgent, an industrial informatics workflow in which agents develop programs for better schedules and stronger lower bounds under human-defined objectives and computing budgets. Each run is recorded with its outcome and the decisions that it held fixed, which together determine what the next experiment must reopen and whether a bound may change. An independent certification layer checks every schedule and proof before it enters the record. Starting from a frozen snapshot of 150 open benchmark instances, SchedAgent produced 70 strictly better schedules and 25 strictly stronger lower bounds and closed 10 flexible job shop instances, whose schedules now match a valid lower bound. On all 10 Taillard instances with one million operations, it improved both bounds and reduced the optimality gap by 10.3% to 13.0%. The workflow also carried over to sequence-dependent setup times, where two agents closed all 9 open instances of the SDST-HUdata benchmark.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Many job shop and flexible job shop scheduling benchmarks have long-standing gaps between best known schedules and proven lower bounds. LLM agents can write solver programs to narrow these gaps, but failed runs differ in what they rule out, which risks repeated experiments or unproved bound claims.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">SchedAgent assigns one LLM agent to each problem class and bound direction. Agents write and run solver code, and every run is recorded with its outcome type and the decisions it held fixed. The outcome types are schedule, full exclusion, scoped exclusion, and timeout. An independent certification layer checks every schedule and proof before the shared bound ledger changes. For sequence-dependent setup instances, the lower-bound agent also stated bounds as Lean 4 theorems. Because these theorems take compiled replay results as premises, the authors treat them as a supplementary check and base the bounds on the certificate checker.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.38480/framework.png" alt=""><figcaption>Fig. 1: The SchedAgent framework. (a) Agents for the two bound directions. (b) Outcome types of a run; hatching marks excluded schedules. (c) Certification and shared records. (d) Worked example on Vdata abz8 (Section VII-A ); gold marks idle time, widened on M10 for visibility.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Starting from 150 open instances, SchedAgent produced 70 strictly better schedules and 25 strictly stronger lower bounds, and closed 10 FJSP instances. It reduced the optimality gap by 10.3% to 13.0% on all 10 Taillard instances with one million operations. Two agents closed all 9 open SDST-HUdata instances.</p><div class="sum-table"><table><thead><tr><th>Dataset</th><th>Open</th><th>L↑</th><th>U↓</th><th>Closed</th></tr></thead><tbody><tr><td>JSP</td><td>91</td><td>14</td><td>40</td><td>0</td></tr><tr><td>FJSP</td><td>59</td><td>11</td><td>30</td><td>10</td></tr><tr><td>Total</td><td>150</td><td>25</td><td>70</td><td>10</td></tr><tr><td>FJSP-SDST (SDST-HUdata)</td><td>9</td><td>9</td><td>7</td><td>9</td></tr></tbody></table><div class="tbl-cap">Open instances and verified changes (summary rows)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
