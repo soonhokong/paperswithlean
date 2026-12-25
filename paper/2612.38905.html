@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic quantum speedups for static AND/OR search in polynomial space · Papers With Lean</title>
+<meta name="description" content="Many polynomial-space exact algorithms for constraint optimisation search an AND/OR tree. They fix variables until the instance splits into independent sub-problems, solve these recursively and add their optima. Examples are AND/OR search over pseudo-trees and the fastest such…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Quadratic quantum speedups for static AND/OR search in polynomial space">
+<meta property="og:description" content="Many polynomial-space exact algorithms for constraint optimisation search an AND/OR tree. They fix variables until the instance splits into independent sub-problems, solve these recursively and add their optima. Examples are AND/OR search over pseudo-trees and the fastest such…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.38905.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.38905.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.38905v1" target="_blank" rel="noopener"><img src="../thumbs/2612.38905.jpg" alt="First page of Quadratic quantum speedups for static AND/OR search in polynomial space"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Quadratic quantum speedups for static AND/OR search in polynomial space</h1>
+        <p class="authors">Mathurin Verclytte, Johannes Jakubik</p>
+        <div class="row">
+          <span class="badge">quant-ph</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.38905v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.38905" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Main results, including transducer constructions, complexity and space bounds, are machine-checked in Lean 4 with Mathlib; the development is available on request.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Many polynomial-space exact algorithms for constraint optimisation search an AND/OR tree. They fix variables until the instance splits into independent sub-problems, solve these recursively and add their optima. Examples are AND/OR search over pseudo-trees and the fastest such algorithms for Max-Cut on sparse graphs. Quantum backtracking searches a single tree in the square root of its size, but it cannot add the optima of independent sub-problems. We show that when the branching depends only on the constraint graph and the tree is searched in full, a quantum algorithm takes the square root of the classical time up to a polynomial factor, with bounded error and in polynomial space, for every height and bit length. The key ingredient is an exact maximum-finding transducer whose cost is independent of the bit length, composed with a constant factor only where the sub-problem size at least halves, at most $\log_2 n$ times along a path. Given a pseudo-tree of depth $t$ and fixed $k$, weighted Max $k$-CSP thus takes quantum time $r^{t/2}\mathrm{poly}(n,b,r)$ for $n$ variables with $r$ values and $b$-bit integer scores. With independent black-box sub-problems, depth $d$ needs $Ω(r^{d/2})$ queries. As an application, Edwards&#x27; separator trees with Gaspers&#x27; bisections give weighted Max-Cut on cubic graphs in time $1.0642^n\mathrm{poly}(b)$, the square root of the best known polynomial-space bound among classical algorithms polynomial in the bit length.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Polynomial-space exact algorithms for constraint optimisation often evaluate AND/OR trees, adding the optima of independent sub-problems. Grover search and quantum backtracking cannot reach the square root of this search with polynomial overhead, because AND nodes need exact child optima.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">An exact maximum-finding transducer is placed at every node of a static separator tree, building on the exact transducers of Belovs, Jeffery and Yolcu. Its cost is independent of bit length, and a constant-factor composition is paid only where sub-problem size at least halves. Results are applied to pseudo-trees, elimination forests, and Edwards&#x27; separator trees with Gaspers&#x27; bisections. The constructions, complexity and space bounds were checked in Lean 4 with Mathlib, as were derived bisection lemmas.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Weighted Max k-CSP with a pseudo-tree of depth t is solved in quantum time r^{t/2}poly(n,b,r) in polynomial space. A matching Ω(r^{d/2}) query lower bound holds for black-box sub-problems. Weighted Max-Cut on cubic graphs is solved in time 1.0642^n poly(b).</p><div class="sum-table"><table><thead><tr><th>Algorithm</th><th>c</th><th>2^c</th><th>Space</th></tr></thead><tbody><tr><td>Gaspers (classical, separators)</td><td>0.1794</td><td>1.133</td><td>poly</td></tr><tr><td>Gaspers (classical, pathwidth)</td><td>0.1399</td><td>1.102</td><td>exp.</td></tr><tr><td>Quantum maximum finding</td><td>0.1250</td><td>1.091</td><td>poly</td></tr><tr><td>Senge (halving theorem)</td><td>0.1000</td><td>1.072</td><td>poly</td></tr><tr><td>This work (bisections c_3 n)</td><td>0.0897</td><td>1.0642</td><td>poly</td></tr></tbody></table><div class="tbl-cap">Max-Cut on cubic graphs: exponent c in 2^{cn}</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

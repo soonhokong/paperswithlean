@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TScert: Foundational Type-Safety Verification for Strict TypeScript · Papers With Lean</title>
+<meta name="description" content="TypeScript&#x27;s type checker intentionally admits unsound patterns (any, unchecked type assertions, covariant mutable arrays, bivariant methods, unchecked indexed reads), so tsc –strict-accepted programs can yield undefined at a string type or throw TypeError at runtime. We present…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TScert: Foundational Type-Safety Verification for Strict TypeScript">
+<meta property="og:description" content="TypeScript&#x27;s type checker intentionally admits unsound patterns (any, unchecked type assertions, covariant mutable arrays, bivariant methods, unchecked indexed reads), so tsc –strict-accepted programs can yield undefined at a string type or throw TypeError at runtime. We present…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.39996.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.39996.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.39996v1" target="_blank" rel="noopener"><img src="../thumbs/2612.39996.jpg" alt="First page of TScert: Foundational Type-Safety Verification for Strict TypeScript"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">TScert: Foundational Type-Safety Verification for Strict TypeScript</h1>
+        <p class="authors">Cristiano Calcagno</p>
+        <div class="row">
+          <span class="badge">cs.PL</span>
+          <span class="date">Dec 4, 2026 · v1</span>
+          <span class="badge">cs.LO</span> <span class="badge">cs.SE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-pink" href="../#tag=type-theory">type-theory</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.39996v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.39996" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/cristianoc/TScert" target="_blank" rel="noopener" title="cristianoc/TScert">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Implements a TypeScript type-safety verifier in Lean 4 with a mechanized operational calculus and a soundness theorem (over 240 kLOC, no sorry).</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">TypeScript&#x27;s type checker intentionally admits unsound patterns (any, unchecked type assertions, covariant mutable arrays, bivariant methods, unchecked indexed reads), so tsc –strict-accepted programs can yield undefined at a string type or throw TypeError at runtime. We present TScert, an independent, foundational verifier for strict TypeScript backed by a mechanized operational calculus and soundness proof in Lean 4. TScert separates untrusted proposal synthesis from proved checking: a front end built on TypeScript&#x27;s compiler API desugars strict TypeScript into a core AST; Lean synthesizes untrusted types, call footprints, generic instantiations and loop-head invariants; and a single forward pass validates every control-flow node and edge against proved rules. The headline theorem, unitAccepted_sound, proved with zero sorry and zero project axioms (over 240 kLOC of Lean 4), states that every verification unit accepted by the verifier&#x27;s CLI never gets stuck and satisfies its declared return, footprint and postcondition contracts under conforming inputs. Every remaining assumption (parsing, lowering, ECMA-262 correspondence, audited library specifications, cache replay) is enumerated in an explicit trust surface and guarded by adversarial tests. At release v1.1.0, TScert verifies 100% of the verifiable code in its own front end (46,690 LOC, 1,155 top-level functions, 25,656 of 25,656 statements), isolating runtime reflection and process hooks in four audited host-boundary wrappers (504 LOC). In an experimental effect-polymorphic mode, whose ten rules are mechanized in an idealized heap model and kept separate from the headline theorem, TScert verifies all 12 library modules (9,669 LOC) of the Pretext text-layout library with every array read proved in bounds, and uncovers two upstream out-of-bounds bugs, reproduced under Node.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">TypeScript&#x27;s type checker deliberately admits unsound patterns such as any, unchecked assertions, covariant mutable arrays, bivariant methods and unchecked indexed reads. As a result, programs accepted under tsc –strict can return undefined at a string type or throw TypeError at runtime.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">TScert has a TypeScript compiler-API front end that desugars strict TypeScript into a core AST. A native Lean 4 verifier then builds control-flow graphs, synthesizes untrusted types, footprints, generic instantiations and loop invariants, and checks each SCC in a proved single forward pass. Soundness rests on a mechanized JavaScript core calculus with kinded worlds, positive recursive types, footprints and safe-integer linear arithmetic. Remaining assumptions such as parsing, lowering, ECMA-262 correspondence and library specs are listed in an explicit trust surface and covered by adversarial tests.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The headline theorem unitAccepted_sound is proved with zero sorry and zero project axioms over 240 kLOC of Lean 4. TScert verifies 100% of the verifiable code in its own 46,690-LOC front end. In an experimental effect-polymorphic mode it verifies all 12 modules of the Pretext text-layout library and found two upstream out-of-bounds bugs.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch and bound with dual certificates for low autocorrelation binary sequences, with the optimal sequences of lengths 67-71 · Papers With Lean</title>
+<meta name="description" content="The low autocorrelation binary sequence problem asks for a sequence of $\pm1$ entries of given length whose aperiodic autocorrelations have the smallest sum of squares. The problem arises in radar pulse compression and in statistical physics, and it recently has been used as a…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Branch and bound with dual certificates for low autocorrelation binary sequences, with the optimal sequences of lengths 67-71">
+<meta property="og:description" content="The low autocorrelation binary sequence problem asks for a sequence of $\pm1$ entries of given length whose aperiodic autocorrelations have the smallest sum of squares. The problem arises in radar pulse compression and in statistical physics, and it recently has been used as a…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.40087.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.40087.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.40087v1" target="_blank" rel="noopener"><img src="../thumbs/2612.40087.jpg" alt="First page of Branch and bound with dual certificates for low autocorrelation binary sequences, with the optimal sequences of lengths 67-71"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Branch and bound with dual certificates for low autocorrelation binary sequences, with the optimal sequences of lengths 67-71</h1>
+        <p class="authors">Tristan Hearn</p>
+        <div class="row">
+          <span class="badge">math.OC</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          <span class="badge">cond-mat.stat-mech</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.40087v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.40087" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/thearn/binary-autocorrelation" target="_blank" rel="noopener" title="thearn/binary-autocorrelation">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The congruences, lower bounds, symmetry reduction and the soundness argument of the branch and bound search are verified in Lean 4 with Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">The low autocorrelation binary sequence problem asks for a sequence of $\pm1$ entries of given length whose aperiodic autocorrelations have the smallest sum of squares. The problem arises in radar pulse compression and in statistical physics, and it recently has been used as a benchmark for quantum optimization methods. This paper describes an exhaustive branch and bound method for this problem, in which subtrees are discarded by lower bounds that are valid for every choice of a vector of multipliers, so that the rules used to choose this vector affect the speed of the search but not its correctness. The bounds are combined with congruences for the energy modulo 4 and 8. Over the lengths 52 to 66, with a fixed implementation on one graphics processing unit (GPU), the computing time required to prove optimality grows as about $1.53^N$, whereas the number of nodes visited by the previous exhaustive search was reported to grow as about $1.73^N$. The minimum has been known for lengths up to 66. We apply the method to determine the minimum for the lengths 67 to 71.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The low autocorrelation binary sequence (LABS) problem asks for a ±1 sequence of length N that minimizes the sum of squared aperiodic autocorrelations. Optimal values were known only up to N=66, the frontier set in 2016. The problem is also used as a benchmark against which quantum optimization methods are compared.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">An exhaustive branch and bound search fixes entries at both ends of the sequence and discards subtrees using lower bounds that hold for every choice of a multiplier vector (dual certificates). Multiplier choice therefore affects speed but not correctness. The bounds are combined with energy congruences modulo 4 and 8 and an order-8 symmetry reduction, and the search runs as CUDA kernels on GPUs. The congruences, lower bounds, symmetry reduction and the overall soundness argument are verified in Lean 4 with Mathlib (Palomar registry entry); the GPU kernel itself is not verified.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">GPU time to prove optimality grows as about 1.53^N over lengths 52-66, compared with about 1.73^N nodes for the previous exhaustive search. Minimum energies for N=67-71 are determined, each in at most 14.4 GPU hours, confirming the best known sequences as optimal.</p><div class="sum-table"><table><thead><tr><th>N</th><th>E_N</th><th>merit factor</th><th>GPU time (h)</th></tr></thead><tbody><tr><td>67</td><td>241</td><td>9.31</td><td>1.44</td></tr><tr><td>68</td><td>250</td><td>9.25</td><td>2.49</td></tr><tr><td>69</td><td>274</td><td>8.69</td><td>6.33</td></tr><tr><td>70</td><td>295</td><td>8.31</td><td>14.36</td></tr><tr><td>71</td><td>275</td><td>9.17</td><td>10.41</td></tr></tbody></table><div class="tbl-cap">Minimum energies at new lengths</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

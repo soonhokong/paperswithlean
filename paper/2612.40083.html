@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric Memory Thresholds and Hidden Bias in Learning Equilibrium States · Papers With Lean</title>
+<meta name="description" content="Autoregressive neural samplers learn equilibrium states by mapping spatial interactions onto a sequence of conditional probabilities. When each conditional depends only on the $r$ most recently generated spins, the generation order determines whether exact representation is…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Geometric Memory Thresholds and Hidden Bias in Learning Equilibrium States">
+<meta property="og:description" content="Autoregressive neural samplers learn equilibrium states by mapping spatial interactions onto a sequence of conditional probabilities. When each conditional depends only on the $r$ most recently generated spins, the generation order determines whether exact representation is…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.40083.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.40083.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.40083v1" target="_blank" rel="noopener"><img src="../thumbs/2612.40083.jpg" alt="First page of Geometric Memory Thresholds and Hidden Bias in Learning Equilibrium States"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Geometric Memory Thresholds and Hidden Bias in Learning Equilibrium States</h1>
+        <p class="authors">Tae-Geun Kim-Morgen, Lingxiao Wang, Guo-Liang Ma</p>
+        <div class="row">
+          <span class="badge">cond-mat.stat-mech</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          <span class="badge">cs.LG</span> <span class="badge">hep-lat</span> <span class="badge">nucl-th</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-blue" href="../#tag=physics">physics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.40083v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.40083" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Axect/NeuralSampler_Lean" target="_blank" rel="noopener" title="Axect/NeuralSampler_Lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The authors formalized the representation-threshold theorem and the folded-shell order&#x27;s optimality proof in Lean 4, with a linked repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Autoregressive neural samplers learn equilibrium states by mapping spatial interactions onto a sequence of conditional probabilities. When each conditional depends only on the $r$ most recently generated spins, the generation order determines whether exact representation is possible. We prove that, for finite-state systems with finite energies, an exact reach-$r$ representation exists if and only if $r\ge R(π)$, where $R(π)$ is the longest bond span in generation order $π$, with a direct extension to many-body interactions. For a fixed interaction graph, this geometric memory threshold is identical at every finite positive temperature, independent of the correlation length. Below it, every bond longer than $r$ loses its direct coupling in the learned Hamiltonian, while trained spin models develop many-body terms and compensating pair interactions predicted analytically at high temperature. These compensating terms can sustain correlations across missing bonds. Structural errors can persist even when the effective sample size is high and standard observables are accurately reproduced. Without reference samples, a local test based on mixed log-probability differences identifies exactly the omitted bonds across all models tested. Guided by the theorem, our folded-shell order in two dimensions and the Karakhanyan-Riordan order in three dimensions reduce the required reach from volume scaling to interface-area scaling. On the $12^3$ Ising lattice, a single model trained at this threshold achieves effective sample size above 0.9 across criticality. After importance reweighting, threshold models at $L=4,8,12$ yield effective critical exponents consistent with Wolff simulations at the same sizes.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Autoregressive neural samplers that condition only on the r most recently generated spins may be unable to represent a Boltzmann distribution exactly. The open questions are how short the reach can be and whether this limit is set by thermal correlations or by interaction geometry.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors prove that an exact reach-r representation exists if and only if r is at least R(π), the longest bond span in generation order π, for finite-state systems with finite energies. They train LatticeGPT, a local-attention transformer whose reach is set by a causal mask width, variationally on Ising lattices to study bias below the threshold. They introduce a reference-free test for missing bonds based on mixed log-probability differences, and propose folded-shell (2D) and Karakhanyan-Riordan (3D) generation orders. The threshold theorem and the folded-shell optimality proof are formalized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The threshold does not depend on temperature. Below it, long bonds vanish from the learned Hamiltonian, while compensating interactions can keep standard observables accurate (hidden bias). The log-probability test identified exactly the missing bonds across 438 models. Folded-shell order lowers the 2D threshold from L(L-1) to 2L-1, and threshold models on the 12^3 Ising lattice reach ESS above 0.9 across criticality, with critical exponents consistent with Wolff simulations.</p><div class="sum-table"><table><thead><tr><th>Generation order</th><th>Periodic</th><th>Open</th></tr></thead><tbody><tr><td>raster</td><td>240</td><td>16</td></tr><tr><td>snake</td><td>255</td><td>31</td></tr><tr><td>diagonal</td><td>191</td><td>16</td></tr><tr><td>Hilbert</td><td>255</td><td>213</td></tr><tr><td>folded-shell</td><td>31</td><td>31</td></tr></tbody></table><div class="tbl-cap">Threshold R(π) by generation order on the 16×16 lattice</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

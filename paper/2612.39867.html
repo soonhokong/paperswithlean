@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling from an Unknown Uniform Generator · Papers With Lean</title>
+<meta name="description" content="We study the fundamental problem of sampling from a target distribution using uniform draws on a finite but unknown set $V$ of size $n$ and independent fair bits. For families with uniformly computable point masses, we show that exact simulation is possible if and only if a size…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sampling from an Unknown Uniform Generator">
+<meta property="og:description" content="We study the fundamental problem of sampling from a target distribution using uniform draws on a finite but unknown set $V$ of size $n$ and independent fair bits. For families with uniformly computable point masses, we show that exact simulation is possible if and only if a size…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.39867.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.39867.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.39867v1" target="_blank" rel="noopener"><img src="../thumbs/2612.39867.jpg" alt="First page of Sampling from an Unknown Uniform Generator"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Sampling from an Unknown Uniform Generator</h1>
+        <p class="authors">Romaric Duvignau</p>
+        <div class="row">
+          <span class="badge">cs.DM</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.39867v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.39867" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/rduvignau/leanproofs" target="_blank" rel="noopener" title="rduvignau/leanproofs">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Acknowledgments point to a work-in-progress Lean 4 repository that aims to formalize the paper&#x27;s sampling results.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We study the fundamental problem of sampling from a target distribution using uniform draws on a finite but unknown set $V$ of size $n$ and independent fair bits. For families with uniformly computable point masses, we show that exact simulation is possible if and only if a size at which an outcome has positive probability yields a computable inverse-polynomial lower bound for that outcome at all larger sizes. We prove sufficiency by constructing a sampler that works for arbitrary countable supports. Beyond the general theory, we present efficient combinatorial algorithms that require only a few uniform samples to generate common distributions such as Bernoulli and Binomial. In particular, we show that despite exact sampling from a binomial distribution with $n$ trials being impossible for any fixed success probability $0&lt;p&lt;1$, for fixed $k$, we can sample a subset of $V$ with independent inclusion probability $k/n$ using at most $(e^2+3)k/2-1+\mathcal{O}(1/n)$ uniform draws in expectation. Our novel and practical sampling methods, along with our analysis, not only provide fundamental insights but also have direct implications for decentralized systems that implement uniform peer-sampling services, where the network size is inherently unknown.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The paper studies exact sampling from size-dependent distributions using only uniform draws from an unknown finite set V and fair bits. It asks which distributions can be simulated exactly without knowing |V|. The problem is motivated by peer-sampling services in decentralized networks where network size is unknown.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors show necessity by arguing that any halting transcript feasible at a small size has probability at least inverse-polynomial at larger sizes. They prove sufficiency with a staged sampler that works for arbitrary countable supports. They then design specific combinatorial samplers based on rejection sampling and on detecting the first duplicate among draws. These cover uniform subsets, uniform integers, Bernoulli, geometric and binomial subsets. A Lean 4 formalization of the work is in progress in a public repository.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Exact simulation is possible if and only if a computable inverse-polynomial lower bound exists for each outcome from any size where it has positive probability. Consequently, Bin(n,p) cannot be sampled exactly for any fixed 0&lt;p&lt;1. A k/n binomial subset can be sampled with at most (e^2+3)k/2-1+O(1/n) expected draws.</p><div class="sum-table"><table><thead><tr><th>Output</th><th>Conditions</th><th>Expected oracle draws</th></tr></thead><tbody><tr><td>Uniform k-subset of V</td><td>1 ≤ k ≤ n</td><td>k + O(1/n)</td></tr><tr><td>Uniform integer in {1..n}</td><td>n ≥ 1</td><td>n + 1</td></tr><tr><td>Bernoulli(k/n)</td><td>1 ≤ k ≤ n</td><td>k + 1 + O(1/n)</td></tr><tr><td>1/n binomial subset</td><td>n ≥ 1</td><td>&lt; (e^2−1)/2 &lt; 3.2</td></tr><tr><td>k/n binomial subset</td><td>2 ≤ k ≤ n</td><td>≤ (e^2+3)k/2 − 1 + O(1/n)</td></tr></tbody></table><div class="tbl-cap">Expected oracle draws for selected samplers (opaque-set model)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
