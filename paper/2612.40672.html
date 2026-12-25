@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much Common Order Can a Hash Preserve? The LSH Distortion of Ulam Similarity · Papers With Lean</title>
+<meta name="description" content="Two rankings can agree on a long subsequence without agreeing on a single position. Can a random partition of the space of rankings capture this common order? We study collision probabilities that approximate the normalized longest common subsequence length from below on every…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Much Common Order Can a Hash Preserve? The LSH Distortion of Ulam Similarity">
+<meta property="og:description" content="Two rankings can agree on a long subsequence without agreeing on a single position. Can a random partition of the space of rankings capture this common order? We study collision probabilities that approximate the normalized longest common subsequence length from below on every…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.40672.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.40672.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.40672v1" target="_blank" rel="noopener"><img src="../thumbs/2612.40672.jpg" alt="First page of How Much Common Order Can a Hash Preserve? The LSH Distortion of Ulam Similarity"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">How Much Common Order Can a Hash Preserve? The LSH Distortion of Ulam Similarity</h1>
+        <p class="authors">Ming Yang</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 24, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.40672v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.40672" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/PUITAR/ulam-lsh-distortion" target="_blank" rel="noopener" title="PUITAR/ulam-lsh-distortion">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Both the lower and upper bounds on optimal LSH distortion for Ulam similarity are formally verified in Lean 4.19.0 with pinned Mathlib, with a review script.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Two rankings can agree on a long subsequence without agreeing on a single position. Can a random partition of the space of rankings capture this common order? We study collision probabilities that approximate the normalized longest common subsequence length from below on every pair of permutations. We prove that the optimal multiplicative distortion is sublinear but has polynomial exponent one. For all sufficiently large $n$ it lies between $n\exp(-180(\log n)^{2/3})$ and $8192\,n\log\log n/\log n$. The lower bound holds even for inner products of two distinct feature maps into the unit ball. We construct distributions on pairs of rankings whose common subsequences depend strongly on the orientations of a random tree. A product-space decomposition makes the expected score of any bounded factorization approximately low degree in these orientations. For the upper bound we give a hash that alternates record scans in opposite directions. We determine its distortion at every depth and show that $Θ(\log\log n)$ scans suffice to reach the best order within this family. The two bounds on the same optimal distortion are verified together in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The paper asks how well a random hash on permutations can approximate normalized longest-common-subsequence (Ulam) similarity from below, measured by multiplicative LSH distortion. The goal is to determine the optimal distortion Δ*(n).</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">For the lower bound, the authors build distributions on pairs of rankings indexed by orientations of random b-ary trees. A product-space decomposition shows that expected scores of bounded factorizations are approximately low degree in these orientations. For the upper bound, they design a hash that alternates record scans in opposite directions and analyze its distortion at every depth. Both bounds are formalized together in Lean 4 with Mathlib, as a theorem Power.sandwich checked by the Lean kernel.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For all sufficiently large n, the optimal distortion lies between n·exp(-180(log n)^{2/3}) and 8192·n·log log n/log n. The lower bound also holds for inner products of feature maps into the unit ball. Θ(log log n) alternating scans suffice to reach the best order within the hash family.</p><div class="sum-table"><table><thead><tr><th>Model</th><th>Lower bound</th><th>Upper bound</th></tr></thead><tbody><tr><td>Random partitions [CGKT26]</td><td>Ω(n^0.12) on a sequence</td><td>O(n/√log n)</td></tr><tr><td>Random partitions, Thm. 1</td><td>n·exp(-180(log n)^{2/3})</td><td>O(n log log n/log n)</td></tr><tr><td>Alternating scans, Thm. 3</td><td>Θ(n log log n/log n)</td><td>over all depths</td></tr><tr><td>One scan, App. C</td><td>Θ(n/√log n)</td><td>over all seed laws</td></tr></tbody></table><div class="tbl-cap">Distortion bounds by model</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
