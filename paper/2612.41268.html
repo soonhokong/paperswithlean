@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs · Papers With Lean</title>
+<meta name="description" content="Joint-embedding models such as LeJEPA train an encoder to map data to a standard Gaussian while giving augmented views the same embedding. If an invertible encoder met the Gaussian goal exactly, the volume change measured by its Jacobian would track data density. JEPA-SCORE…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs">
+<meta property="og:description" content="Joint-embedding models such as LeJEPA train an encoder to map data to a standard Gaussian while giving augmented views the same embedding. If an invertible encoder met the Gaussian goal exactly, the volume change measured by its Jacobian would track data density. JEPA-SCORE…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.41268.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.41268.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.41268v1" target="_blank" rel="noopener"><img src="../thumbs/2612.41268.jpg" alt="First page of Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs</h1>
+        <p class="authors">Recep Kerem Çelik, Can Göloğlu</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 24, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.41268v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.41268" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/cango91/beyond-full-rank" target="_blank" rel="noopener" title="cango91/beyond-full-rank">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Core theoretical bounds (log-volume sketch bias, LayerNorm null mode, optimizer scaling invariance) are formalized in Lean 4 with 53 sorry-free theorems in a public repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Joint-embedding models such as LeJEPA train an encoder to map data to a standard Gaussian while giving augmented views the same embedding. If an invertible encoder met the Gaussian goal exactly, the volume change measured by its Jacobian would track data density. JEPA-SCORE exploits this link, using the Jacobian log-volume as a zero-shot density score, e.g. for out-of-distribution (OOD) detection. We show the score can rank inputs backwards even when embeddings look healthy. On FashionMNIST and CIFAR-10, Gaussianized 32-dimensional heads use over 98% of their rank, have low covariance error (at most 0.31), and support accurate linear probes (74.5-86.1% on the head, 80.0-89.3% on the backbone), yet OOD AUROC falls as low as 0.02 against chance 0.5. Pretrained LeJEPA, I-JEPA, DINO, and DINOv2 Vision Transformers likewise score patch-shuffled and semantically close OOD images above in-distribution ones, though most still rank unrelated textures and species correctly. We trace the inversion to view invariance: matching a Gaussian stretches regions where data are dense, while invariance flattens those same regions. In one dimension we prove LeJEPA&#x27;s regularizer (SIGReg) caps the encoder&#x27;s slope at a constant times 1/p(x), so the densest regions get the tightest cap; a KL objective contains a barrier that prevents this. For encoders that reduce dimension, invariance to crops and color changes can shrink the Jacobian around the training data without disturbing the Gaussian fit. We also prove rescaled random-projection sketches of the log-volume are biased upward on anisotropic spectra; the core bounds are checked in Lean 4. Rank, covariance, and probe accuracy do not certify a Jacobian-based OOD score, so its ranking should be tested directly before use.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">JEPA-SCORE uses the Jacobian log-volume of Gaussianized joint-embedding encoders such as LeJEPA as a zero-shot density score for OOD detection. The question is whether this score ranks inputs correctly when standard embedding diagnostics look healthy.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors argue that view invariance flattens the Jacobian exactly where data are dense, which works against the Gaussian-matching term. In one dimension they prove that SIGReg caps the encoder slope at a constant times 1/p(x), while a KL objective has a barrier that prevents this. They also prove that rescaled random-projection sketches of log-volume are biased upward on anisotropic spectra, and they check the core bounds in Lean 4. Experiments cover synthetic mixtures, FashionMNIST, CIFAR-10 ablations, and pretrained LeJEPA, I-JEPA, DINO and DINOv2 Vision Transformers.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.41268/fig1_phase_diagram.png" alt=""><figcaption>Figure 2: Synthetic data in one and four dimensions. Invariance strength is \rho_{\mathrm{inv}}=((1-\lambda)/\lambda)(\sigma_{\mathrm{aug}}/\sigma_{\mathrm{mode}})^{2} . (a) Learned log-slopes on two equal-width modes with weights 0.6/0.4 (gray: p ; seed 42 shown, cliff log-slope +0.93 ). At \rho_{\mathrm{inv}}=33.7 , SIGReg either separates the modes with a cliff between them or folds them ( -8.8</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Gaussianized heads use over 98% of their rank, keep covariance error at or below 0.31, and support accurate linear probes, yet OOD AUROC drops as low as 0.02. Pretrained ViTs score patch-shuffled and semantically close OOD images above in-distribution images. Rank, covariance and probe accuracy therefore do not certify Jacobian-based OOD scores.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.41268/fig2_spectral_inversion.png" alt=""><figcaption>Figure 3: Which singular values invert on FashionMNIST, and how fitted detectors compare (5 seeds). (a) MNIST AUROC of each individual singular value \log\sigma_{k}(J_{f}) as \lambda varies. Hatching marks inversion (AUROC below 0.50 ). (b) AUROC of several scores on the 32D head z_{32} and the 256D layer before it, h_{256} , at \lambda=0.50 ( \pm 1 SD). (c–d) Top-1, the partial sum S_{1:m_{\mathr</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

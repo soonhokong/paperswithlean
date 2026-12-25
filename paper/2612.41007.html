@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reducing the Cost of Formally Verified Quantum Phase Estimation for FeMoco · Papers With Lean</title>
+<meta name="description" content="We verify three quantum phase estimation circuits for a 76-orbital, 113-electron fixed-point FeMoco Hamiltonian. Lean 4 certifies a 1 mHa capped root-mean-square error bound for every eigenstate in the 113-electron sector. On 333-qubit P450, independent search cuts verified T…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Reducing the Cost of Formally Verified Quantum Phase Estimation for FeMoco">
+<meta property="og:description" content="We verify three quantum phase estimation circuits for a 76-orbital, 113-electron fixed-point FeMoco Hamiltonian. Lean 4 certifies a 1 mHa capped root-mean-square error bound for every eigenstate in the 113-electron sector. On 333-qubit P450, independent search cuts verified T…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.41007.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.41007.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.41007v1" target="_blank" rel="noopener"><img src="../thumbs/2612.41007.jpg" alt="First page of Reducing the Cost of Formally Verified Quantum Phase Estimation for FeMoco"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Reducing the Cost of Formally Verified Quantum Phase Estimation for FeMoco</h1>
+        <p class="authors">Hao Wu, Honghui Shang</p>
+        <div class="row">
+          <span class="badge">quant-ph</span>
+          <span class="date">Dec 24, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-purple" href="../#tag=quantum">quantum</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.41007v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.41007" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 proofs certify energy-readout error bounds and T-gate counts for quantum phase estimation circuits, checked by the standalone Lean comparator.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We verify three quantum phase estimation circuits for a 76-orbital, 113-electron fixed-point FeMoco Hamiltonian. Lean 4 certifies a 1 mHa capped root-mean-square error bound for every eigenstate in the 113-electron sector. On 333-qubit P450, independent search cuts verified T gates by 0.57%. On FeMoco, schedule shortening and walk recompilation cut T gates by 9.02% from our baseline to $2.50 \times 10^9$ on 734 logical qubits. With four factories, we estimate 6.454 h of magic-state supply per shot, 25.9% below Low et al. and 17.4% below Fu and Shang in the same model.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Fault-tolerant quantum phase estimation for the FeMoco nitrogenase cofactor is expensive. Published resource estimates lack machine-checked guarantees on readout accuracy and gate counts.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The 113-electron sector, decoder, gate set, ancilla initialization, and cost rules for a fixed 76-orbital DF-THC Hamiltonian are encoded in Lean 4. Three circuits are proved against one specification: a baseline, a shortened query schedule using a Lean-checked 6,000-determinant OO-SCI variational upper bound, and a recompiled walk with packed slot layouts. AI coding agents assisted with the circuit search and proof development. Proofs use only Lean&#x27;s standard axioms and are replayed by a standalone comparator.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.41007/fig2.png" alt=""><figcaption>Figure 2: Machine-checked phase estimation for FeMoco-76. (a) Active site from Li et al. [ 22 ] (PDB 3U7Q [ 30 , 26 ] ; Cys275 and His442 start at C \beta ). (b) Circuit \mathcal{C} : PG prepares the catalyst, phase bits select walk direction, and fSWAP reorders orbitals. (c) For E&lt;\tau , squared error in units of (\tau-E)^{2} is \min(u,1)^{2} . Hatching shows the squared error removed by capping.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For every 113-electron eigenstate, a 1 mHa capped RMS error bound is certified. The final circuit uses 2,498,773,056 T gates on 734 logical qubits, 9.02% fewer than the baseline. Estimated magic-state supply time is 6.454 h with four factories, 25.9% below Low et al. and 17.4% below Fu and Shang in the same model.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.41007/fig1.png" alt=""><figcaption>Figure 1: Independent optimization of cytochrome P450. (a) Compound I model without hydrogens [ 11 ] . (b) Energy and cost certificates are checked against the same specification. (c) Comparison with DeepMind [ 29 ] . (d) The bar shows savings in row order. Fewer queries account for 94.5\% .</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Circuit</th><th>Logical Q</th><th>Queries</th><th>T count</th><th>Supply (h)</th></tr></thead><tbody><tr><td>A Shared (CIPSI)</td><td>749</td><td>68,091</td><td>2,746,525,654</td><td>7.030</td></tr><tr><td>B Shared (OO-SCI)</td><td>749</td><td>64,472</td><td>2,600,509,880</td><td>6.656</td></tr><tr><td>C Packed (OO-SCI)</td><td>734</td><td>64,472</td><td>2,498,773,056</td><td>6.454</td></tr></tbody></table><div class="tbl-cap">FeMoco circuits at fixed specification (four factories)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
