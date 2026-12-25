@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4 · Papers With Lean</title>
+<meta name="description" content="Linear attention replaces the softmax of a transformer with a dot product, so the whole past fits in a fixed-size state matrix. Recent production models use it in most of their layers. We ask whether such a model can carry out any computation, and prove in Lean 4 that it can.…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4">
+<meta property="og:description" content="Linear attention replaces the softmax of a transformer with a dot product, so the whole past fits in a fixed-size state matrix. Recent production models use it in most of their layers. We ask whether such a model can carry out any computation, and prove in Lean 4 that it can.…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.39772.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.39772.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.39772v1" target="_blank" rel="noopener"><img src="../thumbs/2612.39772.jpg" alt="First page of Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Linear-Attention Transformers Are Turing Complete: A Machine-Checked Proof in Lean 4</h1>
+        <p class="authors">Shaotong Sun</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 22, 2026 · v1</span>
+          <span class="badge">cs.CC</span> <span class="badge">cs.FL</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-slate" href="../#tag=logic">logic</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.39772v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.39772" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/sauceeeeage/linearTransformer_turingCompleteness" target="_blank" rel="noopener" title="sauceeeeage/linearTransformer_turingCompleteness">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes linear-attention transformers over exact rationals in Lean 4 with Mathlib, proving Turing completeness, Minsky&#x27;s theorem, and undecidability of halting.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Linear attention replaces the softmax of a transformer with a dot product, so the whole past fits in a fixed-size state matrix. Recent production models use it in most of their layers. We ask whether such a model can carry out any computation, and prove in Lean 4 that it can. For every partial recursive function f, there is one fixed transformer with a single layer that, given the prompt bos a^n and greedy chain-of-thought decoding over exact rational numbers, halts exactly when f(n) is defined and then outputs f(n) in unary. This holds for vanilla linear attention, normalized linear attention and the delta rule, and halting is undecidable for all three. The proof simulates counter machines one token per step: the last token carries the machine&#x27;s label, and the attention state holds its counters. A Lean proof of Minsky&#x27;s theorem links counter machines to the partial recursive functions, and all proofs use only Lean&#x27;s standard axioms. With fixed precision the same models accept only regular languages, so precision is the resource that must grow. Our constructions need O(log t) bits after t tokens for vanilla and normalized attention, and O(t) bits for the delta rule. We compare the model part by part with deployed linear-attention models and with earlier proofs, and we read unbounded precision as an idealization of competence rather than a defect of the result.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Linear-attention layers store the entire past in a fixed-size state matrix, and they are now used in most layers of production models. The open question was whether such models can carry out arbitrary computation, with a fully machine-checked proof.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Transformers with vanilla linear attention, normalized linear attention, and the delta rule are defined in Lean 4 over exact rational numbers, building on Mathlib. A one-layer transformer of each type simulates a counter machine one generated token per step: the last token carries the machine&#x27;s label and the attention state holds the counters. Correctness is stated through Mathlib&#x27;s StateTransition.Respects. Minsky&#x27;s theorem is proved in Lean by compiling Mathlib&#x27;s partial recursive functions into counter machines, and an audit setup includes a challenge file, a comparator, and an axiom check.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For every partial recursive function there is a fixed one-layer transformer of each type that, under greedy chain-of-thought decoding, halts exactly when f(n) is defined and outputs f(n) in unary. Halting is undecidable for all three types, and all proofs use only Lean&#x27;s standard axioms. The development has about 5,600 lines plus 1,200 lines of audit code, and the constructions need O(log t) bits of precision for vanilla and normalized attention and O(t) bits for the delta rule.</p><div class="sum-table"><table><thead><tr><th>Route</th><th>Attention</th><th>Bits of precision</th><th>Lean file</th></tr></thead><tbody><tr><td>A</td><td>Vanilla linear</td><td>O(log t)</td><td>RouteA.lean</td></tr><tr><td>B</td><td>Delta rule</td><td>O(t)</td><td>RouteB.lean</td></tr><tr><td>C</td><td>Normalized linear</td><td>O(log t)</td><td>RouteC.lean</td></tr></tbody></table><div class="tbl-cap">Precision needed by each construction route</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
