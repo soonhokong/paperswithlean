@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equivariance and Minimum Head Counts in Looped Self-Attention · Papers With Lean</title>
+<meta name="description" content="Self-attention is equivariant under a symmetry group if transforming the input by any group element induces the corresponding transformation of the output. We study equivariance in looped self-attention, in which the same layer is applied repeatedly. We prove an identification…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Equivariance and Minimum Head Counts in Looped Self-Attention">
+<meta property="og:description" content="Self-attention is equivariant under a symmetry group if transforming the input by any group element induces the corresponding transformation of the output. We study equivariance in looped self-attention, in which the same layer is applied repeatedly. We prove an identification…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.43344.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.43344.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.43344v1" target="_blank" rel="noopener"><img src="../thumbs/2612.43344.jpg" alt="First page of Equivariance and Minimum Head Counts in Looped Self-Attention"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Equivariance and Minimum Head Counts in Looped Self-Attention</h1>
+        <p class="authors">Yihang Chen, Jiahe Wang</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 27, 2026 · v1</span>
+          <span class="badge">math.RT</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.43344v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.43344" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/yhangchen/looped-equivariance" target="_blank" rel="noopener" title="yhangchen/looped-equivariance">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Theoretical results on looped self-attention identification and equivariance are accompanied by Lean formalizations released in a public repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Self-attention is equivariant under a symmetry group if transforming the input by any group element induces the corresponding transformation of the output. We study equivariance in looped self-attention, in which the same layer is applied repeatedly. We prove an identification theorem showing that the endpoint function uniquely determines the accumulated drift (the map on constant sequences) and the effective layer, even when the depth is unknown. If the drift is invertible and the layer satisfies a non-degenerate image condition, the endpoint also determines the depth and the normalized stages. We use this identification result to characterize looped equivariance. For finite groups, we derive a depth-dependent lower bound on the number of real-analytic equivariant families needed to cover all realizable equivariant looped self-attention functions. Moreover, we investigate the notion of minimum head count, defined as the minimum number of attention heads required to realize a given function at a fixed value width, for both general and equivariant self-attention in the single layer and looped settings. We use experiments to validate our theoretical predictions for equivariance and minimum head counts. Code and Lean formalizations are available at <a href="https://github.com/yhangchen/looped-equivariance" target="_blank" rel="noopener">https://github.com/yhangchen/looped-equivariance</a>.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Looped self-attention applies the same layer repeatedly, and it is unclear what an equivariant endpoint function implies about the shared layer, which need not itself be equivariant. A further question is how many attention heads are needed to realize a given function.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors prove an identification theorem: the endpoint function determines the accumulated drift and the effective normalized layer, even when the depth is unknown. They use this theorem to characterize looped equivariance as symmetry transport across successive calls. For finite groups, they derive depth-dependent lower bounds on the number of real-analytic equivariant families needed to cover all equivariant endpoints, and they compute minimum head counts. Code and Lean formalizations accompany the results.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">With invertible drift, the minimum head count at a fixed value width is the same at every realizable depth. In equivariant loops, the minimum head count can grow exponentially with depth through orbit growth. Experiments on vision models and synthetic sign-flip tasks confirm black-box layer recovery at the predicted O(λ^-2) rate and the predicted symmetry-transport behavior.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.43344/outex-symmetries.png" alt=""><figcaption>Figure 3: Median second-call equivariance error for the eight D_{4} image symmetries over all nine Outex checkpoints, with a display floor of 10^{-14} . The duplicated bank under drift \mathbf{T} breaks equivariance under the two quarter-turns and two diagonal reflections. The partner bank restores it.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.43344/flip_stage_matches.png" alt=""><figcaption>Figure 5: Learned stage actions at p=2 , H=4 , after 4,000 updates. Rows identify source QKs in teacher coordinates and columns identify candidate destination QKs. Circles mark the assigned pairs. Seeds 2026–2028 give two orbits of size two (left pair), while seed 2029 gives one orbit of size four (right pair). Seed 2030 has relative MSE 0.0915 and matches 0 , 1 , and 1 teacher scores at tolerance</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

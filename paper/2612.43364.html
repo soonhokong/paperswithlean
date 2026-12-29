@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic-Tac-Toe of Width $4$ Is a First-Player Win in Every Dimension at Least $3$ · Papers With Lean</title>
+<meta name="description" content="In $n^d$ tic-tac-toe, two players alternately claim cells of $\{0, \dots, n-1\}^d$, and the first to occupy all $n$ cells of a winning line wins. We prove that for width $n = 4$, the first player wins $4^d$ for every integer $d \ge 4$ via an explicit strategy requiring at most…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tic-Tac-Toe of Width $4$ Is a First-Player Win in Every Dimension at Least $3$">
+<meta property="og:description" content="In $n^d$ tic-tac-toe, two players alternately claim cells of $\{0, \dots, n-1\}^d$, and the first to occupy all $n$ cells of a winning line wins. We prove that for width $n = 4$, the first player wins $4^d$ for every integer $d \ge 4$ via an explicit strategy requiring at most…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.43364.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.43364.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.43364v1" target="_blank" rel="noopener"><img src="../thumbs/2612.43364.jpg" alt="First page of Tic-Tac-Toe of Width $4$ Is a First-Player Win in Every Dimension at Least $3$"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Tic-Tac-Toe of Width $4$ Is a First-Player Win in Every Dimension at Least $3$</h1>
+        <p class="authors">Kevin Guan</p>
+        <div class="row">
+          <span class="badge">math.CO</span>
+          <span class="date">Dec 27, 2026 · v1</span>
+          <span class="badge">cs.DM</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.43364v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.43364" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/keverage-guan/tictactoe" target="_blank" rel="noopener" title="keverage-guan/tictactoe">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The main theorem is formalized in Lean 4, with a certificate checker proved sound in Lean and run via native_decide on the computer-search certificate.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In $n^d$ tic-tac-toe, two players alternately claim cells of $\{0, \dots, n-1\}^d$, and the first to occupy all $n$ cells of a winning line wins. We prove that for width $n = 4$, the first player wins $4^d$ for every integer $d \ge 4$ via an explicit strategy requiring at most $25$ moves, independent of $d$. Our results hold on $\{0, 1, 2, 3\}^I$ for every index set $I$ with $|I| \ge 4$, finite or infinite. Previously, $4^d$ was known to be a draw for $d \le 2$, a first-player win for $d = 3$ by Patashnik&#x27;s computer-assisted proof, and a non-constructive first-player win for $d$ at least the Hales-Jewett number $\mathrm{HJ}(4, 2)$, leaving all intermediate dimensions open. Combined with these results, our theorem shows that $4^d$ is a first-player win if and only if $d \ge 3$. First, we prove that any winning strategy on a finite board using forced sequences of threats prevents the second player from creating a counter-threat outside the embedded board, and therefore lifts to higher dimensions. Second, by identifying coordinates on which the opening moves take equal values, we reduce all dimensions $d \ge 4$ simultaneously to $109\,649$ positions in dimension at most $8$. These finite positions are resolved by computer search, checked by an independent verifier, and formally verified together with the main theorem in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Whether 4^d tic-tac-toe is a first-player win was open for 4 ≤ d &lt; HJ(4,2). Previously it was known to be a draw for d ≤ 2, a first-player win for d = 3 (Patashnik), and a non-constructive win for d ≥ HJ(4,2).</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A lifting theorem shows that threat-based winning strategies on a finite sub-board extend to higher dimensions, because the second player cannot create counter-threats outside the embedded board. Fiber compression and twin reduction then reduce all dimensions d ≥ 4 to 109,649 positions in dimension at most 8. These positions are resolved by computer search, checked by an independent Rust verifier, and formally verified in Lean 4 by a Lean-proved-sound certificate checker executed via native_decide.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The first player wins 4^d for every d ≥ 4, and on {0,1,2,3}^I for any index set with |I| ≥ 4, with an explicit strategy of at most 25 moves. Combined with earlier results, 4^d is a first-player win if and only if d ≥ 3. The main theorem is formalized in Lean 4.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

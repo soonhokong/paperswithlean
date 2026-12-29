@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long non-transitive cycles of dice · Papers With Lean</title>
+<meta name="description" content="Consider, for $n\ge3$, dice with $n$ faces whose face values lie in $\{1,\dots,n\}$, and let $G_n$ be the directed graph on these dice in which $X\to Y$ if $X$ beats $Y$ in exactly $\lfloor n^2/2\rfloor+1$ of the $n^2$ pairs of faces, the smallest possible advantage above one…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Long non-transitive cycles of dice">
+<meta property="og:description" content="Consider, for $n\ge3$, dice with $n$ faces whose face values lie in $\{1,\dots,n\}$, and let $G_n$ be the directed graph on these dice in which $X\to Y$ if $X$ beats $Y$ in exactly $\lfloor n^2/2\rfloor+1$ of the $n^2$ pairs of faces, the smallest possible advantage above one…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.35806.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.35806.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.35806v2" target="_blank" rel="noopener"><img src="../thumbs/2612.35806.jpg" alt="First page of Long non-transitive cycles of dice"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Long non-transitive cycles of dice</h1>
+        <p class="authors">Vadim Genkin</p>
+        <div class="row">
+          <span class="badge">math.CO</span>
+          <span class="date">Dec 15, 2026 · v2</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.35806v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.35806" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.24413311" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A companion note supplies a Lean 4 file proving the G_12 arc count. Related Lean 4 formalisations of Easlick&#x27;s conjecture by others are surveyed.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Consider, for $n\ge3$, dice with $n$ faces whose face values lie in $\{1,\dots,n\}$, and let $G_n$ be the directed graph on these dice in which $X\to Y$ if $X$ beats $Y$ in exactly $\lfloor n^2/2\rfloor+1$ of the $n^2$ pairs of faces, the smallest possible advantage above one half. Easlick conjectured that $n=6$ is the largest $n$ for which the longest directed cycle of $G_n$ has length exactly $n$; this was proved in a Lean 4 formalisation by the Omega Institute on 30 October 2026, the day after the conjecture appeared, and again by Levinstein on 25 November 2026, with the part for $n\ge7$ formalised in Lean. We show that for every $n\ge7$ the graph $G_n$ contains directed cycles of every length from $3$ to $(15n-67)/2$. We determine the length $c(n)$ of the longest cycles for $7\le n\le12$: it is $797$, $3482$, $18 893$, $77 403$, $319 115$ and $1 255 103$, and in each case it equals the largest number of dice that can be covered by vertex-disjoint cycles. The upper bounds are certified by integral dual solutions of the assignment linear program. Moreover, $c(n)\ge 19195962^{\lfloor (n-7)/14\rfloor}$ for $n\ge35$, so that $\liminf_{n}\frac1n\log_2c(n)&gt;1.728$, while trivially $c(n)&lt;4^n$. The constructions embed direct products of smaller graphs $G_a$, and of neutral graphs (whose arcs join dice that win exactly half of the pairs of faces), into $G_n$, and combine them with a detour lemma, computer-verified seed cycles and a phase-shifted product of cycles whose lengths are not coprime. Finally, every cycle uses at least five distinct face values, and five suffice exactly when $n=7$ or $n\ge9$. Version 2 summarises recent unrefereed work by others: Uyar reports Lean-formalised proofs that $c(n)/\binom{2n-1}{n}\to1$, and littlenoob-cccp reports that $G_n$ has cycles of every length from $3$ to $c(n)$ for $7\le n\le13$, with $c(13)=4 969 949$; for $n\le12$ we confirm this independently.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Dice with n faces valued in {1,…,n} form a digraph G_n, with an arc X→Y when X beats Y with the minimal advantage above one half. The question is the length c(n) of the longest directed cycle and which cycle lengths occur. Easlick&#x27;s conjecture that c(n)≠n for n≥7 had already been proved in Lean 4 formalisations by others.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Constructions embed direct products of smaller graphs G_a and neutral graphs H_a into G_n via a block identity. These are combined with a detour lemma, computer-verified seed cycles and a phase-shifted product of cycles with non-coprime lengths. Upper bounds on c(n) come from integral dual solutions of the assignment linear program for cycle packings. Certificates are checked by independent Python programs, and the arc count of G_12 is also proved in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For every n≥7, G_n has cycles of every length from 3 to (15n−67)/2. Exact values of c(n) are determined for 7≤n≤12, and liminf (1/n) log2 c(n) &gt; 1.728. Every cycle uses at least five face values, and five suffice exactly when n=7 or n≥9.</p><div class="sum-table"><table><thead><tr><th>n</th><th>c(n)</th></tr></thead><tbody><tr><td>7</td><td>797</td></tr><tr><td>8</td><td>3482</td></tr><tr><td>9</td><td>18893</td></tr><tr><td>10</td><td>77403</td></tr><tr><td>11</td><td>319115</td></tr><tr><td>12</td><td>1255103</td></tr></tbody></table><div class="tbl-cap">Circumference c(n) of G_n for 7≤n≤12</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
