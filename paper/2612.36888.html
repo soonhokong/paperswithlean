@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The arcsine laws play rock-paper-scissors · Papers With Lean</title>
+<meta name="description" content="Toss a fair coin $n$ times and write down four numbers: how many tosses end with heads ahead, the toss at which the lead of heads peaks, and the same two numbers for tails. By a theorem of Sparre Andersen the four have exactly the same distribution, and the arcsine law is their…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The arcsine laws play rock-paper-scissors">
+<meta property="og:description" content="Toss a fair coin $n$ times and write down four numbers: how many tosses end with heads ahead, the toss at which the lead of heads peaks, and the same two numbers for tails. By a theorem of Sparre Andersen the four have exactly the same distribution, and the arcsine law is their…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.36888.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.36888.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.36888v2" target="_blank" rel="noopener"><img src="../thumbs/2612.36888.jpg" alt="First page of The arcsine laws play rock-paper-scissors"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The arcsine laws play rock-paper-scissors</h1>
+        <p class="authors">Jose Storopoli</p>
+        <div class="row">
+          <span class="badge">math.PR</span>
+          <span class="date">Dec 22, 2026 · v2</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.36888v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.36888" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/storopoli/papers" target="_blank" rel="noopener" title="storopoli/papers">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 with Mathlib checks symmetry lemmas, the cycle for 3≤n≤18 by computation, and integral bounds showing the limiting winning probabilities exceed 1/2.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Toss a fair coin $n$ times and write down four numbers: how many tosses end with heads ahead, the toss at which the lead of heads peaks, and the same two numbers for tails. By a theorem of Sparre Andersen the four have exactly the same distribution, and the arcsine law is their common scaling limit. Yet if two of them are compared and the larger one wins, they beat each other in a cycle, like rock-paper-scissors, while the two diagonal match-ups are exactly fair. We prove, with the help of a computer, that this happens for every $n \ge 3$, and that in each match-up of the cycle the favourite&#x27;s chance of winning exceeds its chance of losing by at least $\frac{1}{16}$. For $n \le 2500$ we compute the probabilities, and beyond that we bound the distance to the Brownian limit by a contour integral. In the limit the two winning probabilities are explicit double integrals, and we prove $0.5573 &lt; p_1 &lt; 0.5591$ and $0.5464 &lt; p_2 &lt; 0.5479$. We also prove by hand that $p_1$ and $p_2$ exceed $\frac{1}{2}$, which gives the cycle for all large $n$ without a computer. The two estimates in this proof are checked in Lean 4. The last zero of the Brownian path also has the arcsine law. It beats the time spent positive with probability $1 - \frac{1}π$ and the time of the maximum with probability $2 - 2 \log 2$. We do not know a combinatorial proof of the cycle for every $n \ge 3$, or closed forms for $p_1$ and $p_2$.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Four statistics of a fair coin-tossing walk share the same distribution by Sparre Andersen&#x27;s theorem: the time heads leads, the time of the heads maximum, and the two tails analogues. When pairs of them are compared, they form a non-transitive rock-paper-scissors cycle. The goal is to prove this cycle for every n ≥ 3 and in the Brownian limit.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Exact probabilities are computed for n ≤ 2500. For larger n, the distance to the Brownian limit is bounded by a contour integral. The limiting winning probabilities are expressed as explicit double integrals with certified enclosures, and a hand proof shows they exceed 1/2. Parts of the argument are formalized in Lean 4 with Mathlib: the symmetry lemmas, the finite cycle for small n via compiled evaluation, the integral bounds, and several elementary integrals.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The cycle holds for all n ≥ 3, with margin at least 1/16 in each match-up, and 0.5573&lt;p1&lt;0.5591, 0.5464&lt;p2&lt;0.5479. Lean verifies I1 ≤ 0.774 and I2 ≤ 0.7827, giving p1&gt;0.507 and p2&gt;0.501, and the cycle for 3≤n≤18. The last zero of the Brownian path beats the time spent positive with probability 1−1/π and the time of the maximum with probability 2−2 log 2.</p><div class="sum-table"><table><thead><tr><th>n</th><th>P(P+&gt;T+)</th><th>P(P+&lt;T+)</th><th>P(T+&gt;P-)</th><th>P(T+&lt;P-)</th></tr></thead><tbody><tr><td>3</td><td>2/8</td><td>1/8</td><td>4/8</td><td>3/8</td></tr><tr><td>20</td><td>0.4063</td><td>0.3231</td><td>0.5422</td><td>0.4418</td></tr><tr><td>500</td><td>0.5279</td><td>0.4205</td><td>0.5479</td><td>0.4514</td></tr><tr><td>∞</td><td>0.5582</td><td>0.4418</td><td>0.5472</td><td>0.4528</td></tr></tbody></table><div class="tbl-cap">Winning probabilities for selected n</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeanDB: Verifying Synthesized Query Engines With Lean · Papers With Lean</title>
+<meta name="description" content="Recent work uses LLMs to synthesize query engines for SQL workloads, with substantial speedups over general-purpose query engines like DuckDB and Umbra. The question of their correctness with respect to a formal semantics of relational calculus has been less explored. We present…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LeanDB: Verifying Synthesized Query Engines With Lean">
+<meta property="og:description" content="Recent work uses LLMs to synthesize query engines for SQL workloads, with substantial speedups over general-purpose query engines like DuckDB and Umbra. The question of their correctness with respect to a formal semantics of relational calculus has been less explored. We present…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.44661.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.44661.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.44661v1" target="_blank" rel="noopener"><img src="../thumbs/2612.44661.jpg" alt="First page of LeanDB: Verifying Synthesized Query Engines With Lean"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">LeanDB: Verifying Synthesized Query Engines With Lean</h1>
+        <p class="authors">Alexandru Oltean, Mihail Stoian, Cristian Rusu, Andreas Kipf</p>
+        <div class="row">
+          <span class="badge">cs.DB</span>
+          <span class="date">Dec 28, 2026 · v1</span>
+          <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-slate" href="../#tag=logic">logic</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.44661v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.44661" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/alexoltean61/leandb" target="_blank" rel="noopener" title="alexoltean61/leandb">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes a first-order relational calculus in Lean and proves Aeneas-extracted Rust query engines refine it, using agent-written Lean proofs.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Recent work uses LLMs to synthesize query engines for SQL workloads, with substantial speedups over general-purpose query engines like DuckDB and Umbra. The question of their correctness with respect to a formal semantics of relational calculus has been less explored. We present ongoing work to formally verify the correctness of LLM-generated database query engines in Lean. We formalize a relational calculus as a first-order query language over finite domains and use its semantics as a declarative specification of SQL query behavior. Our generated engine code is written in Rust, and we make use of Aeneas to perform functional extraction of Rust into monadic Lean programs. By introducing an abstraction relation between Rust&#x27;s representation of the database and first-order models, we are able to employ Aeneas&#x27; WP-style calculus to prove refinement between (i) the extracted Rust code and (ii) its first-order declarative spec. Preliminary results indicate that agentic tools make the automation of these Lean proofs feasible. The resulting pipeline amounts to a form of translation-validation of Rust: for the fragment of SQL that we target, we obtain Rust-level proofs of functional correctness, which further imply termination and panic freedom.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLM-synthesized bespoke SQL query engines can be much faster than general-purpose engines, but their correctness with respect to a formal semantics of relational queries is largely unverified.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors build a Lean model of a schema-aware, two-sorted, quantifier-free first-order relational calculus that serves as the specification for the SELECT-FROM-WHERE fragment of SQL under set semantics. Rust engine code is extracted to monadic Lean programs via Charon and Aeneas. Abstraction functions map the extracted Rust data structures to Finset-based relations. Refinement against the spec is then proved with Aeneas&#x27; WP-style calculus, and the proofs are written by a coding agent (Codex CLI).</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On selected JOBlight queries joining 3-5 tables, the synthesized Rust engines run 1.9-2.9x faster than in-memory DuckDB. The agent produced end-to-end correctness proofs in roughly 6-18 minutes per query, at an estimated API cost of about $1.4-2.7. These proofs also imply termination and panic freedom.</p><div class="sum-table"><table><thead><tr><th>Query</th><th>#Tables</th><th>Speedup</th><th>Extraction [s]</th><th>Proof agent [s]</th><th>Cost [USD]</th></tr></thead><tbody><tr><td>Q30</td><td>3</td><td>2.89x</td><td>7.00</td><td>375.91</td><td>1.37</td></tr><tr><td>Q46</td><td>4</td><td>1.90x</td><td>9.76</td><td>882.41</td><td>2.65</td></tr><tr><td>Q61</td><td>5</td><td>2.64x</td><td>16.77</td><td>1095.41</td><td>2.23</td></tr></tbody></table><div class="tbl-cap">Speedup over DuckDB and proof pipeline overhead on JOBlight queries</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

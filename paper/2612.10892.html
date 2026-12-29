@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed-Integer Programming with Verifiable LLM-Driven Solve-Time Algorithm Design · Papers With Lean</title>
+<meta name="description" content="Large language models (LLMs) can design algorithms tailored to individual mixed-integer programs. Even when these algorithms find optimal solutions, the LLM&#x27;s arguments for optimality may be flawed. We introduce RIFT, a system for verifiable solve-time algorithm design that…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mixed-Integer Programming with Verifiable LLM-Driven Solve-Time Algorithm Design">
+<meta property="og:description" content="Large language models (LLMs) can design algorithms tailored to individual mixed-integer programs. Even when these algorithms find optimal solutions, the LLM&#x27;s arguments for optimality may be flawed. We introduce RIFT, a system for verifiable solve-time algorithm design that…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.10892.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.10892.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.10892v2" target="_blank" rel="noopener"><img src="../thumbs/2612.10892.jpg" alt="First page of Mixed-Integer Programming with Verifiable LLM-Driven Solve-Time Algorithm Design"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Mixed-Integer Programming with Verifiable LLM-Driven Solve-Time Algorithm Design</h1>
+        <p class="authors">Haozhen Bai, Qian Hu, Caihua Chen</p>
+        <div class="row">
+          <span class="badge">math.OC</span>
+          <span class="date">Dec 7, 2026 · v2</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.10892v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.10892" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/NJUWallSpider/RIFT" target="_blank" rel="noopener" title="NJUWallSpider/RIFT">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">An LLM agent builds Lean models of MIP instances and Lean proofs of bounds and optimality, which a Lean-kernel verifier rechecks before termination.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Large language models (LLMs) can design algorithms tailored to individual mixed-integer programs. Even when these algorithms find optimal solutions, the LLM&#x27;s arguments for optimality may be flawed. We introduce RIFT, a system for verifiable solve-time algorithm design that pairs a conventional solver with an LLM agent. The agent combines results from custom algorithms and external solvers into proofs in Lean. RIFT independently checks each proof against the original problem before using it to justify termination. With one hour per instance, including remote LLM inference and verification, RIFT solved 236 of the 240 MIPLIB 2017 benchmark instances. The agent&#x27;s proofs were decisive in 111 cases, including eight of the nine instances Gurobi left unsolved. Under the same local resource limits and with the same relative gap tolerance of 0.01%, Gurobi solved 231 and a portfolio of HiGHS and CP-SAT solved 172.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLM agents can design instance-specific algorithms for mixed-integer programs, but their arguments for global claims such as lower bounds or optimality may be flawed. Checking these claims automatically within a solve-time budget is difficult when the agent&#x27;s algorithm is not known in advance.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">RIFT runs a conventional baseline solver in parallel with an LLM agent. A controller issues proof goals that the agent must discharge in Lean. A unified executable formalization in Lean lets a single structured model support mathematical proofs, linear expansion for exact comparison with the original MPS file, and calls to external solvers, with a Lean-proved correctness theorem for the expansion. An independent persistent Lean verifier rechecks the compiled proof terms with the kernel and validates solver receipts before a proof is used to justify termination.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">With one hour per instance, RIFT solved 236 of the 240 MIPLIB 2017 benchmark instances, compared with 231 for Gurobi-8 and 172 for a HiGHS/CP-SAT portfolio. Verified agent proofs were decisive in 111 instances, including eight of the nine instances Gurobi left unsolved.</p><div class="sum-table"><table><thead><tr><th>Method</th><th>Solved</th><th>Feasible</th><th>SGM-1 (s)</th><th>PAR-2 (s)</th></tr></thead><tbody><tr><td>RIFT</td><td>236</td><td>233</td><td>144.23</td><td>435.20</td></tr><tr><td>Gurobi-8</td><td>231</td><td>231</td><td>43.12</td><td>488.62</td></tr><tr><td>HiGHS-8</td><td>169</td><td>224</td><td>296.82</td><td>2,458.31</td></tr><tr><td>HiGHS-4 ∥ CP-SAT-4</td><td>172</td><td>227</td><td>232.12</td><td>2,331.76</td></tr></tbody></table><div class="tbl-cap">MIPLIB 2017 benchmark results (240 instances, 1 hour each)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
