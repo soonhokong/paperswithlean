@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Universal-Tree Hard Instances Need Only Polynomially Many Queries · Papers With Lean</title>
+<meta name="description" content="Model checking the modal $μ$-calculus, and solving parity games, comes down to computing a nested fixpoint of a monotone function $f$ on sets of states. Symbolic model checkers can only apply $f$ to sets, so their cost is the number of such applications, which we call queries.…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Universal-Tree Hard Instances Need Only Polynomially Many Queries">
+<meta property="og:description" content="Model checking the modal $μ$-calculus, and solving parity games, comes down to computing a nested fixpoint of a monotone function $f$ on sets of states. Symbolic model checkers can only apply $f$ to sets, so their cost is the number of such applications, which we call queries.…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.42286.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.42286.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.42286v1" target="_blank" rel="noopener"><img src="../thumbs/2612.42286.jpg" alt="First page of The Universal-Tree Hard Instances Need Only Polynomially Many Queries"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Universal-Tree Hard Instances Need Only Polynomially Many Queries</h1>
+        <p class="authors">Somesh Jha, Prasad Chalasani</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Dec 21, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-slate" href="../#tag=logic">logic</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.42286v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.42286" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/somesh-jha/universal-tree-hard-instances" target="_blank" rel="noopener" title="somesh-jha/universal-tree-hard-instances">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Main theorem (exact value, query bound h(h+1)n-h^2, equality iff broom) and evaluator correctness are machine-checked in Lean 4 with Mathlib, sorry-free.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Model checking the modal $μ$-calculus, and solving parity games, comes down to computing a nested fixpoint of a monotone function $f$ on sets of states. Symbolic model checkers can only apply $f$ to sets, so their cost is the number of such applications, which we call queries. Arnold, Niwiński and Parys (ANP, CSL 2021) showed that quasi-polynomially many queries suffice, with algorithms that fix in advance, by a tree, how many steps each greatest-fixpoint iteration takes. With explicit hard formulas, one per tree shape, they proved that every algorithm of this kind needs a universal tree, and hence quasi-polynomially many queries. For arbitrary algorithms the best lower bound is $Ω(n^2/\lg n)$. Are ANP&#x27;s formulas also hard for algorithms that adapt to what they observe? They are not. The tabled algorithm of Browne, Clarke, Jha, Long and Marrero (1997), with ANP&#x27;s warm start, stops each iteration once its value is stable and reuses stored results. We prove that it evaluates every one of ANP&#x27;s hard formulas with at most $h(h+1)n-h^2$ queries, where $n$ is the number of states and $d=2h$ the alternation depth, and that the bound is attained exactly on one family of trees, the brooms. So ANP&#x27;s lower bound is a limit of non-adaptive algorithms, not of set-based algorithms in general. The value, the query bound and the equality case are machine-checked in Lean 4. The result does not make the algorithm polynomial: experiments on sixteen hard families of parity games from the Oink and PGSolver generators show that fixed iteration schemes fail on the width they reserve for the worst case, while adaptive ones fail on the growth of the state they must remember.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Arnold, Niwiński and Parys built explicit nested-fixpoint formulas on which every tree-driven (non-adaptive) symbolic algorithm needs quasi-polynomially many queries. The open question is whether these formulas are also hard for adaptive set-based algorithms.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The analysis covers the 1997 tabled algorithm of Browne, Clarke, Jha, Long and Marrero, run with ANP&#x27;s warm start, on ANP&#x27;s hard expressions. These expressions are reformulated in a chain form in which every set is described by one integer. Two independent proofs, one recursive and one drawn-tree, are formalised in Lean 4 with Mathlib. A lazy universal-tree hybrid evaluator is also studied, and the evaluators are tested experimentally on sixteen hard parity-game families from the Oink and PGSolver generators.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The tabled algorithm with warm start evaluates every ANP hard formula with at most h(h+1)n-h^2 queries, with equality exactly on broom trees. The Lean proof is sorry-free and relies only on Lean&#x27;s standard axioms. Experiments show that adaptive algorithms still fail on the growth of the state they must remember, so the algorithm is not polynomial in general.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
