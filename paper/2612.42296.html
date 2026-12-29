@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-Accuracy Sampling by Smoothing and Terminal Rejection · Papers With Lean</title>
+<meta name="description" content="We study sampling from a composite log-concave distribution $π\propto \exp(-f\circ K - g)$ on $\mathbb{R}^d$ using only separate evaluations and single-block proximal maps of $f$ and $g$, together with matrix-vector products with $K$ and $K^\top$. Smoothing the two blocks via…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="High-Accuracy Sampling by Smoothing and Terminal Rejection">
+<meta property="og:description" content="We study sampling from a composite log-concave distribution $π\propto \exp(-f\circ K - g)$ on $\mathbb{R}^d$ using only separate evaluations and single-block proximal maps of $f$ and $g$, together with matrix-vector products with $K$ and $K^\top$. Smoothing the two blocks via…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.42296.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.42296.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.42296v1" target="_blank" rel="noopener"><img src="../thumbs/2612.42296.jpg" alt="First page of High-Accuracy Sampling by Smoothing and Terminal Rejection"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">High-Accuracy Sampling by Smoothing and Terminal Rejection</h1>
+        <p class="authors">Qixuan Sun</p>
+        <div class="row">
+          <span class="badge">stat.ML</span>
+          <span class="date">Dec 25, 2026 · v1</span>
+          <span class="badge">cs.LG</span> <span class="badge">stat.CO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.42296v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.42296" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/AmunSun/bps-lean" target="_blank" rel="noopener" title="AmunSun/bps-lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The main complexity theorem (Theorem 2.1) and the orthant smoothness lower bound (Theorem 5.1) were verified end to end in Lean 4, with AI-generated proof scripts.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We study sampling from a composite log-concave distribution $π\propto \exp(-f\circ K - g)$ on $\mathbb{R}^d$ using only separate evaluations and single-block proximal maps of $f$ and $g$, together with matrix-vector products with $K$ and $K^\top$. Smoothing the two blocks via Moreau envelopes yields a differentiable potential but biases the stationary distribution. Our algorithm, Terminal-Rejection BPS (TR-BPS), simulates the Bouncy Particle Sampler on a quadratic-peeled Moreau surrogate, applies a single acceptance test to the trajectory endpoint using the exact blocks $f$ and $g$, and restarts independently upon rejection. A weighted-perimeter bound allows both smoothing scales to be fixed independently of the target accuracy $\varepsilon$ while keeping the expected number of trials per accepted sample bounded by a universal constant. When the proposal potential is $β$-smooth and the proposal law satisfies a Poincare inequality with gap $a &gt; 0$, TR-BPS outputs a sample within total variation distance $\varepsilon$ of $π$ using $\mathcal{O}(d\sqrt{β/a} [1 + \log((1+M_0)/\varepsilon)])$ expected block queries from independent warm starts with chi-squared divergence at most $M_0$ from $π$. Complementing this guarantee, we prove that for a Gaussian restricted to the nonnegative orthant, any globally $β$-smooth dominating surrogate with bounded mass ratio must satisfy $β= Ω(d^2)$, and we show that incorporating piecewise-linear threshold crossings into the Poisson-thinning upper rate eliminates excess rejected bounce proposals along straight-line flights. On a nonsmooth benchmark, terminal rejection at a fixed smoothing scale used fewer block queries per output than direct smoothing at high accuracy. In logistic regression, tracking threshold crossings reduced the cost of simulating each trajectory.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The goal is to sample with high accuracy from a composite log-concave distribution π ∝ exp(−f∘K − g). Access is limited to separate block evaluations, single-block proximal maps, and products with K and Kᵀ. No composite proximal map or restricted Gaussian oracle is assumed.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">TR-BPS runs the Bouncy Particle Sampler on a quadratic-peeled Moreau-envelope surrogate. It applies one acceptance test at the trajectory endpoint using the exact f and g, and restarts independently on rejection. A weighted-perimeter bound lets both smoothing scales be fixed independently of the target accuracy. Threshold-crossing Poisson-thinning rates reduce rejected bounce proposals. The main theorems were formalized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">TR-BPS reaches TV error ε in O(d√(β/a)[1+log((1+M₀)/ε)]) expected block queries from a warm start, with O(1) expected trials per output. For orthant-constrained Gaussians, any dominating smooth surrogate with bounded mass ratio needs β = Ω(d²). Experiments show fewer block queries than direct smoothing at high accuracy.</p><div class="sum-table"><table><thead><tr><th>Setting</th><th>Method</th><th>Trials per output</th><th>Queries per output</th></tr></thead><tbody><tr><td>A. Gaussian, d=256, ε=0.05</td><td>TR-BPS</td><td>1.000</td><td>2,222.4</td></tr><tr><td>A. Gaussian, d=256, ε=0.05</td><td>Windowed BPS</td><td>1.000</td><td>2,847.3</td></tr><tr><td>B. Nonsmooth, d=64, ε=1e-6</td><td>TR-BPS</td><td>1.570</td><td>13,463.9</td></tr><tr><td>B. Nonsmooth, d=64, ε=1e-6</td><td>Direct smoothing</td><td>1.000</td><td>51,502.1</td></tr></tbody></table><div class="tbl-cap">Block queries per output (rightmost points of experiments A and B)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

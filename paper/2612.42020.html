@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axilicon: Lean 4 Framework for Multi-Level Hardware Verification · Papers With Lean</title>
+<meta name="description" content="Verification asks whether a chip does what its documentation says. The usual answer comes from simulation, often with a testbench built in the Universal Verification Methodology (UVM), and it covers only the runs the testbench tried. A proof covers every run. Proving the whole…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Axilicon: Lean 4 Framework for Multi-Level Hardware Verification">
+<meta property="og:description" content="Verification asks whether a chip does what its documentation says. The usual answer comes from simulation, often with a testbench built in the Universal Verification Methodology (UVM), and it covers only the runs the testbench tried. A proof covers every run. Proving the whole…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.42020.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.42020.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.42020v1" target="_blank" rel="noopener"><img src="../thumbs/2612.42020.jpg" alt="First page of Axilicon: Lean 4 Framework for Multi-Level Hardware Verification"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Axilicon: Lean 4 Framework for Multi-Level Hardware Verification</h1>
+        <p class="authors">Bhuvanesh S Kayarabettu</p>
+        <div class="row">
+          <span class="badge">cs.AR</span>
+          <span class="date">Dec 25, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.42020v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.42020" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/WrathofBhuvan11/Axilicon" target="_blank" rel="noopener" title="WrathofBhuvan11/Axilicon">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Translates RTL, gate and routed netlists into Lean 4 models and proves specification compliance and cross-level refinement, checked by the Lean kernel.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Verification asks whether a chip does what its documentation says. The usual answer comes from simulation, often with a testbench built in the Universal Verification Methodology (UVM), and it covers only the runs the testbench tried. A proof covers every run. Proving the whole path, from specification to routed netlist, would let a future digital block be signed off for function without UVM. Axilicon is a step toward that future, and it introduces Lean 4 to hardware engineers. Lean is both a programming language and a proof assistant, so the design, its specification and the proof share one language, and a small kernel checks the result. Axilicon translates the RTL, the synthesized gates and the routed netlist of an open-source flow into Lean models in which a register that reads across clocks may capture any mixture of old and new bits. The engineer states what the design must do and proves it for the RTL. Two generated proofs then show that neither synthesis nor place and route adds behavior the level above does not allow. All three proofs hold for three open-source chips on the sky130 library: an asynchronous FIFO, a small matrix multiplier, and an AXI4-Lite crossbar with 2,244 flip-flops, which is checked against three basic properties.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Hardware verification relies on simulation, property checking and equivalence checking. Each covers only one or two design levels, and none models clock-domain crossings as they behave in silicon. Nothing ties the routed netlist back to the specification.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Axilicon&#x27;s Lean Chip Engine runs beside the LibreLane/Yosys/OpenROAD flow and compiles the RTL, the sky130 gate netlist and the routed netlist into Lean functions. Clock crossings are modeled with shadow registers, so a register reading across clocks may capture any mixture of old and new bits. The engineer writes a Lean specification and proves the RTL meets it. Generated proofs, split into per-bit cuts, show the gates refine the RTL and the routed netlist refines the gates.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">All three proofs hold for an asynchronous FIFO, a 2x2 systolic TPU and an AXI4-Lite crossbar with 2,244 flip-flops, on a 16 GB laptop. The longest proof took 46 minutes. The crossbar is checked against three basic properties.</p><div class="sum-table"><table><thead><tr><th>Metric</th><th>FIFO</th><th>Crossbar</th><th>TPU</th></tr></thead><tbody><tr><td>Flip-flops in G</td><td>175</td><td>2,244</td><td>180</td></tr><tr><td>Properties, Proof 1</td><td>12</td><td>3</td><td>3</td></tr><tr><td>Time, Proof 1 (min)</td><td>2</td><td>&lt;1</td><td>&lt;1</td></tr><tr><td>Time, Proof 2 (min)</td><td>46</td><td>17</td><td>5</td></tr><tr><td>Time, Proof 3 (min)</td><td>5</td><td>14</td><td>3</td></tr></tbody></table><div class="tbl-cap">Results for the three chips at default parameters (selected rows)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
