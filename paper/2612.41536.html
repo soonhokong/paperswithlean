@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel · Papers With Lean</title>
+<meta name="description" content="We present a rigorous proof of the cyclic inequality (x+y)/(4+yz) + (y+z)/(4+xz) + (x+z)/(4+xy) &gt;= 3/2 for nonnegative reals x, y, z satisfying x^2+y^2+z^2=12. The proof uses a constrained Positivstellensatz certificate after normalizing to the first octant of the sphere. We…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel">
+<meta property="og:description" content="We present a rigorous proof of the cyclic inequality (x+y)/(4+yz) + (y+z)/(4+xz) + (x+z)/(4+xy) &gt;= 3/2 for nonnegative reals x, y, z satisfying x^2+y^2+z^2=12. The proof uses a constrained Positivstellensatz certificate after normalizing to the first octant of the sphere. We…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.41536.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.41536.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.41536v1" target="_blank" rel="noopener"><img src="../thumbs/2612.41536.jpg" alt="First page of An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">An Exact Positivstellensatz Certificate, Equality Characterization, and Lean 4 Formal Proof of a Cyclic Inequality: A Case Study of Capability-Driven Upgrades to the DMVK Verification Kernel</h1>
+        <p class="authors">Yue Zhang</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 24, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a> <a class="tag c-purple" href="../#tag=algebra">algebra</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.41536v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.41536" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A Positivstellensatz certificate for a cyclic inequality is exported to Lean 4 and kernel-checked with Mathlib for both polynomial and fractional forms.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We present a rigorous proof of the cyclic inequality (x+y)/(4+yz) + (y+z)/(4+xz) + (x+z)/(4+xy) &gt;= 3/2 for nonnegative reals x, y, z satisfying x^2+y^2+z^2=12. The proof uses a constrained Positivstellensatz certificate after normalizing to the first octant of the sphere. We obtain exact rational Gram matrices and multiplier polynomials whose denominators divide 20000, and prove that equality holds if and only if x=y=z=2 through the exact positive definiteness of the reduced quadratic form of the free SOS block. We also describe targeted upgrades to the DMVK verification kernel, including a multi-block exact rational Positivstellensatz verifier and a Lean 4 source exporter, and fix a Windows Mathlib import fallback issue. The same certificate is cross-checked by complementary exact checking paths: DMVK exact rational Schur-complement verification, Lean 4 kernel proofs of both the cleared polynomial form and the original fractional statement (using only propext, Classical.choice, and Quot.sound, with no sorryAx), and a standard-library Python verifier. All certificates, sources, supplementary material, and pinned links are provided, with limitations and provenance boundaries discussed.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The goal is a rigorous, machine-checked proof of the cyclic inequality (x+y)/(4+yz)+(y+z)/(4+xz)+(x+z)/(4+xy) &gt;= 3/2 for nonnegative reals with x^2+y^2+z^2=12, together with a characterization of the equality case. General Lean tactics such as nlinarith rarely find the higher-degree SOS certificates such a proof needs.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">After normalizing to the first octant of the sphere, a constrained Positivstellensatz certificate is computed with exact rational Gram matrices. LLL lattice reduction keeps all denominators dividing 20000, which bounds the cost of Lean&#x27;s ring normalization. The DMVK verification kernel is upgraded with a Rust multi-block Positivstellensatz exact verifier (psatz-check) and a Lean 4 exporter (psatz-lean). A Windows Mathlib import fallback bug in DMVK is also fixed.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The certificate is cross-checked three ways: DMVK exact Schur-complement verification, Lean 4 kernel proofs of the cleared polynomial and original fractional statements (no sorryAx), and a Python Fraction-based verifier. Equality is shown to hold only at x=y=z=2. Large-denominator certificates passed the Lean kernel in about 403 s, but ring normalization on them exceeded 30 minutes under heavier CPU load.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

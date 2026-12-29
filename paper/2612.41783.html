@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScalePSI: Maliciously Secure Authenticated Circuit-PSI with Hidden Intersection Cardinality · Papers With Lean</title>
+<meta name="description" content="Circuit private set intersection (Circuit-PSI) lets two parties evaluate an arbitrary function over their set intersection while keeping matching items secret. Existing dedicated maliciously secure Circuit-PSI protocols, including McPSI (PETS&#x27;25) and SH-DOPRF (ACM CCS&#x27;26),…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ScalePSI: Maliciously Secure Authenticated Circuit-PSI with Hidden Intersection Cardinality">
+<meta property="og:description" content="Circuit private set intersection (Circuit-PSI) lets two parties evaluate an arbitrary function over their set intersection while keeping matching items secret. Existing dedicated maliciously secure Circuit-PSI protocols, including McPSI (PETS&#x27;25) and SH-DOPRF (ACM CCS&#x27;26),…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.41783.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.41783.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.41783v1" target="_blank" rel="noopener"><img src="../thumbs/2612.41783.jpg" alt="First page of ScalePSI: Maliciously Secure Authenticated Circuit-PSI with Hidden Intersection Cardinality"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">ScalePSI: Maliciously Secure Authenticated Circuit-PSI with Hidden Intersection Cardinality</h1>
+        <p class="authors">Zhiyi Li, Tianpei Lu, Zhan Qin, Yuejin Du, Kui Ren</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 25, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-amber" href="../#tag=cryptography">cryptography</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.41783v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.41783" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/litchi-leeDUT/ScalePSI" target="_blank" rel="noopener" title="litchi-leeDUT/ScalePSI">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Core algebraic, surviving-mass, and compositional lemmas of the security proof are mechanized in Lean 4 with Mathlib, released alongside the C++ implementation.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Circuit private set intersection (Circuit-PSI) lets two parties evaluate an arbitrary function over their set intersection while keeping matching items secret. Existing dedicated maliciously secure Circuit-PSI protocols, including McPSI (PETS&#x27;25) and SH-DOPRF (ACM CCS&#x27;26), compare shuffled oblivious PRF labels in the clear and thus reveal the exact intersection cardinality $|X \cap Y|$, even when the downstream circuit outputs only a threshold bit $\mathbf{1}\{|X \cap Y| \ge τ\}$. We present ScalePSI, to our knowledge the first dedicated two-party maliciously secure Circuit-PSI protocol that hides intersection cardinality while delivering SPDZ-authenticated shares of matched keys and binary match indicators in Alice&#x27;s input order. ScalePSI evaluates each bucket polynomial across many query slots using one shared vector of masked coefficients, extracts secret match flags via a five-layer zero test, and certifies placement, roots, and return routing via three compact algebraic checks. We prove single-session static malicious security with abort under DDH in the programmable random-oracle model by tracking the surviving mass of reused authentication keys under selective abort and smoothing the output MAC key via dual-group universal hashing, with core lemmas mechanized in Lean 4. At $n=2^{16}$, our C++20 implementation sends 14.87 MB online (58.3% less than McPSI; 88.5% less than SH-DOPRF) and finishes online in 1.09 s (LAN), 3.09 s (100 Mbps WAN), and 5.18 s (50 Mbps WAN), running 2.22x-2.87x faster than McPSI across 10 trials and faster than semi-honest VOLE-PSI (EUROCRYPT&#x27;21) on LAN (1.09 vs. 1.37 s). Dealer-free preprocessing is 6.0x-7.9x faster than McPSI for $n \in \{2^{10}, 2^{12}, 2^{14}\}$ and completes at $n=2^{16}$ in 137.1 s within 2.81 GiB peak memory per party.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Existing maliciously secure Circuit-PSI protocols such as McPSI and SH-DOPRF compare shuffled OPRF labels in the clear. As a result they leak the exact intersection cardinality, even when the downstream circuit only outputs a threshold bit.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ScalePSI evaluates bucket polynomials across query slots using a shared vector of masked coefficients. It extracts secret match flags via a five-layer zero test and certifies placement, roots, and routing with three compact algebraic checks. Security is proved under DDH in the programmable random-oracle model by tracking the surviving mass of reused authentication keys and smoothing the output MAC key with dual-group universal hashing. Core proof lemmas are mechanized in Lean 4.19 with Mathlib using only standard axioms.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">At n=2^16, ScalePSI sends 14.87 MB online (58.3% less than McPSI) and runs online in 1.09 s on LAN, 2.22x-2.87x faster than McPSI. Dealer-free preprocessing is 6.0x-7.9x faster than McPSI.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
