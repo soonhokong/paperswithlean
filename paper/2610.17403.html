@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite-Sample Bounds for Estimating Normalizing Constants by Classification · Papers With Lean</title>
+<meta name="description" content="To estimate the normalizing constant $Z$ of a density, one can draw from it and from a known density, fit a logistic regression that tells the two samples apart, and read $\log Z$ off the intercept. This is optimal bridge sampling, Bennett&#x27;s acceptance ratio, noise-contrastive…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finite-Sample Bounds for Estimating Normalizing Constants by Classification">
+<meta property="og:description" content="To estimate the normalizing constant $Z$ of a density, one can draw from it and from a known density, fit a logistic regression that tells the two samples apart, and read $\log Z$ off the intercept. This is optimal bridge sampling, Bennett&#x27;s acceptance ratio, noise-contrastive…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2610.17403.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2610.17403.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2610.17403v2" target="_blank" rel="noopener"><img src="../thumbs/2610.17403.jpg" alt="First page of Finite-Sample Bounds for Estimating Normalizing Constants by Classification"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Finite-Sample Bounds for Estimating Normalizing Constants by Classification</h1>
+        <p class="authors">Giorgio Micaletto</p>
+        <div class="row">
+          <span class="badge">stat.CO</span>
+          <span class="date">Oct 12, 2026 · v2</span>
+          <span class="badge">math.ST</span> <span class="badge">stat.ME</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2610.17403v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2610.17403" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/GiorgioMB/bridge-bounds-repo" target="_blank" rel="noopener" title="GiorgioMB/bridge-bounds-repo">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Selected finite-sample bounds for bridge-sampling/MBAR normalizing-constant estimators are formalized in Lean 4 with Mathlib, with files in a public repository (Appendix H).</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">To estimate the normalizing constant $Z$ of a density, one can draw from it and from a known density, fit a logistic regression that tells the two samples apart, and read $\log Z$ off the intercept. This is optimal bridge sampling, Bennett&#x27;s acceptance ratio, noise-contrastive estimation with known noise and, for $K$ distributions, MBAR. Its large-sample variance is classical, but at every sample size the two samples can be perfectly separated, and the estimate is then $0$ or $\infty$. We show that its finite-sample error is governed by the overlap count $NH$, which is between one half and one times the expected number of the $N$ draws that the Bayes classifier mislabels. If $NH\ge16\log(2/δ)$, then $|\log\hat Z-\log Z|\le2\{\log(2/δ)/(NH)\}^{1/2}$ with probability at least $1-δ$, without moment conditions on the density ratio. The standardized error is within $3.1\{NH(1-I)\}^{-1/2}$ of normal in Kolmogorov distance, where $I=H/(s_1s_2)$ for sampling fractions $s_1$ and $s_2$; this rate is attained on a two-point family, on which $\hat Z\in\{0,\infty\}$ with probability at least $e^{-4NH}$. The proofs rest on an exact reduction: $\log\hat Z\le\log Z+t$ if and only if a sum of $N$ bounded terms is nonpositive. For $K$ distributions, $1/H$ becomes an effective resistance: the asymptotic variance of $\log(Z_k/Z_l)$ is $(R_{kl}-s_k^{-1}-s_l^{-1})/N$, with $R_{kl}$ the resistance between $k$ and $l$ in the network whose conductances are the pairwise overlaps. MBAR satisfies a Bernstein bound with this variance once $N$ exceeds a constant times $\{K+\log(1/δ)\}\max_{i,j}R_{ij}$, and every estimator that does not use the base measure has an error of the same order on a neighbouring problem. The two-distribution bounds extend to posterior draws from a reversible Markov chain.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Estimating a normalizing constant by logistic classification between posterior and proposal draws (optimal bridge sampling, BAR, NCE, MBAR) has a classical large-sample variance. No finite-sample guarantees exist, and at every sample size the samples can be perfectly separated, which gives estimates of 0 or infinity.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">An exact reduction shows that the event log Z-hat &lt;= log Z + t is equivalent to a sum of N bounded terms being nonpositive. Bernstein-type and Berry–Esseen bounds are then derived in terms of an overlap count NH. For K distributions, the inverse overlap is replaced by an effective resistance in an overlap network. The two-distribution bounds are extended to reversible Markov chain draws. Selected results are checked in Lean 4 using Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">If NH &gt;= 16 log(2/δ), the estimation error of log Z is at most 2{log(2/δ)/(NH)}^{1/2} with probability 1-δ, without moment conditions. The normal approximation error is at most 3.1{NH(1-I)}^{-1/2}, and a two-point family attains this rate. MBAR satisfies a Bernstein bound with variance (R_kl - s_k^{-1} - s_l^{-1})/N, together with matching lower bounds.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

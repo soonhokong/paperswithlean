@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balancing a decreasing sequence under a round-robin constraint · Papers With Lean</title>
+<meta name="description" content="Items of non-increasing value are handed out one at a time to $n$ players. Graham&#x27;s LPT rule gives each item to the player whose total is smallest. Under a round-robin constraint — the items are cut into consecutive blocks of $n$ and each player takes exactly one item of each…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Balancing a decreasing sequence under a round-robin constraint">
+<meta property="og:description" content="Items of non-increasing value are handed out one at a time to $n$ players. Graham&#x27;s LPT rule gives each item to the player whose total is smallest. Under a round-robin constraint — the items are cut into consecutive blocks of $n$ and each player takes exactly one item of each…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.46879.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.46879.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.46879v1" target="_blank" rel="noopener"><img src="../thumbs/2612.46879.jpg" alt="First page of Balancing a decreasing sequence under a round-robin constraint"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Balancing a decreasing sequence under a round-robin constraint</h1>
+        <p class="authors">Burak Arslan</p>
+        <div class="row">
+          <span class="badge">cs.GT</span>
+          <span class="date">Dec 29, 2026 · v1</span>
+          <span class="badge">cs.DS</span> <span class="badge">math.CO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.46879v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.46879" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.25614941" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All theorems on LPT versus round-robin greedy majorization are machine-checked in Lean 4 against Mathlib, with proofs archived on Zenodo.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Items of non-increasing value are handed out one at a time to $n$ players. Graham&#x27;s LPT rule gives each item to the player whose total is smallest. Under a round-robin constraint — the items are cut into consecutive blocks of $n$ and each player takes exactly one item of each block — the corresponding greedy rule gives each item to the player whose total is smallest among those still waiting in the block. In scheduling this is the LD rule of Coffman and Sethi, also called RLPT, and it is known that its largest total is never below LPT&#x27;s and its smallest never above. We prove the whole comparison: after every item, for every number of players, LPT&#x27;s vector of totals is majorized by the constrained rule&#x27;s. The proof takes less than two pages. Majorization is not carried from one block to the next; a stronger relation is, which records that whatever has to come down lies at least one item above what has to go up. The constrained rule is in fact the worst of a whole class: every rule that never passes over a player who is both poorer and holds no more items is majorized by it, LPT with a quota per player included. We find the largest possible cost of the constraint, and an explicit bound for the range of the constrained rule&#x27;s totals in terms of the spreads and gaps of the blocks. We also settle a conjecture of Diaz on that range: as stated it is false for every $n$, even for convex profiles, and it is true when the differences of consecutive values decay no faster than a power. An order inside the blocks that is chosen with foresight can beat LPT, but only by a factor of at most $(5n-2)/(4n-1)$ for the largest total and $(5n-3)/(4n-2)$ for the smallest, and both are sharp. This includes a shorter proof of a conjecture of Coffman and Sethi, first proved by Ravi and Tunçel. All theorems are machine-checked in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Items of non-increasing value are assigned to n players. The paper compares Graham&#x27;s LPT rule with its round-robin constrained greedy variant (BF, also called LD or RLPT), for which only comparisons of the largest and smallest totals were previously known.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The proof introduces a strengthened majorization relation that records a distance between the levels that must fall and the levels that must rise, and carries this relation from block to block by induction. The same framework covers a class of &#x27;justified&#x27; rules, which includes LPT with quotas. Range bounds are derived in terms of block spreads and gaps. All results are machine-checked in Lean 4 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">After every item, LPT&#x27;s vector of totals is majorized by BF&#x27;s, and BF is the worst of all justified rules. The paper gives a sharp cost bound k(n-k)v/n and range bounds. It shows Diaz&#x27;s conjecture is false as stated for every n but true under power-type decay of consecutive differences. It gives sharp factors (5n-2)/(4n-1) and (5n-3)/(4n-2) by which foresighted round-robin orders can beat LPT, including a shorter proof of the Coffman–Sethi conjecture.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

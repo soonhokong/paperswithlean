@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Full Reptend Primes and Cyclic Numbers · Papers With Lean</title>
+<meta name="description" content="We characterize the full-reptend pairs $(P,b)$ for which the digits in the base-$b$ repetend of $1/P$ are exactly the standard representatives of the units modulo $b-1$: for $b\ge3$ this occurs precisely when $b=q^a+1$ and $P=q^{a-1}(q-1)+1$, where $q$ is prime and $a\ge1$; for…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="On Full Reptend Primes and Cyclic Numbers">
+<meta property="og:description" content="We characterize the full-reptend pairs $(P,b)$ for which the digits in the base-$b$ repetend of $1/P$ are exactly the standard representatives of the units modulo $b-1$: for $b\ge3$ this occurs precisely when $b=q^a+1$ and $P=q^{a-1}(q-1)+1$, where $q$ is prime and $a\ge1$; for…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.47040.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.47040.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.47040v1" target="_blank" rel="noopener"><img src="../thumbs/2612.47040.jpg" alt="First page of On Full Reptend Primes and Cyclic Numbers"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">On Full Reptend Primes and Cyclic Numbers</h1>
+        <p class="authors">Konstantin Kutsenko</p>
+        <div class="row">
+          <span class="badge">math.GM</span>
+          <span class="date">Dec 23, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.47040v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.47040" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/constcutx/lean" target="_blank" rel="noopener" title="constcutx/lean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Formalizes the DFT transfer identity, Midy zeros, and class-number instances for full-reptend digit expansions in Lean 4 with Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We characterize the full-reptend pairs $(P,b)$ for which the digits in the base-$b$ repetend of $1/P$ are exactly the standard representatives of the units modulo $b-1$: for $b\ge3$ this occurs precisely when $b=q^a+1$ and $P=q^{a-1}(q-1)+1$, where $q$ is prime and $a\ge1$; for $b\le10^4$ the only such pairs are $(3,5)$, $(7,10)$ and $(487,730)$. For an odd prime $P$ and $b\ge2$ coprime to $P$ let $T=\operatorname{ord}_P(b)$ and $C=(b^T-1)/P$; writing $X_k$, $R_k$ for the discrete Fourier transforms of the digits and remainders ($ω=e^{2πi/T}$) we prove the transfer identity $X_k=(b-ω^k)R_k/P$. All even-indexed coefficients with $0&lt;k&lt;T$ vanish (Midy&#x27;s complement); for full-reptend pairs ($T=P-1$) the odd harmonics are expressed through Dirichlet $L$-functions (equivalently, through generalized Bernoulli numbers), the middle coefficient is the classical class number formula $X_{T/2}=-(b+1)h(-P)$ ($P\equiv3\pmod4$, $P&gt;3$), and the exact spectral support is $\#\{k:X_k\ne0\}=(P+1)/2$. The transfer identity and the Midy zeros are formalized in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The paper studies the digit structure of the base-b period of 1/P for full-reptend primes. It asks which full-reptend pairs (P,b) have digit sets exactly equal to the units modulo b-1, and how the Fourier spectrum of the digits relates to classical arithmetic invariants.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Long division b r_n = d_n P + r_{n+1} gives a transfer identity X_k = (b-ω^k)R_k/P between the DFTs of the digits and of the remainders. Midy&#x27;s complement symmetry shows that all nonzero even harmonics vanish. Odd harmonics are expressed through Dirichlet L-functions and generalized Bernoulli numbers. The transfer identity, the Midy zeros and class-number instances are formalized in Lean 4 against Mathlib; the analytic steps are not formalized.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.47040/dft_spectrum_7.png" alt=""><figcaption>Figure 3: DFT spectrum of the digits of 1/7 in base 10: all even-indexed coefficients with 0&lt;k&lt;T vanish by Midy’s complement; the middle harmonic satisfies |X_{3}|^{2}=121=((b+1)h(-7))^{2} (Section 4 ).</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The digit set equals U_{b-1} exactly when b=q^a+1 and P=q^{a-1}(q-1)+1 for a prime q. For b≤10^4 the only such pairs are (3,5), (7,10) and (487,730). The middle coefficient equals -(b+1)h(-P), and the spectral support has size (P+1)/2.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.47040/vedic_square.png" alt=""><figcaption>Figure 4: Vedic square V(i,j)=\mathrm{dr}(i\cdot j) modulo 9. Its first row is (1,2,3,\ldots,9) ; restricted to the units (\mathbb{Z}/9\mathbb{Z})^{\times} it is (1,2,4,5,7,8) — exactly the digit set of 142857 (Section 5 ).</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Result</th><th>File</th><th>Declaration</th></tr></thead><tbody><tr><td>Transfer identity</td><td>dft_transfer.lean</td><td>DftTransfer.dt_main</td></tr><tr><td>Midy zeros</td><td>dft_transfer.lean</td><td>DftTransfer.dt_midy_X_zero, dt_midy_R_zero</td></tr><tr><td>Class number</td><td>param_full_close.lean</td><td>ParamFullClose.main_theorem</td></tr><tr><td>Instances (7,10),(19,10)</td><td>x_alt_class_number.lean</td><td>XAltClassNumber.xcn_X7, xcn_X19</td></tr></tbody></table><div class="tbl-cap">Lean declarations accompanying key results</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

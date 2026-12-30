@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact Probability Powering from Samples Alone at the Collision Scale · Papers With Lean</title>
+<meta name="description" content="How can we sample exactly at temperature $1/k$ when we can draw samples from an unknown discrete distribution but cannot evaluate its probabilities? For a fixed integer $k \geq 2$, the goal is to draw each outcome $i$ with probability proportional to $p_i^k$. Classical rejection…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exact Probability Powering from Samples Alone at the Collision Scale">
+<meta property="og:description" content="How can we sample exactly at temperature $1/k$ when we can draw samples from an unknown discrete distribution but cannot evaluate its probabilities? For a fixed integer $k \geq 2$, the goal is to draw each outcome $i$ with probability proportional to $p_i^k$. Classical rejection…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.47133.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.47133.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.47133v1" target="_blank" rel="noopener"><img src="../thumbs/2612.47133.jpg" alt="First page of Exact Probability Powering from Samples Alone at the Collision Scale"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Exact Probability Powering from Samples Alone at the Collision Scale</h1>
+        <p class="authors">Xianquan Yan, Kehan Liu, Zhaoyun Chen, Kenji Kawaguchi, Ching Hua Lee</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 29, 2026 · v1</span>
+          <span class="badge">stat.CO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.47133v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.47133" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/sarinstein-yan/exact-probability-powering" target="_blank" rel="noopener" title="sarinstein-yan/exact-probability-powering">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All theorems, lemmas, and propositions on exact collision-based probability powering are formally verified in Lean 4 with Mathlib, sorry-free, with public code.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">How can we sample exactly at temperature $1/k$ when we can draw samples from an unknown discrete distribution but cannot evaluate its probabilities? For a fixed integer $k \geq 2$, the goal is to draw each outcome $i$ with probability proportional to $p_i^k$. Classical rejection sampling keeps an outcome when $k$ fresh samples agree. It is exact but needs $Θ(n^{k-1})$ samples on average for $n$ equally likely outcomes. Returning the first outcome to appear $k$ times needs only $Θ(n^{1-1/k})$ samples but can be biased on nonuniform inputs. We show that exact sampling is possible at this collision scale. We construct a random map from the first $k$-fold collision and the other outcomes observed before it, and prove that the map preserves the target distribution. Our sampler, Collision-map CFTP, composes independent maps backward in time until all starting labels yield the same output. It requires no knowledge of the support, which may be countably infinite. Every sampler that is exact for every input distribution must observe its output at least $k$ times before returning it. The expected waiting time for the first $k$-fold collision therefore gives a lower bound. Our expected cost matches this bound on every input up to a factor depending only on $k$. For $k=2$, the factor is below $11$ and tends to $8/3$ on large uniform inputs. With about a million equally likely outcomes, our sampler uses about 3,400 samples per output, compared with 2,100,000 for rejection. At $k=4$ on empirical distributions of language-model answers, the ratio of mean generation costs for rejection and our sampler ranges from 16 to 384 across the settings tested. All theorems are formally verified in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The goal is to sample exactly from the powered distribution proportional to p_i^k using only IID samples from an unknown discrete distribution, without evaluating probabilities. Classical rejection sampling is exact but costs Θ(n^{k-1}) samples on uniform inputs. Returning the first k-fold collision is cheap but biased.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Each first k-fold collision block, together with the other labels seen before it, defines a random map whose induced Markov chain is reversible with stationary law q_k. Collision-map CFTP composes independent such maps backward in time until all starting labels coalesce. A matching instancewise lower bound shows that any universal exact sampler must observe its output k times. All results are machine-checked in Lean 4 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Expected cost is within a k-dependent constant of the first k-fold collision time on every input (below 11 for k=2, tending to 8/3 on large uniform inputs). With about a million equally likely outcomes it uses about 3,400 samples versus 2,100,000 for rejection. At k=4 on language-model answer distributions it is 16 to 384 times cheaper than rejection.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
