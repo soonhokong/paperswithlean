@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine-Checked Lower Bounds for Private and Byzantine-Robust Aggregation · Papers With Lean</title>
+<meta name="description" content="Robust aggregation rules for federated learning come with upper bounds on their error. Lower bounds, which hold for every rule, show when no better rule exists and what privacy and Byzantine robustness cost together. We give machine-checked lower bounds for Byzantine-robust and…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Machine-Checked Lower Bounds for Private and Byzantine-Robust Aggregation">
+<meta property="og:description" content="Robust aggregation rules for federated learning come with upper bounds on their error. Lower bounds, which hold for every rule, show when no better rule exists and what privacy and Byzantine robustness cost together. We give machine-checked lower bounds for Byzantine-robust and…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.45690.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.45690.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.45690v1" target="_blank" rel="noopener"><img src="../thumbs/2612.45690.jpg" alt="First page of Machine-Checked Lower Bounds for Private and Byzantine-Robust Aggregation"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Machine-Checked Lower Bounds for Private and Byzantine-Robust Aggregation</h1>
+        <p class="authors">Anuj Sharma, Kunal Parewa, Suresh Kumar</p>
+        <div class="row">
+          <span class="badge">cs.CR</span>
+          <span class="date">Dec 28, 2026 · v1</span>
+          <span class="badge">cs.IT</span> <span class="badge">cs.LO</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.45690v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.45690" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Machine-checks minimax lower bounds for Byzantine-robust and differentially private aggregation in Lean 4 on Mathlib, building Le Cam, KL, Pinsker, Assouad and Fano tooling.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Robust aggregation rules for federated learning come with upper bounds on their error. Lower bounds, which hold for every rule, show when no better rule exists and what privacy and Byzantine robustness cost together. We give machine-checked lower bounds for Byzantine-robust and differentially private aggregation, in Lean 4 on top of Mathlib, with no unproved steps and only the three standard axioms. First, with $n$ clients the breakdown point is $n/2$ in two senses: no rule is accurate once half the clients are corrupted, every translation-equivariant rule breaks down there, and below it the trimmed mean is exact on agreeing honest clients and bounded under replacement. Second, against $f$ Byzantine clients a probability-free two-worlds argument gives the error floor $(σ/2)\sqrt{f/(n-2f)}$ under an honest variance budget $σ^2$, for deterministic rules and randomized mechanisms; an oblivious adversary already forces it, and it grows without bound as $2f\to n$. Third, for a single mechanism that is $\varepsilon$-differentially private and accurate to within $s$ with confidence $p$ against $f$ Byzantine clients on data in a ball of radius $R$, we prove that the costs add: $\min((f+k)R/(n-f), σ\sqrt{(f+k)/(n-2f-k)})\le 2s$ for every $k$ with $0&lt;f+k$, $2f+k&lt;n$ and $e^{k\varepsilon}(1-p)&lt;p$, so privacy costs about as much as $\log(p/(1-p))/\varepsilon$ extra corrupted clients. Beneath these sits a reusable toolkit: Le Cam&#x27;s two-point testing and minimax-risk bounds; KL divergence, Pinsker&#x27;s inequality and tensorization for the clean-sample Gaussian floor $Ω(σ/\sqrt n)$; Assouad&#x27;s lemma; the arithmetic core of Fano&#x27;s bound; capacity bounds for quantized and private mechanisms from one packing lemma; a Gilbert-Varshamov code behind the exponent of the $d R/(n\varepsilon)$ private mean-estimation rate; and a high-probability form of the two-point floor.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Robust aggregation rules for federated learning have upper bounds on their error. Lower bounds that hold for every rule, including the combined cost of privacy and Byzantine robustness, were lacking in machine-checked form.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Aggregation rules are modeled as functions on client reports and the bounds are proved in Lean 4 on Mathlib, with no unproved steps and only the standard axioms. The breakdown threshold uses deterministic two-worlds indistinguishability arguments, and the error floor under a variance budget uses a probability-free argument. Supporting tools are built from scratch: Le Cam&#x27;s two-point method, KL divergence, Pinsker&#x27;s inequality, tensorization, Assouad&#x27;s lemma, the arithmetic core of Fano, a packing lemma for capacity bounds, and a Gilbert-Varshamov code. The work forms the lower-bound layer of the Lean4FL library.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">No rule is accurate once 2f &gt;= n, and the trimmed mean is exact below this threshold. Against f Byzantine clients the error floor is (σ/2)√(f/(n−2f)), for deterministic rules and randomized mechanisms. For mechanisms that are both ε-differentially private and robust, the costs add, so privacy costs about log(p/(1−p))/ε extra corrupted clients.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
