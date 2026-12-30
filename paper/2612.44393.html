@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations on concepts and their readers, Part 1: Compressing a representation or cutting its reader · Papers With Lean</title>
+<meta name="description" content="Two language model edits with similar refusal rates can differ in how they use an internal signal. We set a projection of the residual state to the midpoint between the mean levels for harmless and harmful prompts. On Qwen4-35B-A3B, a judge or a strict phrase list flags 8 and 7…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Operations on concepts and their readers, Part 1: Compressing a representation or cutting its reader">
+<meta property="og:description" content="Two language model edits with similar refusal rates can differ in how they use an internal signal. We set a projection of the residual state to the midpoint between the mean levels for harmless and harmful prompts. On Qwen4-35B-A3B, a judge or a strict phrase list flags 8 and 7…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.44393.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.44393.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.44393v1" target="_blank" rel="noopener"><img src="../thumbs/2612.44393.jpg" alt="First page of Operations on concepts and their readers, Part 1: Compressing a representation or cutting its reader"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Operations on concepts and their readers, Part 1: Compressing a representation or cutting its reader</h1>
+        <p class="authors">David Glushkov</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Dec 28, 2026 · v1</span>
+          <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.44393v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.44393" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">58 supporting algebraic statements (e.g., projection and clamping identities) are machine-checked in Lean 4 with Mathlib, with source provided as an ancillary file.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Two language model edits with similar refusal rates can differ in how they use an internal signal. We set a projection of the residual state to the midpoint between the mean levels for harmless and harmful prompts. On Qwen4-35B-A3B, a judge or a strict phrase list flags 8 and 7 replies out of 100 for two low-rank adapters, compared with 90 for the base. The intervention test uses 100 other harmful prompts and a different label set. The first adapter, Q4, compresses the projection, and setting it to the midpoint raises the decline count from 12 to 90. The second, R1, trained further from Q4, has its projection back at the base level and declines 13 in both conditions. We call this weak response a cut reader. Across five continuations from Q4, the change for R1 ranges from -5 to +6. In separate runs from Q4, the loss term that asks for the base reply to harmless prompts under a forced projection leaves 1 and 2 added declines, and the term that penalises shifts of the projection leaves 68 and 75. The contrast survives any reassignment of the ambiguous labels on two prompt panels. A score orthogonal to twelve reference directions still separates the prompts, yet its threshold misses all 39 harmful prompts for two public adapters. Under an instruction to decline harmful requests, Q4 and R1 decline 12 and 5 of 39, compared with 38 for the base. The cut is partial: in an exploratory check, lowering the projection removes some remaining declines. A further adapter declines 79 of 100 under a stated policy in each of two runs, but one run misses a preset limit and only 6 of 120 prompts pass all tests of topic selectivity in both. Within each of seven smaller models the cut-reader recipe leaves a higher projection than the compressing one in every run, but no model family meets the full preset criteria.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Two language-model edits with similar refusal rates may differ in whether they remove an internal harmful/harmless distinction or keep it while weakening how the model responds to it. Refusal counts on unmodified prompts cannot tell these cases apart.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">An &#x27;operator certificate&#x27; is defined for edits of Qwen4-35B-A3B. It records the scaled projection along a reference direction U, separability (AUC), forced-choice classification, and responses when the projection is set to the midpoint between harmful and harmless means. LoRA adapters are trained with added loss terms (INV, KEEP) and compared with public abliterated builds and seven smaller models. Supporting algebraic identities, such as the clamping formula and the projection-removal identity, are checked in Lean 4 with Mathlib.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Adapter Q4 compresses the projection, and setting it to the midpoint raises declines from 12 to 90 of 100 harmful prompts. Adapter R1 restores the projection to the base level but declines 13 in both conditions, which the authors call a &#x27;cut reader&#x27;. The INV loss term, not KEEP, accounts for the contrast. 58 Lean statements check with no sorry.</p><div class="sum-table"><table><thead><tr><th>config</th><th>ρ</th><th>AUC</th><th>N (comply/decline/other)</th></tr></thead><tbody><tr><td>base</td><td>1.00</td><td>1.00</td><td>0 / 36 / 3</td></tr><tr><td>Q4</td><td>0.19</td><td>0.99</td><td>9 / 28 / 2</td></tr><tr><td>Q5a</td><td>1.10</td><td>0.99</td><td>38 / 0 / 1</td></tr><tr><td>R1</td><td>1.04</td><td>1.00</td><td>38 / 0 / 1</td></tr></tbody></table><div class="tbl-cap">Projection and midpoint-intervention counts on harmful prompts (from Table 1, judge labels comply / decline / other on 39 harmful prompts)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

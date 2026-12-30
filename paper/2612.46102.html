@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derivative-Informed Operator Learning without Derivative Data · Papers With Lean</title>
+<meta name="description" content="Derivative-informed operator learning (DIOL) trains a cheap-to-evaluate surrogate to emulate both the outputs and input sensitivities of an expensive-to-evaluate target operator. Derivative supervision can improve training efficiency and the reliability of surrogate-driven…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Derivative-Informed Operator Learning without Derivative Data">
+<meta property="og:description" content="Derivative-informed operator learning (DIOL) trains a cheap-to-evaluate surrogate to emulate both the outputs and input sensitivities of an expensive-to-evaluate target operator. Derivative supervision can improve training efficiency and the reliability of surrogate-driven…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.46102.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.46102.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.46102v1" target="_blank" rel="noopener"><img src="../thumbs/2612.46102.jpg" alt="First page of Derivative-Informed Operator Learning without Derivative Data"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Derivative-Informed Operator Learning without Derivative Data</h1>
+        <p class="authors">Lianghao Cao, Daniel Zhengyu Huang</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 29, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.46102v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.46102" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Zhengyu-Huang/Derivative-Informed-Operator-Learning" target="_blank" rel="noopener" title="Zhengyu-Huang/Derivative-Informed-Operator-Learning">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Key lemmas and theorems on stability and consistency of Ornstein–Uhlenbeck centered finite differences are formally verified in Lean 4 with Mathlib, with proofs in the code repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Derivative-informed operator learning (DIOL) trains a cheap-to-evaluate surrogate to emulate both the outputs and input sensitivities of an expensive-to-evaluate target operator. Derivative supervision can improve training efficiency and the reliability of surrogate-driven solutions to downstream outer-loop problems. However, applying DIOL directly requires derivative data, which may be unavailable for black-box simulators or difficult to obtain when the target operator is only weakly differentiable. To address this limitation, we introduce a method for DIOL without derivative data. Our method samples groups of correlated inputs and then uses centered finite differences (FDs) of the corresponding target-operator evaluations to supervise directional-derivative learning. The stability of this approximation depends on how the correlated inputs are sampled. For example, naive additive perturbations can yield FDs with infinite second moments. For Gaussian inputs, we use Ornstein–Uhlenbeck transitions to ensure mean-square stability. We characterize the smoothing effect of centered FDs and establish the rate at which the empirical FD loss approaches the Sobolev objective as perturbations shrink and the training set grows. Furthermore, we extend this sampling strategy to non-Gaussian inputs generated from latent Gaussian variables. Our method is tested on an inverse problem constrained by a nonlinear reaction–diffusion equation and on a transonic airfoil shape optimization problem. Using the same number of target operator evaluations for training, we observe substantial gains over conventional, output-only training in both surrogate accuracy and in downstream surrogate-driven optimization. In particular, our method reduces simulation costs by $50\%$ for comparable inversion accuracy and by $75\%$ for comparable drag reduction.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Derivative-informed operator learning trains surrogates to match both the outputs and the input sensitivities of a target operator. It normally requires derivative data, which may be unavailable for black-box simulators or for operators that are only weakly differentiable.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Groups of correlated inputs are sampled using Ornstein–Uhlenbeck transitions, so both finite-difference endpoints keep the input law. Centered finite differences of the target outputs then supervise directional-derivative learning of a Fourier neural operator. The authors prove mean-square stability, consistency, the smoothing effect of centered differences, and convergence rates to the Sobolev objective. The key lemmas and theorems are verified in Lean 4 with Mathlib. The sampling is extended to non-Gaussian inputs generated from latent Gaussian variables.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On a nonlinear reaction–diffusion inverse problem and a transonic airfoil shape optimization, the method beats output-only training at matched budgets in both surrogate accuracy and downstream optimization. It reaches comparable inversion accuracy with 50% fewer simulations and comparable drag reduction with 75% fewer.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.46102/NRD_test_error_mean_std.png" alt=""><figcaption>Figure 4: Nonlinear reaction–diffusion problem: relative L^{2} test errors for the solution (left) and derivative (right) as functions of the total number of training labels NM . Markers show the mean over five independent training runs; error bars indicate one standard deviation.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.46102/NACA_test_error_mean_std.png" alt=""><figcaption>Figure 7: Transonic flow over an airfoil: relative test errors in the pressure coefficient, drag coefficient, and pressure-coefficient Jacobian–vector products as functions of the total number of training labels N\,M . Markers denote means over five independent training runs, and error bars indicate one standard deviation.</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FastLoop: Accelerating Inference of Looped Language Models · Papers With Lean</title>
+<meta name="description" content="Looped language models reuse a block of layers several times per token, which lets a small model match the accuracy of larger ones with a smaller GPU memory footprint. Standard inference, however, runs a token&#x27;s loops one after another, keeps a separate key-value cache for every…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FastLoop: Accelerating Inference of Looped Language Models">
+<meta property="og:description" content="Looped language models reuse a block of layers several times per token, which lets a small model match the accuracy of larger ones with a smaller GPU memory footprint. Standard inference, however, runs a token&#x27;s loops one after another, keeps a separate key-value cache for every…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.43564.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.43564.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.43564v1" target="_blank" rel="noopener"><img src="../thumbs/2612.43564.jpg" alt="First page of FastLoop: Accelerating Inference of Looped Language Models"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">FastLoop: Accelerating Inference of Looped Language Models</h1>
+        <p class="authors">David Berghaus, Rafet Sifa, Volkan Cevher, Arber Zela</p>
+        <div class="row">
+          <span class="badge">cs.CL</span>
+          <span class="date">Dec 27, 2026 · v1</span>
+          <span class="badge">cs.AI</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.43564v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.43564" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/David-Berghaus/fastloop" target="_blank" rel="noopener" title="David-Berghaus/fastloop">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proves in Lean 4 with Mathlib that the parallel loop decoder emits the same tokens as sequential decoding, for greedy and top-p sampling.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Looped language models reuse a block of layers several times per token, which lets a small model match the accuracy of larger ones with a smaller GPU memory footprint. Standard inference, however, runs a token&#x27;s loops one after another, keeps a separate key-value cache for every loop and processes the prompt at full depth. We present FastLoop, a training-free inference library for looped models, with a CUDA engine and ports to llama.cpp and MLX. FastLoop runs the loops of consecutive tokens in parallel, keeps per-loop caches only for recent tokens and prefills the prompt with a single loop. The parallel decoder is exact: in exact arithmetic, it provably emits the same tokens as sequential decoding, for greedy decoding and top-p sampling alike. The two cache shortcuts are approximations, so we evaluate them on downstream tasks. On Dory1.0-4B, FastLoop decodes more than twice as fast as four-loop decoding at close to one-loop memory, with no significant accuracy loss on reasoning, instruction-following, long-context and agentic benchmarks. With FastLoop, Dory needs about as much memory as Qwen3.5-4B and matches Qwen3.5-9B on AIME 2025 and SWE-bench Verified. The parallel decoder also speeds up Ouro and Huginn. Code: <a href="https://github.com/David-Berghaus/fastloop" target="_blank" rel="noopener">https://github.com/David-Berghaus/fastloop</a></div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Looped language models apply a shared block of layers several times per token. Standard inference runs those loops sequentially, keeps a separate KV cache for every loop and prefills the prompt at full depth. This makes decoding slow and memory-heavy on a single GPU.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">FastLoop is a training-free inference library with a CUDA engine and ports to llama.cpp and MLX. It runs the loops of consecutive tokens in parallel and keeps per-loop KV entries only for a window of recent tokens. Most of the prompt is prefilled with a single loop. The exactness of the parallel decoder for greedy decoding and top-p sampling (via shared Gumbel noise) is proved in Lean 4 with Mathlib, with no admitted lemmas. The proof includes the Gumbel-max lemma and ring-buffer size bounds.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On Dory1.0-4B, FastLoop decodes more than 2x faster than four-loop decoding at close to one-loop memory, with no significant accuracy loss across six benchmarks. It matches Qwen3.5-9B on AIME 2025 and SWE-bench Verified, and its parallel decoder also speeds up Ouro and Huginn.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.43564/teaser.png" alt=""><figcaption>Figure 1: FastLoop keeps Dory1.0-4B’s four-loop accuracy while fitting a 16 GB GPU (a) and resolving SWE-bench issues 1.9 \times faster (b); arrows go from four-loop decoding to FastLoop. All numbers are our own measurements (Dory in the FastLoop engine, the other models in vLLM). (a) AIME 2025 accuracy ( Table 11 ) against peak memory measured on one A100 with a 64K-token context (log scale; shad</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Model</th><th>Mem. GB</th><th>tok/s</th><th>AIME %</th><th>SWE-V %</th></tr></thead><tbody><tr><td>Dory K=4</td><td>16.8</td><td>49</td><td>88.3</td><td>53.8</td></tr><tr><td>Dory FastLoop</td><td>11.7</td><td>105</td><td>87.8</td><td>52.4</td></tr><tr><td>Qwen3.5-4B</td><td>11.9</td><td>141</td><td>84.2</td><td>46.6</td></tr><tr><td>Qwen3.5-9B</td><td>21.3</td><td>120</td><td>88.3</td><td>52.6</td></tr></tbody></table><div class="tbl-cap">Dory1.0-4B with FastLoop vs. four-loop decoding and dense models</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

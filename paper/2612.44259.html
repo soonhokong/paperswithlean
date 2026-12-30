@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which functions do neural networks get wrong? A census of small networks on Boolean functions · Papers With Lean</title>
+<meta name="description" content="A neural network can fit every example shown and still be wrong on nearly every unseen one, and it is hard to tell whether data, code or the problem itself is to blame. Averaged over all problems, every learning method is right half the time, so each must fail on some; which…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which functions do neural networks get wrong? A census of small networks on Boolean functions">
+<meta property="og:description" content="A neural network can fit every example shown and still be wrong on nearly every unseen one, and it is hard to tell whether data, code or the problem itself is to blame. Averaged over all problems, every learning method is right half the time, so each must fail on some; which…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.44259.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.44259.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.44259v1" target="_blank" rel="noopener"><img src="../thumbs/2612.44259.jpg" alt="First page of Which functions do neural networks get wrong? A census of small networks on Boolean functions"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Which functions do neural networks get wrong? A census of small networks on Boolean functions</h1>
+        <p class="authors">Miit Daga, Swarna Priya Ramu</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 28, 2026 · v1</span>
+          <span class="badge">cs.NE</span> <span class="badge">stat.ML</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.44259v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.44259" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/researchbackup27-sudo/boolean-census" target="_blank" rel="noopener" title="researchbackup27-sudo/boolean-census">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All theorems, lemmas and propositions, including the exact network price of &#x27;sorted&#x27; via 512 sign patterns, are formalized and proved in Lean 4 with Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A neural network can fit every example shown and still be wrong on nearly every unseen one, and it is hard to tell whether data, code or the problem itself is to blame. Averaged over all problems, every learning method is right half the time, so each must fail on some; which ones is known mainly for single functions such as parity. We map where small networks fail over all 4.3 billion Boolean functions of four and five inputs, one per symmetry type, and show that most of their answers can be predicted without training. A one-hidden-layer network sees a function&#x27;s table without one row and predicts that row. Asked whether four bits are in order, rising or falling, tanh networks with 16 units get 1% of hidden rows right and ReLU networks 74%; another function shows the reverse. With half the rows hidden this contrast largely fades. The network tends to choose the completed table that takes less weight to fit. On random five-input functions this price rule matches 78% of tanh and 85% of ReLU answers, a low-degree least-squares fit 75% and 83%. A rule based on starting weights gains on it with width and loses with longer training; on five inputs, a vote of neighbouring rows predicts wide, briefly trained tanh networks better than either. A poor held-out score on a nearly complete binary table can come from function and activation alone, though such functions were uncommon in 32 real data sets.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Averaged over all functions, every learner is right half the time on unseen inputs, so each must fail somewhere. Which Boolean functions small neural networks get wrong was known mainly for single cases such as parity.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">One-hidden-layer tanh and ReLU networks are trained on one representative of every NPN type of four- and five-input Boolean functions, with rows hidden, and their answers on the hidden rows are recorded. These answers are compared with a &#x27;price&#x27; rule (the completion needing less weight to fit), a kernel rule, and a mix of both. Supporting theorems are proved on paper and also in Lean 4 with Mathlib, with no gaps and only the standard axioms. The 512 sign patterns found by computer for the &#x27;sorted&#x27; function are checked case by case in Lean.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Accuracies range from nearly 0% to 100% across function types. On &#x27;sorted&#x27;, tanh networks get about 1% of hidden rows right and ReLU networks about 74%. On random five-input functions the price rule matches 78% of tanh and 85% of ReLU answers; a mix of price and kernel rules predicts 88.6% and 92.5% for wide networks on new functions.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.44259/fig4_census.png" alt=""><figcaption>Figure 4: Accuracy varies between functions by more than chance. (a) Number of hidden rows, out of 32, that the networks get right, over all five-input functions, against independent coin flips. (b) The same number for both activations at once; the grey line marks equal numbers. Width 16, one random start per hidden row.</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Function</th><th>tanh</th><th>ReLU</th></tr></thead><tbody><tr><td>sorted (1bd8)</td><td>0.9</td><td>74.3</td></tr><tr><td>1be4</td><td>1.2</td><td>45.8</td></tr><tr><td>18e7</td><td>73.0</td><td>3.0</td></tr><tr><td>parity (6996)</td><td>37.1</td><td>8.0</td></tr></tbody></table><div class="tbl-cap">Accuracy on hidden rows (%) at width 16, one row hidden, for selected four-input types</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

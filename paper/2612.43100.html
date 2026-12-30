@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One More Fit Can Eliminate Variance Overestimation in Cross-Validated Model Comparison · Papers With Lean</title>
+<meta name="description" content="A standard cross-validation table scores each observation once, making a benign fold-wide shift in paired loss differences nearly indistinguishable from cross-fold error coupling. Keeping the original risk-difference estimate and realized fold-average target unchanged, any…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One More Fit Can Eliminate Variance Overestimation in Cross-Validated Model Comparison">
+<meta property="og:description" content="A standard cross-validation table scores each observation once, making a benign fold-wide shift in paired loss differences nearly indistinguishable from cross-fold error coupling. Keeping the original risk-difference estimate and realized fold-average target unchanged, any…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.43100.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.43100.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.43100v1" target="_blank" rel="noopener"><img src="../thumbs/2612.43100.jpg" alt="First page of One More Fit Can Eliminate Variance Overestimation in Cross-Validated Model Comparison"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">One More Fit Can Eliminate Variance Overestimation in Cross-Validated Model Comparison</h1>
+        <p class="authors">Hongyi Luo, Qing Cheng, Daniel Cremers, Liqiu Meng</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 27, 2026 · v1</span>
+          <span class="badge">stat.ME</span> <span class="badge">stat.ML</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.43100v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.43100" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/bghjmn32/onefit-cv" target="_blank" rel="noopener" title="bghjmn32/onefit-cv">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Core finite-sample variance-control results (Theorems 1, 2, 3a, D.3a) are mechanized in a Lean 4/Mathlib library with 0 sorry and independent kernel checking.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A standard cross-validation table scores each observation once, making a benign fold-wide shift in paired loss differences nearly indistinguishable from cross-fold error coupling. Keeping the original risk-difference estimate and realized fold-average target unchanged, any nonnegative table-only estimator with global expected variance control across symmetric algorithms incurs a worst-case expected variance ratio of at least about 4.52 on 10-fold additive shifts with 200 observations per fold. Adding one prespecified overlapping fit per model (OneFit) scores selected observations twice so differencing and within-cell centering cancel fold-wide shifts, preserving global expected variance control while remaining exact in expectation on additive shifts. In five-fold Gaussian nested least squares with two added variables and unknown signal across the unit ball, OneFit achieves certified uniform asymptotic coverage and adaptive expected length without estimating the signal. Across tabular, classification, and sparse regression benchmarks, OneFit repairs severe undercoverage of standard within-fold intervals, increases directional detections over no-refit bounds sharing the same global variance guarantee, and retains most detections of nested cross-validation at a small fraction of its refitting cost.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">In K-fold cross-validated model comparison, standard within-fold variance estimates ignore cross-fold error covariance and produce undercovering intervals. Table-only estimators with global variance control must greatly overestimate variance, since a benign fold-wide shift cannot be distinguished from cross-fold coupling.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">OneFit adds one prespecified extra validation fold and refits each model once. Overlap cells are scored twice, and differencing plus within-cell centering cancel fold-wide shifts, giving a nonnegative overlap spread Q that is added to the within-fold variance. A low-end stopping rule skips the refit when the interval would contain zero regardless. Core finite-sample results are formalized in Lean 4 with Mathlib, using only the three standard axioms, and checked by the Lean kernel, leanchecker and nanoda.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Any nonnegative table-only estimator incurs a worst-case expected variance ratio of at least about 4.52 at K=10, b=200, while OneFit preserves expected variance control with ratio 1 on additive shifts. On benchmarks, OneFit repairs undercoverage (3.31% miscoverage vs. 10.93% naive on 96 tabular settings), and low-end stopping skips 62.8% of extra fits with zero disagreements.</p><div class="sum-table"><table><thead><tr><th>Suite</th><th>OneFit</th><th>No-refit</th><th>Fixed m_K</th><th>Naive</th></tr></thead><tbody><tr><td>Primary 7 pairs (10,500)</td><td>1.80</td><td>0.10</td><td>1.46</td><td>8.38</td></tr><tr><td>96-setting tabular (28,800)</td><td>3.31</td><td>1.82</td><td>3.10</td><td>10.93</td></tr><tr><td>Lasso synthetic</td><td>4.10</td><td>0.01</td><td>0.83</td><td>6.84</td></tr></tbody></table><div class="tbl-cap">Miscoverage % (nominal 5%) across benchmark suites</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

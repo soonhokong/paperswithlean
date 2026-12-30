@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolving Solver-Hard SMT Queries with Large Language Models and Lean · Papers With Lean</title>
+<meta name="description" content="Satisfiability modulo theories (SMT) solvers underpin automated verification, but some queries remain undecided at any practical time limit because they need reasoning that solver search does not find, such as induction, a modular argument, or a satisfying model with an infinite…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Resolving Solver-Hard SMT Queries with Large Language Models and Lean">
+<meta property="og:description" content="Satisfiability modulo theories (SMT) solvers underpin automated verification, but some queries remain undecided at any practical time limit because they need reasoning that solver search does not find, such as induction, a modular argument, or a satisfying model with an infinite…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.42670.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.42670.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.42670v1" target="_blank" rel="noopener"><img src="../thumbs/2612.42670.jpg" alt="First page of Resolving Solver-Hard SMT Queries with Large Language Models and Lean"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Resolving Solver-Hard SMT Queries with Large Language Models and Lean</h1>
+        <p class="authors">Xintong Zhou</p>
+        <div class="row">
+          <span class="badge">cs.LO</span>
+          <span class="date">Dec 19, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a> <a class="tag c-teal" href="../#tag=tooling">tooling</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.42670v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.42670" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Uses an LLM to generate Lean proofs of hints, models, or refutations for solver-hard SMT queries; proofs are replayed in the Lean kernel for certification.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Satisfiability modulo theories (SMT) solvers underpin automated verification, but some queries remain undecided at any practical time limit because they need reasoning that solver search does not find, such as induction, a modular argument, or a satisfying model with an infinite domain. We present Souffleur, which resolves such solver-hard queries by combining the solver, a large language model (LLM), and the Lean theorem prover, without trusting the LLM. The LLM proposes hints and candidate models, the solver tests and checks them, and Lean proves only what the solver cannot, from a single hint to the whole query. Every answer follows one of four certification routes that we prove sound for both satisfiable and unsatisfiable answers. A judge treats each Lean proof as an untrusted program: it compares the exported proof against the translator&#x27;s statement and replays it in the Lean kernel. On 858 solver-hard queries from 54 SMT-LIB logics, which no SMT-COMP entrant solved in under 60 seconds, Souffleur resolves 767 within 20 minutes, including 568 queries that no SMT-COMP entrant has solved. A portfolio of state-of-the-art solvers decides 128 in the same time.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Some SMT queries stay undecided at any practical time limit because they need reasoning that solver search does not find, such as induction, modular arguments, or models over infinite domains. LLM-proposed steps can be wrong, and the solver often cannot verify them.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Souffleur combines an SMT solver, an LLM, and Lean, and does not trust the LLM. The LLM proposes hints, candidate models, and Lean proofs. The solver tests hints and checks models, and Lean proves only what the solver cannot. Answers follow four certification routes (hint, smtlib-model, lean-refutation, lean-model) proved sound. A judge compares each exported Lean proof against the translator&#x27;s statement and replays it in the Lean kernel.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On 858 solver-hard queries from 54 SMT-LIB logics, Souffleur resolves 767 within 20 minutes, including 568 that no SMT-COMP entrant has solved. A portfolio of cvc5, Z3, Bitwuzla, and Vampire decides 128 in the same time.</p><div class="sum-table"><table><thead><tr><th>Route</th><th>Answers</th><th>Median Minutes</th></tr></thead><tbody><tr><td>smtlib-model</td><td>339</td><td>1.5</td></tr><tr><td>hint (unsat, with hints)</td><td>251</td><td>3.6</td></tr><tr><td>lean-model</td><td>114</td><td>7.9</td></tr><tr><td>hint (no hints)</td><td>30</td><td>0.3</td></tr><tr><td>lean-refutation</td><td>13</td><td>2.1</td></tr></tbody></table><div class="tbl-cap">Answers by certification route</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
