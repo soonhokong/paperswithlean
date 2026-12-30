@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity Learning Beyond Constant Passes · Papers With Lean</title>
+<meta name="description" content="Let $x,a_1,\ldots,a_m$ be independent uniform vectors in $\mathbb{F}_2^n$. How much space is needed to recover $x$ with probability at least $2/3$ from the pairs $(a_i,a_i\cdot x)$ in $P$ passes in the same order? For all sufficiently large $n$ and $n+1\le m\le2^{\lfloor…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Parity Learning Beyond Constant Passes">
+<meta property="og:description" content="Let $x,a_1,\ldots,a_m$ be independent uniform vectors in $\mathbb{F}_2^n$. How much space is needed to recover $x$ with probability at least $2/3$ from the pairs $(a_i,a_i\cdot x)$ in $P$ passes in the same order? For all sufficiently large $n$ and $n+1\le m\le2^{\lfloor…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.46031.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.46031.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.46031v1" target="_blank" rel="noopener"><img src="../thumbs/2612.46031.jpg" alt="First page of Parity Learning Beyond Constant Passes"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Parity Learning Beyond Constant Passes</h1>
+        <p class="authors">Chunran Zhang</p>
+        <div class="row">
+          <span class="badge">cs.CC</span>
+          <span class="date">Dec 29, 2026 · v1</span>
+          <span class="badge">cs.LG</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.46031v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.46031" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/crabnon/parity-passes" target="_blank" rel="noopener" title="crabnon/parity-passes">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The main theorems (space bounds for multi-pass parity learning) and a corollary are formalized in Lean 4, with proofs in ancillary files and a GitHub repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Let $x,a_1,\ldots,a_m$ be independent uniform vectors in $\mathbb{F}_2^n$. How much space is needed to recover $x$ with probability at least $2/3$ from the pairs $(a_i,a_i\cdot x)$ in $P$ passes in the same order? For all sufficiently large $n$ and $n+1\le m\le2^{\lfloor n/1024\rfloor}$, the answer in the ordered branching program model is $Θ(n+n^2/P)$ bits, uniformly in $P\ge1$. With only $n$ pairs even unlimited space does not suffice. Throughout this range of $m$, if the product of space and passes is $o(n^2)$, the success probability is at most $2^{-Ω(n)}$. This gives a negative answer to a question of Lyu, Tal, Wu and Yang (FOCS 2023). For the lower bound we run the passes side by side on each interval. When a likelihood ratio first exceeds a given bound, we cut the tape at the ends of the corresponding interval. For a fixed secret and prescribed boundary states the three pieces can be checked independently. For the upper bound we keep projections of successive powers of the matrix of the first $n$ rows. One extra row suffices even when this matrix is singular.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The question is how much space a P-pass ordered branching program needs to recover a secret x in F_2^n from m random linear equations (a_i, a_i·x). Lyu, Tal, Wu and Yang (FOCS 2023) asked whether n^{o(1)} passes suffice with n^{2-Ω(1)} bits.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">For the lower bound, the passes are run side by side on each interval. The tape is cut where a likelihood ratio first exceeds a threshold, and a fourth-moment state lemma bounds the probability of reaching high-likelihood states. For the upper bound, the algorithm keeps projections of successive powers of the matrix formed by the first n rows, plus one extra row. Theorems 1 and 2 and Corollary 3 are formalized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For large n and n+1 ≤ m ≤ 2^{⌊n/1024⌋}, the required space is Θ(n + n²/P) bits, uniformly in P. If space times passes is o(n²), the success probability is at most 2^{-Ω(n)}, which answers the open question negatively. The formal proof gives explicit constants: (n+n²/P)/(1+2^22) ≤ S ≤ 360(n+n²/P).</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
