@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refuting the Strong SetIntersection Conjecture · Papers With Lean</title>
+<meta name="description" content="We refute the Strong SetIntersection Conjecture, which asserts that any data structure supporting intersection reporting in time $O(T+p)$ requires $\widetildeΩ(N^2/T)$ space, where $N$ is the total size of the input sets and $p$ is the size of the reported intersection. For…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Refuting the Strong SetIntersection Conjecture">
+<meta property="og:description" content="We refute the Strong SetIntersection Conjecture, which asserts that any data structure supporting intersection reporting in time $O(T+p)$ requires $\widetildeΩ(N^2/T)$ space, where $N$ is the total size of the input sets and $p$ is the size of the reported intersection. For…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.48857.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.48857.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.48857v1" target="_blank" rel="noopener"><img src="../thumbs/2612.48857.jpg" alt="First page of Refuting the Strong SetIntersection Conjecture"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Refuting the Strong SetIntersection Conjecture</h1>
+        <p class="authors">Brandon Smith</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          <span class="badge">cs.CC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.48857v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.48857" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/BrandonSmithJ/SSI-disproof" target="_blank" rel="noopener" title="BrandonSmithJ/SSI-disproof">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 formalization of the data-structure construction, reporting correctness, and asymptotic space/time bounds in an explicit cost model, reusing an existing matrix-multiplication development.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We refute the Strong SetIntersection Conjecture, which asserts that any data structure supporting intersection reporting in time $O(T+p)$ requires $\widetildeΩ(N^2/T)$ space, where $N$ is the total size of the input sets and $p$ is the size of the reported intersection. For every fixed $0 &lt; τ&lt; 1$ and $T=\lceil N^τ\rceil$, we give a deterministic data structure on the word RAM with worst-case query time $O(T+p)$ and space $O(N^{2-\varepsilon}/T)$ words, where $\varepsilon=\min\{τ/14,(1-τ)/85\}$. The data structure can be constructed deterministically in $O(N^2)$ time within the stated space bound. This yields a polynomial improvement over the conjectured space bound throughout the entire range of polynomial search overheads, with a saving of $N^{1/99}$ at $τ=14/99$. This result also establishes a polynomial separation between the word RAM and the pointer machine for static SetIntersection reporting. The central idea is to encode the intersections of many pairs of sets in a shared array. We arrange the entries so that a query can isolate the contribution of a particular pair by subtracting a sum of outer products, evaluated efficiently using exact rectangular matrix multiplication. The resulting entries are sums of edge labels at the vertices of a forest, from which the common elements are recovered by successive leaf deletions. We provide a Lean 4 formalization of the combinatorial construction, reporting correctness, and asymptotic bounds in an explicit array and loop cost model, incorporating an existing formalization of the required matrix multiplication theorem.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Strong SetIntersection Conjecture asserts that any static index reporting the intersection of two sets in time O(T+p) needs roughly N^2/T space. The paper aims to refute this conjecture on the word RAM.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Intersections of many pairs of sets are encoded in a shared array. A query isolates its own pair&#x27;s contribution by subtracting a sum of outer products, computed with exact rectangular matrix multiplication. The common elements are then recovered from forest edge-label sums by successive leaf deletions. The combinatorial construction, reporting correctness, and asymptotic bounds are formalized in Lean 4 in an explicit array and loop cost model, building on Uznański&#x27;s Lean development of exact matrix multiplication; the proofs contain no admitted statements.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">A deterministic structure with query time O(T+p) and space O(N^{2-ε}/T) for every fixed 0&lt;τ&lt;1, with ε=min{τ/14,(1-τ)/85}. At τ=14/99 this gives ST=O(N^{2-1/99}), and it yields a polynomial separation between the word RAM and the pointer machine.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

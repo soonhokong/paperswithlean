@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling Directed Eulerian Tours in $\widetilde{O}(m)$ Time · Papers With Lean</title>
+<meta name="description" content="We sample a nearly uniform directed Eulerian tour in $\widetilde{O}(m)$ worst-case time for inverse-polynomial total variation error, where $m$ is the number of labeled arcs. This improves the $\widetilde{O}(m^{3/2})$ bound of Anari (2026). For any error $\varepsilon\in(0,1/2]$,…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sampling Directed Eulerian Tours in $\widetilde{O}(m)$ Time">
+<meta property="og:description" content="We sample a nearly uniform directed Eulerian tour in $\widetilde{O}(m)$ worst-case time for inverse-polynomial total variation error, where $m$ is the number of labeled arcs. This improves the $\widetilde{O}(m^{3/2})$ bound of Anari (2026). For any error $\varepsilon\in(0,1/2]$,…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.48814.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.48814.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.48814v1" target="_blank" rel="noopener"><img src="../thumbs/2612.48814.jpg" alt="First page of Sampling Directed Eulerian Tours in $\widetilde{O}(m)$ Time"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Sampling Directed Eulerian Tours in $\widetilde{O}(m)$ Time</h1>
+        <p class="authors">Yuyang Gao</p>
+        <div class="row">
+          <span class="badge">cs.DS</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          <span class="badge">math.CO</span> <span class="badge">math.PR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.48814v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.48814" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.48814v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Core mathematical claims, including a log-Sobolev constant bound and finite-precision guarantees, are machine-checked in Lean 4, with sources provided as arXiv ancillary files.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We sample a nearly uniform directed Eulerian tour in $\widetilde{O}(m)$ worst-case time for inverse-polynomial total variation error, where $m$ is the number of labeled arcs. This improves the $\widetilde{O}(m^{3/2})$ bound of Anari (2026). For any error $\varepsilon\in(0,1/2]$, the time is $\widetilde{O}(m\log(1/\varepsilon))$, hiding only logarithms in $m$. We use $O(m\log^2(2m))$ words. The word count is independent of precision. For binary input $q=\lceil\log_2(1/\varepsilon)\rceil$, each word has $O(\log(2m)+\log(2+q))$ bits. The same bounds hold for rooted spanning arborescences in directed Eulerian multigraphs. The starting point is Anari&#x27;s flip-and-repair walk. A flip breaks a tour into two cycles. The walk must choose uniformly among all locations that rejoin them. We change the walk so that it moves only when a maintained subset of locations contains exactly two repairs, one of which undoes the flip. Finding the other one reduces to deterministic dynamic connectivity. The subsets persist over many steps, and the evolving tour can reveal information about them. We bound this dependence by an entropy comparison that charges the cost of retaining a pair to two kinds of refresh. For larger degrees, we rewire switch networks around the current tour. This preserves the uniform law in every ideal round and keeps the network size independent of the requested accuracy.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The goal is to sample a nearly uniform directed Eulerian tour (equivalently, a rooted spanning arborescence in a directed Eulerian multigraph) faster than the previous O (m^{3/2}) bound of Anari.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Anari&#x27;s flip-and-repair walk is modified so that it moves only when a maintained subset of locations contains exactly two repairs. Finding the other repair then reduces to deterministic dynamic connectivity. The resulting dependence between the persistent subsets and the evolving tour is bounded by an entropy comparison. For larger degrees, switch networks are rewired around the current tour, which preserves the uniform law in every ideal round and keeps the network size independent of the requested accuracy. The core claims and finite-precision guarantees are checked in Lean 4.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.48814/pair-probabilities.png" alt=""><figcaption>Figure 1: Finding a pair and exposing a new pair. (a) At level \ell a fair table has \operatorname{Bin}(n,2^{-\ell}) active labels. (b) At level \ell=\log_{2}n-1 , compare one level refresh with redrawing one preassigned bit of that row. The event is a jump from at most one to exactly two labels at level \ell+1 while level \ell has at least three. These are binomial probabilities under the referen</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The sampler runs in O(m log^7(2m) log(2m/ε)) worst-case time using O(m log^2(2m)) words of space. For inverse-polynomial error this gives O (m) time, and the same bounds hold for sampling rooted arborescences. The Lean sources and verification reports are included as ancillary files.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

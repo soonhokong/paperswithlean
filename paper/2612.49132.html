@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code · Papers With Lean</title>
+<meta name="description" content="Formal verification gives LLM-generated code something rare: machine-checked evidence that the code satisfies a fixed specification. A family of benchmarks now reports how often models earn that evidence. When they report cost, it is usually a total bill, not the price of an…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code">
+<meta property="og:description" content="Formal verification gives LLM-generated code something rare: machine-checked evidence that the code satisfies a fixed specification. A family of benchmarks now reports how often models earn that evidence. When they report cost, it is usually a total bill, not the price of an…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.49132.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.49132.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.49132v1" target="_blank" rel="noopener"><img src="../thumbs/2612.49132.jpg" alt="First page of The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code</h1>
+        <p class="authors">Aditi Patodiya</p>
+        <div class="row">
+          <span class="badge">cs.SE</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-orange" href="../#tag=benchmark">benchmark</a> <a class="tag c-purple" href="../#tag=theorem-proving-ml">theorem-proving-ml</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-slate" href="../#tag=meta-study">meta-study</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.49132v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.49132" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.23827927" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Evaluates LLM generation of verified code in Lean 4 (with Mathlib), alongside Dafny and Verus, using vericoding tasks and spec-integrity audits.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Formal verification gives LLM-generated code something rare: machine-checked evidence that the code satisfies a fixed specification. A family of benchmarks now reports how often models earn that evidence. When they report cost, it is usually a total bill, not the price of an accepted function. We measure that price on a 30-task, difficulty-stratified pilot of the vericoding benchmark&#x27;s three verifier ecosystems (Dafny, Verus, Lean 4), across seven hosted models and three prompting regimes, under list-price token metering with every interval task-clustered. Three findings order the spending. Showing the model the formal specification is the cheapest intervention in the study: prompting from the natural-language description alone almost never produced verifier-accepted Verus or Lean code, and every apparent Lean success under that regime had silently dropped the required theorem, a failure a spec-integrity audit catches and acceptance rates alone do not. Verifier-feedback repair prices as a ladder with a cheap top rung: the first repair round buys more acceptance per dollar than all deeper rounds together. And the posted price list is an unreliable guide to delivered cost: on the six Lean tasks both models completed, the model listed at 1.7x its sibling&#x27;s per-token rate delivered each accepted function 2.8x cheaper, a gap carried by acceptance, all six accepted against two. Separately, hidden reasoning tokens dominate billed output where providers expose them, so the meter, not the menu, sets the bill. We propose cost per verifier-accepted function, reasoning tokens included, as the quantity benchmarks should report beside acceptance: it prices a repair round against the acceptance it buys, and it ranks models in the order their delivered dollars fall rather than the order the price list assigns.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Benchmarks for LLM-generated formally verified code report acceptance rates and sometimes a total bill, but not the cost of each verifier-accepted function. That leaves deployment choices about models and repair depth without an economic basis.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A 30-task, difficulty-stratified pilot drawn from the vericoding benchmark, covering Dafny, Verus and Lean 4 (Lean 4.23.0-rc2 with Mathlib). It runs seven hosted models under three prompting regimes: description-only, formal specification, and verifier-feedback repair. Token use, including hidden reasoning tokens, is metered at list price, and intervals come from a task-clustered bootstrap. A spec-integrity audit detects Lean outputs that compile only because the required theorem was dropped.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Showing the formal specification was the cheapest intervention, and all 12 apparent description-only Lean successes were vacuous compiles. The first repair round bought acceptances 4.3x cheaper than deeper rounds. On Lean, a premium model listed at 1.7x its sibling&#x27;s per-token rate delivered accepted functions 2.8x cheaper. The authors propose cost per verifier-accepted function as a reporting metric.</p><div class="sum-table"><table><thead><tr><th>Language</th><th>P0 (all)</th><th>P1 formal</th><th>P4 repair</th></tr></thead><tbody><tr><td>Dafny</td><td>31.4 (22/70)</td><td>58.6 (41/70)</td><td>81.4 (57/70)</td></tr><tr><td>Lean</td><td>0.0 (0/68)</td><td>17.2 (11/64)</td><td>50.8 (32/63)</td></tr><tr><td>Verus</td><td>1.4 (1/70)</td><td>27.1 (19/70)</td><td>44.8 (30/67)</td></tr><tr><td>Pooled</td><td>11.1 (23/208)</td><td>34.8 (71/204)</td><td>59.5 (119/200)</td></tr></tbody></table><div class="tbl-cap">Verification rate by language and regime (%)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing · Papers With Lean</title>
+<meta name="description" content="Top-1 mixture-of-experts routers are commonly regularized by the Switch auxiliary loss $L_{\rm sw}=N\sum_i f_iP_i$, which couples hard expert frequencies $f$ with mean soft routing probabilities $P$. It is widely believed that the loss attains its minimum value of 1 under…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing">
+<meta property="og:description" content="Top-1 mixture-of-experts routers are commonly regularized by the Switch auxiliary loss $L_{\rm sw}=N\sum_i f_iP_i$, which couples hard expert frequencies $f$ with mean soft routing probabilities $P$. It is widely believed that the loss attains its minimum value of 1 under…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.49105.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.49105.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.49105v1" target="_blank" rel="noopener"><img src="../thumbs/2612.49105.jpg" alt="First page of When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing</h1>
+        <p class="authors">Kehan Liu, Zhaoyun Chen, Jingxi Wu, Xinqi Chen, Xianquan Yan</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.49105v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.49105" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All theorems on the Switch auxiliary loss infimum and extremal hard loads, including appendix results, are machine-checked in Lean 4 with Mathlib.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Top-1 mixture-of-experts routers are commonly regularized by the Switch auxiliary loss $L_{\rm sw}=N\sum_i f_iP_i$, which couples hard expert frequencies $f$ with mean soft routing probabilities $P$. It is widely believed that the loss attains its minimum value of 1 under uniform routing. We show that this claim is false. We prove the sharp infimum $\inf L_{\rm sw}=\frac{N}{\lfloor(N+1)^2/4\rfloor}=\frac{4+o(1)}{N}\quad(N\geq3)$. The bound is approached by routing all tokens evenly among roughly half the experts, leaving the rest unused. For each token, the routing probabilities approach a uniform distribution over its assigned expert and all unused experts, with the assigned expert remaining the unique top-1 choice. We characterize all extremal hard loads and prove that hard-load vectors must approach this half-dead family as the loss approaches its infimum. We also construct cases where the loss decreases while expert assignments and routed outputs remain unchanged under top-$k$ routing with post-selection renormalization. We explicitly observe normalized losses below 1 in layers of released Switch Transformer, Qwen, DeepSeek, LLM-jp, Trinity, and Marco models. In Switch Transformer, Qwen, and Marco, such values coexist with unused experts that retain above-uniform soft mass. Controlled language-model training experiments also produce losses below 1 alongside unused experts and show that Switch regularization can induce negative hard-soft correlation. These results show that minimizing the auxiliary loss does not necessarily balance expert utilization. All theorems are formally verified in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Switch Transformer top-1 auxiliary load-balancing loss is widely believed to attain its minimum value of 1 under uniform expert routing. The paper tests whether this claim holds and what the true global geometry of the loss is.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The problem is reduced to a fixed-load optimization over closed top-1 routing cells, giving a vertex formula for the per-token minimum. Minimizing the resulting envelope over hard-load vectors yields the sharp global infimum and a characterization of all extremal loads. Gradient analysis within routing cells and a top-k renormalization construction show how the loss can decrease without changing routed outputs. The theorems are formalized in Lean 4 with Mathlib, and the claims are checked empirically on released MoE checkpoints and in controlled training.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The sharp infimum is N/floor((N+1)^2/4) for N≥3 (7/8 for N=2). It is approached by routing tokens evenly to about half the experts while placing soft mass on unused experts. Released Switch, Qwen, DeepSeek and other models show normalized losses below 1, in some cases alongside unused experts with above-uniform soft mass.</p></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
