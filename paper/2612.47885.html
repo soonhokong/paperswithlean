@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation · Papers With Lean</title>
+<meta name="description" content="We propose Cyclic-Cover Match (CCM) for learning to assign users to channels whose independent Markov states evolve even when unobserved. CCM repeatedly plays matchings that cover all edges, estimates their transition laws, and uses the estimates to plan future assignments. We…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation">
+<meta property="og:description" content="We propose Cyclic-Cover Match (CCM) for learning to assign users to channels whose independent Markov states evolve even when unobserved. CCM repeatedly plays matchings that cover all edges, estimates their transition laws, and uses the estimates to plan future assignments. We…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.47885.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.47885.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.47885v1" target="_blank" rel="noopener"><img src="../thumbs/2612.47885.jpg" alt="First page of Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation</h1>
+        <p class="authors">Bhaskar Krishnamachari, Mevan Wijewardena</p>
+        <div class="row">
+          <span class="badge">cs.NI</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          <span class="badge">math.OC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.47885v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.47885" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/ANRGUSC/restless-matchings" target="_blank" rel="noopener" title="ANRGUSC/restless-matchings">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All 13 theoretical results (regret bounds, approximation guarantees, lemmas) are formalized in Lean 4, with proofs in a public repository mapped by a proof audit file.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We propose Cyclic-Cover Match (CCM) for learning to assign users to channels whose independent Markov states evolve even when unobserved. CCM repeatedly plays matchings that cover all edges, estimates their transition laws, and uses the estimates to plan future assignments. We compare CCM with an optimal scheduler that knows the laws and observes only the edges it selects. Under uniform positivity and contraction, CCM with exact planning has expected regret bounded by $\widetilde O(T^{2/3})$ over $T$ slots, with polynomial statistical dependence on graph size. We also present a computationally efficient learner that combines CCM with Balanced-Price Matching (BPM), which prices the two endpoints of an edge. For uniformly positive chains that either keep their state or redraw it from a fixed distribution, its expected reward is at least one third of the dynamic optimum minus $\widetilde O(T^{2/3})$. Its planning time is polynomial in graph size, input precision, $\log T$, and the numerical mixing parameter $(1-ρ)^{-1}$, where $ρ&lt;1$ bounds one-step contraction. We show that persistent redraw characterizes the positive finite-state Markov chains with monotone separability. On a heterogeneous 24-edge instance, CCM-BPM earns 76.8 percent of a finite-horizon linear programming (LP) upper bound. Fitted myopic scheduling earns $0.125$ more successes per slot on this instance.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Users must be assigned to channels whose Markov states evolve even when unobserved, under matching constraints and semi-bandit feedback. Prior learning guarantees compare against the best fixed assignment, which can be strictly worse than the dynamic optimum.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Cyclic-Cover Match (CCM) plays a cyclic family of cover matchings for consecutive rounds to collect one-step transition samples on every edge. It then plans with the estimated laws, and a coupling argument bounds how estimation error propagates. For efficient planning, CCM is combined with Balanced-Price Matching (BPM), which prices both endpoints of each edge in an LP relaxation. The paper&#x27;s results are formalized in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">With exact planning, CCM has O (T^{2/3}) regret against the dynamic oracle, with polynomial dependence on graph size. Under the persistent-redraw model, CCM-BPM earns at least one third of the dynamic optimum minus O (T^{2/3}) with polynomial planning time. On a 24-edge instance it earns 76.8% of an LP upper bound, and fitted myopic scheduling earns 0.125 more successes per slot.</p><div class="sum-table"><table><thead><tr><th>s</th><th>Fixed</th><th>Dynamic optimum</th><th>Gain over fixed</th></tr></thead><tbody><tr><td>0.50</td><td>8</td><td>8.0000</td><td>0.00%</td></tr><tr><td>0.70</td><td>8</td><td>8.7752</td><td>9.69%</td></tr><tr><td>0.90</td><td>8</td><td>9.8081</td><td>22.60%</td></tr></tbody></table><div class="tbl-cap">Eight-slot expected successes on K_{2,2}</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

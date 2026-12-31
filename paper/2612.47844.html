@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharper Block-Preserving Permutation Codes: A Lean-Checked Strengthening of the GLN Separation Lemma · Papers With Lean</title>
+<meta name="description" content="Let $N=rm$, where $r$ blocks each have $m=2^{4n}$ positions. A lemma of the GLN Lean project gives $2^{nN}$ block-preserving permutations with pairwise Hamming distance greater than $N/2$ for $n\ge3$. We count fixed subsets of independent relative permutations and apply the GLN…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sharper Block-Preserving Permutation Codes: A Lean-Checked Strengthening of the GLN Separation Lemma">
+<meta property="og:description" content="Let $N=rm$, where $r$ blocks each have $m=2^{4n}$ positions. A lemma of the GLN Lean project gives $2^{nN}$ block-preserving permutations with pairwise Hamming distance greater than $N/2$ for $n\ge3$. We count fixed subsets of independent relative permutations and apply the GLN…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.47844.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.47844.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.47844v1" target="_blank" rel="noopener"><img src="../thumbs/2612.47844.jpg" alt="First page of Sharper Block-Preserving Permutation Codes: A Lean-Checked Strengthening of the GLN Separation Lemma"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Sharper Block-Preserving Permutation Codes: A Lean-Checked Strengthening of the GLN Separation Lemma</h1>
+        <p class="authors">Manny Villegas</p>
+        <div class="row">
+          <span class="badge">math.CO</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.47844v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.47844" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/Droptops/sharper-block-permutation-codes" target="_blank" rel="noopener" title="Droptops/sharper-block-permutation-codes">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The improved permutation-code lower bound is formalized in Lean 4 with Mathlib as an extension of the GLN project&#x27;s PermutationCode module.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Let $N=rm$, where $r$ blocks each have $m=2^{4n}$ positions. A lemma of the GLN Lean project gives $2^{nN}$ block-preserving permutations with pairwise Hamming distance greater than $N/2$ for $n\ge3$. We count fixed subsets of independent relative permutations and apply the GLN authors&#x27; greedy packing lemma. Weighting each agreement by $m/2$ gives at least $2^{(8n-5)N/4}$ codewords for $n\ge1$, covering alphabets as small as 16. Lean 4 verifies this integer bound. The counting and packing methods are classical.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The GLN Lean project contains a lemma giving 2^{nN} block-preserving permutations with pairwise Hamming distance greater than N/2 for m=2^{4n}, n≥3. The aim is to strengthen this bound and extend it to smaller alphabets.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The count keeps the bijectivity constraint within each block, treating agreements as fixed points of independent uniform permutations. An exponential-moment bound E(1+t)^X ≤ exp(rt) is combined with the GLN greedy packing lemma, using weight s=m/2. The specialization is formalized in QuarterBound.lean and GLNWithQuarter.lean using Lean 4.34.1 and Mathlib. The axiom reports list only the standard axioms.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">At least 2^{(8n-5)N/4} codewords exist for all n≥1, covering alphabets as small as 16. This adds 3N/4 to the exponent of the submitted GLN patch bound. The Lean-checked statement exists_perms_quarters verifies the integer bound, and small cases are also checked numerically.</p><div class="sum-table"><table><thead><tr><th>n</th><th>m</th><th>GLN</th><th>PR 150</th><th>Theorem 1</th></tr></thead><tbody><tr><td>1</td><td>16</td><td>-</td><td>-</td><td>2^{3N/4}</td></tr><tr><td>2</td><td>256</td><td>-</td><td>2^{2N}</td><td>2^{11N/4}</td></tr><tr><td>3</td><td>4096</td><td>2^{3N}</td><td>2^{4N}</td><td>2^{19N/4}</td></tr></tbody></table><div class="tbl-cap">Exponent comparison of lower bounds on code size</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

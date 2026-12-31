@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Precision Trap in Continual Low-Precision Adaptation · Papers With Lean</title>
+<meta name="description" content="Orthogonal continual learning protects prior tasks by keeping new weight updates orthogonal to a protected activation subspace. That guarantee holds before rounding, yet breaks on deployed hardware: on production bf16 and FP8 grids, typical continual updates are tens to hundreds…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Precision Trap in Continual Low-Precision Adaptation">
+<meta property="og:description" content="Orthogonal continual learning protects prior tasks by keeping new weight updates orthogonal to a protected activation subspace. That guarantee holds before rounding, yet breaks on deployed hardware: on production bf16 and FP8 grids, typical continual updates are tens to hundreds…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.48059.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.48059.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.48059v1" target="_blank" rel="noopener"><img src="../thumbs/2612.48059.jpg" alt="First page of The Precision Trap in Continual Low-Precision Adaptation"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">The Precision Trap in Continual Low-Precision Adaptation</h1>
+        <p class="authors">Igor Svoboda</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          <span class="badge">cs.CL</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.48059v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.48059" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/i-svoboda/precision-trap" target="_blank" rel="noopener" title="i-svoboda/precision-trap">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Core theorems on rounding erasure-variance tradeoffs, stochastic-rounding leakage, block floors, and unfolded-bank conservation are machine-checked in 35 Lean 4 declarations released in the repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Orthogonal continual learning protects prior tasks by keeping new weight updates orthogonal to a protected activation subspace. That guarantee holds before rounding, yet breaks on deployed hardware: on production bf16 and FP8 grids, typical continual updates are tens to hundreds of times smaller than one unit in the last place (ULP). Folding sub-ULP updates onto the base weight grid forces a two-sided precision trap: we prove this tradeoff for coarse rounding rules and confirm it across 858 linear layers from four open-weight language models and on AdamW LoRA updates. Nearest rounding zeroes updates with magnitude below half a grid step at a rate set by a parameter-free curve, whereas unbiased stochastic rounding (SR) preserves the expected update only by jumping to adjacent grid points and injecting variance into the protected subspace. Block-correlated rounding across independent full-rank blocks still leaks error into the protected subspace whenever the block width is at most the subspace rank. Evaluating with fp32 activations removes bf16 activation noise: over 100 synthetic steps, FP8 master exports inflate output Kullback-Leibler (KL) divergence to 9.7-12.4x the unfolded fp32 baseline under SR and up to 15.7x under error feedback or dithering. To escape base-grid folding, we freeze quantized base weights, keep updates in an unfolded fp32 bank of fixed rank, and consolidate tasks via low-rank QR singular value decomposition (QR-SVD). At rank 16, this bank holds protected-subspace leakage near $10^{-15}$, adds  1.2% serving memory over adapted bf16 linear weights, and preserves continual plasticity (<a href="https://github.com/i-svoboda/precision-trap" target="_blank" rel="noopener">https://github.com/i-svoboda/precision-trap</a>).</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Orthogonal continual learning keeps weight updates orthogonal to a protected activation subspace, but this guarantee breaks when updates are folded into weights stored on coarse bf16 or FP8 grids. Typical continual updates are far smaller than one ULP, so rounding either erases them or leaks error into the protected subspace.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The author proves a precision-dissipation tradeoff for memoryless grid quantizers, a closed form for independent stochastic-rounding leakage, and spectral lower bounds for block-correlated rounding. The core results are machine-checked in Lean 4 (35 declarations, including a finite product probability space). The laws are tested across 858 linear layers of four open-weight LLMs and on AdamW LoRA updates. As a remedy, quantized base weights are frozen and updates are kept in an unfolded fixed-rank fp32 bank, with tasks consolidated via low-rank QR-SVD.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Nearest rounding erases over 92% of AdamW LoRA entries in bf16 and over 99% in FP8, matching a parameter-free Benford–Cauchy curve (R^2 &gt;= 0.999). FP8 master exports inflate KL divergence to 9.7–15.7x the fp32 baseline. The rank-16 unfolded bank holds protected-subspace leakage near 1e-15 at about 1.2% extra serving memory and keeps plasticity, reaching 88.94% on FP8 four-task classification.</p><div class="sum-table"><table><thead><tr><th>Regime</th><th>ACC (Δpp)</th><th>U0 Leak</th><th>MMLU KL</th></tr></thead><tbody><tr><td>Zero-shot FP8 base</td><td>82.44% (0.00)</td><td>0</td><td>0</td></tr><tr><td>Per-step RTN</td><td>86.57% (+4.13)</td><td>1.49e-2</td><td>0.0078</td></tr><tr><td>Per-step SR</td><td>88.93% (+6.48)</td><td>3.85</td><td>0.1484</td></tr><tr><td>Task-boundary RTN</td><td>87.33% (+4.89)</td><td>5.51e-2</td><td>0.0235</td></tr></tbody></table><div class="tbl-cap">Four-task CL4 continual classification (W8A16 FP8), excerpt</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
