@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost in Discretization: Which Conservation Laws Survive Gradient Steps? · Papers With Lean</title>
+<meta name="description" content="Gradient flow on a deep linear network preserves the Gram differences between adjacent layers, called balances. We prove that the balances determine every continuous local conservation law common to all smooth losses on the product wherever the balance map has maximal…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lost in Discretization: Which Conservation Laws Survive Gradient Steps?">
+<meta property="og:description" content="Gradient flow on a deep linear network preserves the Gram differences between adjacent layers, called balances. We prove that the balances determine every continuous local conservation law common to all smooth losses on the product wherever the balance map has maximal…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.47272.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.47272.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.47272v1" target="_blank" rel="noopener"><img src="../thumbs/2612.47272.jpg" alt="First page of Lost in Discretization: Which Conservation Laws Survive Gradient Steps?"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Lost in Discretization: Which Conservation Laws Survive Gradient Steps?</h1>
+        <p class="authors">Jinran Yi, Lei You</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 29, 2026 · v1</span>
+          <span class="badge">math.DS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-rose" href="../#tag=ai-agents">ai-agents</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.47272v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.47272" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A companion Lean 4 formalization verifies the balance-rank formula, equal-width flow-law classification, and the transformer conservation-law theorems; AI agents helped complete the proofs.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Gradient flow on a deep linear network preserves the Gram differences between adjacent layers, called balances. We prove that the balances determine every continuous local conservation law common to all smooth losses on the product wherever the balance map has maximal differential rank. This holds at arbitrary depth when all hidden widths are at least two and the input and output are not both scalar. For the same widths, only layers wider than their two neighbors combined can contribute laws shared by all sufficiently small gradient steps. At equal widths every such law is locally constant. Momentum changes which laws survive. A heavy ball step with any learning rate multiplies certain skew-symmetric combinations of the weights and the momentum by a constant factor, while Nesterov momentum keeps nothing at equal widths of at least two. For general networks, two rank conditions at a single point yield complete lists for all these rules. At generic weights we obtain these lists for transformers of any depth with multi-head attention, residual connections and RMS normalization with or without trained gains, under mild assumptions on widths and activation, and Lean 4 verifies them. For ReLU networks of any depth, we determine the laws of flow and steps under conditions that hold with probability tending to one in random networks as their common hidden width grows. For linear networks with all widths at least two and squared loss, both classifications also follow from invariance under every adjacent exchange in one epoch of a large generic dataset, for all nearby starts along a common sequence of vanishing durations. In two passes over handwritten digits with a 3-7-3-3 network, redistributing a fixed time per image moves the endpoint in 18 independent directions under flow and 45 under steps. With m equal steps per presentation, the 27 extra singular values decay as 1/m.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Gradient flow on deep linear networks conserves the balances, the Gram differences between adjacent layers. It was open whether deeper networks admit further conservation laws, and which laws survive finite gradient steps, momentum, and other architectures.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors classify continuous local conservation laws common to all smooth losses using rank conditions on the balance map and on Lie brackets of the gradient fields. They compare flow with simultaneous steps through a quadratic drift identity and extend the analysis to weight decay, heavy-ball and Nesterov momentum, ReLU networks, and transformers. A companion Lean 4 formalization, partly completed by AI agents, verifies the maximum balance rank for all profiles, the C^1 flow classification at equal widths, the Lie-rank reduction, and the transformer theorems.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">When all hidden widths are at least two, the balances determine all flow laws. Only layers wider than their two neighbors combined contribute step laws, so at equal widths every step law is locally constant. In a 3-7-3-3 digit experiment, the endpoint moves in 18 directions under flow and 45 under steps, and the 27 extra singular values decay as 1/m with m steps per presentation.</p><div class="sum-table"><table><thead><tr><th>Setting</th><th>Flow</th><th>Steps</th></tr></thead><tbody><tr><td>Linear chain</td><td>R</td><td>R_step</td></tr><tr><td>Linear chain, one decay coefficient</td><td>R-1</td><td>R_step</td></tr><tr><td>One ReLU layer</td><td>r</td><td>0</td></tr><tr><td>One ReLU layer, distinct decay coefficients</td><td>0</td><td>0</td></tr></tbody></table><div class="tbl-cap">Independent local laws at generic weights (subset of Table 1)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

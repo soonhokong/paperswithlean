@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimal hypersurface decision trees · Papers With Lean</title>
+<meta name="description" content="A decision tree that can choose among sparse hyperplanes, simple nonlinear equations, and distance thresholds from meaningful prototypes may be valuable even when an axis-parallel tree achieves higher accuracy. These rules can produce a compact tree whose predictions are easy to…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Optimal hypersurface decision trees">
+<meta property="og:description" content="A decision tree that can choose among sparse hyperplanes, simple nonlinear equations, and distance thresholds from meaningful prototypes may be valuable even when an axis-parallel tree achieves higher accuracy. These rules can produce a compact tree whose predictions are easy to…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2509.12057.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2509.12057.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2509.12057v5" target="_blank" rel="noopener"><img src="../thumbs/2509.12057.jpg" alt="First page of Optimal hypersurface decision trees"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Optimal hypersurface decision trees</h1>
+        <p class="authors">Xi He</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Sep 15, 2025 · v5</span>
+          <span class="badge">cs.DM</span> <span class="badge">cs.DS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2509.12057v5" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2509.12057" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/XiHegrt/Optimal-hypersurface-decision-trees" target="_blank" rel="noopener" title="XiHegrt/Optimal-hypersurface-decision-trees">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The optimal hypersurface decision tree algorithm&#x27;s global optimality is formally verified in Lean 4, with a public verification repository.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A decision tree that can choose among sparse hyperplanes, simple nonlinear equations, and distance thresholds from meaningful prototypes may be valuable even when an axis-parallel tree achieves higher accuracy. These rules can produce a compact tree whose predictions are easy to trace and whose splits domain experts can inspect. We ask whether, given a training set, a fixed number of internal nodes, and a family of admissible split rules, we can find a decision tree that is globally optimal for a given prediction-based objective. In this paper, we propose, to the best of our knowledge, the first algorithm for constructing optimal decision trees with hypersurface splits defined by polynomials. For polynomial splits of degree at most \(M\), the worst-case work for complexity is \[ O\!\left(\binom{\binom{N}{G}}{K}\,K!\,m^{K+1}\,N(K+1)\right), \] where \(N\) is the number of training samples, \(K\) is the number of internal nodes, \(m\) is the number of classes, and \(G=\binom{D+M}{M}-1\) for inputs in \(\mathbb R^D\). The bound assumes \(N&gt;G\) and affine general position in the lifted space. For hyperplane splits (\(M=1\)), \(G=D\). Our algortihm has been formally verified in \href{<a href="https://github.com/XiHegrt/lean-verified-optimal-hypersurface-decision-trees/}{Lean4" target="_blank" rel="noopener">https://github.com/XiHegrt/lean-verified-optimal-hypersurface-decision-trees/}{Lean4</a>}. Our implementation is available on \href{<a href="https://github.com/XiHegrt/Optimal-hypersurface-decision-trees}{GitHub" target="_blank" rel="noopener">https://github.com/XiHegrt/Optimal-hypersurface-decision-trees}{GitHub</a>}. An \href{<a href="https://xihegrt.github.io/odt/odt.html}{interactive" target="_blank" rel="noopener">https://xihegrt.github.io/odt/odt.html}{interactive</a> article} illustrates the main idea.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Given training data, a fixed number of internal nodes, and a family of split rules, the goal is a decision tree that is globally optimal for a prediction-based objective. No prior method handles polynomial hypersurface splits. Prior combinatorial methods also lack formal semantics for the search space.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The continuous search over affine and polynomial splits is reduced to a finite enumeration of data-defined hyperplanes in a lifted feature space, under an affine general position assumption. Trees are generated with ancestry-relation matrices that support safe geometric pruning. The method is parallelizable and GPU-friendly. Its correctness (completeness, exhaustiveness, realizability) is proved and formally verified in Lean 4.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The algorithm has worst-case complexity O(C(C(N,G),K) K! m^{K+1} N(K+1)). It attains global optima on synthetic diagonal-band instances in about 244–304 seconds each. It is compared with MIP baselines (S-OCT, OCT-H) and axis-aligned methods (ConTree, CART) on 44 real datasets.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2509.12057/x1.png" alt=""><figcaption>Figure 5: Original class regions and fitted decision boundaries at 20% label noise. In panel (a), OHDT returns a globally optimal solution. Each row corresponds to one of the three noise seeds. Outlined points have flipped labels.</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lollipop Graphs Maximize Cover Time · Papers With Lean</title>
+<meta name="description" content="Which connected simple graph on $n$ vertices takes the longest to cover by simple random walk? Feige proved that the maximum expected cover time is asymptotic to $4n^3/27$. A lollipop, which is a clique with a path attached at one vertex, achieves this bound. We show that for…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lollipop Graphs Maximize Cover Time">
+<meta property="og:description" content="Which connected simple graph on $n$ vertices takes the longest to cover by simple random walk? Feige proved that the maximum expected cover time is asymptotic to $4n^3/27$. A lollipop, which is a clique with a path attached at one vertex, achieves this bound. We show that for…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.47276.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.47276.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.47276v1" target="_blank" rel="noopener"><img src="../thumbs/2612.47276.jpg" alt="First page of Lollipop Graphs Maximize Cover Time"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Lollipop Graphs Maximize Cover Time</h1>
+        <p class="authors">Ryan Aghazadeh</p>
+        <div class="row">
+          <span class="badge">cs.DM</span>
+          <span class="date">Dec 29, 2026 · v1</span>
+          <span class="badge">math.CO</span> <span class="badge">math.PR</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.47276v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.47276" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://doi.org/10.5281/zenodo.25764811" target="_blank" rel="noopener" title="Zenodo artifact">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The three main theorems on maximum cover time are formalized in Lean 4 with Mathlib; finite checks for n&lt;100 are evaluated via native_decide.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Which connected simple graph on $n$ vertices takes the longest to cover by simple random walk? Feige proved that the maximum expected cover time is asymptotic to $4n^3/27$. A lollipop, which is a clique with a path attached at one vertex, achieves this bound. We show that for every $n\ge6$ the unique maximizer is also a lollipop, with roughly $2n/3$ vertices in its clique. This holds whether the walk starts at the worst vertex or from the stationary distribution. Brightwell and Winkler proved that lollipops maximize the expected time to hit a single vertex, and suspected that they also maximize the expected cover time. When $n\equiv1\pmod 3$, two lollipops tie for the hitting time. Which one has the larger cover time depends on how the walk starts. From the worst vertex it is the one with the smaller clique, and from a stationary start it is the other. More generally, we can ask the walk to visit only a chosen subset of the vertices. A subset of size one gives the hitting time, and the whole vertex set gives the cover time. For every size $r$, we find a graph and subset that together take the longest in expectation. The answer is again a lollipop. In fact, for $n\ge9$ some lollipop takes longer just to reach the end of its path than any non-lollipop takes to cover. We also find the non-lollipop with the largest cover time and characterize all graphs within $o(n^2)$ steps of the maximum. The proof asks the walk only to visit a dense part of the graph and reach one distant vertex, and uses submodularity to bound the cost of visiting the rest. For $n&lt;100$ it also uses a finite computer check. The three main theorems are verified in Lean 4.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The question is which connected simple graph on n vertices maximizes the expected cover time of a simple random walk, from a worst start or a stationary start. A further question is which graph and subset of r vertices maximize the expected time to visit that subset.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The proof identifies a densest core of the graph and shows that edges outside it form a single path. Submodularity bounds the cost of visiting the remaining targets, and comparisons use the time to hit a lollipop&#x27;s leaf. For n&lt;100, a two-task pairing argument reduces the problem to finite computer checks. A companion Lean 4/Mathlib development verifies the main theorems, with the finite checks run via native_decide.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">For every n≥6 the unique maximizer is a lollipop with about 2n/3 clique vertices, for both worst-vertex and stationary starts. Lollipops are also optimal for every target-set size, and the paper characterizes near-maximal graphs. When n≡1 mod 3, which of the two tied lollipops wins depends on the start. Theorems 1–3 are machine-checked in Lean.</p><div class="sum-table"><table><thead><tr><th>Graph</th><th>C_max</th><th>C_pi</th></tr></thead><tbody><tr><td>L(6,4)</td><td>143.065</td><td>131.030</td></tr><tr><td>L(7,3)</td><td>142.945</td><td>134.962</td></tr></tbody></table><div class="tbl-cap">Two lollipops with equal leaf hitting time (141 steps) on n=10</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
