@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mackey-SE(3)-RoPE: A Unitary Geometric Encoding for 3D Attention · Papers With Lean</title>
+<meta name="description" content="Encoding relative 3D camera motion in pose-separable bilinear attention faces a fundamental trilemma among (i) exact left-SE(3) invariance, (ii) write-once reusable key-value (KV) caches, and (iii) uniformly bounded pose-encoding operators. We prove an asymmetric impossibility…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mackey-SE(3)-RoPE: A Unitary Geometric Encoding for 3D Attention">
+<meta property="og:description" content="Encoding relative 3D camera motion in pose-separable bilinear attention faces a fundamental trilemma among (i) exact left-SE(3) invariance, (ii) write-once reusable key-value (KV) caches, and (iii) uniformly bounded pose-encoding operators. We prove an asymmetric impossibility…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.46967.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.46967.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.46967v1" target="_blank" rel="noopener"><img src="../thumbs/2612.46967.jpg" alt="First page of Mackey-SE(3)-RoPE: A Unitary Geometric Encoding for 3D Attention"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Mackey-SE(3)-RoPE: A Unitary Geometric Encoding for 3D Attention</h1>
+        <p class="authors">Heyun Zhang, Yabo Chen, Haibin Huang, Chi Zhang, Yuan Shen, Xuelong Li</p>
+        <div class="row">
+          <span class="badge">cs.CV</span>
+          <span class="date">Dec 29, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a> <a class="tag c-teal" href="../#tag=geometry">geometry</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.46967v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.46967" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/zhy-tdt/mackey-se3-rope-pytorch" target="_blank" rel="noopener" title="zhy-tdt/mackey-se3-rope-pytorch">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The impossibility theorem, error bounds, and corollaries are formalized in 48 declarations across 11 Lean 4 modules, compiled with zero sorrys.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Encoding relative 3D camera motion in pose-separable bilinear attention faces a fundamental trilemma among (i) exact left-SE(3) invariance, (ii) write-once reusable key-value (KV) caches, and (iii) uniformly bounded pose-encoding operators. We prove an asymmetric impossibility theorem for continuous, translation-dependent kernels with finite-dimensional pose-separable bilinear factorizations. Exact left-SE(3) invariance forces both the query and key operators to be unbounded over SE(3). Guided by Mackey&#x27;s induced unitary representations, we introduce Mackey-SE(3)-RoPE. It discretizes spherical plane waves on centrally symmetric spherical designs and exploits antipodal symmetry to pack complex waves into real-valued vectors. Using spherical quadrature of controllable order, our per-token encoding relaxes (i) only for continuous SO(3) rotations while preserving exact global $\mathbb{R}^3$ translation invariance. It supports write-once KV caching with FlashAttention and FP8/INT8 and guarantees exact feature isometry (condition number 1). Experiments span camera-controlled video generation, view synthesis, wide-span 3D understanding, and streaming memory. By avoiding query-time re-encoding, Mackey reduces latency and workspace memory for frozen histories relative to query-dependent baselines, with task-dependent in-domain trade-offs. Compared with unbounded per-token encodings, it improves spatial extrapolation and low-precision stability. It also preserves finite predictions on real-world global-coordinate INT8 trajectories and enables zero-shot lifting of pretrained models under coordinate shifts.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Encoding relative 3D camera poses in attention faces a trilemma. Exact left-SE(3) invariance, write-once reusable KV caches, and uniformly bounded pose-encoding operators cannot all hold at once for continuous, translation-dependent, pose-separable bilinear kernels.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The authors prove an asymmetric impossibility theorem showing that exact SE(3) invariance forces both query and key operators to be unbounded. Guided by Mackey&#x27;s induced unitary representations, they propose Mackey-SE(3)-RoPE. It discretizes spherical plane waves on centrally symmetric spherical designs and packs complex waves into real vectors using antipodal symmetry. The main theorems, error bounds, and corollaries are formalized in Lean 4 using only the standard axioms.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.46967/fig1_teaser_1x3_nature.png" alt=""><figcaption>Figure 1: Why stable \mathrm{SE}(3) attention is difficult (Theorem 1 ). (a) Geometric obstruction on S^{2} : Rotating any non-zero translation frequency \xi\in\mathbb{R}^{3} sweeps an infinite 2-sphere S^{2}_{\|\xi\|} , so no finite non-zero frequency set \Omega is \mathrm{SO}(3) -closed; continuous finite-dimensional pose-separable bilinear encodings with exact left- \mathrm{SE}(3) invariance mu</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The encoding is an exact isometry (condition number 1) with exact R^3 translation invariance and supports write-once KV caching with FlashAttention and FP8/INT8. It improves spatial extrapolation and low-precision stability over unbounded per-token encodings, and reduces latency and memory relative to query-dependent baselines, with task-dependent in-domain trade-offs.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.46967/fig1_teaser_v4_3.png" alt=""><figcaption>Figure 4: Overview of Mackey- \mathrm{SE}(3) -RoPE across video generation, geometric generalization, and low-precision stability. (a) Single-clip PanShot frames and tracked yaw (Clip #006, identical prompt and seed): UCPE drifts opposite to the target trajectory, whereas Ray-Mackey tracks closely with 18.7\% fewer adapter parameters. The yaw curve overlays our local MeRoPE reproduction (VGGT), an</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Method</th><th>Per-Token KV</th><th>Norm Bounded</th><th>3D Symmetry</th><th>Query Cost</th></tr></thead><tbody><tr><td>GTA / PRoPE / UCPE</td><td>Yes</td><td>No</td><td>Exact SE(3)</td><td>1x</td></tr><tr><td>RayRoPE / WorldRoPE</td><td>No</td><td>Yes</td><td>Exact / Q-frame</td><td>C_q x</td></tr><tr><td>MeRoPE</td><td>No</td><td>Yes</td><td>Exact SE(3)</td><td>C_q x</td></tr><tr><td>Mackey-SE(3)-RoPE</td><td>Yes</td><td>Yes (cond=1)</td><td>Exact R^3, approx SO(3)</td><td>1x</td></tr></tbody></table><div class="tbl-cap">3D encoding design space</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

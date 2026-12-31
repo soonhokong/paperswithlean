@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Nash Equilibria in Unknown Game Trees with Bandit Feedback · Papers With Lean</title>
+<meta name="description" content="We study two-player zero-sum extensive-form games in which neither player knows the tree and each sees only its own trajectory and rewards. We propose depth-adaptive FTRL, which sets learning rates from estimated reach probabilities and the number of distinct actions sampled at…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learning Nash Equilibria in Unknown Game Trees with Bandit Feedback">
+<meta property="og:description" content="We study two-player zero-sum extensive-form games in which neither player knows the tree and each sees only its own trajectory and rewards. We propose depth-adaptive FTRL, which sets learning rates from estimated reach probabilities and the number of distinct actions sampled at…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.47225.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.47225.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.47225v1" target="_blank" rel="noopener"><img src="../thumbs/2612.47225.jpg" alt="First page of Learning Nash Equilibria in Unknown Game Trees with Bandit Feedback"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Learning Nash Equilibria in Unknown Game Trees with Bandit Feedback</h1>
+        <p class="authors">Yuriy Dorn, Nikita Yudin, Alexander Gasnikov, Nhat Trung Nguyen, Alexander Rogozin, Filipp Molodtsov, Fedor Ermolaev</p>
+        <div class="row">
+          <span class="badge">cs.GT</span>
+          <span class="date">Dec 29, 2026 · v1</span>
+          <span class="badge">cs.CC</span> <span class="badge">math.OC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-lime" href="../#tag=economics">economics</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.47225v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.47225" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/neyudin/Adaptive-FTRL" target="_blank" rel="noopener" title="neyudin/Adaptive-FTRL">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Regret and sample-complexity bounds, lower-bound constructions and solver arithmetic are machine-checked in Lean 4 with Mathlib; code released on GitHub.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We study two-player zero-sum extensive-form games in which neither player knows the tree and each sees only its own trajectory and rewards. We propose depth-adaptive FTRL, which sets learning rates from estimated reach probabilities and the number of distinct actions sampled at each stage. For $H$ stages, rewards in $[0,1]$ per stage and $C$ actions across both players&#x27; information sets, it finds an $\varepsilon$-Nash equilibrium with high probability in $\widetilde O(HC/\varepsilon^2)$ episodes, matching the known-tree rate. On a family of deterministic games, Adaptive FTRL with a uniform reference needs $Ω(H^2C/\varepsilon^2)$ episodes. For small $\varepsilon$, the minimax rate for a given action profile is $\max_{h\in\{1,\dots,H\}}(A_h-1)(H-h+1)^2/\varepsilon^2$ up to logarithmic factors, where $A_h$ is the larger of the two players&#x27; action counts at stage $h$, and only the last stage counts for a terminal payoff. With the prescribed parameters, our method attains smaller mean Nash gaps than the earlier unknown-tree methods on Kuhn poker, Leduc poker and Liar&#x27;s dice at $10^5$, $10^6$ and $10^7$ episodes.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Two-player zero-sum extensive-form games with bandit feedback where neither player knows the game tree. The open question is whether unknown-tree learning can match the known-tree episode complexity of O(HC/ε²), since the best previous method, Adaptive FTRL, needs O(H²C/ε²).</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Depth-adaptive FTRL sets learning rates from estimated reach probabilities and the number of distinct actions sampled at each stage, and uses implicit-exploration loss estimates. Each update is computed by a two-pass Newton solver over the recorded tree. Lower bounds are proved for Adaptive FTRL and for the minimax rate given per-stage action counts. Lean 4 with Mathlib checks the regret and sample bounds, the lower-bound constructions, the solver arithmetic and several experimental quantities.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">DA-FTRL finds an ε-Nash equilibrium in Õ(HC/ε²) episodes without knowing the tree, matching the known-tree rate, while Adaptive FTRL needs Ω(H²C/ε²) on some games. In experiments it attains smaller mean Nash gaps than earlier unknown-tree methods on Kuhn poker, Leduc poker and Liar&#x27;s dice at 10^5 to 10^7 episodes.</p><div class="sum-table"><table><thead><tr><th>T</th><th>DA-FTRL</th><th>Adaptive</th><th>IXOMD</th><th>Balanced (tree known)</th></tr></thead><tbody><tr><td>1e4</td><td>4.65</td><td>8.19</td><td>9.15</td><td>4.18</td></tr><tr><td>1e5</td><td>1.66</td><td>4.12</td><td>3.87</td><td>1.56</td></tr><tr><td>1e6</td><td>0.51</td><td>1.77</td><td>1.42</td><td>0.52</td></tr><tr><td>1e7</td><td>0.14</td><td>0.71</td><td>0.41</td><td>0.17</td></tr></tbody></table><div class="tbl-cap">Nash gap (units of 1e-2) on Kuhn poker after T episodes, mean over five seeds</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
