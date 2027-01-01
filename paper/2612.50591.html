@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Connectivity in Implicit Graphs via Independent Local Computations: The Gaussian Moat Problem at Trillion-Prime Scale · Papers With Lean</title>
+<meta name="description" content="In 2004 Tsuchimura used 38 CPUs at 1.4 GHz for about 80 hours to determine how far one could travel from zero among the Gaussian primes in steps of at most $\sqrt{32}$. On one RTX 4090 and its host CPU we recovered his farthest prime and his count of 103,711,268,594 reachable…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Global Connectivity in Implicit Graphs via Independent Local Computations: The Gaussian Moat Problem at Trillion-Prime Scale">
+<meta property="og:description" content="In 2004 Tsuchimura used 38 CPUs at 1.4 GHz for about 80 hours to determine how far one could travel from zero among the Gaussian primes in steps of at most $\sqrt{32}$. On one RTX 4090 and its host CPU we recovered his farthest prime and his count of 103,711,268,594 reachable…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.50591.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.50591.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.50591v1" target="_blank" rel="noopener"><img src="../thumbs/2612.50591.jpg" alt="First page of Global Connectivity in Implicit Graphs via Independent Local Computations: The Gaussian Moat Problem at Trillion-Prime Scale"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Global Connectivity in Implicit Graphs via Independent Local Computations: The Gaussian Moat Problem at Trillion-Prime Scale</h1>
+        <p class="authors">Nick Oak</p>
+        <div class="row">
+          <span class="badge">cs.DC</span>
+          <span class="date">Dec 31, 2026 · v1</span>
+          <span class="badge">math.NT</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-indigo" href="../#tag=number-theory">number-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.50591v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.50591" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/buildoak/gaussian-moat-cuda" target="_blank" rel="noopener" title="buildoak/gaussian-moat-cuda">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The correctness proof that local tile reductions and streaming composition preserve the annular crossing answer is formalised in Lean 4, with small examples checked.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">In 2004 Tsuchimura used 38 CPUs at 1.4 GHz for about 80 hours to determine how far one could travel from zero among the Gaussian primes in steps of at most $\sqrt{32}$. On one RTX 4090 and its host CPU we recovered his farthest prime and his count of 103,711,268,594 reachable primes in one octant. Our fixed-radius census took 9.4 minutes, a roughly 500-fold difference in elapsed time between the two systems. Tsuchimura had parallelised prime generation. Connectivity was the bottleneck. We divide the connectivity calculation itself into independent jobs. Each can generate its part of the graph, compute local connectivity and discard the graph before any neighbour has begun. Neighbours independently find and order the connected groups in their common strip. Our Tile Operator reports how these groups connect within each job. We join reports by matching list entries, without exchanging vertex coordinates or testing further adjacencies in the original graph. We prove that the local and streaming reductions preserve the answer to the annular crossing question and formalise the proof in Lean 4. At $\sqrt{32}$ the crossing reports averaged 0.704 bits per distinct prime. For jumps of at most $\sqrt{40}$ we found a separating annulus in May 2026, giving the upper bound $|z|&lt;855262145-\sqrt{40}$ for every point reachable from zero. Tinsman later determined the exact reach. Our December repeat covered an estimated 5.45 trillion primes in 8.62 hours. The host processed 688.6 GB of reports with observed peak resident memory below 449 MiB. We also explore the structure of connectivity beyond the reach of zero. For jumps of at most six units we traced an entire component of 215,967,229 unreachable primes. Its nearest prime lies some 23,615 units inside the circle through the farthest reachable prime.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">The Gaussian moat problem asks how far one can travel from zero among Gaussian primes using steps of bounded length. Earlier large computations, such as Tsuchimura&#x27;s 2004 work, were limited by the connectivity calculation rather than by prime generation.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Annular connectivity is split into independent GPU jobs (the Tile Operator). Each job generates primes in a tile with a halo, computes local connectivity, and emits a compact port report. A host joins the reports by matching list entries and streams over columns, discarding them as it goes. A proof that these local and streaming reductions preserve the annular crossing verdict is formalised in Lean 4 (e.g. Annulus.exact_verdict), including a strengthened result for partial scans and checks of small example annuli.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On one RTX 4090, Tsuchimura&#x27;s sqrt(32) census of 103,711,268,594 octant primes was recovered in 9.4 minutes. For jumps of at most sqrt(40), a separating annulus gives the bound |z| &lt; 855262145 - sqrt(40) for points reachable from zero. The December repeat covered about 5.45 trillion primes in 8.62 hours with host memory below 449 MiB. An unreachable component of 215,967,229 primes was also traced at jump limit 6.</p><div class="sum-table"><table><thead><tr><th>Inner radius</th><th>Crossing reported</th></tr></thead><tbody><tr><td>850,000,000</td><td>Yes</td></tr><tr><td>855,000,001</td><td>No</td></tr><tr><td>860,000,000</td><td>Yes</td></tr><tr><td>870,000,000</td><td>No</td></tr></tbody></table><div class="tbl-cap">Crossing detector readings, width 262,144, K=40 (May 2026)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

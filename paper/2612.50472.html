@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubik&#x27;s Cube Scrambling: 3, 9, and 27 · Papers With Lean</title>
+<meta name="description" content="Starting from a solved $3\times3\times3$ Rubik&#x27;s Cube, let $X_n$ be its configuration after $n$ random moves (in the half-turn metric) and $d_n$ be the total variation distance between the law of $X_n$ and the limiting uniform distribution. We show that the spectral gap is…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rubik&#x27;s Cube Scrambling: 3, 9, and 27">
+<meta property="og:description" content="Starting from a solved $3\times3\times3$ Rubik&#x27;s Cube, let $X_n$ be its configuration after $n$ random moves (in the half-turn metric) and $d_n$ be the total variation distance between the law of $X_n$ and the limiting uniform distribution. We show that the spectral gap is…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.50472.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.50472.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.50472v1" target="_blank" rel="noopener"><img src="../thumbs/2612.50472.jpg" alt="First page of Rubik&#x27;s Cube Scrambling: 3, 9, and 27"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Rubik&#x27;s Cube Scrambling: 3, 9, and 27</h1>
+        <p class="authors">Yanlin Qu</p>
+        <div class="row">
+          <span class="badge">math.PR</span>
+          <span class="date">Dec 31, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.50472v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.50472" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/quyanlin/cubemix-27" target="_blank" rel="noopener" title="quyanlin/cubemix-27">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean 4 with Mathlib verifies the reduction of the spectral-gap problem to finite matrix computations and the two inequalities underlying the Monte Carlo bounds.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Starting from a solved $3\times3\times3$ Rubik&#x27;s Cube, let $X_n$ be its configuration after $n$ random moves (in the half-turn metric) and $d_n$ be the total variation distance between the law of $X_n$ and the limiting uniform distribution. We show that the spectral gap is $1-\lim_{n\rightarrow\infty}d_n^{1/n}=1/9$, i.e., the relaxation time is $9$. We also derive upper and lower bounds on $d_n$ that can be accurately estimated by Monte Carlo simulation (e.g., on a MacBook Pro). The lower bound on $d_{26}$ is estimated to be 0.2733 (SE 0.0018). The upper bound on $d_{27}$ is estimated to be 0.2357 (SE 0.0018). We therefore conclude, with confidence at least $1-10^{-13}$, that the mixing time is $\min\{n:d_n\leq1/4\}=27$. This work was developed in collaboration with GPT-6.3 Astra in persistent mode. We used Lean to verify the reduction of the spectral problem to finite computations and the two inequalities underlying the Monte Carlo estimates.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Determine how many random half-turn-metric moves are needed to scramble a 3x3x3 Rubik&#x27;s Cube, measured by total variation distance to uniform. The quantities of interest are the spectral gap (relaxation time) and the mixing time t_mix(1/4).</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Group representation theory and exact matrix computations establish the spectral gap. Finite-time upper and lower bounds on d_n are derived by counting n-move solutions via reduced words, then estimated by Monte Carlo simulation. Lean 4.19.0 with Mathlib checks the reduction of the spectral problem to finite computations, taking the matrix results as hypotheses in a SpectralCertificate. Lean also checks the two inequalities behind the Monte Carlo bounds; the estimates themselves and the confidence calculation are checked outside Lean.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The spectral gap is 1/9, so the relaxation time is 9. The estimated lower bound on d_26 is 0.2733 and the estimated upper bound on d_27 is 0.2357. From these, the mixing time is 27 with confidence at least 1-10^{-13}.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.50472/TV-decay.png" alt=""><figcaption>Figure 1: Bounds on d_{n} , exact through move 15. The shading shows the gap between the estimates. The plot uses the separate design in Appendix B.3 , including at moves 26 and 27.</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Quantity</th><th>Estimate</th><th>SE</th></tr></thead><tbody><tr><td>Lower bound on d_26</td><td>0.2733</td><td>0.0018</td></tr><tr><td>Upper bound on d_27</td><td>0.2357</td><td>0.0018</td></tr></tbody></table><div class="tbl-cap">Key bounds on TV distance</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
