@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Classifiers from Short Keys Work: Predicting Their Error Without Key Search · Papers With Lean</title>
+<meta name="description" content="A 57-character string can hold a digit classifier: each character, raised to ten powers in overflowing 64-bit arithmetic, gives the ten weights of one feature, about 0.65 bits per weight. We view choosing such a key as training with the weights restricted to the few that a key…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why Classifiers from Short Keys Work: Predicting Their Error Without Key Search">
+<meta property="og:description" content="A 57-character string can hold a digit classifier: each character, raised to ten powers in overflowing 64-bit arithmetic, gives the ten weights of one feature, about 0.65 bits per weight. We view choosing such a key as training with the weights restricted to the few that a key…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.48763.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.48763.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.48763v1" target="_blank" rel="noopener"><img src="../thumbs/2612.48763.jpg" alt="First page of Why Classifiers from Short Keys Work: Predicting Their Error Without Key Search"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Why Classifiers from Short Keys Work: Predicting Their Error Without Key Search</h1>
+        <p class="authors">Gendo Kumoi</p>
+        <div class="row">
+          <span class="badge">cs.LG</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-orange" href="../#tag=probability">probability</a> <a class="tag c-pink" href="../#tag=ml-theory">ml-theory</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.48763v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.48763" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/moiku/short-key-classifiers" target="_blank" rel="noopener" title="moiku/short-key-classifiers">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The bit-budget proposition, bounding the KL divergence of selected weights for any selection rule, is formalised and proved in Lean 4 with Mathlib for arbitrary measurable spaces.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">A 57-character string can hold a digit classifier: each character, raised to ten powers in overflowing 64-bit arithmetic, gives the ten weights of one feature, about 0.65 bits per weight. We view choosing such a key as training with the weights restricted to the few that a key can generate, and ask two questions. Can the error rate be known without searching for the key? We predict its mean over random tables of candidates, for the key that minimises a quadratic approximation of the training loss. Keys, predictions and criteria were frozen before the test images were opened. In a single test run on QMNIST digits and Fashion-MNIST, the primary estimate was 0.83 to 1.03 times the measured mean error of the best keys found by annealing in all 18 conditions, mostly too low. A coarser one was closer on average but missed one condition by a factor of 1.42. Why do so few bits suffice? The characters are chosen jointly, so that the errors of coupled columns cancel: choosing the columns separately raises the MNIST error from 7% to 56%. Two costs appear when a few columns matter most: all columns share one scale, and bits cannot move between columns. For principal components, moving bits to the important columns at the same key length lowers the MNIST validation error from 38% to 27%, and still helps after refinement on the exact loss, which our predictions do not cover. For the original features neither remedy gains much.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">A 57-character key, with each character raised to ten powers in overflowing 64-bit arithmetic, can generate the weights of an MNIST classifier at about 0.65 bits per weight. The paper asks whether the error of such key-restricted classifiers can be predicted without searching for the key, and why so few bits suffice.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Choosing a key is treated as logistic-regression training restricted to the weights a key can generate. The loss is replaced by a quadratic approximation around the unrestricted teacher solution. A bit-budget proposition bounds how far any group of columns can move from random candidates, and was formalised in Lean 4 with Mathlib. Predictions of mean error over random candidate tables, from a coupled estimate (expectation propagation) and an uncoupled estimate, were frozen before the test images were opened.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.48763/overview.png" alt=""><figcaption>Figure 1: Overview. (a) Each character of the key selects one row of a fixed table of overflowing powers, which gives the ten class weights of one feature (actual values before the class mean is removed; the key is an example). (b) First claim. Predicted error rates, computed without any key, against the errors of the keys with the smallest distortion found, for the 18 conditions of the single tes</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">In all 18 conditions on QMNIST and Fashion-MNIST, the primary coupled estimate was 0.83–1.03 times the measured error, mostly too low. The coarser uncoupled estimate was closer on average but missed one condition by a factor of 1.42. Choosing the columns jointly rather than separately is essential: MNIST error rises from 7% to 56% without it. Reallocating bits to important PCA columns lowers MNIST validation error from 38% to 27%.</p><div class="sum-table"><table><thead><tr><th>metric</th><th>coupled (primary)</th><th>uncoupled</th></tr></thead><tbody><tr><td>ratio in [0.8,1.25]</td><td>18 of 18</td><td>17 of 18</td></tr><tr><td>mean absolute relative deviation</td><td>8.6%</td><td>5.4%</td></tr><tr><td>largest absolute relative deviation</td><td>17%</td><td>42%</td></tr><tr><td>rank correlation</td><td>0.994</td><td>0.965</td></tr></tbody></table><div class="tbl-cap">Summary of prediction accuracy over 18 test conditions</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

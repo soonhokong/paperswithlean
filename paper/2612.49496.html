@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks · Papers With Lean</title>
+<meta name="description" content="LLM agents are evaluated and trained in environments that turn their attempts into verdicts, and building these environments is increasingly shared with agents. A generated environment may run without error yet reward behavior that its authors never intended, and this is rarely…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks">
+<meta property="og:description" content="LLM agents are evaluated and trained in environments that turn their attempts into verdicts, and building these environments is increasingly shared with agents. A generated environment may run without error yet reward behavior that its authors never intended, and this is rarely…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.49496.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.49496.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.49496v1" target="_blank" rel="noopener"><img src="../thumbs/2612.49496.jpg" alt="First page of How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks</h1>
+        <p class="authors">Sixue Xing, Haoyu He, Haibo Tong, Yipin Guo, Ching-Hao Chiu, Kerui Wu, Qi R. Wang, Yiyu Shi</p>
+        <div class="row">
+          <span class="badge">cs.AI</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          
+        </div>
+        <div class="tagrow row"><a class="tag c-indigo" href="../#tag=autoformalization">autoformalization</a> <a class="tag c-orange" href="../#tag=benchmark">benchmark</a> <a class="tag c-slate" href="../#tag=meta-study">meta-study</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.49496v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.49496" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/xingsixue123/fidelity-in-environment-generation" target="_blank" rel="noopener" title="xingsixue123/fidelity-in-environment-generation">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builder LLMs write Lean 4/Mathlib statements for miniF2F and ProofNet. Drift is measured by whether statements compile or are proved false in Lean.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">LLM agents are evaluated and trained in environments that turn their attempts into verdicts, and building these environments is increasingly shared with agents. A generated environment may run without error yet reward behavior that its authors never intended, and this is rarely checked. We ask how faithful environment generation is. We take the maintained version of each benchmark as the reference and call any difference from its verdicts drift, which lets us measure fidelity without human labels. Eight models from six vendors build 14 environments of six kinds, from tool-use apps to hardware design and formal mathematics, and their builds judge 13,409 held-out answers. Builders drift together: the eight count as about one and a half independent ones, so no majority vote beats the best builder alone. Used once, a generated environment rarely has a significant effect on how solvers score, but when solvers refine against its verdicts, some builds lead them away from the reference while reporting success. Information from the reference lowers drift, and which kind helps depends on what is built: a verifier gains most, on average, from being told how to judge, and a whole environment also gains from seeing how the tools behave. A generated environment&#x27;s own verdicts and other builders&#x27; votes thus miss drift that the reference reveals.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">LLM agents increasingly build the environments used to evaluate and train other agents. A generated environment may run without error yet reward unintended behavior, and how closely its verdicts match the intended ones is rarely measured.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Eight builder models from six vendors build verifiers or whole environments for 14 benchmarks of six kinds: tool-use apps, code generation, algorithm optimization, systems performance, hardware design, and formal mathematics. In the formal-mathematics benchmarks (miniF2F, ProofNet), builders write Lean 4/Mathlib statements. Any difference from the maintained reference benchmark&#x27;s verdicts is counted as drift, measured on 13,409 held-out answers and on solvers that refine against generated verdicts. The study also tests which kinds of reference information, given to builders before the build, reduce drift.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Builders drift mostly toward rejecting answers the reference passes, and they drift on the same answers: the eight count as about 1.5 independent builders, so majority voting does not beat the best single builder. Giving builders answers on how to judge lowers verifier FN from 21.7% to 9.0% and FP from 11.1% to 2.5%. Drift concentrates where earlier benchmark versions needed repair.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.49496/fig3.png" alt=""><figcaption>Figure 3: Verifier side: Spec-only environment builds drift on answers. Builds of 8 models in the 12 environments with answer pools. (a) Each model’s FN rate and FP rate, both averaged over the model’s builds and the 12 environments. (b) Each cell: how many times as often the two models drift on the same answer as they would by chance, that is, if they drifted independently. A model drifts on an a</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.49496/fig7.png" alt=""><figcaption>Figure 7: Verifiers from different models drift on the same answers, and voting does not cancel the drift. Verifiers built from the specification alone by 8 models in the 12 environments with answer pools. A model drifts on an answer when the majority verdict of its builds differs from the reference’s (a tie counts as fail). (a) How much more often model B drifts on an answer when model A drifts o</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Model</th><th>FN rate</th><th>FP rate</th></tr></thead><tbody><tr><td>Opus</td><td>7.2 [4.8, 10.1]</td><td>15.4 [14.2, 16.5]</td></tr><tr><td>Sonnet</td><td>15.8 [11.8, 20.2]</td><td>10.2 [8.4, 11.9]</td></tr><tr><td>Gemini</td><td>17.7 [14.2, 21.4]</td><td>12.0 [10.4, 13.6]</td></tr><tr><td>DeepSeek</td><td>20.8 [17.7, 24.6]</td><td>19.5 [17.3, 21.6]</td></tr><tr><td>GLM</td><td>51.3 [45.0, 57.8]</td><td>11.5 [9.8, 13.4]</td></tr></tbody></table><div class="tbl-cap">Per-model verifier FN and FP rates, spec-only builds (95% intervals)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
