@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting · Papers With Lean</title>
+<meta name="description" content="CATCH (Conservative Analytic Tile Coverage Hierarchy) is a training-free method for deciding which image tiles a 3D Gaussian can reach through nonlinear and rolling-shutter cameras. It replaces 3DGUT&#x27;s 7-point Unscented Transform (UT) so wide-angle fisheye, telephoto, and moving…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting">
+<meta property="og:description" content="CATCH (Conservative Analytic Tile Coverage Hierarchy) is a training-free method for deciding which image tiles a 3D Gaussian can reach through nonlinear and rolling-shutter cameras. It replaces 3DGUT&#x27;s 7-point Unscented Transform (UT) so wide-angle fisheye, telephoto, and moving…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.51075.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.51075.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.51075v1" target="_blank" rel="noopener"><img src="../thumbs/2612.51075.jpg" alt="First page of CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">CATCH: Conservative Analytic Tile Coverage Hierarchy for Nonlinear 3D Gaussian Splatting</h1>
+        <p class="authors">Cosmin Bararu</p>
+        <div class="row">
+          <span class="badge">cs.GR</span>
+          <span class="date">Dec 31, 2026 · v1</span>
+          <span class="badge">cs.CV</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-teal" href="../#tag=geometry">geometry</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.51075v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.51075" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Core algebraic and discrete soundness statements for tile culling (89 theorems, 19 modules, zero sorry) are machine-checked in Lean 4 without external dependencies.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">CATCH (Conservative Analytic Tile Coverage Hierarchy) is a training-free method for deciding which image tiles a 3D Gaussian can reach through nonlinear and rolling-shutter cameras. It replaces 3DGUT&#x27;s 7-point Unscented Transform (UT) so wide-angle fisheye, telephoto, and moving sensors used in autonomous vehicles, drones, and robotics do not lose visible geometry. A 7-point UT can miss the edges of large, peripheral, or moving Gaussians while running extra nonlinear projections on typical splats. Once a tile is discarded early, exact 3D-ray shading cannot recover what was dropped. CATCH reuses the camera derivative already computed for antialiasing on small splats, bounds difficult projections geometrically, and prunes empty tiles using the rays the camera actually samples. Across twelve static 4K SciArt views, CATCH matches its own unpruned reference pixel for pixel in both a research and a production renderer. In the research renderer, it sorts fewer splat-tile pairs than UT (93.67M vs. 94.18M), whose image differs at 25.7M pixels. Under 4K rolling shutter, CATCH matches the swept reference across all 99.53M pixels, while UT omits 2,139,459 splat-tile pairs with a valid hit. These misses come from sampling seven points, not from a slow implementation: speeding UT up left its static images unchanged. CATCH can be both more correct and faster than a highly optimized UT: in the research renderer, against the fastest UT variant we built, it had lower median and p95 frame times in all eight static 4K tests on L40S and A10G GPUs, with 3-12% faster culling and tile emission. We also machine-check 89 algebraic and discrete statements in Lean 4 and test the continuous and floating-point steps separately.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">3D Gaussian Splatting renderers with nonlinear (fisheye, telephoto) and rolling-shutter cameras use a 7-point Unscented Transform to decide which image tiles a Gaussian covers. That sampling can miss the edges of large, peripheral, or moving Gaussians. Tiles dropped at this stage cannot be recovered by exact-ray shading.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">CATCH is a training-free, conservative analytic tile-coverage hierarchy. It reuses the antialiasing Jacobian for small splats and bounds difficult projections geometrically with Minkowski envelopes, dual conics and Lagrange cone tests. It also prunes empty tiles using per-tile affine ray patches and 8×8 subtile masks. 89 algebraic and discrete soundness statements, including projection, ray-patch cones, rolling motion, sort order and ticket arithmetic, are proved in Lean 4; continuous and floating-point steps are tested empirically.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On twelve 4K static views, CATCH matches its unpruned reference pixel for pixel and sorts fewer splat-tile pairs than UT (93.67M vs 94.18M). Under rolling shutter it matches the swept reference on all pixels, while UT omits 2.14M valid pairs. It also had lower median and p95 frame times than an optimized UT in the eight static 4K tests on L40S and A10G GPUs.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.51075/catch_plate.png" alt=""><figcaption>Figure 9: Exact-ray oracle decision and recovery plates ( 384\times 384 , deterministic subsets; top: Truck Equidistant 180^{\circ} , bottom: Garden F-Theta 195^{\circ} ). Left to right: brute-force exact-ray reference, 7-point UT 20\times error, CATCH 20\times error (zero differing pixels, \mathrm{PSNR}=\infty ), and categorical tile routing and recovery map (cobalt: fast 1-load LUT dominant; tea</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Method</th><th>Missed pairs</th><th>PSNR</th><th>Pairs</th></tr></thead><tbody><tr><td>7-pt UT</td><td>2,443</td><td>37.42 dB</td><td>393k</td></tr><tr><td>CATCH</td><td>0</td><td>∞</td><td>460k</td></tr></tbody></table><div class="tbl-cap">Exact-ray oracle comparison (180° Equidistant, 384×384, 245,813 splats)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

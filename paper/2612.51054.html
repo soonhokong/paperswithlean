@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting · Papers With Lean</title>
+<meta name="description" content="PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting. Its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones. Sensor simulation for driving, aerial…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting">
+<meta property="og:description" content="PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting. Its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones. Sensor simulation for driving, aerial…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.51054.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.51054.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.51054v1" target="_blank" rel="noopener"><img src="../thumbs/2612.51054.jpg" alt="First page of PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">PrefixSplat: Shared Level of Detail for Multi-Camera Gaussian Splatting</h1>
+        <p class="authors">Cosmin Bararu</p>
+        <div class="row">
+          <span class="badge">cs.GR</span>
+          <span class="date">Dec 31, 2026 · v1</span>
+          <span class="badge">cs.CV</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.51054v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.51054" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">A companion Lean 4 development of ten core modules verifies the shared-prefix bound, linear-pricing conditions, compositing sensitivity identity, and single-splat tail continuity.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">PrefixSplat is a training-free level-of-detail algorithm for 3D Gaussian splatting. Its goal is to preserve more visible detail at the same rendering budget, using a single scene shared by many cameras, as in autonomous vehicles and drones. Sensor simulation for driving, aerial autonomy, and robotics renders city-scale scenes through wide-angle and telephoto cameras at the same time. Many level-of-detail methods retrain each scene, store separate levels, or apply one scene-wide cutoff. PrefixSplat orders the original splats once per spatial block. Every camera reads from the start of a block and stops where it needs, so the longest request contains all shorter ones. In four-camera tests, PrefixSplat lowered mean perceptual error relative to block-matched PRoGS in all nine combinations of three scenes and three lens groups at equal per-block counts. Sharing one range needed 25.7–29.8% fewer distinct original records than separate per-level copies. Across eight public scenes (57.2M splats), replacing eight fitted coarse splats with sixteen originals raised near-view error by 53–156%; a four-byte lower-convex-hull summary per block guides when upgrading pays off. In offline tests at an equal tile limit, its color-and-coverage rule had lower mean error than screen density, discrete levels, and offline error curves in all 35 eligible conditions. Against screen density, the average reduction was 25.9% on standard scenes and 12.8% on cities. On one NVIDIA L40S at native resolution, one lightweight visibility pass lowered foreground error in all six multi-camera rigs against screen-density selection at matched GPU time (10.1% on average). Eleven synchronized native 4K cameras (91.2M pixels per step) ran at a median 51–52 FPS from one shared scene.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Multi-camera sensor simulation for driving, drones, and robotics renders city-scale 3D Gaussian splatting scenes through several lenses at once. Existing level-of-detail methods retrain scenes, store separate levels, or apply one scene-wide cutoff, which wastes memory and rendering budget.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">PrefixSplat is training-free. It orders the original splats once per spatial Morton block, so each camera reads a prefix of the block&#x27;s list and the longest request contains all shorter ones. A four-byte lower-convex-hull rate-distortion summary per block guides when upgrading from fitted coarse splats to originals pays off. A color-and-coverage rule and a lightweight visibility pass choose per-camera prefix lengths. Key mathematical properties are machine-checked in Lean 4; curve fitting and quality rankings remain empirical.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.51054/lod-plate.png" alt=""><figcaption>Figure 7: Truck pose 90 (80.1 ∘ native, 1024\times 571 ). Left to right: full reference (256/blk), uniform 64/blk ( 20.57 dB), adaptive PrefixSplat ( 23.48 dB, +2.91 dB / half MSE at mean 67.1/blk), and exact per-pixel selected prefix tier with the dashed telephoto ROI ( 1,791/2,013 shared blocks extend further along the same list; 25 Dual-Pin conflicts).</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.51054/tile-work.png" alt=""><figcaption>Figure 12: Tile lists in the two views from Figure 1. A projected splat contributes one entry to every 16\times 16 tile it touches. Both images use the same scale.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">PrefixSplat lowered mean perceptual error against block-matched PRoGS in all nine scene/lens combinations, and sharing one range needed 25.7–29.8% fewer distinct records than per-level copies. Its selection rule beat screen density by 25.9% on standard scenes and 12.8% on cities. On one L40S, eleven synchronized native 4K cameras ran at a median 51–52 FPS from one shared scene.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.51054/garden.png" alt=""><figcaption>Figure 4: Garden at 25% of the originals. Look at the paving by the table leg. In this view PrefixSplat reduces whole-image FLIP by 20.3% against block PRoGS. Lower scores are closer to the full render.</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.51054/city-pair.png" alt=""><figcaption>Figure 10: Full reconstruction above, PrefixSplat below. Each reduced view uses 128 originals per complete block and an order built from synthetic cameras. These crops come from 1,200-pixel-wide renders.</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>Order</th><th>Far 25%</th><th>Near 25%</th><th>Near 75%</th></tr></thead><tbody><tr><td>PRoGS per block</td><td>0.1118</td><td>0.1733</td><td>0.0208</td></tr><tr><td>Residual only</td><td>0.0987</td><td>0.1503</td><td>0.0227</td></tr><tr><td>PrefixSplat, 256</td><td>0.0987</td><td>0.1503</td><td>0.0164</td></tr><tr><td>PRoGS global</td><td>0.0721</td><td>0.1164</td><td>0.0065</td></tr></tbody></table><div class="tbl-cap">Perceptual error by ordering method (subset of rows and columns; lower is better)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

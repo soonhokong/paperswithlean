@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derived rigid bodies in global-coordinate multibody DAEs: hybrid relative-coordinate embedding and single-sweep analytical RNEA linearization · Papers With Lean</title>
+<meta name="description" content="Global-coordinate differential-algebraic equation (DAE) solvers couple rigid bodies, structural finite elements, contact, and nonholonomic constraints through local interfaces, yet articulated subassemblies introduce large sets of joint coordinates and multipliers. Eliminating…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Derived rigid bodies in global-coordinate multibody DAEs: hybrid relative-coordinate embedding and single-sweep analytical RNEA linearization">
+<meta property="og:description" content="Global-coordinate differential-algebraic equation (DAE) solvers couple rigid bodies, structural finite elements, contact, and nonholonomic constraints through local interfaces, yet articulated subassemblies introduce large sets of joint coordinates and multipliers. Eliminating…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.51133.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.51133.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.51133v1" target="_blank" rel="noopener"><img src="../thumbs/2612.51133.jpg" alt="First page of Derived rigid bodies in global-coordinate multibody DAEs: hybrid relative-coordinate embedding and single-sweep analytical RNEA linearization"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Derived rigid bodies in global-coordinate multibody DAEs: hybrid relative-coordinate embedding and single-sweep analytical RNEA linearization</h1>
+        <p class="authors">Zhiwen Xiao, Zhilu Qi, Jiayi Zhou, Gexue Ren</p>
+        <div class="row">
+          <span class="badge">cs.RO</span>
+          <span class="date">Dec 31, 2026 · v1</span>
+          <span class="badge">cs.CE</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-green" href="../#tag=mathlib">mathlib</a> <a class="tag c-blue" href="../#tag=physics">physics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.51133v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.51133" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.51133v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Spatial-algebraic identities, SO(3) directional derivatives, pullback relations, and seven-tuple shift/contraction equalities are machine-checked in Lean 4 with Mathlib, supplied as a supplementary package.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Global-coordinate differential-algebraic equation (DAE) solvers couple rigid bodies, structural finite elements, contact, and nonholonomic constraints through local interfaces, yet articulated subassemblies introduce large sets of joint coordinates and multipliers. Eliminating tree joints reduces system dimension but couples each descendant to a moving support, where repeated marker queries and numerical differentiation can absorb the linear-solve savings. This paper develops a derived rigid body (DRB) formulation that embeds relative-coordinate subtrees as standard elements attached to any global marker, including eccentric mounts on deforming six-degree-of-freedom (6-DOF) structural finite-element nodes, across product-of-exponentials pairs, principal-ball-rebased $\mathrm{SO}(3)$ spherical joints, affine couplings, $t_0$ rank-revealing QR loop closures, and six-component subtree reaction recovery. A generation-stamped preorder window isolates perturbed evaluations while providing constant-time nominal marker lookup, and a moving-point spatial composite seven-tuple assembles the exact implicit backward differentiation formula tangent across rigid and eccentric 6-DOF finite-element roots in one $O((d_u+m_0)N_u+m_0^2)$ Newton-Euler sweep. On a spatial deployable truss with two pre-twisted Timoshenko ribs, the DAE contracts from $375$ to $119$ unknowns with root reaction norms recovered to $3.20\times 10^{-5}$ normalized root-mean-square deviation. Preorder lookup accelerates loaded-chain residuals by $15.11\times$, while shallow and deep spanning trees of a closed-loop ladder differ by $13.55\times$ in runtime at identical $257$-equation dimension.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Global-coordinate multibody DAE solvers handle articulated subassemblies by adding many joint coordinates and multipliers. Eliminating tree joints shrinks the system, but it couples descendants to moving supports, and the repeated marker queries and numerical differentiation this requires can cancel the savings.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A derived rigid body (DRB) formulation embeds relative-coordinate subtrees as standard elements attached to arbitrary markers, including eccentric mounts on deforming 6-DOF finite-element nodes. It supports product-of-exponentials joints, rebased SO(3) spherical joints, affine couplings, QR loop closures, and reaction recovery. A generation-stamped preorder window gives constant-time nominal lookup with perturbation isolation. A single-sweep moving-point analytical RNEA linearization assembles the exact BDF tangent; key algebraic identities are machine-checked in Lean 4/Mathlib.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.51133/fig_architecture_locality.png" alt=""><figcaption>Figure 1: Arbitrary-marker DRB architecture and assembly: (a) relative kinematics on ground, rigid, 6-DOF FE, or parent DRB markers; (b) tree/cut-loop reduction ( 375\to 119 equations, Section 4.3 ); (c) generation-stamped preorder window ( O(1) nominal lookup, isolated perturbations); (d) single-sweep seven-tuple RNEA tangent.</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">On a deployable truss with two flexible ribs, the DAE shrinks from 375 to 119 unknowns, with root reactions recovered to 3.2e-5 NRMSD. Preorder lookup speeds loaded-chain residuals by 15.11x. Shallow versus deep spanning trees of a closed-loop ladder differ by 13.55x in runtime at the same 257-equation dimension, and net speedups over global coordinates reach 1.18x–9.12x.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.51133/fig_flex_deploy_truss.png" alt=""><figcaption>Figure 3: Pre-twisted Timoshenko flexible-rib five-bay deployable arch truss: (a) folded ( t=0 ) and deformed ( t=0.63\,\mathrm{s} ) configurations with single-bay inset ( 12 eccentric tilted FE lugs, 8 affine couplers, 5 crown \mathrm{SO}(3) cuts, 2 parallelogram sub-loops); (b) span, rib-A lateral sway ( 107.7\,\mathrm{mm} peak-to-peak), and rib-B tip twist \Delta\theta_{x,B} (GC solid, DRB dash</figcaption></figure><figure class="sum-fig"><img loading="lazy" src="../figures/2612.51133/fig_robotics_3d_scenes.png" alt=""><figcaption>Figure 5: Multi-contact humanoid and dexterous-hand benchmarks: (a) 26-body floating-base humanoid walking (6-DOF pelvis root, 25 revolute DRBs, 16-point frictional sole inset; 281\to 31 equations); (b) five-loop four-bar Hand B (16 links, 5 inline cuts, single-finger inset; 192\to 32 equations); (c) five-run median runtimes (bars: min–max) and analytical/preorder speedups across Walk (3-tree, 6-l</figcaption></figure></div><div class="sum-table"><table><thead><tr><th>System</th><th>Grouping</th><th>Dim.</th><th>T (s)</th></tr></thead><tbody><tr><td>Walk</td><td>GC</td><td>281</td><td>0.329</td></tr><tr><td>Walk</td><td>6-limb DRB</td><td>31</td><td>0.317</td></tr><tr><td>Hand B</td><td>GC</td><td>192</td><td>0.567</td></tr><tr><td>Hand B</td><td>Whole DRB</td><td>32</td><td>0.482</td></tr></tbody></table><div class="tbl-cap">Humanoid walking and dexterous-hand benchmarks (selected rows)</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
