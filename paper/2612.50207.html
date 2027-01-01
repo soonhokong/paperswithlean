@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridge Canonical Correlation Analysis in High Dimensions: Optimality and Tuning · Papers With Lean</title>
+<meta name="description" content="Canonical correlation analysis (CCA) seeks linear combinations of two sets of variables with maximum population correlation. When both dimensions grow in proportion to the sample size, the fitted combinations can have high training correlation but much lower correlation on new…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ridge Canonical Correlation Analysis in High Dimensions: Optimality and Tuning">
+<meta property="og:description" content="Canonical correlation analysis (CCA) seeks linear combinations of two sets of variables with maximum population correlation. When both dimensions grow in proportion to the sample size, the fitted combinations can have high training correlation but much lower correlation on new…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.50207.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.50207.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.50207v1" target="_blank" rel="noopener"><img src="../thumbs/2612.50207.jpg" alt="First page of Ridge Canonical Correlation Analysis in High Dimensions: Optimality and Tuning"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Ridge Canonical Correlation Analysis in High Dimensions: Optimality and Tuning</h1>
+        <p class="authors">Pratik Patil</p>
+        <div class="row">
+          <span class="badge">math.ST</span>
+          <span class="date">Dec 31, 2026 · v1</span>
+          <span class="badge">stat.ML</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-orange" href="../#tag=probability">probability</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.50207v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.50207" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/ispnp/ridge-cca" target="_blank" rel="noopener" title="ispnp/ridge-cca">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">All seventeen numbered theoretical results on ridge CCA are formalized in Lean 4, with a companion package for Gaussian Gram matrix spectral limits.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Canonical correlation analysis (CCA) seeks linear combinations of two sets of variables with maximum population correlation. When both dimensions grow in proportion to the sample size, the fitted combinations can have high training correlation but much lower correlation on new observations. We study how to tune ridge CCA to maximize the squared population correlation of the fitted combinations. We consider a Gaussian model with identity marginal covariances and one nonzero population canonical correlation strictly below one. For each fixed pair of positive penalties, we derive the limiting squared correlation. This limit is positive precisely when the largest generalized eigenvalue of ridge CCA separates from the upper edge of the noise spectrum. We identify oracle penalties that attain sharp asymptotic Bayes and minimax bounds on expected squared population correlation. We estimate the squared population correlation by correcting the covariance matrix of the fitted scores without sample splitting or refitting. For Gaussian data with general covariance, the estimate is uniformly consistent on compact sets of positive penalties under eigenvalue separation. In the one-pair model, the smoothed estimate remains uniformly consistent at the noise edge if the bandwidth tends to zero sufficiently slowly. Maximizing the smoothed estimate attains the oracle limit on increasingly dense grids in a compact set containing the limiting oracle penalties in its interior. Simulations and an analysis of handwritten digits illustrate how the correction can improve estimation even when different tuning rules yield similar performance. Lean 4 proofs of all theoretical results are available at <a href="https://pratikpatil.io/lean/ridge-cca/" target="_blank" rel="noopener">https://pratikpatil.io/lean/ridge-cca/</a></div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">When both dimensions grow in proportion to the sample size, ridge CCA can show high training correlation but much lower correlation on new observations. The question is how to choose the two ridge penalties to maximize the squared population correlation of the fitted canonical variates.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">In a spherical Gaussian model with one canonical pair, the authors derive the limiting squared population correlation at each fixed pair of penalties. They then identify oracle penalties that attain sharp asymptotic Bayes and minimax bounds. The population correlation is estimated by correcting the covariance of the fitted scores without sample splitting, motivated by leave-one-out cross-validation, with Tikhonov-style spectral smoothing to handle vanishing eigenvalue gaps. All numbered results are machine-checked in Lean 4.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.50207/performance_surface_v23.png" alt=""><figcaption>Figure 2: Limiting squared population correlation of ridge CCA at \rho=.8 . The left column uses (\gamma_{x},\gamma_{y})=(.35,.35) and the right column uses (.12,.8) . Panels (a) and (b) show Q_{\infty}(\lambda_{x},\lambda_{y}) , with stars marking the limiting oracle penalties. The dashed curve in (b) separates penalties for which the limiting leading root exceeds the noise edge from those for wh</figcaption></figure></div></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The estimator is uniformly consistent over compact penalty sets under eigenvalue separation. The smoothed version remains uniformly consistent at the noise edge in the one-pair model. Maximizing the smoothed estimate attains the oracle limit, as illustrated in simulations and a handwritten-digit analysis.</p><div class="sum-figs"><figure class="sum-fig"><img loading="lazy" src="../figures/2612.50207/nonspherical_assessment_v6.png" alt=""><figcaption>Figure 5: Estimation with correlated features within each view. Panel (a) shows the covariance of each feature pair, whose correlation is .6 . Panels (b)–(c) compare the squared training correlation, Q_{n} , and the unsmoothed estimate along the path. Panels (d)–(f) show absolute error after selection, maximum absolute grid error, and grid regret. Each rule maximizes its own criterion over the sam</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

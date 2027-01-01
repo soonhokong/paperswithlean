@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding largest convex and empty convex subsets in near-quadratic time · Papers With Lean</title>
+<meta name="description" content="Given $n$ points in the plane, we find a largest subset in convex position in $O(n^2\log^2 n)$ time, even when some points are collinear. For points in general position we find a largest empty convex subset in $O(n^2\log n)$ time, requiring the hull&#x27;s interior to contain no…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finding largest convex and empty convex subsets in near-quadratic time">
+<meta property="og:description" content="Given $n$ points in the plane, we find a largest subset in convex position in $O(n^2\log^2 n)$ time, even when some points are collinear. For points in general position we find a largest empty convex subset in $O(n^2\log n)$ time, requiring the hull&#x27;s interior to contain no…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.43442.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.43442.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.43442v2" target="_blank" rel="noopener"><img src="../thumbs/2612.43442.jpg" alt="First page of Finding largest convex and empty convex subsets in near-quadratic time"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Finding largest convex and empty convex subsets in near-quadratic time</h1>
+        <p class="authors">Shucheng Chi</p>
+        <div class="row">
+          <span class="badge">cs.CG</span>
+          <span class="date">Dec 27, 2026 · v2</span>
+          <span class="badge">cs.DS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-teal" href="../#tag=geometry">geometry</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.43442v2" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.43442" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://github.com/ebworm/ConvexLean" target="_blank" rel="noopener" title="ebworm/ConvexLean">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">The ConvexLean R33 artifact verifies the main theorems in Lean 4, covering optimality, RAM operation counts, space and word-length bounds, and maps all 33 results to declarations.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Given $n$ points in the plane, we find a largest subset in convex position in $O(n^2\log^2 n)$ time, even when some points are collinear. For points in general position we find a largest empty convex subset in $O(n^2\log n)$ time, requiring the hull&#x27;s interior to contain no input point. Both algorithms are deterministic on an exact real RAM. The ordinary algorithm uses unit-cost arithmetic on integers of up to $O(n^2\log^2 n)$ bits. For polynomially bounded integer coordinates on a word RAM with $O(\log n)$-bit words, we give an $O(n^{7/3}\log^{5/3}n)$ algorithm for the ordinary problem and retain the $O(n^2\log n)$ bound for the empty problem. Both problems previously had cubic worst-case time bounds. We build convex polygons by extending chains. For the ordinary problem, a vertex and a supporting line through it specify where to start a search. We show that fewer starts suffice as the chains grow longer. On the real RAM we test many starts in one angular sweep by packing path counts into an integer. For the empty problem, we group chains that end at the same vertex and admit the same extensions, and process the extensions once per group.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Given n planar points, find a largest subset in convex position, and a largest empty convex subset. Both problems previously had cubic worst-case time bounds.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">Convex polygons are built by extending chains. For the ordinary problem, marks (a vertex plus a supporting line) specify search starts, and fewer marks suffice as chains grow longer. Many starts are tested in one angular sweep by packing path counts into an integer. For the empty problem, chains with the same endpoint and the same admissible extensions are grouped and processed once. The main theorems are formalized in Lean 4 (ConvexLean R33).</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The largest convex subset is found in O(n^2 log^2 n) time on a real RAM, and the largest empty convex subset in O(n^2 log n). Word-RAM bounds are O(n^{7/3} log^{5/3} n) for the ordinary problem and O(n^2 log n) for the empty problem. A Lean build of 1,276 modules verifies optimality and complexity bounds.</p><div class="sum-table"><table><thead><tr><th></th><th>One prescribed leftmost vertex</th><th>All leftmost vertices</th></tr></thead><tbody><tr><td>Empty</td><td>Θ(n log n)</td><td>Θ(n² log n)</td></tr><tr><td>Ordinary</td><td>Θ(n²)</td><td>Θ(n³)</td></tr></tbody></table><div class="tbl-cap">Representation sizes for all solutions</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
