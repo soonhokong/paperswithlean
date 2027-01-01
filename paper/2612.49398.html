@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted TSP in Polynomial Space Below the Divide-and-Conquer Bound · Papers With Lean</title>
+<meta name="description" content="We study the traveling salesman problem on $k$ cities with arbitrary weights, given as signed integers in binary. In polynomial space, balanced divide and conquer takes time $O^*(4^k)$ classically and $O^*(2^k)$ quantumly without qRAM. We give polynomial-space algorithms below…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Weighted TSP in Polynomial Space Below the Divide-and-Conquer Bound">
+<meta property="og:description" content="We study the traveling salesman problem on $k$ cities with arbitrary weights, given as signed integers in binary. In polynomial space, balanced divide and conquer takes time $O^*(4^k)$ classically and $O^*(2^k)$ quantumly without qRAM. We give polynomial-space algorithms below…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.49398.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.49398.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.49398v1" target="_blank" rel="noopener"><img src="../thumbs/2612.49398.jpg" alt="First page of Weighted TSP in Polynomial Space Below the Divide-and-Conquer Bound"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Weighted TSP in Polynomial Space Below the Divide-and-Conquer Bound</h1>
+        <p class="authors">Lingfa Meng</p>
+        <div class="row">
+          <span class="badge">quant-ph</span>
+          <span class="date">Dec 30, 2026 · v1</span>
+          <span class="badge">cs.DS</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-blue" href="../#tag=formalization">formalization</a> <a class="tag c-amber" href="../#tag=verification">verification</a> <a class="tag c-green" href="../#tag=combinatorics">combinatorics</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.49398v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.49398" target="_blank" rel="noopener">arXiv abstract</a>
+          <a class="btn repo-btn" href="https://arxiv.org/src/2612.49398v1/anc" target="_blank" rel="noopener" title="arXiv ancillary files">Code</a>
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Lean formalizes weighted TSP and proves correctness of the ideal one-sample algorithm&#x27;s output distribution across 282 modules, rechecked with leanchecker and Lean4Lean.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">We study the traveling salesman problem on $k$ cities with arbitrary weights, given as signed integers in binary. In polynomial space, balanced divide and conquer takes time $O^*(4^k)$ classically and $O^*(2^k)$ quantumly without qRAM. We give polynomial-space algorithms below both bounds: randomized classical time $O^*(4^{ak})\subseteq O^*(3.974570^k)$ and quantum time $O^*(2^{ak})\subseteq O^*(1.993633^k)$ without qRAM, where $a=0.995399213$. They reject every infeasible instance and return an optimal tour with probability at least $1-2^{-e}$; the quantum bound counts gates and classical circuit generation. The results are unconditional. Of the subexponential algorithms for weighted TSP announced in December 2026, none is shown to combine polynomial space with polynomial dependence on the bit length of the weights, and several rest on recently claimed, unreviewed subexponential-time algorithms for satisfiability; ours depend on no such claim. The improvement is small: the exponent is multiplied by $a$, a decrease of less than half a percent, and the hidden polynomial has very large degree. The method fixes a tie-broken optimal assignment of cities to intervals of the tour whose restriction to any set of intervals is again optimal. Solutions of random overlapping subproblems then either predict which cities lie on the larger side of an unbalanced cut, or raise the probability of recovering part of that side, at less than the cost of guessing.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Weighted TSP on k cities with arbitrary signed binary weights can be solved in polynomial space by balanced divide and conquer in time O*(4^k) classically and O*(2^k) quantumly without qRAM. Whether either bound can be beaten in polynomial space was open.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">The method fixes a tie-broken optimal assignment of cities to tour intervals whose restriction to any set of intervals is again optimal. Solutions of random overlapping subproblems either predict which cities lie on the larger side of an unbalanced cut, or raise the probability of recovering part of it, at less than the cost of guessing. Correctness of the one-sample construction&#x27;s ideal algorithm (never outputs a non-tour, always reports infeasibility, returns an optimum with probability at least 1-2^{-e}) is formalized in Lean, along with a cost recurrence bound. A Python checker verifies the parameter inequalities.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Randomized classical time O*(3.974570^k) and quantum time O*(1.993633^k), both in polynomial space and unconditional. The Lean development has 282 modules, about 1,800 theorems, and depends only on standard axioms. Complexity bounds and the block constructions are not formalized.</p><div class="sum-table"><table><thead><tr><th>Result</th><th>Setting</th><th>Time</th><th>Space</th></tr></thead><tbody><tr><td>Recursion [GS87, JANW26]</td><td>Classical</td><td>O*(4^k)</td><td>polynomial</td></tr><tr><td>Theorem 2</td><td>Classical</td><td>O*(3.974570^k)</td><td>polynomial</td></tr><tr><td>[CVZZ26]</td><td>Quantum, no qRAM</td><td>O*(2^k)</td><td>polynomial</td></tr><tr><td>Theorem 2</td><td>Quantum, no qRAM</td><td>O*(1.993633^k)</td><td>polynomial</td></tr></tbody></table><div class="tbl-cap">Polynomial-space bounds for weighted TSP with arbitrary weights</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

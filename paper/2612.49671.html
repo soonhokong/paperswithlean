@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroCDC: One-to-Many Database Replication Without a Change Log · Papers With Lean</title>
+<meta name="description" content="Keeping derived copies in sinks such as a search index or data warehouse synchronized with a primary database is a common problem in data infrastructure. With log access, change data capture (CDC) tails the transaction log to propagate live changes. Because logs have limited…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ZeroCDC: One-to-Many Database Replication Without a Change Log">
+<meta property="og:description" content="Keeping derived copies in sinks such as a search index or data warehouse synchronized with a primary database is a common problem in data infrastructure. With log access, change data capture (CDC) tails the transaction log to propagate live changes. Because logs have limited…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.49671.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.49671.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.49671v1" target="_blank" rel="noopener"><img src="../thumbs/2612.49671.jpg" alt="First page of ZeroCDC: One-to-Many Database Replication Without a Change Log"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">ZeroCDC: One-to-Many Database Replication Without a Change Log</h1>
+        <p class="authors">Andreas Andreakis</p>
+        <div class="row">
+          <span class="badge">cs.DB</span>
+          <span class="date">Dec 31, 2026 · v1</span>
+          <span class="badge">cs.DC</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.49671v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.49671" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Proves safety and convergence invariants of the abstract replication protocol in Lean 4 (225 theorems, seven modules, no sorry), alongside TLA+ model checking.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Keeping derived copies in sinks such as a search index or data warehouse synchronized with a primary database is a common problem in data infrastructure. With log access, change data capture (CDC) tails the transaction log to propagate live changes. Because logs have limited retention, tailing captures only recent changes, so populating a new sink or repairing a drifted one also requires copying existing rows. Some primaries withhold log access and allow only read-only queries. Other sources expose no change log at all. Querying the source observes current state rather than intermediate changes, which suffices when sinks serve the latest values. Still, two problems arise. If live writes and separate backfill or repair jobs update a sink independently, they can race and overwrite newer data. If an overdue retry or direct edit modifies a sink while the source stays unchanged, inspecting only the source sees no change and leaves that sink stale. ZeroCDC replicates current state from one source to many sinks using read-only primary-key queries. One local hub reads the source in chunks and shares scans across sinks to populate new and update existing ones. The hub can also receive optional key-only hints from applications and read those rows back from the source. To prevent write races, the hub is the sole writer per sink, routing backfills, updates and repairs in one durable queue. To catch drift that source queries miss, a read-only audit compares primary rows, the hub&#x27;s per-sink fingerprints and live sink rows. In-place repair then rewrites only rows that disagree and can also remove orphan rows. We implement ZeroCDC in Rust, formally verify safety and convergence in Lean 4 and TLA+ and evaluate primary read load and drift repair in local containers.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Derived copies in sinks such as search indexes and warehouses must stay synchronized with a primary database, even when no transaction log is accessible. Without a log, independent backfill and live-write jobs can race, and drift that originates at the sink goes undetected by source-only inspection.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">ZeroCDC runs a single local hub that reads the source in primary-key chunks using read-only queries and shares each scan across all sinks. It compares per-sink fingerprints stored in SQLite and acts as the sole writer per sink through one durable queue. A read-only three-way audit compares primary rows, fingerprints and live sink rows, and in-place repair rewrites only rows that disagree. The system is implemented in Rust; protocol invariants and per-key convergence are proved in Lean 4, and bounded multi-sink concurrent executions are model-checked in TLA+.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">Lean 4 checks 225 theorems across seven protocol modules with zero sorry placeholders and only the standard axioms. In experiments, the audit detected 120 of 120 drifted rows on a 100k-row table, and repair performed 120 writes instead of a 100,000-row reload. Primary read load stayed modest under 1,000 TPS of offered traffic.</p><div class="sum-table"><table><thead><tr><th>Scenario</th><th>ZeroCDC</th><th>Snapshot diff</th></tr></thead><tbody><tr><td>Quiet pass</td><td>1,791.89 ms, 0 writes</td><td>494.83 ms, 0 writes</td></tr><tr><td>Two-key update</td><td>6.89 ms (hinted), 4 writes</td><td>438.64 ms, 4 writes</td></tr><tr><td>Audit (0.12% drift)</td><td>5,253.46 ms, 120 of 120 found</td><td>638.53 ms, 0 of 120 found</td></tr><tr><td>Store footprint</td><td>13.05 MB</td><td>58.58 MB</td></tr></tbody></table><div class="tbl-cap">ZeroCDC vs source-only snapshot diff</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>

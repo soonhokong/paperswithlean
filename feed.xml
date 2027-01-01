@@ -8,6 +8,72 @@
     <language>en</language>
     <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
+      <title>ZeroCDC: One-to-Many Database Replication Without a Change Log</title>
+      <link>https://paperswithlean.com/paper/2612.49671.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.49671.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Andreas Andreakis</dc:creator>
+      <category>verification</category>
+      <description>Proves safety and convergence invariants of the abstract replication protocol in Lean 4 (225 theorems, seven modules, no sorry), alongside TLA+ model checking.
+
+Keeping derived copies in sinks such as a search index or data warehouse synchronized with a primary database is a common problem in data infrastructure. With log access, change data capture (CDC) tails the transaction log to propagate live changes. Because logs have limited retention, tailing captures only recent changes, so populating a new sink or repairing a drifted one also requires copying existing rows. Some primaries withhold log access and allow only read-only queries. Other sources expose no change log at all. Querying the source observes current state rather than intermediate changes, which suffices when sinks serve the latest values. Still, two problems arise. If live writes and separate backfill or repair jobs update a sink independently, they can race and overwrite newer data. If an overdue retry or direct edit modifies a sink while the source stays unchanged, inspecting only the source sees no change and leaves that sink stale. ZeroCDC replicates current state from one source to many sinks using read-only primary-key queries. One local hub reads the source in chunks and shares scans across sinks to populate new and update existing ones. The hub can also receive optional key-only hints from applications and read those rows back from the source. To prevent write races, the hub is the sole writer per sink, routing backfills, updates and repairs in one durable queue. To catch drift that source queries miss, a read-only audit compares primary rows, the hub&#x27;s per-sink fingerprints and live sink rows. In-place repair then rewrites only rows that disagree and can also remove orphan rows. We implement ZeroCDC in Rust, formally verify safety and convergence in Lean 4 and TLA+ and evaluate primary read load and drift repair in local containers.</description>
+    </item>
+    <item>
+      <title>Two-Sided Bounds on Minimal Lifted Backward Errors and Bright-Dark Geometry of Lanczos Ghost Clusters</title>
+      <link>https://paperswithlean.com/paper/2612.49607.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.49607.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Andrew V. Knyazev</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>analysis</category>
+      <description>An accompanying Lean 4 certificate, checked against stock Mathlib, verifies selected identities, corollaries, and the variable-block continuation theorem from the paper.
+
+Classical backward error analysis interprets a computed output as exact output on a slightly perturbed problem. For unreorthogonalized symmetric Lanczos on a nonzero real symmetric matrix, this fails once orthogonality collapses or steps reach the matrix dimension, even as clustered &quot;ghost&quot; Ritz values yield accurate approximations. We embed finite-precision runs in a Hilbert space of identical physical sheets whose fixed self-adjoint core preserves the spectrum identically, while rounding errors enter through a bounded self-adjoint perturbation. Using Davis&#x27;s norm-minimal symmetric completion, we construct a finite-rank realization minimizing the perturbation norm for the specified stacked frame with run-independent observation, improving on zero-block perturbations, and characterize when this fixed-frame minimum supports coupled continuous-spectrum realizations from prescribed tail densities (full width under finite endpoint inverse moments) with non-terminating continuation. Model-independent Krylov singular-value and minimal-polynomial floors certify run specific near-optimality over all lifts and ensure strict positivity once steps reach the distinct eigenvalue count. Mapping a converged lifted cluster back places it near a subspace of rank at most the multiplicity, separating visible from canceling directions; leading singular vectors recover excited directions with accuracy set by cluster leakage rather than small ghost norms. On the constructive lift, sheet-shift symmetry proves conditional sheet saturation, squared-norm conservation, and uniform singular-value amplification under small localization and tail defects, excluding total cancellation and separating ghosts from excited multiplicity. These results extend to variable-block Lanczos with conditional multi-sheet saturation; experiments confirm certified tightness, precision scaling, and ghost geometry.</description>
+    </item>
+    <item>
+      <title>Certifying a Frozen Dynamic Quantum Circuit with Deferred Corrections in Lean</title>
+      <link>https://paperswithlean.com/paper/2612.49592.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.49592.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Jung Jun Park</dc:creator>
+      <category>verification</category><category>quantum</category>
+      <description>Proves a general chain rule for deferred measurement corrections in Lean 4 and applies it to kernel-check a frozen 108-qubit arcsine circuit.
+
+Measurement-based uncomputation reduces the cost of fault-tolerant arithmetic circuits: an ancilla is erased by a mid-circuit measurement, and the sign that the measurement may leave on the state is corrected afterwards. Automated search now finds compact circuits of this kind, but usually checks them only by classical testing. Existing Lean proofs mostly cover corrections that directly follow their measurement; when a correction is deferred, the gates in between can change the wires on which the sign depends. We present a framework, built on an existing Lean library, for proving circuits with deferred corrections correct without modifying them. The framework rests on a single rule: for any well-formed list of classical gates, resets, $X$-measurements and conditional phases, quantum realization of the classical run follows from a condition on that run. In particular, each measured bit must equal modulo 2 the sum of the sign exponents of the later corrections that read its outcome, each evaluated when it runs. We apply the framework to a 108-qubit, 38,376-instruction arcsine circuit, frozen before any proof of it, in which 133 measurements have deferred corrections. Lean verifies the classical condition for every input with clean ancillas, and a solution built on the unmodified circuit passes an arcsine benchmark&#x27;s official check for correctness and cost.</description>
+    </item>
+    <item>
+      <title>Executable Payroll Rules: Empirical Evaluation of a Multi-Layer Verification Pipeline for Canadian Statutory Updates</title>
+      <link>https://paperswithlean.com/paper/2612.49502.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.49502.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Allan MacGregor</dc:creator>
+      <category>verification</category><category>economics</category>
+      <description>Builds lean-payroll-ca, a Lean 4 executable specification of Canadian payroll deduction formulas, with per-edition proofs tying published constants to rates and thresholds.
+
+Every year, payroll providers in Canada need to bring their systems in line with new deduction formulas from the Canada Revenue Agency and Revenu Québec. The agencies publish the formulas as documents rather than code, we found no official machine-readable test suite, and the agencies&#x27; own calculators do not always follow the published documents. We present a multi-layer verification pipeline in which each new edition is entered as data and checked automatically, built around lean-payroll-ca, an executable specification of the published formulas in Lean 4. A script compares every amount with each place the published document prints it, Lean proofs check that the published constants follow from the rates and thresholds, and the build compares the calculated deductions with recorded results of the two official calculators. To evaluate the pipeline, we put maintenance errors into the specification one at a time and recorded which checks stopped them. The pipeline stopped every wrong amount. In a partially independent replay, an AI agent entered the January 2027 edition again from the documents, and every amount matched. The amounts in a new edition can therefore be verified by a deterministic, checkable process. We also measure how far the same checks extend to changed rules and formulas, use the specification to catch errors in a separate payroll library, and document where the official calculators depart from their published formulas. The specification, its test vectors, and example libraries in two languages are public.</description>
+    </item>
+    <item>
+      <title>Weighted TSP in Polynomial Space Below the Divide-and-Conquer Bound</title>
+      <link>https://paperswithlean.com/paper/2612.49398.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.49398.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Lingfa Meng</dc:creator>
+      <category>formalization</category><category>verification</category><category>combinatorics</category>
+      <description>Lean formalizes weighted TSP and proves correctness of the ideal one-sample algorithm&#x27;s output distribution across 282 modules, rechecked with leanchecker and Lean4Lean.
+
+We study the traveling salesman problem on $k$ cities with arbitrary weights, given as signed integers in binary. In polynomial space, balanced divide and conquer takes time $O^*(4^k)$ classically and $O^*(2^k)$ quantumly without qRAM. We give polynomial-space algorithms below both bounds: randomized classical time $O^*(4^{ak})\subseteq O^*(3.974570^k)$ and quantum time $O^*(2^{ak})\subseteq O^*(1.993633^k)$ without qRAM, where $a=0.995399213$. They reject every infeasible instance and return an optimal tour with probability at least $1-2^{-e}$; the quantum bound counts gates and classical circuit generation. The results are unconditional. Of the subexponential algorithms for weighted TSP announced in December 2026, none is shown to combine polynomial space with polynomial dependence on the bit length of the weights, and several rest on recently claimed, unreviewed subexponential-time algorithms for satisfiability; ours depend on no such claim. The improvement is small: the exponent is multiplied by $a$, a decrease of less than half a percent, and the hidden polynomial has very large degree. The method fixes a tie-broken optimal assignment of cities to intervals of the tour whose restriction to any set of intervals is again optimal. Solutions of random overlapping subproblems then either predict which cities lie on the larger side of an unbalanced cut, or raise the probability of recovering part of that side, at less than the cost of guessing.</description>
+    </item>
+    <item>
+      <title>Weighted Steiner Tree and Set Cover in Polynomial Space: Below Base Four Classically and Below Base Two Quantumly</title>
+      <link>https://paperswithlean.com/paper/2612.49395.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.49395.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Lingfa Meng, Quinten Tupker</dc:creator>
+      <category>formalization</category><category>verification</category><category>mathlib</category><category>quantum</category>
+      <description>Main theorem&#x27;s correctness, optimality probability and work/space bounds are formalized in Lean 4 with Mathlib (thousands of modules), provided as ancillary files.
+
+We give polynomial-space algorithms for weighted Steiner Tree on general undirected graphs and weighted Set Cover on explicit set systems, with arbitrary nonnegative integer weights encoded in binary. Let $k$ be the number of terminals or of universe elements. One method gives a quantum algorithm with $O^{*}(2^{9600k/9601})$ work that uses no quantum random-access memory (qRAM) and a randomized classical algorithm with $O^{*}(4^{9600k/9601})$ time. With exponential space, a second quantum algorithm uses $O^{*}(1.742^k)$ work and $O^{*}(2^{0.554k})$ space in the circuit model with gates between arbitrary wires, again without qRAM. Each algorithm returns an optimum with bounded error, and $O^{*}$ hides factors polynomial in the input length. Quantum work includes circuit generation, and space counts classical bits and qubits together. The polynomial-space improvement is asymptotic. The exponent decreases by one part in $9601$, and with the parameters of this bound the algorithms depart from the standard recursion only for Steiner instances with at least $2^{384}$ terminals. The standard recursion guesses how the terminals split between two halves of an optimal tree and recurses on both. We fix a canonical optimal partition of the terminals into groups whose restriction to any subset of the groups is again canonical, so that random smaller subproblems predict part of the split. Either the predictions, tested against a half that is already guessed, are correct often enough to pay for themselves, or untested ones cover so many terminals of one half that guessing the other half becomes cheap. With exponential space we shrink a table over subsets of terminals in stages, as more of a guessed order is revealed, and pay for each reversible re-sorting.</description>
+    </item>
+    <item>
       <title>Arithmetic spectral bands of a $p$-adic oscillator and analytic flows on a Tate algebra</title>
       <link>https://paperswithlean.com/paper/2612.47980.html</link>
       <guid isPermaLink="true">https://paperswithlean.com/paper/2612.47980.html</guid>
@@ -204,6 +270,39 @@ For each $b&gt;2$ we prove that among $N$ points in the plane the number of unit
       <description>All 31 numbered results, including computational guarantees, are formalized and verified in Lean 4, with a repository mapping each result to its formal statement.
 
 We model a collection of networks equipped with node features by independent contextual stochastic block models with two unobserved communities and heterogeneous edge propensities and feature loadings. The edge propensities are drawn from a discrete distribution with $\ell$ possible values. A vertex&#x27;s feature loading measures how strongly its features reflect its community. We study whether vertices that tend to form more edges also have features that better distinguish their communities. To this end, we estimate the covariance between a vertex&#x27;s edge propensity and its squared feature loading. We let the number of features per vertex grow at the same rate as the number of vertices. As the feature distributions of the two communities become more distinct, there is a threshold at and below which classification using the graph and features is asymptotically no better than random guessing. We show that this threshold also governs how many independent networks we need to estimate the covariance consistently and uniformly over all admissible laws. The population laws at their respective thresholds form the community recovery boundary. For these laws, the minimum is between $4\ell-6$ and $4\ell$, depending on which population parameters are known. With the minimum number of networks at the boundary, each having $n$ vertices, the minimax probability of absolute error greater than $n^{-α/6}$ tends to $(2/π)\arcsin\sqrtα$ for $0&lt;α&lt;1$. The minimax mean squared error decreases as $1/\sqrt{\log n}$.</description>
+    </item>
+    <item>
+      <title>The Archimedean height pairing for differential forms on degeneration of Riemann surfaces</title>
+      <link>https://paperswithlean.com/paper/2603.04802.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2603.04802.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Junyu Cao</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>geometry</category><category>analysis</category>
+      <description>The main results on asymptotics of the Archimedean height pairing are formally verified in Lean 4 using Mathlib, checked by the kernel.
+
+We define the Archimedean height pairing for fiberwise cohomologically trivial differential forms on a one-parameter degeneration of Riemann surfaces, and we study its asymptotic behavior. The proof relies on recent work by Dai–Yoshikawa on the asymptotics of small eigenvalues. As an application, we relate this pairing to the current-valued pairing of Filip–Tosatti, extending their construction to broader geometric settings.</description>
+    </item>
+    <item>
+      <title>Maximal inequalities and weighted BMO processes</title>
+      <link>https://paperswithlean.com/paper/2211.15550.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/2211.15550.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Khoa Lê</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>probability</category>
+      <description>An accompanying Lean 4 development built on Mathlib verifies Theorems 1.2, 1.6 and 1.7, and formalizes the optional maximal estimates under explicit hypotheses.
+
+For a general adapted integrable right-continuous with left limits (RCLL) process $(X_t)_{t\in[0,τ]}$ taking values in a metric space with measurable distance $d$, we show moment estimates of $\sup_{t\in[0,τ]}d(X_0,X_t)$ in terms of the optional conditional mean oscillations processes $a_t=\mathbb{E}_t d(X_{t-},X_τ)$ and $b_t=\mathbb{E}_t d(X_t,X_τ)$. These maximal inequalities are probabilistic versions of the Fefferman–Stein estimates for sharp maximal functions. The proofs are obtained via the John–Nirenberg inequalities for weighted BMO processes, for which we provide self-contained proofs. We give several applications to martingales. For nondecreasing processes with bounded compensator, we determine, up to a logarithmic error, the logarithm of the largest possible tail probability when the process is normalised by the bound on its compensator and its largest jump.</description>
+    </item>
+    <item>
+      <title>Arbitrary Rates of Convergence for Projected and Extrinsic Means</title>
+      <link>https://paperswithlean.com/paper/1910.11223.html</link>
+      <guid isPermaLink="true">https://paperswithlean.com/paper/1910.11223.html</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0000</pubDate>
+      <dc:creator>Christof Schötz</dc:creator>
+      <category>formalization</category><category>mathlib</category><category>probability</category>
+      <description>All lemmas, propositions, theorems, corollaries and remarks are formalized in Lean 4, using Mathlib and Tau Ceti, with the code in ancillary files.
+
+We study central limit theorems for the projected sample mean of independent and identically distributed observations on subsets $\mathcal Q \subset \mathbb R^2$ of the Euclidean plane. It is well-known that two conditions suffice to obtain a parametric rate of convergence for the projected sample mean: $\mathcal Q$ is a $\mathcal C^2$-manifold, and the expectation of the underlying distribution calculated in $\mathbb R^2$ is bounded away from the medial axis, the set of points that do not have a unique projection to $\mathcal Q$. We show that breaking one of these conditions can lead to any other rate: For a virtually arbitrary prescribed rate, we construct $\mathcal Q$ such that all distributions with expectation at a preassigned point attain this rate.</description>
     </item>
     <item>
       <title>The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code</title>
@@ -567,105 +666,6 @@ Let $K(n,R)$ denote the minimum size of a binary code of length $n$ and covering
       <description>Lean 4.20.0 files with elementary types formally check discriminant formulas, scaling, divisibility and index-correction lemmas for the elliptic-curve records, replayed through Lean&#x27;s kernel.
 
 A subgroup can be independent and saturated at two while its determinant differs from that of a larger subgroup by a factor of nine or twenty-five. We exhibit this effect in a selected register of rational elliptic curves. We join an earlier audit of 23,661 models below one million to a register used for height and local certificates. Its 101 rank-three equations repeat earlier inputs. Twenty rank-five and 24 rank-six models extend the selection to 23,705 equations. The largest observed conductor is 33,265,115,083. On the 44 added models, exact changes of generators exhibit fourteen indices of three and one of five. We compare the two numerical PARI routes with enclosures obtained from a logarithmic Mellin integral. For these 44 models and two controls of ranks three and four, we check real periods, height determinants and saturation of the enlarged spans at each prime through eleven. The resulting 46 intervals for the subgroup-normalized quotient contain one. An independent point count checks the Fourier inputs for four cases. We give the precise dependence of the other cases on local data, and keep analytic order, full generation and the Birch–Swinnerton-Dyer formula separate.</description>
-    </item>
-    <item>
-      <title>Deterministic Leader Election in Multi-Hop Beeping Networks</title>
-      <link>https://paperswithlean.com/paper/2612.45888.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45888.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Klaus-Tycho Foerster, Jochen Seidel, Roger Wattenhofer</dc:creator>
-      <category>verification</category><category>formalization</category><category>mathlib</category>
-      <description>All 38 numbered results (lemmas, theorems, corollaries) on deterministic beeping-network leader election are formalized in Lean 4 with Mathlib, provided as supplementary material.
-
-We study deterministic leader election in multi-hop radio networks in the beeping model. More specifically, we address explicit leader election: One node is elected as the leader, the other nodes know its identifier, and the algorithm terminates at some point with the network being quiescent. No initial knowledge of the network is assumed, i.e., nodes know neither the size of the network nor their degree, they only have a unique identifier. Our main contribution is a deterministic explicit leader election algorithm in the synchronous beeping model with a run time of $O(D \log n)$ rounds on graphs of diameter $D$ with $n\geq 2$ nodes and $O(\log n)$-bit identifiers. This is achieved by carefully combining a fast local election algorithm with two new techniques for synchronization and communication in radio networks.</description>
-    </item>
-    <item>
-      <title>Exact Isogeny-Quotient Rigidity and a Marked Mordell–Weil Atlas for Selected Rank-Two Elliptic Curves ($N \leq 250{,}000{,}000{,}000$)</title>
-      <link>https://paperswithlean.com/paper/2612.45885.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45885.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Toni Mladenovski, Mihail Mladenski</dc:creator>
-      <category>verification</category><category>number-theory</category>
-      <description>Lean 4 modules (seven source files) check finite arithmetic on the supplied Selmer, path and window data, plus integer implications, with axiom reports.
-
-We compare isogeny Selmer groups and marked Mordell–Weil lattices on 2,612 rank-two elliptic curves in 1,255 selected rational isogeny classes. In 42 historical classes the raw Selmer product equals four on 29 of 144 marked paths. The torsion and regulator correction gives four on all 144 and one on 213 comparisons between the other vertices. We construct two families of semistable two-isogenies with explicit points and prove rank two by descent. The first gives 426 pairs with equal total real periods. The second gives 787 pairs with period ratio $1/2$. The two families have the same raw ratio $1/4$ and corrected quotient one. Their independent exponent vectors force the component and period weights to agree, while the absolute scale and torsion weight require further information. Two enumerations agree on the full second construction in the stated window. The largest observed conductor is $249\,982\,522\,571$. The samples give no census of rank-two curves and leave the common odd-primary Tate–Shafarevich group undetermined.</description>
-    </item>
-    <item>
-      <title>Nearly Optimal Awake Complexity of Self-Stabilizing Maximal Matching</title>
-      <link>https://paperswithlean.com/paper/2612.45678.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45678.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Wojciech Wawrzyniak</dc:creator>
-      <category>formalization</category><category>verification</category><category>combinatorics</category><category>mathlib</category>
-      <description>All definitions and results, including the algorithm analysis and lower bounds, are formalized in Lean 4 with Mathlib; the Lean code was AI-generated.
-
-How often does a node have to wake up to repair a maximal matching after a fault? We study this number, known as the awake complexity, in the self-stabilizing SLEEPING model of Fages, Johnen and Rabie. In this model, nodes save energy by sleeping most of the time. When they wake up, they can read the public states of their neighbours, even of those that are still asleep. A fault can change the whole memory of the network, including the clocks that decide when to wake up. We show that the answer is the maximum degree $Δ$, up to at most two additional wake-ups. Our main algorithm is deterministic, has four short rules and needs at most $Δ+3$ wake-ups per node. We also give a five-rule variant that lowers this bound by one wake-up per node, to $Δ+2$. The previous bound was $O(Δ^2)$. Besides its clock, each node stores only one pointer and a status with at most four values. We also prove that, apart from the trivial case of isolated nodes and single edges ($Δ\le1$), every algorithm needs at least $Δ$ wake-ups per node in the worst case, even if memory is unlimited and all identifiers are different. If $Δ$ is fixed, a fault can force a constant fraction of all nodes in some large trees to wake up at least $Δ$ times. For randomized algorithms, the same bound holds for the expected number of such nodes.</description>
-    </item>
-    <item>
-      <title>Admissible Schatten exponents for power-mean symmetric moduli</title>
-      <link>https://paperswithlean.com/paper/2612.45539.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45539.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Tamara Bottazzi, Cristian Conde</dc:creator>
-      <category>formalization</category><category>analysis</category>
-      <description>Builds on a credited third-party Lean 4 repository that machine-checks the disproof of the Bourin–Zhang conjecture in operator and Schatten norms.
-
-For $1\leq p&lt;\infty$, let $M_p(X)=((|X|^p+|X^*|^p)/2)^{1/p}$ be the power-mean symmetric modulus of a complex $n\times n$ matrix $X$. We study the set $Q_n(p)$ of exponents $q$ for which $X\mapsto\|M_p(X)\|_q$ is a norm, where $\|\cdot\|_q$ is the Schatten $q$-norm. For the arithmetic modulus we determine it completely: $Q_2(1)=[1,4/3]$ and $Q_n(1)=\{1\}$ for every $n\geq3$. We also show that the trace norm is the only Ky Fan norm for which $X\mapsto\|M_1(X)\|$ is a norm. For $1&lt;p&lt;2$, we prove that $Q_2(p)$ is a compact interval that contains $p$ and exponents larger than $p$, and that $Q_n(p)$ is a finite union of compact intervals, whose number is bounded uniformly in $p$.</description>
-    </item>
-    <item>
-      <title>Accelerated Gauss-Newton Methods: Uniform Optimality with Inexact, Sketched and Stochastic Linearizations</title>
-      <link>https://paperswithlean.com/paper/2612.45365.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45365.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Nikita Yudin, Alexander Gasnikov</dc:creator>
-      <category>formalization</category><category>mathlib</category><category>analysis</category>
-      <description>Formal proofs of the paper&#x27;s results are written in Lean 4 with Mathlib and provided in a GitHub repository (Appendix K).
-
-Gauss-Newton methods minimize a composition of a convex loss with a smooth map by linearizing the map. The plain method is optimal for stationary points and near nondegenerate solutions, where it converges quadratically, and the accelerated method is optimal when the linearized model lies below the objective. We show that one comparison of two objective values per iteration unites the two: the accelerated step is taken whenever the extrapolated point is at least as good as the current iterate, and a plain step safeguards the iteration otherwise. The resulting method inherits every one-step guarantee of the plain method that is monotone in the objective gap, keeps the accelerated rate, adapts to the Lipschitz constant of the Jacobian, and is within a constant factor of the lower complexity bounds in both regimes at once. With inexact linearizations, residual errors enter the bounds linearly and Jacobian errors through their square or a step length, so a Jacobian of fixed accuracy suffices near a nondegenerate root. For linearizations sampled with heavy-tailed noise, this gives a number of residual samples that matches a lower bound up to a constant factor, with logarithmically many Jacobian batches. The analysis extends to hidden convex problems and sketched linearizations.</description>
-    </item>
-    <item>
-      <title>Whittaker coefficients of cuspidal representations of $G_2$</title>
-      <link>https://paperswithlean.com/paper/2612.45344.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45344.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Yuxuan Ge</dc:creator>
-      <category>formalization</category><category>number-theory</category><category>algebra</category>
-      <description>Selected algebraic identities from the explicit E_7 minimal-representation calculations are formalized in Lean 4, with a public GitHub repository.
-
-We establish a Whittaker period formula for strongly generic cuspidal automorphic realizations on $G_2$ over a number field, assuming temperedness at the archimedean places. The formula is of the form conjectured by Lapid and Mao, with the global constant expressed in terms of the weak standard transfer. The proof uses the exceptional theta correspondence for $G_2\times\mathrm{PGSp}_6$. When the theta lift to $\mathrm{PGSp}_6$ is cuspidal, we apply the Whittaker formula of Lapid, Mao and Morimoto for $\mathrm{Sp}_6$. Otherwise, we use the Siegel constant term and the Whittaker formula of Lapid and Mao for $\mathrm{PGL}_3$. The local identity required in both cases is proved by explicit calculations in the minimal representation of $E_7$.</description>
-    </item>
-    <item>
-      <title>A posteriori certification of homotopy paths</title>
-      <link>https://paperswithlean.com/paper/2612.45168.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45168.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Kisun Lee</dc:creator>
-      <category>verification</category><category>formalization</category><category>mathlib</category><category>geometry</category>
-      <description>Uses Lean 4 and Mathlib to check a two-tube certificate from the Julia tracker, proving existence and uniqueness of a continuous solution path via decide +kernel.
-
-We present an a posteriori algorithm for certifying solution paths of homotopies and its implementation in the Julia package CertifiedHomotopyTracking.jl. From the approximate roots generated by a numerical tracker, we construct a chain of tubes and prove that it contains a unique regular solution path. To improve certification efficiency, we adaptively merge consecutive numerical steps into longer intervals and combine polynomial preconditioning with a multivariate Rouché test. In our experiments, this approach certifies longer intervals and uses fewer tubes than existing interval-based certified homotopy tracking. We prove that the number of certification attempts grows at most linearly with the final tube count, regardless of how many steps the tracker takes. Because its certificates can be verified without the original tracking data, the package could serve as an independent certifier in computer-assisted proofs.</description>
-    </item>
-    <item>
-      <title>List $3$-coloring graphs with no long induced paths</title>
-      <link>https://paperswithlean.com/paper/2612.45155.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45155.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Shenwei Huang, Yidong Zhou</dc:creator>
-      <category>formalization</category><category>combinatorics</category>
-      <description>The authors state that the entire proof of the polynomial-time list 3-coloring result for P_t-free graphs was formally verified in Lean 4.
-
-For each fixed positive integer $t$, we give a deterministic polynomial-time algorithm for list $3$-coloring graphs with no induced path on $t$ vertices. Given an $n$-vertex graph in this class and lists drawn from a common palette of three colors, the algorithm constructs a coloring respecting the lists or determines that none exists. For $t\ge3$ its running time is at most $(n+2)^{O(t^{12}\log^4 t)}$. The algorithm also finds a coloring of minimum total cost when the allowed vertex-color pairs have integer costs.</description>
-    </item>
-    <item>
-      <title>The Complexity of Exact Quantization with Scaled Codebooks</title>
-      <link>https://paperswithlean.com/paper/2612.45115.html</link>
-      <guid isPermaLink="true">https://paperswithlean.com/paper/2612.45115.html</guid>
-      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
-      <dc:creator>Zijing Wei, Sutong Huang, Yiping Tao, Siyuan Hua, Tianxiao Tang, Rui Zhang, Shaozhi Liu</dc:creator>
-      <category>formalization</category><category>verification</category><category>mathlib</category>
-      <description>A companion Lean 4/Mathlib formalization checks the key lemmas, the algorithm invariants, and the lower bounds on the bounded-floor RAM, assuming Ben-Or&#x27;s component bound.
-
-We study squared-error quantization of an unsorted vector in $\mathbb{R}^D$ using a fixed finite codebook of at least two levels scaled by a shared real gain, a basic subproblem in weight and KV-cache quantization, vector search, matrix approximation, and noncoherent detection. At a fixed gain, nearest-level rounding takes one pass. Finding an optimal gain is harder because the rounded codeword changes $O(D)$ times as the gain varies; on unsorted inputs, existing exact solvers sort these breakpoints or maintain a heap in $O(D\log D)$ time ($O(2^b D\log D)$ on the $b$-bit RaBitQ grid). We show that every interior optimal codeword that reduces squared error occupies a reciprocal-gain interval of guaranteed minimum width. Grouping breakpoints into coarse buckets therefore recovers an exact optimum without sorting within buckets. On a real RAM with unrestricted floor, we obtain $Θ(D)$ time for any fixed codebook and $O(2^b D)$ time for the $b$-bit grid used in RaBitQ, uniformly over $b\ge 2$. For fixed codebooks other than $\{-a, +a\}$, deterministic algebraic computation trees without floor still require $Θ(D\log D)$ steps in the worst case even to output one optimal gain. For the same codebooks, restricting floor to $[0, R)$ yields optimal worst-case time $Θ(D\lceil\log_R D\rceil)$ for $2\le R\le D$.</description>
     </item>
   </channel>
 </rss>
