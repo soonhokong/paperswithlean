@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing the Loop on Formal GPGPU Repair: From Failing Workloads to Bit-Exact Execution · Papers With Lean</title>
+<meta name="description" content="Can a theorem-proving-led repair campaign turn a broken open-source GPGPU into a working system? On Ventus, an open-source RISC-V SIMT GPGPU, the original upstream RTL completes none of three full neural-network inference chains under our system-level workload suite. A…">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Closing the Loop on Formal GPGPU Repair: From Failing Workloads to Bit-Exact Execution">
+<meta property="og:description" content="Can a theorem-proving-led repair campaign turn a broken open-source GPGPU into a working system? On Ventus, an open-source RISC-V SIMT GPGPU, the original upstream RTL completes none of three full neural-network inference chains under our system-level workload suite. A…">
+<meta property="og:url" content="https://paperswithlean.com/paper/2612.50579.html">
+<meta property="og:image" content="https://paperswithlean.com/thumbs/2612.50579.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<!-- All assets self-hosted under the site (no external CDNs). See .watcher/vendor.py -->
+<link rel="stylesheet" href="../vendor/fonts/fonts.css">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/site.css?v=d87ab40ca3">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1><a href="../">Papers <span class="with">With</span> <img class="leanlogo" src="../assets/lean-logo.png" alt="Lean"></a></h1>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <a class="backlink" href="../">← All papers</a>
+    <div class="detail">
+      <div class="detail-thumb">
+        <a href="https://arxiv.org/pdf/2612.50579v1" target="_blank" rel="noopener"><img src="../thumbs/2612.50579.jpg" alt="First page of Closing the Loop on Formal GPGPU Repair: From Failing Workloads to Bit-Exact Execution"></a>
+      </div>
+      <div class="detail-main">
+        <h1 class="ptitle">Closing the Loop on Formal GPGPU Repair: From Failing Workloads to Bit-Exact Execution</h1>
+        <p class="authors">Yang Liu, Jiaojiao Xu, Chenghua Xu, Chuqiao Zhao, Kexin Chen, Gang Chen</p>
+        <div class="row">
+          <span class="badge">cs.AR</span>
+          <span class="date">Dec 20, 2026 · v1</span>
+          <span class="badge">cs.AI</span>
+        </div>
+        <div class="tagrow row"><a class="tag c-amber" href="../#tag=verification">verification</a></div>
+        <div class="btns">
+          <a class="btn primary" href="https://arxiv.org/pdf/2612.50579v1" target="_blank" rel="noopener">Read PDF</a>
+          <a class="btn" href="https://arxiv.org/abs/2612.50579" target="_blank" rel="noopener">arXiv abstract</a>
+          
+        </div>
+        <div class="section-label first">TL;DR</div>
+        <div class="tldr-box">Builds on a concurrent campaign whose RTL bug findings and repairs for the Ventus GPGPU were machine-checked in Lean 4 proofs.</div>
+        <div class="section-label">Abstract</div>
+        <div class="abs-full">Can a theorem-proving-led repair campaign turn a broken open-source GPGPU into a working system? On Ventus, an open-source RISC-V SIMT GPGPU, the original upstream RTL completes none of three full neural-network inference chains under our system-level workload suite. A concurrent theorem-proving campaign produced a classiffed catalog of 52 machine-checked RTL ffndings and a formally checked repair series; workload-driven validation of the repaired series exposed four further conffrmed defects, closing the repair loop. The formal-only 37-patch midpoint removes early blockers – LeNet-5 reaches 12/13 kernels and AlexNet 19/20 – but still completes none of the three chains; the ffnal 41-patch design completes all three – 102 kernels over 381M cycles – bit-exactly against golden reference outputs, where the identical suite stalls or aborts on the original tree. We then quantify the repair campaign on two axes. FPGA implementability: both variants follow the same Quartus Pro ffow, and a reduced 1SM*2W*8T conffguration routes and meets the 50 MHz setup constraint under virtual pins on Agilex 5; in a matched-seed post-fft run, the repaired design uses +0.4% more ALMs and +33 more M20K blocks and shows an 8.1% lower F_max. Ordinary-validation coverage: across a mechanism-diverse sample of 18 independently revertible minus-one variants, conventional end-to-end checking exposes only two, while all seven silent-data-only variants escape – one leaves a sin-gle AlexNet word erroneous, masked by a ReLU and visible only per-kernel. Successful workload execution thus shows that the integrated repairs restore correct behavior, not that RTL defects are absent; formal analysis, regression triggers, and application-level validation provide complementary evidence.</div>
+        <div class="summary"><div class="sum-block"><div class="section-label">Problem</div><p class="sum-text">Ventus, an open-source RISC-V SIMT GPGPU, fails to run complete neural-network inference workloads. A theorem-proving campaign had produced formally checked repairs, but locally proved patches do not guarantee a working system. The open questions were whether the patches compose, what they cost on an FPGA, and what ordinary validation would miss.</p></div><div class="sum-block"><div class="section-label">Approach</div><p class="sum-text">A catalog of 52 machine-checked RTL findings, with Lean 4 proofs combining inductive invariants and bit-vector certificates, supplies a repair series. The repaired design was validated by running full OpenCL DNN inference chains (LeNet-5, AlexNet, ResNet-18) in Verilator, comparing every kernel&#x27;s output bit-exactly against Spike-derived golden references. Both the original and repaired RTL were synthesized through the same Quartus Pro flow on Agilex 5. Minus-one variants, each reverting one repair, measured how many defects conventional end-to-end validation exposes.</p></div><div class="sum-block"><div class="section-label">Results</div><p class="sum-text">The final 41-patch design runs all three chains bit-exactly (102 kernels, 381M cycles); the formal-only 37-patch midpoint and the original RTL complete none of them. Workload validation exposed four further defects. The repairs cost +0.4% ALMs, +33 M20Ks and an 8.1% lower Fmax. Conventional end-to-end checking exposed only 2 of 18 minus-one variants, and all seven silent-data-only variants escaped it.</p><div class="sum-table"><table><thead><tr><th>Workload</th><th>Kernels</th><th>Original</th><th>Formal-only (37p)</th><th>Repaired (41p)</th></tr></thead><tbody><tr><td>vecadd</td><td>1</td><td>bit-exact</td><td>bit-exact</td><td>bit-exact</td></tr><tr><td>LeNet-5</td><td>13</td><td>stalls in relu1</td><td>softmax deadlock (12/13)</td><td>13/13 bit-exact</td></tr><tr><td>AlexNet</td><td>20</td><td>aborts in fc1</td><td>softmax deadlock (19/20)</td><td>20/20 bit-exact</td></tr><tr><td>ResNet-18</td><td>69</td><td>stalls in s_bn</td><td>stalls in s_bn</td><td>69/69 bit-exact</td></tr></tbody></table><div class="tbl-cap">Workload results on original, formal-only, and repaired RTL</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Auto-generated daily from the <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv</a> API.
+    Relevance note and tags by Claude.
+  </div>
+</footer>
+
+<script defer>
+function renderMath(root) {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left:"$$", right:"$$", display:true},
+        {left:"\\[", right:"\\]", display:true},
+        {left:"$", right:"$", display:false},
+        {left:"\\(", right:"\\)", display:false},
+      ],
+      throwOnError: false,
+      ignoredTags: ["script","noscript","style","textarea","pre"],
+    });
+  }
+}
+window.addEventListener("DOMContentLoaded", () => renderMath(document.body));
+</script>
+</body>
+</html>
